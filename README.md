@@ -14,6 +14,8 @@ Use `npm run build` for the production build and type check. The link checker is
 
 **Live:** https://torontogadgets.com
 
+**Hosting:** Cloudflare Workers free plan, built from the `cloudflare-hosting` branch. See `docs/cloudflare-hosting.md`.
+
 ## Pages (14 routes)
 - `/` — Homepage with hero, categories, FAQ
 - `/servers` — Enterprise servers catalog
