@@ -3,7 +3,7 @@
 Moved from Vercel in December 2026 so the commercial site stays at $0. Do not upgrade the
 Cloudflare plan or add payment details.
 
-- **Worker:** `torontogadgets` (see `wrangler.jsonc`). Built by Cloudflare Workers Builds from
+- **Worker:** `toronto-gadgets` (see `wrangler.jsonc`). Built by Cloudflare Workers Builds from
   this repository's `cloudflare-hosting` branch: `npm run build`, then `npx wrangler deploy`.
 - **Pages:** `next build` with `output: "export"` writes plain files to `out/`; Cloudflare serves
   them as static assets (free and unlimited). Security headers are in `public/_headers`.

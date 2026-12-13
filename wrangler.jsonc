@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "torontogadgets",
+  "name": "toronto-gadgets",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -22,7 +22,7 @@
   ],
   "vars": {
     "NETWORK_HUB_ENABLED": "true",
-    "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://torontogadgets.east-yorker111.workers.dev",
+    "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev",
     "UPGRADE_PASSWORD_HASHES": "false"
   },
   "observability": { "enabled": true }
