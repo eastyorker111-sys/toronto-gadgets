@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import Brand from "./Brand";
 import NetworkBrand from "./NetworkBrand";
 import catalog from "../data/catalog.json";
+import { useCart } from "../lib/cart";
 export default function Navigation() {
   const pathname = usePathname();
   const menuButton = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const dropdown = useRef<HTMLDetailsElement>(null);
+  const count = useCart().reduce((n, l) => n + l.quantity, 0);
   const close = () => {
     setOpen(false);
     if (dropdown.current) dropdown.current.open = false;
@@ -53,6 +55,9 @@ export default function Navigation() {
               </Link>
             </div>
           </details>
+          <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} onClick={close}>
+            Shop inventory
+          </Link>
           <Link
             href="/services"
             aria-current={pathname === "/services" ? "page" : undefined}
@@ -68,10 +73,16 @@ export default function Navigation() {
             About us
           </Link>
           <Link href="/tg-networking" className="network-nav" aria-label="TG Networking" aria-current={pathname.startsWith('/tg-networking')?'page':undefined} onClick={close}><NetworkBrand /></Link>
+          <Link href="/cart" className="cart-pill" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} aria-current={pathname.startsWith("/cart") ? "page" : undefined} onClick={close}>
+            Cart <em key={count} className={count ? "bump" : undefined}>{count || ""}</em>
+          </Link>
           <Link className="button" href="/contact" onClick={close}>
-            Request a quote ↗
+            Business quote ↗
           </Link>
         </nav>
+        <Link href="/cart" className="cart-pill mobile-cart" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={close}>
+          Cart <em>{count || ""}</em>
+        </Link>
         <button
           ref={menuButton}
           className="menu-toggle"
@@ -88,6 +99,9 @@ export default function Navigation() {
           id="mobile-nav"
           aria-label="Mobile navigation"
         >
+          <Link href="/shop" className="mobile-primary" onClick={close}>For individuals: shop our inventory ↗</Link>
+          <Link href="/contact" className="mobile-primary" onClick={close}>For businesses: get a quote ↗</Link>
+          <Link href="/cart" onClick={close}>Cart ({count}) ↗</Link>
           {catalog.map((c) => (
             <Link key={c.slug} href={`/${c.slug}`} onClick={close}>
               {c.title} ↗
@@ -97,7 +111,6 @@ export default function Navigation() {
             ["/services", "Sourcing services"],
             ["/about", "About us"],
             ["/blog", "Insights"],
-            ["/contact", "Request a quote"],
           ].map(([href, label]) => (
             <Link
               key={href}

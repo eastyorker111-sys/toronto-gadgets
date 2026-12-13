@@ -1,0 +1,83 @@
+// Online shop API (free plan): live products from Square and Square-hosted checkout.
+// Needs the Worker secret SQUARE_ACCESS_TOKEN. Card details never touch this site.
+// @ts-ignore plain JS module shared with the build script
+import {normalizeCatalog,SHOP_LOCATION_ID} from '../shop/normalize.mjs';
+
+export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string};
+type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
+
+const API='https://connect.squareup.com/v2';
+const HST_TAX_ID='IYWOWTG5RMCAZULSQFAKBQCM'; // "Sales Tax" 13% HST at the Toronto Gadgets location
+export const FULFILMENT={
+  pickup:{label:'Pickup in Toronto',fee:0},
+  gta:{label:'GTA delivery',fee:1500},
+  ship:{label:'Shipping in Canada',fee:2000},
+} as const;
+const MAX_QTY=5;
+const json=(body:unknown,status=200,cache='no-store')=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':cache,'X-Robots-Tag':'noindex'}});
+
+async function square(env:ShopEnv,path:string,body:unknown){
+  const r=await fetch(API+path,{method:'POST',headers:{Authorization:`Bearer ${env.SQUARE_ACCESS_TOKEN}`,'Square-Version':'2025-10-16','Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data:any=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(`Square ${path} ${r.status} ${JSON.stringify(data.errors||'').slice(0,300)}`);
+  return data;
+}
+
+async function liveCatalog(env:ShopEnv):Promise<Item[]>{
+  const objects:any[]=[],related:any[]=[];let cursor:string|undefined;
+  do{const p=await square(env,'/catalog/search',{object_types:['ITEM'],include_related_objects:true,limit:100,cursor});objects.push(...(p.objects||[]));related.push(...(p.related_objects||[]));cursor=p.cursor;}while(cursor);
+  const stock:Record<string,number>={};cursor=undefined;
+  do{const p=await square(env,'/inventory/counts/batch-retrieve',{location_ids:[SHOP_LOCATION_ID],states:['IN_STOCK'],limit:1000,cursor});for(const c of p.counts||[])stock[c.catalog_object_id]=Number(c.quantity);cursor=p.cursor;}while(cursor);
+  return normalizeCatalog(objects,related,stock);
+}
+
+export async function handleShop(request:Request,env:ShopEnv,ctx?:{waitUntil:(p:Promise<unknown>)=>void}):Promise<Response>{
+  const url=new URL(request.url);
+  if(!env.SQUARE_ACCESS_TOKEN) return json({error:'The shop is not connected to Square yet.'},503);
+  if(url.pathname==='/api/shop/catalog'&&request.method==='GET'){
+    // Cached for 60 seconds at the edge so busy pages make at most one Square call a minute.
+    const cache=(caches as any).default as Cache;const key=new Request(url.origin+'/api/shop/catalog');
+    const hit=await cache.match(key);if(hit) return hit;
+    try{
+      const res=json({updatedAt:new Date().toISOString(),items:await liveCatalog(env)},200,'public, max-age=60');
+      ctx?.waitUntil(cache.put(key,res.clone()));
+      return res;
+    }catch{return json({error:'Products are temporarily unavailable.'},503);}
+  }
+  if(url.pathname==='/api/shop/checkout'&&request.method==='POST') return checkout(request,env,url);
+  return json({error:'Not found'},404);
+}
+
+async function checkout(request:Request,env:ShopEnv,url:URL){
+  const allowed=(env.SHOP_SITE_ORIGIN||'https://torontogadgets.com').split(',').map(o=>o.trim());
+  const origin=request.headers.get('origin')||'';
+  if(!allowed.includes(origin)&&origin!==url.origin) return json({error:'Please check out from torontogadgets.com.'},403);
+  let body:any;try{body=await request.json();}catch{return json({error:'Bad request.'},400);}
+  const method=body?.method as keyof typeof FULFILMENT;
+  if(!FULFILMENT[method]) return json({error:'Choose pickup, GTA delivery or shipping.'},400);
+  const lines=Array.isArray(body?.lines)?body.lines.slice(0,30):[];
+  if(!lines.length) return json({error:'Your cart is empty.'},400);
+  let items:Item[];try{items=await liveCatalog(env);}catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},503);}
+  const byVariation=new Map(items.map(i=>[i.variationId,i]));
+  const lineItems:any[]=[];const problems:string[]=[];
+  for(const l of lines){
+    const item=byVariation.get(String(l?.variationId||''));const qty=Math.floor(Number(l?.quantity));
+    if(!item){problems.push('An item in your cart is no longer available.');continue;}
+    if(!(qty>=1&&qty<=MAX_QTY)){problems.push(`Please check the quantity for ${item.name}.`);continue;}
+    if(item.stock<qty){problems.push(item.stock?`Only ${item.stock} ${item.name} left.`:`${item.name} just sold out.`);continue;}
+    lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});
+  }
+  if(problems.length) return json({error:problems.join(' '),items},409);
+  const f=FULFILMENT[method];
+  if(f.fee) lineItems.push({name:f.label,quantity:'1',base_price_money:{amount:f.fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
+  const site=url.origin;
+  try{
+    const data=await square(env,'/online-checkout/payment-links',{
+      idempotency_key:crypto.randomUUID(),
+      order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,pricing_options:{auto_apply_taxes:true}},
+      checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
+      payment_note:`Website order: ${f.label}`,
+    });
+    return json({url:data.payment_link?.url});
+  }catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},502);}
+}

@@ -9,3 +9,4 @@ next-env.d.ts
 public/_img/
 out/
 .wrangler/
+public/shop-img/

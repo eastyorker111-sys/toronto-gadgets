@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import catalog from "./data/catalog.json";
+import "./shop/shop.css";
+import Icon from "./components/Icon";
+import HomeShopRow from "./shop/HomeShopRow";
 const homepageCategories = ["servers", "laptops", "workstations", "network", "storage", "mobile", "peripherals"]
   .flatMap((slug) => catalog.filter((category) => category.slug === slug));
 const faqs = [
@@ -18,7 +21,7 @@ const faqs = [
   ],
   [
     "Are the listed models in stock?",
-    "The models are examples for your sourcing request, not a live inventory. Exact specifications, availability, pricing, delivery and manufacturer warranty where applicable are confirmed in the quote.",
+    "The models on our technology pages are examples for your sourcing request. Exact specifications, availability, pricing, delivery and manufacturer warranty where applicable are confirmed in the quote. Devices in stock now, with fixed prices, are in our online shop.",
   ],
   [
     "Where are you based, and where can I request delivery?",
@@ -47,6 +50,18 @@ export default function Home() {
         }}
       />
       <div className="hero-band">
+      <nav className="shell paths" aria-label="Choose how to buy">
+        <Link className="path shop rise" href="/shop">
+          <span className="ico"><Icon name="bag" size={22} /></span>
+          <div><small>For individuals</small><strong>Shop our inventory</strong><span className="d">Fixed prices. Buy online, pick up in Toronto or get it delivered.</span></div>
+          <span className="go" aria-hidden="true">→</span>
+        </Link>
+        <Link className="path biz rise" href="/contact">
+          <span className="ico"><Icon name="briefcase" size={22} /></span>
+          <div><small>For businesses</small><strong>Get a quote</strong><span className="d">Any model, any quantity. Volume pricing and sourcing.</span></div>
+          <span className="go" aria-hidden="true">→</span>
+        </Link>
+      </nav>
       <section className="shell hero">
         <div className="hero-copy">
           <p className="eyebrow">Toronto-based. Built around your requirements.</p>
@@ -85,6 +100,7 @@ export default function Home() {
         <Link href="#technology"><div><strong>Let me explore</strong><span>Browse technology we can source</span></div><b aria-hidden="true">↓</b></Link>
       </nav>
       </div>
+      <HomeShopRow />
       <section className="shell technology-section" id="technology">
         <div className="section-heading">
           <div>

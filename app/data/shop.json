@@ -1,0 +1,1137 @@
+{
+ "updatedAt": "2026-12-13T19:45:00Z",
+ "items": [
+  {
+   "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
+   "variationId": "YK7G7Q46BLPNIQG5RG3W3WWK",
+   "slug": "lenovo-thinkpad-p73",
+   "name": "Lenovo ThinkPad P73",
+   "category": "Workstations",
+   "price": 109900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-9750H",
+    "128 GB RAM",
+    "4 TB SSD",
+    "Quadro P620"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7d1721e49cb235c4ffee2da30b66f95984085fd0/original.jpeg",
+   "imageId": "PW4OFDS2EG7AONCKXMIZUZ74",
+   "stock": 1,
+   "sku": "BB-14386121",
+   "localImage": "/shop-img/PW4OFDS2EG7AONCKXMIZUZ74.jpg"
+  },
+  {
+   "id": "RDUPHOVI6R3BCYTKWMFPE3V7",
+   "variationId": "DHE25OXEJH7U5KYHIZCDS427",
+   "slug": "dell-precision-5820-tower",
+   "name": "Dell Precision 5820 Tower",
+   "category": "Desktops",
+   "price": 289900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i9",
+    "64 GB RAM",
+    "12 cores"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6956910ac91961b8054b33a67c980aee1937935b/original.jpeg",
+   "imageId": "I3RDAEWYUQJ5NZCP2EVQG3L3",
+   "stock": 1,
+   "sku": "BB-17127259",
+   "localImage": "/shop-img/I3RDAEWYUQJ5NZCP2EVQG3L3.jpg"
+  },
+  {
+   "id": "QJBRINI6QL7CL2AB7XPJ6W36",
+   "variationId": "NUNCWQFO5SI7U5JJST7LITDX",
+   "slug": "lenovo-thinkpad-p1-gen-4-64-gb",
+   "name": "Lenovo ThinkPad P1 Gen 4 (64 GB)",
+   "category": "Workstations",
+   "price": 179900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-11800H",
+    "64 GB",
+    "512 GB",
+    "T1200"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/16b70b95ea27809117cdf8308ed34741951de9a1/original.jpeg",
+   "imageId": "R75ITEEDQ5FPYGQFEWNBNQ3G",
+   "stock": 1,
+   "sku": "BB-16455354",
+   "localImage": "/shop-img/R75ITEEDQ5FPYGQFEWNBNQ3G.jpg"
+  },
+  {
+   "id": "UEOM4N6PNZC2KUSEEFBX4KKO",
+   "variationId": "FEPPMJC7ABKIM3FIYMITIYVE",
+   "slug": "hp-zbook-fury-15-g8",
+   "name": "HP ZBook Fury 15 G8",
+   "category": "Workstations",
+   "price": 139900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-11800H",
+    "32 GB",
+    "1 TB",
+    "T1200"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/04a8c42bf1469146319528b701b053b6650b9022/original.jpeg",
+   "imageId": "Q7HFNOMEKGVRBLQFM47AY2BM",
+   "stock": 1,
+   "sku": "BB-19862923",
+   "localImage": "/shop-img/Q7HFNOMEKGVRBLQFM47AY2BM.jpg"
+  },
+  {
+   "id": "GT6UWMHJW2L6BUM7W7NW66SX",
+   "variationId": "HYVHPASPDVOY6OC6ETX3GLYZ",
+   "slug": "hp-elitebook-830-g11",
+   "name": "HP EliteBook 830 G11",
+   "category": "Business laptops",
+   "price": 119900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core Ultra 5 135U",
+    "256 GB SSD"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3f8c5990fa2d33f875f665a9cb900babf953cbe6/original.jpeg",
+   "imageId": "ANOENXVGJEB5VFLC5Y3ZOVUT",
+   "stock": 1,
+   "sku": "BB-18719852",
+   "localImage": "/shop-img/ANOENXVGJEB5VFLC5Y3ZOVUT.jpg"
+  },
+  {
+   "id": "A6QWEV4NWQJVRKP4OKCINRV3",
+   "variationId": "KDCDNQTOLQR7VMU6N7JMNWUN",
+   "slug": "lenovo-thinkpad-p16-gen-1",
+   "name": "Lenovo ThinkPad P16 Gen 1",
+   "category": "Workstations",
+   "price": 319900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i7 12th gen",
+    "16″ FHD+"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/79b80405c2803d1f4e82b3a07aaa3c89ab4010bd/original.jpeg",
+   "imageId": "VJLCQ6BFEJ5U2PCUYWBURXWN",
+   "stock": 1,
+   "sku": "BB-18968422",
+   "localImage": "/shop-img/VJLCQ6BFEJ5U2PCUYWBURXWN.jpg"
+  },
+  {
+   "id": "U42EWKXMYW57ADCVQL2IQZLF",
+   "variationId": "YB4YXCWL6NYCHYAVQB3IOTQ4",
+   "slug": "lenovo-thinkpad-p15s-gen-2-touch",
+   "name": "Lenovo ThinkPad P15s Gen 2 Touch",
+   "category": "Workstations",
+   "price": 99900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-1165G7",
+    "16 GB",
+    "15.6″ touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/13c2251c40dfb25328270595d1f0a5cb35b403cc/original.jpeg",
+   "imageId": "XBDYD2E7BFMBFBXPMO3VDA4T",
+   "stock": 1,
+   "sku": "BB-17937087",
+   "localImage": "/shop-img/XBDYD2E7BFMBFBXPMO3VDA4T.jpg"
+  },
+  {
+   "id": "OMTRVJAN4KMVC5RQMAD6OTA2",
+   "variationId": "P6QJIWHBLYZGWXMT7VQZH7X2",
+   "slug": "lenovo-thinkpad-t14-gen-7",
+   "name": "Lenovo ThinkPad T14 Gen 7",
+   "category": "Business laptops",
+   "price": 304900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Core Ultra 5",
+    "32 GB",
+    "1 TB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/11eb89c3b27459a244b0bedd81b64c9214057754/original.jpeg",
+   "imageId": "H6S2LESPIRCTJKNGNM6WX5A7",
+   "stock": 1,
+   "sku": "BB-20393458",
+   "localImage": "/shop-img/H6S2LESPIRCTJKNGNM6WX5A7.jpg"
+  },
+  {
+   "id": "B6GHLA775IAGMHLZGQKK6RLJ",
+   "variationId": "NSGNKI4H5F7FQ5ZZGX2URNLK",
+   "slug": "microsoft-surface-laptop-8-138",
+   "name": "Microsoft Surface Laptop 8, 13.8″",
+   "category": "Business laptops",
+   "price": 269900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Core Ultra 5 335",
+    "32 GB",
+    "120 Hz touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c27b3f169bcab6f7eb11016b440292fb3872a515/original.jpeg",
+   "imageId": "CVZVOW2XTEKSDUJDZLLG6UY3",
+   "stock": 1,
+   "sku": "BB-20382954",
+   "localImage": "/shop-img/CVZVOW2XTEKSDUJDZLLG6UY3.jpg"
+  },
+  {
+   "id": "X2QOIWX5FZR3NLESN4TFVAAY",
+   "variationId": "S2FISKGVG6SPQKT7XNYXZJ3B",
+   "slug": "dell-pro-max-16",
+   "name": "Dell Pro Max 16",
+   "category": "Workstations",
+   "price": 266900,
+   "currency": "CAD",
+   "condition": "Open box",
+   "specs": [
+    "Core Ultra 7 255H",
+    "16″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/9593cab12e9b6c5b1bc4e5ad08d18d51852817cd/original.jpeg",
+   "imageId": "G7WHZGOW6HANRRIXRYS3NDDR",
+   "stock": 1,
+   "sku": "BB-20287599",
+   "localImage": "/shop-img/G7WHZGOW6HANRRIXRYS3NDDR.jpg"
+  },
+  {
+   "id": "JIVRCVMFGE75NKMF3OXMSETH",
+   "variationId": "IJD2LIAOGI42NYBEPL7OXAYG",
+   "slug": "lenovo-thinkpad-p1-gen-5",
+   "name": "Lenovo ThinkPad P1 Gen 5",
+   "category": "Workstations",
+   "price": 329900,
+   "currency": "CAD",
+   "condition": "Open box",
+   "specs": [
+    "i9-12900H",
+    "16″ WQXGA",
+    "NVIDIA"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/41c7820840174e9f19ad458490e86a191383f0d8/original.jpeg",
+   "imageId": "KXOY2BA2JB33JYQVNYPAQV6J",
+   "stock": 1,
+   "sku": "BB-20180720",
+   "localImage": "/shop-img/KXOY2BA2JB33JYQVNYPAQV6J.jpg"
+  },
+  {
+   "id": "JTMQ4DFTKRRBIIT3VY767QPK",
+   "variationId": "QAE4YUWQYBUQYAG5MNSTQWGH",
+   "slug": "lenovo-thinkpad-t14-gen-7-copilot-pc",
+   "name": "Lenovo ThinkPad T14 Gen 7 Copilot+ PC",
+   "category": "Business laptops",
+   "price": 337300,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "21WN00BWUS",
+    "14″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4827db7f003618395d760a684c57e1de6baa9d7c/original.jpeg",
+   "imageId": "P6JG5BVB7FXZ7U52S4KWMYJS",
+   "stock": 1,
+   "sku": "BB-20126918",
+   "localImage": "/shop-img/P6JG5BVB7FXZ7U52S4KWMYJS.jpg"
+  },
+  {
+   "id": "G7JXTAHMER2BCLFCKMSYLJOY",
+   "variationId": "NT7G7YJ6A7QUSD5AQSPFJFII",
+   "slug": "lenovo-thinkpad-p15-gen-1",
+   "name": "Lenovo ThinkPad P15 Gen 1",
+   "category": "Workstations",
+   "price": 84900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-10850H",
+    "15.6″ FHD"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e7e290eb2851599f4e7e1424e5a57f01b115c460/original.jpeg",
+   "imageId": "FBRHDDBZI3Z6UCT4TDKNAN6L",
+   "stock": 1,
+   "sku": "BB-20110585",
+   "localImage": "/shop-img/FBRHDDBZI3Z6UCT4TDKNAN6L.jpg"
+  },
+  {
+   "id": "SYGPSH25UK7M6NVTJMGORW2U",
+   "variationId": "ZVPNQ55VX4FVRLOSQFXTTJ77",
+   "slug": "hp-zbook-power-g9",
+   "name": "HP ZBook Power G9",
+   "category": "Workstations",
+   "price": 99900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Fair)",
+   "specs": [
+    "i7-12800H",
+    "32 GB",
+    "512 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/75456bbc5bb9205de7430f1a4e1fa672418389c7/original.jpeg",
+   "imageId": "HWZ2BTZNVSB2PU27EZEJPZPY",
+   "stock": 1,
+   "sku": "BB-19979337",
+   "localImage": "/shop-img/HWZ2BTZNVSB2PU27EZEJPZPY.jpg"
+  },
+  {
+   "id": "2BALDPTORSS36EJ4MILLHT33",
+   "variationId": "PS2UVBKH6VGHWFNOH7FERXLN",
+   "slug": "hp-elite-x360-830-g10",
+   "name": "HP Elite x360 830 G10",
+   "category": "2-in-1 & tablets",
+   "price": 104900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5",
+    "16 GB",
+    "256 GB",
+    "13.3″ touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/eedab0515a96532b94d1d8b497d092d980ddb57d/original.jpeg",
+   "imageId": "QMKMLS4LMCCMUFUS3IONUOE7",
+   "stock": 1,
+   "sku": "BB-19884052",
+   "localImage": "/shop-img/QMKMLS4LMCCMUFUS3IONUOE7.jpg"
+  },
+  {
+   "id": "66U4KEDFQVMHI2I2R6O4N45U",
+   "variationId": "QLW3V3UXDNKYJPUFPEZJ5DD3",
+   "slug": "hp-elitebook-860-g9-mouse",
+   "name": "HP EliteBook 860 G9 + Mouse",
+   "category": "Business laptops",
+   "price": 99900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5",
+    "32 GB",
+    "512 GB",
+    "16″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1c145bc71cf64a1da1ddb4055f5cabd58b218164/original.jpeg",
+   "imageId": "CNEUTX74DCPD44J2YU6BERA5",
+   "stock": 1,
+   "sku": "BB-19831767",
+   "localImage": "/shop-img/CNEUTX74DCPD44J2YU6BERA5.jpg"
+  },
+  {
+   "id": "7N2GSBODYFJ66FQ4ZJZIDNJO",
+   "variationId": "UGLEX76LXKU6FEBKMYFNV6CX",
+   "slug": "lenovo-thinkpad-p15v-gen-3",
+   "name": "Lenovo ThinkPad P15v Gen 3",
+   "category": "Workstations",
+   "price": 129900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-12700H",
+    "16 GB",
+    "15.6″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4efcc2822ae3fd326f76d9de62685c09d51a316f/original.jpeg",
+   "imageId": "JLNEZO75RMDF6UTBOTIOOLFF",
+   "stock": 1,
+   "sku": "BB-19293566",
+   "localImage": "/shop-img/JLNEZO75RMDF6UTBOTIOOLFF.jpg"
+  },
+  {
+   "id": "IKKGIORDXUGQ4ZUJHPKKZL4N",
+   "variationId": "EJ6T3E6VBNH7RHCGET65W4K3",
+   "slug": "lenovo-thinkpad-p16-gen-2",
+   "name": "Lenovo ThinkPad P16 Gen 2",
+   "category": "Workstations",
+   "price": 279900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-13700HX",
+    "NVIDIA RTX",
+    "16″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e6792e12e9965bd32a427fcaabae072b8306f8a6/original.jpeg",
+   "imageId": "HW7W3B6NCRGXF6ORTJG2M56J",
+   "stock": 1,
+   "sku": "BB-19218717",
+   "localImage": "/shop-img/HW7W3B6NCRGXF6ORTJG2M56J.jpg"
+  },
+  {
+   "id": "IXE5POLNNCFHJY4RRIJB7A7P",
+   "variationId": "DTVVCIYTOWATIQ3LGUKPU6HE",
+   "slug": "hp-zbook-fury-15-g7-64-gb",
+   "name": "HP ZBook Fury 15 G7 (64 GB)",
+   "category": "Workstations",
+   "price": 109900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-10850H",
+    "64 GB",
+    "1 TB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ec8b22880166fc84bdc3c7f1b6ab426a5ab49c29/original.jpeg",
+   "imageId": "SSUGTTK5KOMLDZLXITB4DU6N",
+   "stock": 1,
+   "sku": "BB-19185688",
+   "localImage": "/shop-img/SSUGTTK5KOMLDZLXITB4DU6N.jpg"
+  },
+  {
+   "id": "VX3HOMOJTTFUDEQECFHTTSIV",
+   "variationId": "OSUYT6ILQ4PMVXGTKSC2EWNZ",
+   "slug": "dell-precision-5570-touch",
+   "name": "Dell Precision 5570 Touch",
+   "category": "Workstations",
+   "price": 139900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-12800H",
+    "15.6″ touch",
+    "RTX A1000"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/433901b731af279d8fbd7a98da501d054e98d94b/original.jpeg",
+   "imageId": "EBY5IZOK7BAIB5FQAMXZCXZF",
+   "stock": 1,
+   "sku": "BB-19036335",
+   "localImage": "/shop-img/EBY5IZOK7BAIB5FQAMXZCXZF.jpg"
+  },
+  {
+   "id": "TOCST33OOZYWJFD7XNXYB2H5",
+   "variationId": "D55K4YHWP5QTOC573QYN4GUX",
+   "slug": "lenovo-thinkpad-x13-2-in-1-gen-5",
+   "name": "Lenovo ThinkPad X13 2-in-1 Gen 5",
+   "category": "2-in-1 & tablets",
+   "price": 119900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core Ultra 5",
+    "13.3″ touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/26e7428d5299b350b9d21c29112827e9e9de4929/original.jpeg",
+   "imageId": "VF4KGV4ASH2IJ534VMTI7BDV",
+   "stock": 1,
+   "sku": "BB-19026745",
+   "localImage": "/shop-img/VF4KGV4ASH2IJ534VMTI7BDV.jpg"
+  },
+  {
+   "id": "4FJEPBNQ7XQUWYP6HSLQDS3K",
+   "variationId": "CKZCDGNZSAKAWWK5GZTXUCF4",
+   "slug": "dell-precision-5570",
+   "name": "Dell Precision 5570",
+   "category": "Workstations",
+   "price": 119900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-12800H",
+    "16 GB",
+    "RTX A1000"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/433901b731af279d8fbd7a98da501d054e98d94b/original.jpeg",
+   "imageId": "EBY5IZOK7BAIB5FQAMXZCXZF",
+   "stock": 1,
+   "sku": "BB-18962031",
+   "localImage": "/shop-img/EBY5IZOK7BAIB5FQAMXZCXZF.jpg"
+  },
+  {
+   "id": "7BWQHKFVIK5ZUHO4EJKRXX4S",
+   "variationId": "S2N56HSTGNDBHJODOML6SPVS",
+   "slug": "dell-precision-5570-4k",
+   "name": "Dell Precision 5570 4K",
+   "category": "Workstations",
+   "price": 139900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-12800H",
+    "32 GB",
+    "512 GB",
+    "4K"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/433901b731af279d8fbd7a98da501d054e98d94b/original.jpeg",
+   "imageId": "EBY5IZOK7BAIB5FQAMXZCXZF",
+   "stock": 1,
+   "sku": "BB-18729063",
+   "localImage": "/shop-img/EBY5IZOK7BAIB5FQAMXZCXZF.jpg"
+  },
+  {
+   "id": "D7ENVDQGDNETFY3COOJBPSYM",
+   "variationId": "M6K4WCCO3YHEZWIPHKXVV5X6",
+   "slug": "lenovo-thinkpad-p1-gen-4",
+   "name": "Lenovo ThinkPad P1 Gen 4",
+   "category": "Workstations",
+   "price": 139900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-11800H",
+    "32 GB",
+    "16″ QHD+"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/85cb86295a9dfdf9f0756d5dad6f7f0f29ed0b63/original.jpeg",
+   "imageId": "2E4Z26IO4NCJTFTKDZ6TZ6EY",
+   "stock": 1,
+   "sku": "BB-18530674",
+   "localImage": "/shop-img/2E4Z26IO4NCJTFTKDZ6TZ6EY.jpg"
+  },
+  {
+   "id": "IPYNHZ5QKZNA2EYGMXVZPQIH",
+   "variationId": "CSBAWVYC4QGFI5XYVBWGVIH2",
+   "slug": "lenovo-thinkpad-t14-gen-5",
+   "name": "Lenovo ThinkPad T14 Gen 5",
+   "category": "Business laptops",
+   "price": 139900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core Ultra 5",
+    "14″ FHD+"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74afd42717f0868717a643e48cf8bbec9318d455/original.jpeg",
+   "imageId": "E7H44KXICBBLP7YUP52LF4S6",
+   "stock": 1,
+   "sku": "BB-18257643",
+   "localImage": "/shop-img/E7H44KXICBBLP7YUP52LF4S6.jpg"
+  },
+  {
+   "id": "AGOO2K7IUGTLJOXAYXHLPFK3",
+   "variationId": "4RWLBJW7CHTXBPZJ5AQFFHEM",
+   "slug": "dell-precision-3580",
+   "name": "Dell Precision 3580",
+   "category": "Workstations",
+   "price": 74900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7",
+    "16 GB",
+    "256 GB",
+    "NVIDIA RTX"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a8c77ac2e0a9acde87dd540ca3c77b52d0a6c15d/original.jpeg",
+   "imageId": "3WQKNMZOYCJRQE4J7TY2RU3G",
+   "stock": 1,
+   "sku": "BB-17172271",
+   "localImage": "/shop-img/3WQKNMZOYCJRQE4J7TY2RU3G.jpg"
+  },
+  {
+   "id": "FX5VNXTFTBT3AG6TYAIRJJKM",
+   "variationId": "TTHPQZXUELZIXL4OQGXLK2XY",
+   "slug": "lenovo-thinkpad-t14-gen-2-32-gb",
+   "name": "Lenovo ThinkPad T14 Gen 2 (32 GB)",
+   "category": "Business laptops",
+   "price": 59900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1135G7",
+    "32 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/0a51221888d1ed1abfa8aaf3b7a675455d532410/original.jpeg",
+   "imageId": "ZDL4SNW7ZFYOELJEWMQKTEKZ",
+   "stock": 1,
+   "sku": "BB-19215920",
+   "localImage": "/shop-img/ZDL4SNW7ZFYOELJEWMQKTEKZ.jpg"
+  },
+  {
+   "id": "MHQ2U4CPVQVBK6ZBD4SEMLJH",
+   "variationId": "6553BYZTITVZBQZ5DJCFAPCQ",
+   "slug": "lenovo-thinkpad-x1-yoga-gen-6-32-gb",
+   "name": "Lenovo ThinkPad X1 Yoga Gen 6 (32 GB)",
+   "category": "2-in-1 & tablets",
+   "price": 79900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1145G7",
+    "32 GB",
+    "512 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b0af03f043e5cccc610a857034c441df875127ce/original.jpeg",
+   "imageId": "3544VUWJZTXANKUHJPUM5H2Y",
+   "stock": 1,
+   "sku": "BB-19998815",
+   "localImage": "/shop-img/3544VUWJZTXANKUHJPUM5H2Y.jpg"
+  },
+  {
+   "id": "EE6XAPG4QUEFX2ILXB2Q7UDD",
+   "variationId": "XTYTVXBEQ7RU65HPXIZP7E7W",
+   "slug": "hp-zbook-15-g5",
+   "name": "HP ZBook 15 G5",
+   "category": "Workstations",
+   "price": 79900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-8850H",
+    "32 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cbb9bb25fba2c12254eb5a3702fef58efbabfb14/original.jpeg",
+   "imageId": "VD7J2XODTXYG6EA56KGXHHI7",
+   "stock": 1,
+   "sku": "BB-17088070",
+   "localImage": "/shop-img/VD7J2XODTXYG6EA56KGXHHI7.jpg"
+  },
+  {
+   "id": "RZYNNBDE2BQUJUYA4FJELRMD",
+   "variationId": "AFFALPWRXWAHQX2SQZ7RLGXK",
+   "slug": "lenovo-thinkpad-t14s-gen-3",
+   "name": "Lenovo ThinkPad T14s Gen 3",
+   "category": "Business laptops",
+   "price": 49900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1245U",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/aecc7e25acfae6997470abddfde6632cd1bf79f4/original.jpeg",
+   "imageId": "CX2C3K3X2GSEQHPCX3DIZOTX",
+   "stock": 1,
+   "sku": "BB-19946653",
+   "localImage": "/shop-img/CX2C3K3X2GSEQHPCX3DIZOTX.jpg"
+  },
+  {
+   "id": "2EMVHARVTMPA2N36NDSGJYGR",
+   "variationId": "RDLTGF77JHLTLFX7LLV6L7MT",
+   "slug": "microsoft-surface-pro-9-i7",
+   "name": "Microsoft Surface Pro 9 (i7)",
+   "category": "2-in-1 & tablets",
+   "price": 84900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Fair)",
+   "specs": [
+    "i7-1255U",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/81c1789afdba5aca404f661105a29d4890b77e17/original.jpeg",
+   "imageId": "SQU5IBQ5FCIAVHKCEP7HYVBR",
+   "stock": 1,
+   "sku": "BB-19877270",
+   "localImage": "/shop-img/SQU5IBQ5FCIAVHKCEP7HYVBR.jpg"
+  },
+  {
+   "id": "D67EBPDCC5XHEHJKHACYXYR5",
+   "variationId": "YPOVN5Y6JBHPNEPUNJRXLSCS",
+   "slug": "lenovo-thinkpad-t14-gen-4",
+   "name": "Lenovo ThinkPad T14 Gen 4",
+   "category": "Business laptops",
+   "price": 84900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1345U",
+    "32 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ea78525ffb010e7f8da8777beb70927067db67dd/original.jpeg",
+   "imageId": "VMV5YMMX6K7VPTABJOAEUYJQ",
+   "stock": 1,
+   "sku": "BB-19927084",
+   "localImage": "/shop-img/VMV5YMMX6K7VPTABJOAEUYJQ.jpg"
+  },
+  {
+   "id": "NSISOAZXSFAPOD3CUZCR5QBV",
+   "variationId": "7JOFA2Y33GRGVVW4ITRVZE37",
+   "slug": "dell-precision-5560",
+   "name": "Dell Precision 5560",
+   "category": "Workstations",
+   "price": 94900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-11850H",
+    "64 GB",
+    "1 TB",
+    "T1200"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/bff8fa1339de68a9b1cda3826400322da693b05a/original.jpeg",
+   "imageId": "PGLXZ2HCAMXN3O7NRUDHCBBV",
+   "stock": 1,
+   "sku": "BB-19657878",
+   "localImage": "/shop-img/PGLXZ2HCAMXN3O7NRUDHCBBV.jpg"
+  },
+  {
+   "id": "VNC6F6K6APYQAUGOHIMKV4TF",
+   "variationId": "OGCSRXPQKBKJGDCXNGSO6DWU",
+   "slug": "lenovo-thinkpad-t14-gen-2-touch",
+   "name": "Lenovo ThinkPad T14 Gen 2 Touch",
+   "category": "Business laptops",
+   "price": 49900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5-1145G7",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5cfc1ae789fee66a1ed685caa4f3a6d5c252076f/original.jpeg",
+   "imageId": "LY7HX7BM3UVKZCY3BYNGJFNF",
+   "stock": 1,
+   "sku": "BB-19458627",
+   "localImage": "/shop-img/LY7HX7BM3UVKZCY3BYNGJFNF.jpg"
+  },
+  {
+   "id": "XQ6R5SRE4C7XXRJG2IJYH75C",
+   "variationId": "HFXHLZ2F6XN37BHWM6DND7VA",
+   "slug": "lenovo-thinkpad-t14-gen-3",
+   "name": "Lenovo ThinkPad T14 Gen 3",
+   "category": "Business laptops",
+   "price": 74900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5-1235U",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6f9e628cb09142966b9201b0479eb6e1ab1e0b8d/original.jpeg",
+   "imageId": "YJCGM6C656FWUCRBHIEY7DJA",
+   "stock": 1,
+   "sku": "BB-19289993",
+   "localImage": "/shop-img/YJCGM6C656FWUCRBHIEY7DJA.jpg"
+  },
+  {
+   "id": "ZCOHLDUNDAFGBCW3AKMV6FP7",
+   "variationId": "JZGO6BCKZAVHI7BXPS2WNFCQ",
+   "slug": "lenovo-thinkpad-t14-gen-2-vpro",
+   "name": "Lenovo ThinkPad T14 Gen 2 vPro",
+   "category": "Business laptops",
+   "price": 79900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1145G7 vPro"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/172dbbb5098a6d5cb6495589605ae8a984341ebe/original.jpeg",
+   "imageId": "OKHD27B7RYIP3V7NWPH5UXAY",
+   "stock": 1,
+   "sku": "BB-19215896",
+   "localImage": "/shop-img/OKHD27B7RYIP3V7NWPH5UXAY.jpg"
+  },
+  {
+   "id": "UN32PURUGOAQGW27ZO54GNET",
+   "variationId": "NIFSKTFANVNTCN4GVDYI3YNI",
+   "slug": "lenovo-thinkpad-p1-gen-3",
+   "name": "Lenovo ThinkPad P1 Gen 3",
+   "category": "Workstations",
+   "price": 99900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7",
+    "32 GB",
+    "512 GB",
+    "Quadro"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4fd6110e62016bf210ddeb6acb0a53cce8241648/original.jpeg",
+   "imageId": "F32LVMBNBY3MHAD7XG5HGLJB",
+   "stock": 1,
+   "sku": "BB-18971442",
+   "localImage": "/shop-img/F32LVMBNBY3MHAD7XG5HGLJB.jpg"
+  },
+  {
+   "id": "JM2KK4OE4YZHEJ563QAMDM5Q",
+   "variationId": "7SEXKBDRYMAAYV75HIT4575F",
+   "slug": "lenovo-thinkpad-t14-gen-2-touch-fhd",
+   "name": "Lenovo ThinkPad T14 Gen 2 Touch FHD",
+   "category": "Business laptops",
+   "price": 59900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i5",
+    "14″ FHD touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/934b82a478d0d22ac1484a14fb10f88e8e8893ee/original.jpeg",
+   "imageId": "AVYXMT6HCTACV7FFCKE33H5L",
+   "stock": 1,
+   "sku": "BB-18943428",
+   "localImage": "/shop-img/AVYXMT6HCTACV7FFCKE33H5L.jpg"
+  },
+  {
+   "id": "2L4PMNOK7SKU52B4QBVNYKAS",
+   "variationId": "SAIGIFFLQE74QWOVUFUD5H7O",
+   "slug": "microsoft-surface-pro-8",
+   "name": "Microsoft Surface Pro 8",
+   "category": "2-in-1 & tablets",
+   "price": 74900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1135G7",
+    "16 GB",
+    "keyboard"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/666adb17fa32de8d1eb1c72aedad913c8d96c542/original.jpeg",
+   "imageId": "RGVKOVANQ6QUSUMXL3TVXEF5",
+   "stock": 1,
+   "sku": "BB-18907603",
+   "localImage": "/shop-img/RGVKOVANQ6QUSUMXL3TVXEF5.jpg"
+  },
+  {
+   "id": "NSE3BMRLXDSPB4FSDD2FAERX",
+   "variationId": "2RYDUTB25TASEIPC67KYQ2FC",
+   "slug": "lenovo-thinkpad-x1-yoga-gen-6",
+   "name": "Lenovo ThinkPad X1 Yoga Gen 6",
+   "category": "2-in-1 & tablets",
+   "price": 69900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "14″ touch 2-in-1"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/555420f1688e79dbebb83be58042f7b04f0237fc/original.jpeg",
+   "imageId": "K3PR2ZKOUHTAM6B24KRC36JI",
+   "stock": 1,
+   "sku": "BB-18171632",
+   "localImage": "/shop-img/K3PR2ZKOUHTAM6B24KRC36JI.jpg"
+  },
+  {
+   "id": "M5HMSIOYXSVEILV4W4OUAQG3",
+   "variationId": "L6IZCNW7OJFWPNMB56UIL7O2",
+   "slug": "lenovo-thinkpad-t14-gen-1",
+   "name": "Lenovo ThinkPad T14 Gen 1",
+   "category": "Business laptops",
+   "price": 54900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "Core i5 10th gen",
+    "14″ FHD"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/63e1093c1cd4a54dabbd11c304fc9a22d5f2ca2e/original.jpeg",
+   "imageId": "DBMEKQYSTK5HZW6W7NAW5ULA",
+   "stock": 1,
+   "sku": "BB-17852042",
+   "localImage": "/shop-img/DBMEKQYSTK5HZW6W7NAW5ULA.jpg"
+  },
+  {
+   "id": "YUH4SH4QBE45WYDDHUM6JLXU",
+   "variationId": "5S5BAA462YKCG7G4SECRP2GH",
+   "slug": "microsoft-surface-pro-9-512-gb",
+   "name": "Microsoft Surface Pro 9 (512 GB)",
+   "category": "2-in-1 & tablets",
+   "price": 109900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i7-1255U",
+    "16 GB",
+    "512 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c1c3229b6640476865206f54c7481aa809d9cca4/original.jpeg",
+   "imageId": "TYVVHCAIF2BQ7XXV3TVLBBID",
+   "stock": 1,
+   "sku": "BB-17649635",
+   "localImage": "/shop-img/TYVVHCAIF2BQ7XXV3TVLBBID.jpg"
+  },
+  {
+   "id": "2A6RFHUWNJFOIOJ6PQTDVYUD",
+   "variationId": "6UEAO4BZ3JI36GI37KHWH77Y",
+   "slug": "microsoft-surface-laptop-3-135",
+   "name": "Microsoft Surface Laptop 3, 13.5″",
+   "category": "Business laptops",
+   "price": 54900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Good)",
+   "specs": [
+    "i5-1035G7",
+    "Sandstone"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/6ff90d18d5009b987b450959fceb0b8ed9e6ec76/original.jpeg",
+   "imageId": "2CVV72HMDLJWEBZMTSP2CVKN",
+   "stock": 1,
+   "sku": "BB-15621828",
+   "localImage": "/shop-img/2CVV72HMDLJWEBZMTSP2CVKN.jpg"
+  },
+  {
+   "id": "UTEMQMI36ZKMYWTN2QSGCI2O",
+   "variationId": "OXEXZFF3K5IAECSA477X7UTL",
+   "slug": "microsoft-surface-pro-5th-gen",
+   "name": "Microsoft Surface Pro (5th Gen)",
+   "category": "2-in-1 & tablets",
+   "price": 84900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5",
+    "16 GB",
+    "256 GB",
+    "keyboard"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/3f831386393bd6f0f75b680ef5a7ffdd6aa26014/original.jpeg",
+   "imageId": "LUSXOYQQKLSUBLE3T2BKLFO7",
+   "stock": 1,
+   "sku": "BB-15560817",
+   "localImage": "/shop-img/LUSXOYQQKLSUBLE3T2BKLFO7.jpg"
+  },
+  {
+   "id": "VSOUE5LYCBYHCTIAAWXPTLH7",
+   "variationId": "7Q3GF2QCXNQIMZQOXO3RGQCY",
+   "slug": "dell-pro-16-plus",
+   "name": "Dell Pro 16 Plus",
+   "category": "Business laptops",
+   "price": 189900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Core Ultra 7",
+    "16 GB",
+    "512 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c604ef9bded77de6d1e6d1dcd461fc64b117860b/original.jpeg",
+   "imageId": "VZ233EZVEGOKJ3TGIWN5SQX4",
+   "stock": 1,
+   "sku": "TG-045",
+   "localImage": "/shop-img/VZ233EZVEGOKJ3TGIWN5SQX4.jpg"
+  },
+  {
+   "id": "VQHGQBXK7PKDQHW3PXLHBMH7",
+   "variationId": "VMF4Y7UK7LOTI32B5XW3WEAS",
+   "slug": "microsoft-surface-laptop-4-15-32-gb",
+   "name": "Microsoft Surface Laptop 4, 15″ (32 GB)",
+   "category": "Business laptops",
+   "price": 94900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7",
+    "32 GB",
+    "1 TB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
+   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "stock": 1,
+   "sku": "TG-046",
+   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg"
+  },
+  {
+   "id": "UECNH35EQMIFI4TE7JLR57KX",
+   "variationId": "BNKDY6JXQHC6JNZ2QSVXT4I7",
+   "slug": "microsoft-surface-laptop-4-15",
+   "name": "Microsoft Surface Laptop 4, 15″",
+   "category": "Business laptops",
+   "price": 74900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
+   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "stock": 1,
+   "sku": "TG-047",
+   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg"
+  },
+  {
+   "id": "GU37MUMOKCNO6ANW3GYQ44T7",
+   "variationId": "OWACOXXGGH25XLGNBYWIKB5W",
+   "slug": "microsoft-surface-laptop-4-135",
+   "name": "Microsoft Surface Laptop 4, 13.5″",
+   "category": "Business laptops",
+   "price": 64900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i5",
+    "16 GB",
+    "256 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
+   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "stock": 1,
+   "sku": "TG-048",
+   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg"
+  },
+  {
+   "id": "HF2C7GM43LQMXX7JSW2RI22Q",
+   "variationId": "H4HM4TV6LV7UODLG7RZNGZX2",
+   "slug": "dell-latitude-7430",
+   "name": "Dell Latitude 7430",
+   "category": "Business laptops",
+   "price": 69900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-1265U",
+    "32 GB",
+    "512 GB",
+    "14″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/aa5f47c64debed4b96d8a10ac3887cabe336b0b2/original.jpeg",
+   "imageId": "GJEC2SNNZG2RBUXXGRUJFYQD",
+   "stock": 1,
+   "sku": "TG-049",
+   "localImage": "/shop-img/GJEC2SNNZG2RBUXXGRUJFYQD.jpg"
+  },
+  {
+   "id": "Z6CDXB35DJ24GVX2536GE5QR",
+   "variationId": "N77ZEPYMM5OJYT73JMJCDWIZ",
+   "slug": "lenovo-thinkpad-t14-gen-2-touch-i7",
+   "name": "Lenovo ThinkPad T14 Gen 2 Touch (i7)",
+   "category": "Business laptops",
+   "price": 64900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i7",
+    "16 GB",
+    "256 GB",
+    "14″ WUXGA touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/db5899e1c3870a58245fb0d829df1fed782b52f8/original.jpeg",
+   "imageId": "PKI753CTQJBKK4ADCYR3UJ2Y",
+   "stock": 1,
+   "sku": "TG-050",
+   "localImage": "/shop-img/PKI753CTQJBKK4ADCYR3UJ2Y.jpg"
+  },
+  {
+   "id": "GRPU3TFFDQNIMUGHLWWC24UK",
+   "variationId": "QVNGYWRXMU2A7XLDF2B7EHMC",
+   "slug": "lenovo-thinkpad-p53",
+   "name": "Lenovo ThinkPad P53",
+   "category": "Workstations",
+   "price": 94900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i7",
+    "32 GB",
+    "1 TB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ec32637c726781c43a8e98909183256ad082b77f/original.jpeg",
+   "imageId": "IJ7EQUO7YNSOUNTL5LXED4MT",
+   "stock": 1,
+   "sku": "TG-051",
+   "localImage": "/shop-img/IJ7EQUO7YNSOUNTL5LXED4MT.jpg"
+  },
+  {
+   "id": "2ENCV3QJTQNODU25ITGHM4J3",
+   "variationId": "WUKFQ7L6VZHOBQNH2C7CWEEH",
+   "slug": "macbook-pro-16-i9-display-piece",
+   "name": "MacBook Pro 16″ (i9, display piece)",
+   "category": "Business laptops",
+   "price": 109900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Core i9",
+    "32 GB",
+    "1 TB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7791dd86507c974955401652a8daa19ad12c2038/original.jpeg",
+   "imageId": "VJ5H4XMMTEOTPPYBQTC77CZA",
+   "stock": 1,
+   "sku": "TG-052",
+   "localImage": "/shop-img/VJ5H4XMMTEOTPPYBQTC77CZA.jpg"
+  },
+  {
+   "id": "QQHUNZHXFNR5AGYYP3W7IN7A",
+   "variationId": "HH2L3EYNL4PETZQI3EWVURHP",
+   "slug": "macbook-pro-14-2021-m1-pro",
+   "name": "MacBook Pro 14″ (2021) M1 Pro",
+   "category": "Business laptops",
+   "price": 112900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Apple M1 Pro",
+    "Space Grey"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/be3aa0e3cc709a1463fb84124fe24fa3f0d068ff/original.jpeg",
+   "imageId": "QY5GD2BAJOV35DR4Y2NQMNDZ",
+   "stock": 1,
+   "sku": "TG-053",
+   "localImage": "/shop-img/QY5GD2BAJOV35DR4Y2NQMNDZ.jpg"
+  },
+  {
+   "id": "UOCBS5PX5JRTOUWWJAUW3RLA",
+   "variationId": "GQ5MTO7SLNMWB37TATNJLSPQ",
+   "slug": "dell-latitude-7320-2-in-1",
+   "name": "Dell Latitude 7320 2-in-1",
+   "category": "2-in-1 & tablets",
+   "price": 44900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7-1185G7",
+    "13.3″ touch"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4b88c34c2f308b0c535190731986ff9f62c5662a/original.jpeg",
+   "imageId": "X3LEUVRNDZE3QIXQCIKQ4PWP",
+   "stock": 1,
+   "sku": "TG-054",
+   "localImage": "/shop-img/X3LEUVRNDZE3QIXQCIKQ4PWP.jpg"
+  },
+  {
+   "id": "YB7WI5KH7IWDWFEMCJFKYEMY",
+   "variationId": "GPG7BLCDJT7RR46MJHRXQVRP",
+   "slug": "microsoft-surface-pro-8-i7-512-gb",
+   "name": "Microsoft Surface Pro 8 (i7, 512 GB)",
+   "category": "2-in-1 & tablets",
+   "price": 109900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "i7",
+    "16 GB",
+    "512 GB"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5516f89034efcac9806dec203680f4a40466ad78/original.jpeg",
+   "imageId": "SSL5PTA3X2CNMEYE76YO5KLO",
+   "stock": 1,
+   "sku": "TG-055",
+   "localImage": "/shop-img/SSL5PTA3X2CNMEYE76YO5KLO.jpg"
+  },
+  {
+   "id": "ZEXFZSPISUYS4ZH37NSW7K5S",
+   "variationId": "F23B5G24MYB6LMW4QDCGI6ME",
+   "slug": "dell-precision-5550-display-piece",
+   "name": "Dell Precision 5550 (display piece)",
+   "category": "Workstations",
+   "price": 84900,
+   "currency": "CAD",
+   "condition": "Tested & used – Prestige condition (Excellent)",
+   "specs": [
+    "Mobile workstation",
+    "15.6″"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/03a1cf4bf10a161b53ad39bf32e8012547949c03/original.jpeg",
+   "imageId": "65LIL42UUXOKTZHU7HTND24M",
+   "stock": 1,
+   "sku": "TG-056",
+   "localImage": "/shop-img/65LIL42UUXOKTZHU7HTND24M.jpg"
+  },
+  {
+   "id": "PFTKFC47EMDQIGDIQM3B3OAS",
+   "variationId": "HLCDHNZHCL42DIFX3SY7PLCB",
+   "slug": "doro-626",
+   "name": "Doro 626",
+   "category": "Phones",
+   "price": 7500,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Easy-to-use flip phone"
+   ],
+   "image": null,
+   "imageId": null,
+   "stock": 1,
+   "sku": "TG-057",
+   "localImage": null
+  }
+ ]
+}

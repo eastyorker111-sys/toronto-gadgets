@@ -23,7 +23,8 @@
   "vars": {
     "NETWORK_HUB_ENABLED": "true",
     "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev",
-    "UPGRADE_PASSWORD_HASHES": "false"
+    "UPGRADE_PASSWORD_HASHES": "false",
+    "SHOP_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev"
   },
   "observability": { "enabled": true }
 }

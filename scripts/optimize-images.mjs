@@ -5,7 +5,7 @@ import { mkdir, readdir, stat } from "node:fs/promises";
 import { join, dirname } from "node:path";
 
 const widths = [16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840];
-const dirs = ["brand", "categories"];
+const dirs = ["brand", "categories", "shop-img"];
 const root = "public";
 const out = join(root, "_img");
 let count = 0;

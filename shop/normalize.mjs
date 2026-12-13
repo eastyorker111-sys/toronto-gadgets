@@ -1,0 +1,72 @@
+// Turns Square Catalog + Inventory API responses into the simple product list the shop uses.
+// Shared by the build (scripts/sync-square.mjs) and the Worker (worker/shop.ts).
+
+export const SHOP_LOCATION_ID = "4YZBJZ6EVX673"; // Square location "Toronto Gadgets"
+
+export function slugify(name) {
+  return name
+    .normalize("NFKD")
+    .replace(/[″"]/g, "in")
+    .replace(/&/g, "and")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]+/g, "-");
+}
+
+function atLocation(obj, locationId) {
+  if (obj.absent_at_location_ids?.includes(locationId)) return false;
+  return obj.present_at_all_locations === true || (obj.present_at_location_ids || []).includes(locationId);
+}
+
+/**
+ * @param {any[]} objects     catalog ITEM objects
+ * @param {any[]} related     related objects (CATEGORY, IMAGE)
+ * @param {Record<string, number>} stock  variation id -> in-stock quantity at the location
+ */
+export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCATION_ID) {
+  const byId = new Map(related.map((o) => [o.id, o]));
+  const items = [];
+  const seen = new Set();
+  for (const o of objects) {
+    if (o.type !== "ITEM" || o.is_deleted || !atLocation(o, locationId)) continue;
+    const d = o.item_data || {};
+    if (d.is_archived || d.ecom_visibility === "HIDDEN") continue;
+    const variation = (d.variations || []).find(
+      (v) => !v.is_deleted && atLocation(v, locationId) && v.item_variation_data?.price_money?.amount > 0
+    );
+    if (!variation) continue;
+    const vd = variation.item_variation_data;
+    const categoryId = (d.categories && d.categories[0]?.id) || d.reporting_category?.id || d.category_id;
+    const category = byId.get(categoryId)?.category_data?.name || "Other";
+    const imageId = (d.image_ids || [])[0];
+    const image = imageId ? byId.get(imageId)?.image_data?.url || null : null;
+    const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
+    let slug = slugify(d.name);
+    if (seen.has(slug)) slug = `${slug}-${slugify(vd.sku || o.id)}`;
+    seen.add(slug);
+    items.push({
+      id: o.id,
+      variationId: variation.id,
+      slug,
+      name: d.name,
+      category,
+      price: vd.price_money.amount, // cents
+      currency: vd.price_money.currency,
+      condition: vd.name === "Regular" ? "" : vd.name,
+      specs: specLine ? specLine.split(/,\s*/) : [],
+      image,
+      imageId: imageId || null,
+      stock: Math.max(0, Math.floor(stock[variation.id] ?? 0)),
+      sku: vd.sku || "",
+    });
+  }
+  return items;
+}
+
+/** Short badge text, e.g. "Tested & used · Excellent". */
+export function conditionBadge(condition) {
+  const m = /^Tested & used.*\((\w+)\)/.exec(condition || "");
+  return m ? `Tested & used · ${m[1]}` : condition || "";
+}
