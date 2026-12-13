@@ -1,11 +1,19 @@
-import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
-import { cleanEmail, validatePassword, validateProfile } from './supplier-policy.mjs';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { cleanEmail, validateProfile } from './supplier-policy.mjs';
 type Statement = {sql:string; params?:unknown[]};
 type Row = Record<string, any>;
 export const sessionCookie = 'tg_supplier_session';
 export const digest = (v:string) => createHash('sha256').update(v).digest('hex');
 const token = () => randomBytes(32).toString('base64url');
+type D1={prepare:(sql:string)=>{bind:(...v:unknown[])=>unknown};batch:(s:unknown[])=>Promise<{results:Row[];meta:{changes:number};success:boolean}[]>};
 export async function database(statements:Statement[]) {
+  // On Cloudflare the Worker binds the D1 database directly (no bridge key needed).
+  const db=(globalThis as {__TG_DB?:D1}).__TG_DB;
+  if(db) {
+    const result=await db.batch(statements.map(({sql,params})=>db.prepare(sql).bind(...(params||[]))));
+    if(result.some(r=>r.success!==true)) throw new Error('Unable to save. Please try again.');
+    return result as {results:Row[]; meta:{changes:number}}[];
+  }
   const url=process.env.SUPPLIER_BACKEND_URL, key=process.env.SUPPLIER_BACKEND_KEY;
   if(!url||!key) throw new Error('Supplier accounts are temporarily unavailable. Please try again later.');
   const response=await fetch(`${url}/query`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${key}`},body:JSON.stringify({statements}),cache:'no-store',signal:AbortSignal.timeout(15000)});
@@ -15,12 +23,31 @@ export async function database(statements:Statement[]) {
   return result.results as {results:Row[]; meta:{changes:number}}[];
 }
 const query=async(sql:string,params:unknown[]=[]) => (await database([{sql,params}]))[0].results;
-const derive=(password:string,salt:string) => new Promise<Buffer>((resolve,reject)=>scrypt(password,salt,64,{N:131072,r:8,p:1,maxmem:256*1024*1024},(e,k)=>e?reject(e):resolve(k)));
-export async function hashPassword(password:string) {const salt=token();return `scrypt:${salt}:${(await derive(password,salt)).toString('hex')}`;}
-export async function verifyPassword(password:string,stored:string) {
-  const [,salt,expected]=stored.split(':');
-  if(!salt||!expected) return false;
-  const actual=await derive(password,salt), comparison=Buffer.from(expected,'hex');
+// Passwords are stretched in the browser with scrypt (N=2^17, r=8, p=1, 64 bytes; the same
+// parameters the server used before), because Cloudflare's free plan allows only ~10 ms CPU per
+// request. The server receives the 64-byte derived key and stores only its SHA-256:
+//   cscrypt:<salt>:<sha256(derived key hex)>
+// Older rows ("scrypt:<salt>:<derived key hex>") are still accepted and are upgraded on sign-in
+// once UPGRADE_PASSWORD_HASHES=true (set after the Vercel copy of the site is retired).
+const saltPattern=/^[A-Za-z0-9_-]{43}$/, keyPattern=/^[a-f0-9]{128}$/;
+export function passwordKey(body:Row) {
+  if(typeof body.passwordKey!=='string'||!keyPattern.test(body.passwordKey)) throw new Error('Please refresh the page and try again.');
+  return body.passwordKey as string;
+}
+export function newPasswordHash(body:Row) {
+  const key=passwordKey(body);
+  if(typeof body.passwordSalt!=='string'||!saltPattern.test(body.passwordSalt)) throw new Error('Please refresh the page and try again.');
+  return `cscrypt:${body.passwordSalt}:${digest(key)}`;
+}
+export function passwordSalt(stored:string|undefined,email:string) {
+  const salt=stored?.split(':')[1];
+  // Unknown emails get a stable salt so the reply does not reveal whether an account exists.
+  return salt&&saltPattern.test(salt)?salt:createHash('sha256').update(`tg-networking-salt:${email}`).digest('base64url');
+}
+export function verifyPassword(key:string,stored:string) {
+  const [kind,,expected]=stored.split(':');
+  if(!expected) return false;
+  const actual=Buffer.from(digest(key),'hex'), comparison=Buffer.from(kind==='cscrypt'?expected:digest(expected),'hex');
   return actual.length===comparison.length&&timingSafeEqual(actual,comparison);
 }
 export async function rateLimit(identity:string,limit:number) {
@@ -47,10 +74,10 @@ export async function perform(action:string,body:Row,session:string|undefined,ip
   const now=new Date().toISOString();
   if(action==='logout') {if(session) await query('DELETE FROM supplier_sessions WHERE token_hash=?',[digest(session)]);return {clearSession:true};}
   if(action==='register') {
-    const email=cleanEmail(body.email),profile=validateProfile(body.profile),password=validatePassword(body.password);
+    const email=cleanEmail(body.email),profile=validateProfile(body.profile),passwordHash=newPasswordHash(body);
     await rateLimit(`register:${ip}`,5);
     if((await query('SELECT id FROM supplier_accounts WHERE email=?',[email])).length) throw new Error('Unable to create this account. Try signing in or using your recovery code.');
-    const id=`TG-S-${randomBytes(12).toString('hex')}`,recoveryCode=token(),passwordHash=await hashPassword(password);
+    const id=`TG-S-${randomBytes(12).toString('hex')}`,recoveryCode=token();
     await database([
       {sql:'INSERT INTO supplier_accounts (id,email,password_hash,recovery_hash,profile,network_status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?)',params:[id,email,passwordHash,digest(recoveryCode),JSON.stringify(profile),profile.networkOptIn?'Requested':'Not requested',now,now]},
       {sql:'INSERT INTO supplier_email_verifications (account_id) VALUES (?)',params:[id]},
@@ -58,12 +85,18 @@ export async function perform(action:string,body:Row,session:string|undefined,ip
     ]);
     return {clearSession:true,recoveryCode,applicationId:id,message:'Your application has been submitted to Toronto Gadgets. You cannot sign in until your business and networking membership are approved. We will email you when your account is activated. Save your recovery code privately.'};
   }
+  if(action==='salt') {
+    const email=cleanEmail(body.email);
+    await rateLimit(`salt:${email}`,20);
+    const a=(await query('SELECT password_hash FROM supplier_accounts WHERE email=?',[email]))[0];
+    return {salt:passwordSalt(a?.password_hash,email)};
+  }
   if(action==='login'||action==='recover'||action==='resend-activation') {
-    const email=cleanEmail(body.email),password=validatePassword(body.password);
+    const email=cleanEmail(body.email);
     await rateLimit(`login:${email}`,10);
     const a=(await query('SELECT * FROM supplier_accounts WHERE email=?',[email]))[0];
     if(action==='login'||action==='resend-activation') {
-      const valid=await verifyPassword(password,a?.password_hash||`scrypt:missing:${'0'.repeat(128)}`);
+      const valid=verifyPassword(passwordKey(body),a?.password_hash||`cscrypt:missing:${'0'.repeat(64)}`);
       if(!a||!valid) throw new Error('Email or password is incorrect.');
       if(a.status!=='Approved'||a.network_status!=='Approved'||!JSON.parse(a.profile).networkOptIn)throw new Error('Member sign-in is available only after Toronto Gadgets approves your application. Contact us if you need to update a pending application.');
       if(action==='resend-activation') {
@@ -80,12 +113,16 @@ export async function perform(action:string,body:Row,session:string|undefined,ip
         const verified=await database([{sql:"UPDATE supplier_email_verifications SET verified_at=?,token_hash='',expires_at=0 WHERE account_id=? AND verified_at='' AND token_hash=? AND expires_at>?",params:[now,a.id,digest(supplied),Date.now()]}]);
         if(verified[0].meta.changes!==1)throw Error('This activation link has expired or was replaced. Request another activation email.');
       }
+      if(process.env.UPGRADE_PASSWORD_HASHES==='true'&&String(a.password_hash).startsWith('scrypt:')) {
+        const [,salt,expected]=String(a.password_hash).split(':');
+        await query('UPDATE supplier_accounts SET password_hash=? WHERE id=? AND password_hash=?',[`cscrypt:${salt}:${digest(expected)}`,a.id,a.password_hash]);
+      }
       return {session:await makeSession(a.id),account:publicAccount(a)};
     }
     if(!a||typeof body.recoveryCode!=='string'||body.recoveryCode.length>100||digest(body.recoveryCode.trim())!==a.recovery_hash) throw new Error('Email or recovery code is incorrect.');
     const replacement=token();
     const result=await database([
-      {sql:'UPDATE supplier_accounts SET password_hash=?,recovery_hash=? WHERE id=? AND recovery_hash=?',params:[await hashPassword(password),digest(replacement),a.id,a.recovery_hash]},
+      {sql:'UPDATE supplier_accounts SET password_hash=?,recovery_hash=? WHERE id=? AND recovery_hash=?',params:[newPasswordHash(body),digest(replacement),a.id,a.recovery_hash]},
       {sql:'DELETE FROM supplier_sessions WHERE account_id=?',params:[a.id]}
     ]);
     if(result[0].meta.changes!==1) throw new Error('Recovery code has already been used.');

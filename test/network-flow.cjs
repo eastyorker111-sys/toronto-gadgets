@@ -37,23 +37,26 @@ await assert.rejects(()=>networkAction('network-edit',{id:visible.post_id,revisi
 assert.equal((await networkDashboard(b)).networkItems[0].specifications,'Updated exact specifications');
 assert.equal(db.prepare('SELECT COUNT(*) n FROM network_offers').get().n,1,'Retry updates existing offer');assert.equal((await networkDashboard(a)).myPosts[0].offered,0,'No requester claim before CRM capture');
 const crm=async(route,body={})=>{const r=await worker.fetch(new Request('https://local.invalid/crm/'+route,{method:'POST',headers:{Authorization:'Bearer '+env.CRM_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)}),env);assert.equal(r.status,200);return r.json()};
-const {perform,accountForSession}=require('../app/lib/supplier-server.ts');
+const {perform,accountForSession,digest}=require('../app/lib/supplier-server.ts');
+// Browser-side stretching (app/lib/password-client.ts) reproduced with Node's scrypt.
+const passwordFields=(p,salt='A'.repeat(43))=>({passwordSalt:salt,passwordKey:require('node:crypto').scryptSync(p,salt,64,{N:131072,r:8,p:1,maxmem:256*1024*1024}).toString('hex')});
+const creds=passwordFields('Local-only-passphrase-2026');
 const profile={businessName:'Test applicant',contactName:'Test owner',position:'Owner',phone:'+1 416 555 0100',location:'Toronto, Canada',evidence:'https://example.test',products:'Laptops',regions:'Canada',tradeTerms:'By quotation',warranty:'By quotation',businessType:'B2B reseller',supplyModel:'Stocked',categories:['Laptops'],conditions:['Refurbished'],b2bConfirmed:true,privacyAccepted:true,networkOptIn:true};
-const application=await perform('register',{email:'applicant@example.test',password:'Local-only-passphrase-2026',profile},undefined,'test');
+const application=await perform('register',{email:'applicant@example.test',...creds,profile},undefined,'test');
 assert.ok(application.applicationId);assert.equal(application.session,undefined,'Application cannot open a session');
-await assert.rejects(()=>perform('login',{email:'applicant@example.test',password:'Local-only-passphrase-2026'},undefined,'test'),/only after/);
+await assert.rejects(()=>perform('login',{email:'applicant@example.test',...creds},undefined,'test'),/only after/);
 const review={id:application.applicationId,revision:1,status:'Approved',networkStatus:'Approved',reviewer:'Test owner',evidenceChecked:'Test B2B evidence checked',note:'Welcome'};
 const early=await worker.fetch(new Request('https://local.invalid/crm/review',{method:'POST',headers:{Authorization:'Bearer '+env.CRM_KEY},body:JSON.stringify(review)}),env);assert.equal(early.status,409,'CRM must capture application before activation');
 await crm('ack',{items:[{id:application.applicationId,revision:1}]});await crm('review',review);
-await assert.rejects(()=>perform('login',{email:'applicant@example.test',password:'Local-only-passphrase-2026'},undefined,'test'),/activation email/);
+await assert.rejects(()=>perform('login',{email:'applicant@example.test',...creds},undefined,'test'),/activation email/);
 const mail=(await crm('activation-emails')).emails;assert.equal(mail.length,1);assert.equal(mail[0].email,'applicant@example.test');
 const claim=await crm('activation-email-claim',{id:mail[0].id});assert.equal(claim.claimed,true);assert.match(claim.verificationToken,/^[a-f0-9]{64}$/);
 assert.equal((await crm('activation-email-claim',{id:mail[0].id})).claimed,false,'Do not send twice');
-await assert.rejects(()=>perform('login',{email:'applicant@example.test',password:'Local-only-passphrase-2026',emailVerificationToken:'0'.repeat(64)},undefined,'test'),/expired or was replaced/);
-const activated=await perform('login',{email:'applicant@example.test',password:'Local-only-passphrase-2026',emailVerificationToken:claim.verificationToken},undefined,'test');assert.ok(activated.session);assert.ok(await accountForSession(activated.session));
+await assert.rejects(()=>perform('login',{email:'applicant@example.test',...creds,emailVerificationToken:'0'.repeat(64)},undefined,'test'),/expired or was replaced/);
+const activated=await perform('login',{email:'applicant@example.test',...creds,emailVerificationToken:claim.verificationToken},undefined,'test');assert.ok(activated.session);assert.ok(await accountForSession(activated.session));
 assert.equal(db.prepare('SELECT token_hash FROM supplier_email_verifications WHERE account_id=?').get(application.applicationId).token_hash,'','Single-use token erased');
 await crm('activation-email-result',{id:mail[0].id,state:'Sent'});assert.equal((await crm('activation-emails')).emails.length,0);
-await perform('resend-activation',{email:'applicant@example.test',password:'Local-only-passphrase-2026'},undefined,'test');assert.equal((await crm('activation-emails')).emails.length,1,'Explicit resend works after the original revision was sent');
+await perform('resend-activation',{email:'applicant@example.test',...creds},undefined,'test');assert.equal((await crm('activation-emails')).emails.length,1,'Explicit resend works after the original revision was sent');
 const pendingResend=(await crm('activation-emails')).emails[0];
 await crm('activation-email-claim',{id:pendingResend.id});
 db.prepare('UPDATE supplier_activation_mail SET claimed_at=? WHERE id=?').run(new Date(Date.now()-31*60000).toISOString(),pendingResend.id);
@@ -106,7 +109,7 @@ assert.equal((await crm('mail-health')).complete,true,'A complete bounded respon
 console.log('PASS: strict CSVs, member gates, privacy, requirement retry, partial responses, CRM revision acknowledgements, notification deduplication, ownership, close-race guard, direct inventory and expiry. No external access.');
 if(process.argv.includes('--serve')){
  const http=require('node:http');
- const {hashPassword}=require('../app/lib/supplier-server.ts');const hash=await hashPassword('Demo-only-passphrase-2026');
+ const demo=passwordFields('Demo-only-passphrase-2026');const hash=`cscrypt:${demo.passwordSalt}:${digest(demo.passwordKey)}`;
  for(const x of [a,b]){const profile={businessName:x.id==='buyer'?'Example Wholesale':'Sample Supply Co.',contactName:'Demo contact',position:'Owner',phone:'+1 416 555 0100',location:'Toronto, Canada',evidence:'https://example.test',products:'Laptops and servers',regions:'Canada',tradeTerms:'Trade quotations',warranty:'By quotation',businessType:'B2B reseller',supplyModel:'Stocked',categories:['Laptops'],conditions:['Refurbished'],b2bConfirmed:true,privacyAccepted:true,enquiryOptIn:true,networkOptIn:true};db.prepare('UPDATE supplier_accounts SET password_hash=?,profile=? WHERE id=?').run(hash,JSON.stringify(profile),x.id);}
  db.prepare("UPDATE supplier_uploads SET created_at=? WHERE status='Approved'").run(new Date().toISOString());
  db.prepare("UPDATE network_posts SET status='Open' WHERE id=?").run(visible.post_id);

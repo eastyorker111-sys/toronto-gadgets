@@ -1,4 +1,5 @@
 'use client';
+import {protectPassword} from '../lib/password-client';
 import Link from 'next/link';
 import NetworkDashboard from './NetworkDashboard';
 import {FormEvent,useEffect,useState} from 'react';
@@ -15,7 +16,7 @@ export default function SupplierPortal(){
   const [hubData,setHubData]=useState<Record<string,any>>({});
   async function refresh(){const r=await fetch('/api/suppliers',{cache:'no-store'});const d=await r.json();if(!r.ok)throw new Error(d.error);setHubData(d);setAccount(d.account);setUploads(d.uploads||[]);setListings(d.listings||[]);setMember(!!d.member);}
   useEffect(()=>{if(new URLSearchParams(location.search).get('mode')==='login')setMode('login');refresh().catch(e=>setError(e.message)).finally(()=>setLoading(false));},[]);
-  async function send(payload:Record<string,unknown>){setBusy(true);setError('');setMessage('');try {const r=await fetch('/api/suppliers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to save.');if(d.applicationId)setApplicationId(d.applicationId);if(d.recoveryCode)setRecovery(d.recoveryCode);if(d.message)setMessage(d.message);if(payload.action==='login')setVerificationToken('');await refresh();return true;}catch(e){setError(e instanceof Error?e.message:'Unable to save.');return false;}finally{setBusy(false);}}
+  async function send(payload:Record<string,unknown>){setBusy(true);setError('');setMessage('');try {const body=await protectPassword(payload);const r=await fetch('/api/suppliers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to save.');if(d.applicationId)setApplicationId(d.applicationId);if(d.recoveryCode)setRecovery(d.recoveryCode);if(d.message)setMessage(d.message);if(payload.action==='login')setVerificationToken('');await refresh();return true;}catch(e){setError(e instanceof Error?e.message:'Unable to save.');return false;}finally{setBusy(false);}}
   async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const profile=Object.fromEntries(f.entries());for(const k of ['b2bConfirmed','privacyAccepted','networkOptIn','enquiryOptIn','reminderOptIn','networkAlertsOptIn']) (profile as Record<string,unknown>)[k]=f.get(k)==='on';(profile as Record<string,unknown>).categories=f.getAll('categories');(profile as Record<string,unknown>).conditions=f.getAll('conditions');await send({action:account?'update':mode,email:f.get('email'),password:f.get('password'),recoveryCode:f.get('recoveryCode'),emailVerificationToken:verificationToken,profile});}
   useEffect(()=>{if(!account)return;const timer=setInterval(()=>refresh().catch(()=>{}),60000);return ()=>clearInterval(timer);},[account?.id]);
   const p=account?.profile||{};

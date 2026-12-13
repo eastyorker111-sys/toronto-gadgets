@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import QuoteForm from "../components/QuoteForm";
+import QuoteFormFromUrl from "../components/QuoteFormFromUrl";
 import { contactLinks } from "../data/contact";
 export const metadata: Metadata = {
   title: "Request a B2B Sourcing Quote in Toronto | Toronto Gadgets",
@@ -8,18 +10,7 @@ export const metadata: Metadata = {
     "Request business technology from a Toronto-based sourcing provider. Choose an example model, add your own items, or ask for options. All pricing by quotation.",
   alternates: { canonical: "https://torontogadgets.com/contact" },
 };
-export default async function ContactPage(
-  props: {
-    searchParams: Promise<{ category?: string; item?: string; mode?: string }>;
-  }
-) {
-  const searchParams = await props.searchParams;
-  const category =
-    typeof searchParams.category === "string" ? searchParams.category : "";
-  const item =
-    typeof searchParams.item === "string"
-      ? searchParams.item.slice(0, 250)
-      : "";
+export default function ContactPage() {
   return (
     <div className="shell quote-page">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -34,13 +25,9 @@ export default async function ContactPage(
         below or tell us about an item that isn’t on our website.
       </p>
       <div className="quote-layout">
-        <QuoteForm
-          key={`${category}:${item}:${searchParams.mode}`}
-          initialCategory={category}
-          initialItem={item}
-          custom={searchParams.mode === "custom"}
-          help={searchParams.mode === "help"}
-        />
+        <Suspense fallback={<QuoteForm initialCategory="" initialItem="" custom={false} help={false} />}>
+          <QuoteFormFromUrl />
+        </Suspense>
         <aside className="quote-aside">
           <h2>A quote built around you.</h2>
           <p>

@@ -2,6 +2,9 @@ name: Notify search engines after production deployment
 
 on:
   deployment_status:
+  # Cloudflare Workers Builds deploys on push; give it time to finish first.
+  push:
+    branches: [cloudflare-hosting]
   workflow_dispatch:
 
 permissions:
@@ -15,11 +18,15 @@ jobs:
   notify:
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
       (github.event.deployment_status.state == 'success' &&
        github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Wait for the Cloudflare deployment
+        if: github.event_name == 'push'
+        run: sleep 240
       - uses: actions/checkout@v4
         with:
           ref: main
