@@ -26,5 +26,22 @@
     "UPGRADE_PASSWORD_HASHES": "false",
     "SHOP_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Worker Previews (non-production branches, built by Workers Builds with `wrangler preview`).
+  // Uses the same D1 database so TG Networking sign-in works on previews too.
+  "previews": {
+    "vars": {
+      "NETWORK_HUB_ENABLED": "true",
+      "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com",
+      "UPGRADE_PASSWORD_HASHES": "false",
+      "SHOP_SITE_ORIGIN": "https://torontogadgets.com"
+    },
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "toronto-gadgets-supplier-portal",
+        "database_id": "a561d7ea-f2ca-4315-a1be-33d96542bf0f"
+      }
+    ]
+  }
 }
