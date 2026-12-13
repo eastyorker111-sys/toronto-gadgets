@@ -36,7 +36,7 @@ export default function Shop() {
       <section className="trust-band"><div className="shell trust-row">
         <div><Icon name="card" size={22} /><strong>Secure Square checkout</strong>Visa, Mastercard, Amex, Apple Pay, Google Pay. We never see your card.</div>
         <div><Icon name="pin" size={22} /><strong>Pickup or delivery</strong>Free Toronto pickup by appointment. GTA delivery $15. Canada shipping $20.</div>
-        <div><Icon name="shield" size={22} /><strong>Tested &amp; used, honestly</strong>Prestige condition. Not refurbished or upgraded. Prices are based on condition.</div>
+        <div><Icon name="shield" size={22} /><strong>Checked, with a warranty</strong>15 days to return for a major issue. Email us to arrange it. <a href="/returns">Details</a></div>
         <div><Icon name="chat" size={22} /><strong>Real help</strong>WhatsApp, phone or email before and after you buy.</div>
       </div></section>
     </>

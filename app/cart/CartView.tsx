@@ -76,6 +76,7 @@ export default function CartView() {
         <button type="button" className="paybtn" disabled={busy || blocked} onClick={checkout}>{busy ? "Opening secure checkout…" : "Checkout securely with Square ↗"}</button>
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
+        <p className="cart-returns"><Icon name="shield" size={15} /><span>Every device comes with a warranty. 15 days to return for a major issue. Email us to arrange it. <Link href="/returns">Warranty &amp; returns</Link></span></p>
         <p className="paynote">Buying for a business? <Link href="/contact">Get a quote instead ↗</Link></p>
       </aside>
     </div>

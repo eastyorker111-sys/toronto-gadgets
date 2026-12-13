@@ -54,7 +54,8 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             <div><Icon name="pin" /><b>Pickup</b><span>Free in Toronto by appointment, usually next business day</span></div>
             <div><Icon name="truck" /><b>Delivery</b><span>GTA delivery $15, same or next business day · Canada shipping $20</span></div>
             <div><Icon name="card" /><b>Payment</b><span>Secure Square checkout: card, Apple Pay or Google Pay</span></div>
-            <div><Icon name="shield" /><b>Warranty &amp; returns</b><span>Ask us before you buy. We confirm the terms for each device.</span></div>
+            <div><Icon name="shield" /><b>Warranty &amp; returns</b><span>Thoroughly checked, with a warranty. 15 days to return for a major issue (not damage after purchase, like a broken screen or water damage). Email us to arrange a return. <Link href="/returns">Details ↗</Link></span></div>
+            <div><Icon name="search" /><b>Real photos</b><span>Price is based on condition. <a href={`mailto:sales@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for photos of this unit.</span></div>
             <div><Icon name="briefcase" /><b>Business?</b><span>Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}`}>Get a business quote ↗</Link></span></div>
           </div>
         </div>
