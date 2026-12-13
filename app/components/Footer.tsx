@@ -12,9 +12,9 @@ export default function Footer() {
               <Brand />
             </Link>
             <p>
-              Toronto-based B2B technology sourcing.
+              Toronto-based tech for home and business.
               <br />
-              Business-grade hardware. Pricing by quote.
+              Shop our inventory, or get a business quote.
             </p>
           </div>
           <div>

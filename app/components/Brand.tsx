@@ -6,7 +6,7 @@ export default function Brand() {
       <Image className="brand-symbol" src="/brand/tg-symbol.png" width={663} height={522} alt="" />
       <span>
         <Image className="brand-wordmark" src="/brand/tg-wordmark.png" width={546} height={108} alt="Toronto Gadgets" />
-        <small>B2B Technology Sourcing</small>
+        <small>Tech for Home &amp; Business</small>
       </span>
     </span>
   );

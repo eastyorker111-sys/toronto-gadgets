@@ -29,7 +29,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
       </nav>
       <section className="category-hero">
         <div>
-          <p className="eyebrow">TORONTO-BASED B2B SOURCING</p>
+          <p className="eyebrow">TORONTO-BASED BUSINESS SOURCING</p>
           <h1>{c.title}</h1>
           <p className="intro">{c.description}</p>
           <p className="category-brands">{c.brands}</p>

@@ -11,9 +11,9 @@ const plex = localFont({ src: "./fonts/IBMPlexSans.ttf", weight: "100 700", disp
 
 /* ─── METADATA ─── */
 export const metadata: Metadata = {
-  title: "Toronto Gadgets | B2B Technology Sourcing in Toronto",
+  title: "Toronto Gadgets | Laptops & Tech for Home and Business in Toronto",
   description:
-    "Toronto-based B2B technology sourcing for servers, laptops, workstations and networking. Request a quote for listed models or your own item list.",
+    "Shop tested laptops, workstations and tablets in Toronto with fixed prices, or get a business quote for servers, laptops, workstations and networking.",
   keywords:
     "B2B technology sourcing Toronto, IT hardware sourcing Toronto, business technology procurement, quote-based hardware sourcing, servers, workstations, laptops, Ontario, Canada",
   authors: [{ name: "Toronto Gadgets", url: "https://torontogadgets.com" }],
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
     locale: "en_CA",
     url: "https://torontogadgets.com",
     siteName: "Toronto Gadgets",
-    title: "Toronto Gadgets | B2B Technology Sourcing in Toronto",
+    title: "Toronto Gadgets | Laptops & Tech for Home and Business in Toronto",
     description:
-      "Toronto-based B2B technology sourcing. Business-grade hardware, custom requests and quote-based pricing.",
+      "Shop tested laptops and tech in Toronto, or get a business quote for any model.",
     images: [
       {
         url: "https://torontogadgets.com/opengraph-image?v=20261030-approved-colours",
         width: 1200,
         height: 630,
-        alt: "Toronto Gadgets — B2B technology sourcing in Toronto",
+        alt: "Toronto Gadgets: tech for home and business in Toronto",
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Toronto Gadgets | Enterprise Technology Sourcing",
     description:
-      "Toronto-based B2B technology sourcing. Business-grade hardware, custom requests and quote-based pricing.",
+      "Shop tested laptops and tech in Toronto, or get a business quote for any model.",
     images: ["https://torontogadgets.com/opengraph-image?v=20261030-approved-colours"],
   },
   icons: {
@@ -71,7 +71,7 @@ const organizationJsonLd = {
   url: "https://torontogadgets.com",
   logo: "https://torontogadgets.com/brand/tg-symbol.png",
   description:
-    "Toronto-based B2B technology sourcing provider. All pricing by quotation; customers can request listed models or their own items.",
+    "Toronto-based technology seller and sourcing provider. Online shop with fixed prices for individuals; quotes for businesses.",
   foundingDate: "2021",
   address: {
     "@type": "PostalAddress",
@@ -106,7 +106,7 @@ const localBusinessJsonLd = {
   telephone: "+1-437-237-6895",
   email: "torontogadgets1001@gmail.com",
   description:
-    "B2B enterprise technology sourcing partner providing servers, workstations, laptops, and network equipment.",
+    "Toronto tech store and business sourcing partner for laptops, workstations, servers and network equipment.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Toronto",
