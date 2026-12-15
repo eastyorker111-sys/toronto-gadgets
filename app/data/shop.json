@@ -1183,8 +1183,8 @@
    "specs": [
     "Easy-to-use flip phone"
    ],
-   "image": null,
-   "imageId": null,
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/da72f35295b5968ca0c9ac4cfd18a135d5a55b72/original.jpeg",
+   "imageId": "6NUFU5TW3EF6GE7L3UPEWQ4J",
    "stock": 1,
    "sku": "TG-057",
    "localImage": null,
