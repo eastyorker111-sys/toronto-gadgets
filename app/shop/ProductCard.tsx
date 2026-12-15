@@ -21,6 +21,7 @@ export default function ProductCard({ p, priority }: { p: ShopItem; priority?: b
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img.src} alt="" loading="lazy" />
         )}
+        {p.photoNote && <span className="illus">Sample photo</span>}
         {p.condition && <span className={isNew(p) ? "badge new" : "badge"}>{conditionBadge(p.condition)}</span>}
       </Link>
       <div className="pbody">

@@ -42,6 +42,7 @@
 .pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:46px;padding-top:20px;padding-bottom:40px}
 .pdp-gallery img{width:100%;height:auto;border-radius:6px;aspect-ratio:1.25;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .pdp-gallery img.placeholder,.pdp-gallery img.cover{object-fit:cover}.photo-note{font-size:12px;color:var(--muted)}
+.product-card .pimg .illus{position:absolute;right:10px;bottom:10px;font-size:11px;background:rgba(255,255,255,.9);color:var(--muted);padding:2px 8px;border-radius:999px}
 .pdp .eyebrow{font-size:12px;letter-spacing:.08em;color:var(--teal);margin:0}
 .pdp h1{font-size:36px;font-weight:500;letter-spacing:-1px;margin:6px 0 10px;line-height:1.1}.pdp .price{font-size:30px}
 .price-note{font-size:12px;color:var(--muted);margin:4px 0 0}

@@ -26,6 +26,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={img.src} alt={p.name} />
           )}
+          {!img.placeholder && p.photoNote && <p className="photo-note">{p.photoNote}</p>}
           {img.placeholder && <p className="photo-note">Photo coming soon. Ask us for real photos of this unit.</p>}
         </div>
         <div className="rise">

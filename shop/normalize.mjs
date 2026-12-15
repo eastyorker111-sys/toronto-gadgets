@@ -44,6 +44,8 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     // Our own wide product cards (named tgcard-*) fill the frame; other photos are shown whole.
     const cover = /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
     const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    // A line like "Photo is for illustration only..." becomes a note shown with the photo.
+    const photoNote = lines.find((l) => /^photo is for illustration/i.test(l)) || "";
     const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
     let slug = slugify(d.name);
     if (seen.has(slug)) slug = `${slug}-${slugify(vd.sku || o.id)}`;
@@ -61,6 +63,7 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
       image,
       imageId: imageId || null,
       cover,
+      photoNote,
       stock: Math.max(0, Math.floor(stock[variation.id] ?? 0)),
       sku: vd.sku || "",
     });

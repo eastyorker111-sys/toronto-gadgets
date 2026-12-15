@@ -5,7 +5,7 @@ import snapshot from "../data/shop.json";
 export type ShopItem = {
   id: string; variationId: string; slug: string; name: string; category: string;
   price: number; currency: string; condition: string; specs: string[];
-  image: string | null; imageId: string | null; cover?: boolean; localImage?: string | null; stock: number; sku: string;
+  image: string | null; imageId: string | null; cover?: boolean; photoNote?: string; localImage?: string | null; stock: number; sku: string;
 };
 export const shopItems = (snapshot as { items: ShopItem[] }).items;
 export const shopCategories = ["Business laptops", "Workstations", "2-in-1 & tablets", "Desktops", "Phones"]
