@@ -104,3 +104,18 @@
 .returns-address{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;max-width:420px}.returns-address svg{color:var(--teal);margin-top:3px}
 .cart-returns{font-size:12px;color:var(--muted);margin-top:14px;display:flex;gap:6px;align-items:flex-start}.cart-returns a{text-decoration:underline}.cart-returns svg{flex-shrink:0;color:var(--teal);margin-top:1px}
 .trust-row a{text-decoration:underline}
+/* Departments, model options and reseller note */
+.shop-depts{display:flex;gap:6px;flex-wrap:wrap;padding-top:30px;border-bottom:1px solid var(--line)}
+.shop-depts button{font:inherit;cursor:pointer;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px 12px;font-size:15px;font-weight:500;color:var(--muted);margin-bottom:-1px;transition:color .2s,border-color .2s}
+.shop-depts button:hover{color:var(--ink)}.shop-depts button.on{color:var(--dark);border-bottom-color:var(--champagne)}
+.shop-filters .dept-blurb{width:100%;margin:0 0 6px;font-size:14px;color:var(--muted)}
+.product-card .pcat{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.price small{font-size:13px;font-weight:400;color:var(--muted)}
+.pdp-blurb{font-size:16px;line-height:1.55;margin:4px 0 14px}
+.options{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.options-title{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.options .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:6px;padding:10px 14px;background:var(--surface);transition:border-color .2s}
+.options .opt:hover{border-color:var(--dark)}.options .opt.on{border:2px solid var(--dark);padding:9px 13px}
+.options .opt span{display:flex;flex-direction:column;gap:2px;font-size:14px}.options .opt small{color:var(--muted);font-size:12px}
+.options .opt strong{font-size:15px;color:var(--dark);white-space:nowrap}
+.reseller-note{font-size:12px;color:var(--muted);margin:18px 0 0}

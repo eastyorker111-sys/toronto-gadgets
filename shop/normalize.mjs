@@ -2,6 +2,7 @@
 // Shared by the build (scripts/sync-square.mjs) and the Worker (worker/shop.ts).
 
 import { SKU_IMAGES } from "./sku-images.mjs";
+import { SKU_CARDS } from "./sku-cards.mjs";
 
 export const SHOP_LOCATION_ID = "4YZBJZ6EVX673"; // Square location "Toronto Gadgets"
 
@@ -42,13 +43,16 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     const categoryId = (d.categories && d.categories[0]?.id) || d.reporting_category?.id || d.category_id;
     const category = byId.get(categoryId)?.category_data?.name || "Other";
     const imageId = (d.image_ids || [])[0];
-    const image = (imageId ? byId.get(imageId)?.image_data?.url || null : null) || SKU_IMAGES[vd.sku] || null;
+    const card = SKU_CARDS[vd.sku] || null;
+    const image = card || (imageId ? byId.get(imageId)?.image_data?.url || null : null) || SKU_IMAGES[vd.sku] || null;
     // Our own wide product cards (named tgcard-*) fill the frame; other photos are shown whole.
-    const cover = /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
+    const cover = !!card || /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
     const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);
     // A line like "Photo is for illustration only..." becomes a note shown with the photo.
     const photoNote = lines.find((l) => /^photo is for illustration/i.test(l)) || "";
     const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
+    // The first plain sentence after the spec line is the short "about this product" text.
+    const blurb = lines.slice(1).find((l) => !/^(condition:|photo is for|sold by|fully tested|prices are|brand new|used item|box has been)/i.test(l)) || "";
     let slug = slugify(d.name);
     if (seen.has(slug)) slug = `${slug}-${slugify(vd.sku || o.id)}`;
     seen.add(slug);
@@ -63,9 +67,10 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
       condition: vd.name === "Regular" ? "" : vd.name,
       specs: specLine ? specLine.split(/,\s*/) : [],
       image,
-      imageId: imageId || null,
+      imageId: card ? null : imageId || null,
       cover,
       photoNote,
+      blurb,
       stock: Math.max(0, Math.floor(stock[variation.id] ?? 0)),
       sku: vd.sku || "",
     });

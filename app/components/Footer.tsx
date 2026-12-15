@@ -27,6 +27,7 @@ export default function Footer() {
           </div>
           <div>
             <h3>Toronto Gadgets</h3>
+            <Link href="/shop">Shop</Link>
             <Link href="/about">About us</Link>
             <Link href="/services">Sourcing services</Link>
             <Link href="/tg-networking">TG Networking</Link>
@@ -39,9 +40,7 @@ export default function Footer() {
           <div>
             <h3>Let’s connect</h3>
             <a href="tel:+14372376895">+1 (437) 237-6895</a>
-            <a href="mailto:torontogadgets1001@gmail.com">
-              torontogadgets1001@gmail.com
-            </a>
+            <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>
             <p>
               Toronto, Ontario, Canada
             </p>
@@ -50,6 +49,9 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <p className="footer-disclaimer">
+          Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by Apple, Dell, Lenovo, HP, Microsoft, Sony, Google, Samsung, Corsair, Belkin, Best Buy or any other brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products we sell.
+        </p>
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()} Toronto Gadgets · Trade name of East

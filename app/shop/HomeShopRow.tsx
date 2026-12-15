@@ -10,7 +10,7 @@ export default function HomeShopRow() {
     <section className="shell home-shop">
       <div className="section-heading">
         <div><p className="eyebrow">FOR INDIVIDUALS · TORONTO GADGETS SHOP</p><h2>Ready to buy today.</h2></div>
-        <p>New, open box, and tested &amp; used devices in prestige condition, with fixed prices. Pickup in Toronto, GTA delivery or shipping in Canada. <Link href="/shop">Shop all {shopItems.length} ↗</Link></p>
+        <p>Laptops we test ourselves, plus new audio and accessories, at fixed prices. Pickup in Toronto, GTA delivery or shipping in Canada. <Link href="/shop">Shop all {shopItems.length} ↗</Link></p>
       </div>
       <div className="product-grid">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div>
     </section>

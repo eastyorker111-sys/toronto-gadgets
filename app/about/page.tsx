@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "About Us | Toronto Gadgets — Enterprise Hardware Sourcing Partner",
+  title: "About Us | Toronto Gadgets, Toronto tech shop and business sourcing",
   description:
     "Toronto Gadgets is the trade name of East Yorker Corp, a federally incorporated Canadian company providing B2B enterprise technology sourcing across Canada, USA, and GCC.",
   alternates: { canonical: "https://torontogadgets.com/about" },
@@ -97,6 +97,32 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
+      </section>
+      <section className="content-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">FOR INDIVIDUALS</p>
+            <h2>Our online shop</h2>
+          </div>
+          <p>
+            Alongside business sourcing, we sell from our own stock in Toronto:
+            laptops and workstations that we check and test ourselves, plus new
+            headphones, speakers, chargers, cables, keyboards and networking gear.
+          </p>
+        </div>
+        <div className="feature-grid">
+          {[
+            ["Checked before sale", "Every computer is inspected and tested by our team before it is listed. Each listing states its true condition: New, Open box, or Tested & used (Excellent, Good or Fair)."],
+            ["Our own 15-day warranty", "If an item has a major defect, contact us within 15 days for a repair, replacement or refund. It is our own warranty, so we handle it directly."],
+            ["Independent reseller", "We are not affiliated with or endorsed by the brands we sell. Brand names are used only to describe the products. Real photos of any unit are available on request."],
+          ].map(([title, text]) => (
+            <article className="feature-card" key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <p><Link href="/shop" className="text-link">Browse the shop ↗</Link></p>
       </section>
       <section className="content-section">
         <div className="section-heading">

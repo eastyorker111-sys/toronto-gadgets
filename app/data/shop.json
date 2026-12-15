@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T14:10:00Z",
+ "updatedAt": "2026-12-15T17:40:15.420Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -18,11 +18,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b418d0a7e9bab7b3e4354a6299161bb95bc9ee25/original.jpeg",
    "imageId": "C23WIQGCCFFLQBVNXTXWFNJ2",
-   "stock": 1,
-   "sku": "BB-14386121",
-   "localImage": "/shop-img/C23WIQGCCFFLQBVNXTXWFNJ2.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 17-inch ThinkPad workstation with room for huge projects and datasets.",
+   "stock": 1,
+   "sku": "TG-001",
+   "localImage": "/shop-img/C23WIQGCCFFLQBVNXTXWFNJ2.jpg"
   },
   {
    "id": "RDUPHOVI6R3BCYTKWMFPE3V7",
@@ -40,34 +41,36 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7a9e42935bd8808f3350d47b3a29f926e9a2b631/original.jpeg",
    "imageId": "4P54ITQZZCWLWDIKLRWKQLMA",
-   "stock": 1,
-   "sku": "BB-17127259",
-   "localImage": "/shop-img/4P54ITQZZCWLWDIKLRWKQLMA.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A quiet tower workstation for heavy multitasking, rendering and VMs.",
+   "stock": 1,
+   "sku": "TG-002",
+   "localImage": "/shop-img/4P54ITQZZCWLWDIKLRWKQLMA.jpg"
   },
   {
    "id": "QJBRINI6QL7CL2AB7XPJ6W36",
    "variationId": "NUNCWQFO5SI7U5JJST7LITDX",
-   "slug": "lenovo-thinkpad-p1-gen-4-64-gb",
-   "name": "Lenovo ThinkPad P1 Gen 4 (64 GB)",
+   "slug": "lenovo-thinkpad-p1-gen-4",
+   "name": "Lenovo ThinkPad P1 Gen 4",
    "category": "Workstations",
    "price": 160900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-11800H",
-    "64 GB",
-    "512 GB",
+    "64 GB RAM",
+    "512 GB SSD",
     "T1200"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/51564d6ae5d70435878091fb9095b097e16d09a1/original.jpeg",
    "imageId": "4FXHVF4ZQCNGRBMJ4UUADQEW",
-   "stock": 1,
-   "sku": "BB-16455354",
-   "localImage": "/shop-img/4FXHVF4ZQCNGRBMJ4UUADQEW.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "Thin, light ThinkPad workstation with a 16-inch screen and pro NVIDIA graphics.",
+   "stock": 1,
+   "sku": "TG-003",
+   "localImage": "/shop-img/4FXHVF4ZQCNGRBMJ4UUADQEW.jpg"
   },
   {
    "id": "UEOM4N6PNZC2KUSEEFBX4KKO",
@@ -80,17 +83,18 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-11800H",
-    "32 GB",
-    "1 TB",
+    "32 GB RAM",
+    "1 TB SSD",
     "T1200"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1d9a8fdde856118224fe0ada58f0659af0eb94da/original.jpeg",
    "imageId": "7IG42WK7LZYTE5BZ6YSE4NG2",
-   "stock": 1,
-   "sku": "BB-19862923",
-   "localImage": "/shop-img/7IG42WK7LZYTE5BZ6YSE4NG2.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "HP's 15.6-inch mobile workstation built for CAD, 3D and data work.",
+   "stock": 1,
+   "sku": "TG-004",
+   "localImage": "/shop-img/7IG42WK7LZYTE5BZ6YSE4NG2.jpg"
   },
   {
    "id": "GT6UWMHJW2L6BUM7W7NW66SX",
@@ -107,11 +111,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/73263762aa201a39027fd8925f70b10243cd858a/original.jpeg",
    "imageId": "X2IYHNALOYUZUOSJUSQ7JJUV",
-   "stock": 1,
-   "sku": "BB-18719852",
-   "localImage": "/shop-img/X2IYHNALOYUZUOSJUSQ7JJUV.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A compact 13-inch HP for people who work on the move.",
+   "stock": 1,
+   "sku": "TG-005",
+   "localImage": "/shop-img/X2IYHNALOYUZUOSJUSQ7JJUV.jpg"
   },
   {
    "id": "A6QWEV4NWQJVRKP4OKCINRV3",
@@ -128,33 +133,35 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b0973c63ac733298ef39a216568a28f96faf00cf/original.jpeg",
    "imageId": "PAIQJWJ6RW6XOD44BGT64GON",
-   "stock": 1,
-   "sku": "BB-18968422",
-   "localImage": "/shop-img/PAIQJWJ6RW6XOD44BGT64GON.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A big-screen ThinkPad workstation for design and engineering software.",
+   "stock": 1,
+   "sku": "TG-006",
+   "localImage": "/shop-img/PAIQJWJ6RW6XOD44BGT64GON.jpg"
   },
   {
    "id": "U42EWKXMYW57ADCVQL2IQZLF",
    "variationId": "YB4YXCWL6NYCHYAVQB3IOTQ4",
-   "slug": "lenovo-thinkpad-p15s-gen-2-touch",
-   "name": "Lenovo ThinkPad P15s Gen 2 Touch",
+   "slug": "lenovo-thinkpad-p15s-gen-2",
+   "name": "Lenovo ThinkPad P15s Gen 2",
    "category": "Workstations",
    "price": 92900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i7-1165G7",
-    "16 GB",
+    "16 GB RAM",
     "15.6″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a38b758fa9695af8311ee536b3eb2c7e706b2d5b/original.jpeg",
    "imageId": "A3UTRBLBMAN72HQ5UHK47PMU",
-   "stock": 1,
-   "sku": "BB-17937087",
-   "localImage": "/shop-img/A3UTRBLBMAN72HQ5UHK47PMU.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A slim 15.6-inch ThinkPad workstation with a touch screen.",
+   "stock": 1,
+   "sku": "TG-007",
+   "localImage": "/shop-img/A3UTRBLBMAN72HQ5UHK47PMU.jpg"
   },
   {
    "id": "OMTRVJAN4KMVC5RQMAD6OTA2",
@@ -167,16 +174,17 @@
    "condition": "New",
    "specs": [
     "Core Ultra 5",
-    "32 GB",
-    "1 TB"
+    "32 GB RAM",
+    "1 TB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/67529d7779848e2a134c5ffde286631f2408f951/original.jpeg",
    "imageId": "ZTJLRCGIUAI46QJVSXMTP5LS",
-   "stock": 1,
-   "sku": "BB-20393458",
-   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "The newest ThinkPad T14, with an Intel Core Ultra chip and long battery life.",
+   "stock": 1,
+   "sku": "TG-008",
+   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg"
   },
   {
    "id": "B6GHLA775IAGMHLZGQKK6RLJ",
@@ -189,16 +197,17 @@
    "condition": "New",
    "specs": [
     "Core Ultra 5 335",
-    "32 GB",
+    "32 GB RAM",
     "120 Hz touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1beeb0c977aeb3e59f02a7dd5111fdc913634e5f/original.jpeg",
    "imageId": "CI4TGSSWXNU5ZRQDL4CEYZHI",
-   "stock": 1,
-   "sku": "BB-20382954",
-   "localImage": "/shop-img/CI4TGSSWXNU5ZRQDL4CEYZHI.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "Microsoft's newest Surface Laptop, with a bright 120 Hz touch screen.",
+   "stock": 1,
+   "sku": "TG-009",
+   "localImage": "/shop-img/CI4TGSSWXNU5ZRQDL4CEYZHI.jpg"
   },
   {
    "id": "X2QOIWX5FZR3NLESN4TFVAAY",
@@ -215,11 +224,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/97544e6f66ae8169234b923e3d2c1a2658a44716/original.jpeg",
    "imageId": "WR5CMYC7N3NTVXICLKURMV55",
-   "stock": 1,
-   "sku": "BB-20287599",
-   "localImage": "/shop-img/WR5CMYC7N3NTVXICLKURMV55.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "Dell's 16-inch pro workstation for demanding creative and technical apps.",
+   "stock": 1,
+   "sku": "TG-010",
+   "localImage": "/shop-img/WR5CMYC7N3NTVXICLKURMV55.jpg"
   },
   {
    "id": "JIVRCVMFGE75NKMF3OXMSETH",
@@ -237,32 +247,35 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5308173d1b6ef74c1c4dffbd36fc16fd86422d82/original.jpeg",
    "imageId": "CIXJTJEXO2USXGEDKR5A6EI6",
-   "stock": 1,
-   "sku": "BB-20180720",
-   "localImage": "/shop-img/CIXJTJEXO2USXGEDKR5A6EI6.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A powerful 16-inch ThinkPad with an i9 chip and NVIDIA graphics.",
+   "stock": 1,
+   "sku": "TG-011",
+   "localImage": "/shop-img/CIXJTJEXO2USXGEDKR5A6EI6.jpg"
   },
   {
    "id": "JTMQ4DFTKRRBIIT3VY767QPK",
    "variationId": "QAE4YUWQYBUQYAG5MNSTQWGH",
-   "slug": "lenovo-thinkpad-t14-gen-7-copilot-pc",
-   "name": "Lenovo ThinkPad T14 Gen 7 Copilot+ PC",
+   "slug": "lenovo-thinkpad-t14-gen-7-tg-012",
+   "name": "Lenovo ThinkPad T14 Gen 7",
    "category": "Business laptops",
    "price": 294900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
-    "21WN00BWUS",
-    "14″"
+    "Copilot+ PC",
+    "14″",
+    "model 21WN00BWUS"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/67529d7779848e2a134c5ffde286631f2408f951/original.jpeg",
    "imageId": "ZTJLRCGIUAI46QJVSXMTP5LS",
-   "stock": 1,
-   "sku": "BB-20126918",
-   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "The newest ThinkPad T14, with an Intel Core Ultra chip and long battery life.",
+   "stock": 1,
+   "sku": "TG-012",
+   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg"
   },
   {
    "id": "G7JXTAHMER2BCLFCKMSYLJOY",
@@ -279,11 +292,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c4d743442f25cab9e9870f39f9123852225094e2/original.jpeg",
    "imageId": "VQTUIDB2MVT5B5JNGBMW6IYA",
-   "stock": 1,
-   "sku": "BB-20110585",
-   "localImage": "/shop-img/VQTUIDB2MVT5B5JNGBMW6IYA.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A full-power 15.6-inch ThinkPad workstation with a great keyboard.",
+   "stock": 1,
+   "sku": "TG-013",
+   "localImage": "/shop-img/VQTUIDB2MVT5B5JNGBMW6IYA.jpg"
   },
   {
    "id": "SYGPSH25UK7M6NVTJMGORW2U",
@@ -296,16 +310,17 @@
    "condition": "Tested & used – Prestige condition (Fair)",
    "specs": [
     "i7-12800H",
-    "32 GB",
-    "512 GB"
+    "32 GB RAM",
+    "512 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/77add4df0887954eccbb9f64a31fc39c1f37fa2f/original.jpeg",
    "imageId": "77WLYCGF6Y3DZNAD3GR2TDRK",
-   "stock": 1,
-   "sku": "BB-19979337",
-   "localImage": "/shop-img/77WLYCGF6Y3DZNAD3GR2TDRK.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A lighter HP workstation that still handles pro apps well.",
+   "stock": 1,
+   "sku": "TG-014",
+   "localImage": "/shop-img/77WLYCGF6Y3DZNAD3GR2TDRK.jpg"
   },
   {
    "id": "2BALDPTORSS36EJ4MILLHT33",
@@ -318,40 +333,43 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i5",
-    "16 GB",
-    "256 GB",
+    "16 GB RAM",
+    "256 GB SSD",
     "13.3″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5312875aac794b2671c40e8363e3897553c14768/original.jpeg",
    "imageId": "VNFO3LIJFVJKUXJ2Y7O6YLHG",
-   "stock": 1,
-   "sku": "BB-19884052",
-   "localImage": "/shop-img/VNFO3LIJFVJKUXJ2Y7O6YLHG.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 13-inch HP 2-in-1 that flips from laptop to tablet.",
+   "stock": 1,
+   "sku": "TG-015",
+   "localImage": "/shop-img/VNFO3LIJFVJKUXJ2Y7O6YLHG.jpg"
   },
   {
    "id": "66U4KEDFQVMHI2I2R6O4N45U",
    "variationId": "QLW3V3UXDNKYJPUFPEZJ5DD3",
-   "slug": "hp-elitebook-860-g9-mouse",
-   "name": "HP EliteBook 860 G9 + Mouse",
+   "slug": "hp-elitebook-860-g9",
+   "name": "HP EliteBook 860 G9",
    "category": "Business laptops",
    "price": 98900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i5",
-    "32 GB",
-    "512 GB",
-    "16″"
+    "32 GB RAM",
+    "512 GB SSD",
+    "16″",
+    "with mouse"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c1a009383ca3df6e8578255e3b791fea1a8ed1aa/original.jpeg",
    "imageId": "A3PIVO2NI33TW7LNLFMW2CNH",
-   "stock": 1,
-   "sku": "BB-19831767",
-   "localImage": "/shop-img/A3PIVO2NI33TW7LNLFMW2CNH.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 16-inch HP business laptop with plenty of RAM. Mouse included.",
+   "stock": 1,
+   "sku": "TG-016",
+   "localImage": "/shop-img/A3PIVO2NI33TW7LNLFMW2CNH.jpg"
   },
   {
    "id": "7N2GSBODYFJ66FQ4ZJZIDNJO",
@@ -364,16 +382,17 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-12700H",
-    "16 GB",
+    "16 GB RAM",
     "15.6″"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c00f9b2eaa3d5fce470841dc329b428a63f4760d/original.jpeg",
    "imageId": "CBJH2LGLKE67IJWQISTVF3EM",
-   "stock": 1,
-   "sku": "BB-19293566",
-   "localImage": "/shop-img/CBJH2LGLKE67IJWQISTVF3EM.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "An affordable 15.6-inch ThinkPad workstation with a 12th-gen i7.",
+   "stock": 1,
+   "sku": "TG-017",
+   "localImage": "/shop-img/CBJH2LGLKE67IJWQISTVF3EM.jpg"
   },
   {
    "id": "IKKGIORDXUGQ4ZUJHPKKZL4N",
@@ -391,39 +410,41 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/505f8b768d8f57c57bb6ac02c9ab0f98e25991ca/original.jpeg",
    "imageId": "L32JWGWTLNJHV4SVHSVAJCZB",
-   "stock": 1,
-   "sku": "BB-19218717",
-   "localImage": "/shop-img/L32JWGWTLNJHV4SVHSVAJCZB.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 16-inch ThinkPad workstation with a 13th-gen i7 and NVIDIA RTX graphics.",
+   "stock": 1,
+   "sku": "TG-018",
+   "localImage": "/shop-img/L32JWGWTLNJHV4SVHSVAJCZB.jpg"
   },
   {
    "id": "IXE5POLNNCFHJY4RRIJB7A7P",
    "variationId": "DTVVCIYTOWATIQ3LGUKPU6HE",
-   "slug": "hp-zbook-fury-15-g7-64-gb",
-   "name": "HP ZBook Fury 15 G7 (64 GB)",
+   "slug": "hp-zbook-fury-15-g7",
+   "name": "HP ZBook Fury 15 G7",
    "category": "Workstations",
    "price": 109900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i7-10850H",
-    "64 GB",
-    "1 TB"
+    "64 GB RAM",
+    "1 TB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e73dc5369419abed22410450465ac4461dced612/original.jpeg",
    "imageId": "6OVJBZIBCLITDHGZTZKPU4GJ",
-   "stock": 1,
-   "sku": "BB-19185688",
-   "localImage": "/shop-img/6OVJBZIBCLITDHGZTZKPU4GJ.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "HP's 15.6-inch mobile workstation built for CAD, 3D and data work.",
+   "stock": 1,
+   "sku": "TG-019",
+   "localImage": "/shop-img/6OVJBZIBCLITDHGZTZKPU4GJ.jpg"
   },
   {
    "id": "VX3HOMOJTTFUDEQECFHTTSIV",
    "variationId": "OSUYT6ILQ4PMVXGTKSC2EWNZ",
-   "slug": "dell-precision-5570-touch",
-   "name": "Dell Precision 5570 Touch",
+   "slug": "dell-precision-5570",
+   "name": "Dell Precision 5570",
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
@@ -435,11 +456,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
-   "stock": 1,
-   "sku": "BB-19036335",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
+   "stock": 1,
+   "sku": "TG-020",
+   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
   },
   {
    "id": "TOCST33OOZYWJFD7XNXYB2H5",
@@ -456,16 +478,17 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e7fb4d97446aecb1791263ecb4adeea6c2581a74/original.jpeg",
    "imageId": "JCVYBA6QMXRNVDI5HZM3HYF4",
-   "stock": 1,
-   "sku": "BB-19026745",
-   "localImage": "/shop-img/JCVYBA6QMXRNVDI5HZM3HYF4.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 13-inch ThinkPad 2-in-1 with a touch screen and Core Ultra chip.",
+   "stock": 1,
+   "sku": "TG-021",
+   "localImage": "/shop-img/JCVYBA6QMXRNVDI5HZM3HYF4.jpg"
   },
   {
    "id": "4FJEPBNQ7XQUWYP6HSLQDS3K",
    "variationId": "CKZCDGNZSAKAWWK5GZTXUCF4",
-   "slug": "dell-precision-5570",
+   "slug": "dell-precision-5570-tg-022",
    "name": "Dell Precision 5570",
    "category": "Workstations",
    "price": 109900,
@@ -473,44 +496,46 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-12800H",
-    "16 GB",
+    "16 GB RAM",
     "RTX A1000"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
-   "stock": 1,
-   "sku": "BB-18962031",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
+   "stock": 1,
+   "sku": "TG-022",
+   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
   },
   {
    "id": "7BWQHKFVIK5ZUHO4EJKRXX4S",
    "variationId": "S2N56HSTGNDBHJODOML6SPVS",
-   "slug": "dell-precision-5570-4k",
-   "name": "Dell Precision 5570 4K",
+   "slug": "dell-precision-5570-tg-023",
+   "name": "Dell Precision 5570",
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-12800H",
-    "32 GB",
-    "512 GB",
-    "4K"
+    "32 GB RAM",
+    "512 GB SSD",
+    "4K screen"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
-   "stock": 1,
-   "sku": "BB-18729063",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
+   "stock": 1,
+   "sku": "TG-023",
+   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
   },
   {
    "id": "D7ENVDQGDNETFY3COOJBPSYM",
    "variationId": "M6K4WCCO3YHEZWIPHKXVV5X6",
-   "slug": "lenovo-thinkpad-p1-gen-4",
+   "slug": "lenovo-thinkpad-p1-gen-4-tg-024",
    "name": "Lenovo ThinkPad P1 Gen 4",
    "category": "Workstations",
    "price": 126900,
@@ -518,16 +543,17 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-11800H",
-    "32 GB",
+    "32 GB RAM",
     "16″ QHD+"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d568c09eb2ce8fa755d8c83a85b0c635f8b809ab/original.jpeg",
    "imageId": "4EI7LTHDK2HCNNUDH2W3XFHG",
-   "stock": 1,
-   "sku": "BB-18530674",
-   "localImage": "/shop-img/4EI7LTHDK2HCNNUDH2W3XFHG.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "Thin, light ThinkPad workstation with a 16-inch screen and pro NVIDIA graphics.",
+   "stock": 1,
+   "sku": "TG-024",
+   "localImage": "/shop-img/4EI7LTHDK2HCNNUDH2W3XFHG.jpg"
   },
   {
    "id": "IPYNHZ5QKZNA2EYGMXVZPQIH",
@@ -544,11 +570,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1a9a72b46afb16331c55d72efb64e2c27466ee15/original.jpeg",
    "imageId": "JABVSZOHM54JO3JMPEZGTVPO",
-   "stock": 1,
-   "sku": "BB-18257643",
-   "localImage": "/shop-img/JABVSZOHM54JO3JMPEZGTVPO.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A recent ThinkPad T14 with a Core Ultra chip and a 14-inch FHD+ screen.",
+   "stock": 1,
+   "sku": "TG-025",
+   "localImage": "/shop-img/JABVSZOHM54JO3JMPEZGTVPO.jpg"
   },
   {
    "id": "AGOO2K7IUGTLJOXAYXHLPFK3",
@@ -561,61 +588,64 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7",
-    "16 GB",
-    "256 GB",
+    "16 GB RAM",
+    "256 GB SSD",
     "NVIDIA RTX"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/93f322bb1cbb871e06ce406ca938a9f3e5eac5e9/original.jpeg",
    "imageId": "LZU55LQC7QLFDHPX2Q6UAHY2",
-   "stock": 1,
-   "sku": "BB-17172271",
-   "localImage": "/shop-img/LZU55LQC7QLFDHPX2Q6UAHY2.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "An entry-level Dell workstation with NVIDIA RTX graphics.",
+   "stock": 1,
+   "sku": "TG-026",
+   "localImage": "/shop-img/LZU55LQC7QLFDHPX2Q6UAHY2.jpg"
   },
   {
    "id": "FX5VNXTFTBT3AG6TYAIRJJKM",
    "variationId": "TTHPQZXUELZIXL4OQGXLK2XY",
-   "slug": "lenovo-thinkpad-t14-gen-2-32-gb",
-   "name": "Lenovo ThinkPad T14 Gen 2 (32 GB)",
+   "slug": "lenovo-thinkpad-t14-gen-2",
+   "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i5-1135G7",
-    "32 GB",
-    "256 GB"
+    "32 GB RAM",
+    "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f4f6ba5b3d96e6914cc6b90276bc3f841d791b01/original.jpeg",
    "imageId": "67QSQDT2GO6THW3X3CWBAE5Q",
-   "stock": 1,
-   "sku": "BB-19215920",
-   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
+   "stock": 1,
+   "sku": "TG-027",
+   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg"
   },
   {
    "id": "MHQ2U4CPVQVBK6ZBD4SEMLJH",
    "variationId": "6553BYZTITVZBQZ5DJCFAPCQ",
-   "slug": "lenovo-thinkpad-x1-yoga-gen-6-32-gb",
-   "name": "Lenovo ThinkPad X1 Yoga Gen 6 (32 GB)",
+   "slug": "lenovo-thinkpad-x1-yoga-gen-6",
+   "name": "Lenovo ThinkPad X1 Yoga Gen 6",
    "category": "2-in-1 & tablets",
    "price": 71900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i5-1145G7",
-    "32 GB",
-    "512 GB"
+    "32 GB RAM",
+    "512 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/dffcc83d776140bfa849c29030bb0f6e4e3fce7e/original.jpeg",
    "imageId": "R6HDXZMDO6ANZFCNY2KSXV4Q",
-   "stock": 1,
-   "sku": "BB-19998815",
-   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A premium 14-inch ThinkPad 2-in-1 with a touch screen.",
+   "stock": 1,
+   "sku": "TG-028",
+   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg"
   },
   {
    "id": "EE6XAPG4QUEFX2ILXB2Q7UDD",
@@ -628,15 +658,16 @@
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i7-8850H",
-    "32 GB"
+    "32 GB RAM"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d38b1d1bbb3be2b5a444e99dd9bdc3ee9171ab8b/original.jpeg",
    "imageId": "IVYRJR6CASMZW4W3CY7JJKE7",
-   "stock": 1,
-   "sku": "BB-17088070",
-   "localImage": "/shop-img/IVYRJR6CASMZW4W3CY7JJKE7.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "An older HP workstation that still runs pro software at a low price.",
+   "stock": 1,
+   "sku": "TG-029",
+   "localImage": "/shop-img/IVYRJR6CASMZW4W3CY7JJKE7.jpg"
   },
   {
    "id": "RZYNNBDE2BQUJUYA4FJELRMD",
@@ -649,38 +680,40 @@
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i5-1245U",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7922952f8088aa08d34ddbdd505d2d7aef5917ae/original.jpeg",
    "imageId": "KOX54CQ5WZHTMRMM65EVYL4A",
-   "stock": 1,
-   "sku": "BB-19946653",
-   "localImage": "/shop-img/KOX54CQ5WZHTMRMM65EVYL4A.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "The thin and light version of the ThinkPad T14.",
+   "stock": 1,
+   "sku": "TG-030",
+   "localImage": "/shop-img/KOX54CQ5WZHTMRMM65EVYL4A.jpg"
   },
   {
    "id": "2EMVHARVTMPA2N36NDSGJYGR",
    "variationId": "RDLTGF77JHLTLFX7LLV6L7MT",
-   "slug": "microsoft-surface-pro-9-i7",
-   "name": "Microsoft Surface Pro 9 (i7)",
+   "slug": "microsoft-surface-pro-9",
+   "name": "Microsoft Surface Pro 9",
    "category": "2-in-1 & tablets",
    "price": 75900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Fair)",
    "specs": [
     "i7-1255U",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b349a05794d86d8000c787f5bfbbf51c3632619d/original.jpeg",
    "imageId": "F2SISGK36EAXCNW36S5WZLDJ",
-   "stock": 1,
-   "sku": "BB-19877270",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A Surface Pro tablet that turns into a laptop with a keyboard cover.",
+   "stock": 1,
+   "sku": "TG-031",
+   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
   },
   {
    "id": "D67EBPDCC5XHEHJKHACYXYR5",
@@ -693,16 +726,17 @@
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i5-1345U",
-    "32 GB",
-    "256 GB"
+    "32 GB RAM",
+    "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/550dfda36b81e12541f96553cb26bbf890350c82/original.jpeg",
    "imageId": "GBDLBRQGTSYAVRSTZYHLVHAY",
-   "stock": 1,
-   "sku": "BB-19927084",
-   "localImage": "/shop-img/GBDLBRQGTSYAVRSTZYHLVHAY.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 14-inch ThinkPad with a 13th-gen i5 and 32 GB of RAM.",
+   "stock": 1,
+   "sku": "TG-032",
+   "localImage": "/shop-img/GBDLBRQGTSYAVRSTZYHLVHAY.jpg"
   },
   {
    "id": "NSISOAZXSFAPOD3CUZCR5QBV",
@@ -715,39 +749,42 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-11850H",
-    "64 GB",
-    "1 TB",
+    "64 GB RAM",
+    "1 TB SSD",
     "T1200"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/133dc84b04e2fc614429c356d7e5d3c483b59177/original.jpeg",
    "imageId": "QDFLV7KSSRVR6V2ALLZDWI7G",
-   "stock": 1,
-   "sku": "BB-19657878",
-   "localImage": "/shop-img/QDFLV7KSSRVR6V2ALLZDWI7G.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 15.6-inch Dell workstation with 64 GB of RAM.",
+   "stock": 1,
+   "sku": "TG-033",
+   "localImage": "/shop-img/QDFLV7KSSRVR6V2ALLZDWI7G.jpg"
   },
   {
    "id": "VNC6F6K6APYQAUGOHIMKV4TF",
    "variationId": "OGCSRXPQKBKJGDCXNGSO6DWU",
-   "slug": "lenovo-thinkpad-t14-gen-2-touch",
-   "name": "Lenovo ThinkPad T14 Gen 2 Touch",
+   "slug": "lenovo-thinkpad-t14-gen-2-tg-034",
+   "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
    "price": 45900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i5-1145G7",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD",
+    "touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a5aa218e363614ec9743e313de3613b86d30bf5a/original.jpeg",
    "imageId": "M34WRT7XOYSCWC35ILZVHKHE",
-   "stock": 1,
-   "sku": "BB-19458627",
-   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
+   "stock": 1,
+   "sku": "TG-034",
+   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg"
   },
   {
    "id": "XQ6R5SRE4C7XXRJG2IJYH75C",
@@ -760,22 +797,23 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i5-1235U",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/cdc407e0239560d43e82a597552ad9be8c2d2ad1/original.jpeg",
    "imageId": "MCEFDLBSOZVAHVG446KPAV3W",
-   "stock": 1,
-   "sku": "BB-19289993",
-   "localImage": "/shop-img/MCEFDLBSOZVAHVG446KPAV3W.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A 14-inch ThinkPad with a 12th-gen i5, good for everyday work.",
+   "stock": 1,
+   "sku": "TG-035",
+   "localImage": "/shop-img/MCEFDLBSOZVAHVG446KPAV3W.jpg"
   },
   {
    "id": "ZCOHLDUNDAFGBCW3AKMV6FP7",
    "variationId": "JZGO6BCKZAVHI7BXPS2WNFCQ",
-   "slug": "lenovo-thinkpad-t14-gen-2-vpro",
-   "name": "Lenovo ThinkPad T14 Gen 2 vPro",
+   "slug": "lenovo-thinkpad-t14-gen-2-tg-036",
+   "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
    "price": 71900,
    "currency": "CAD",
@@ -785,11 +823,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f4f6ba5b3d96e6914cc6b90276bc3f841d791b01/original.jpeg",
    "imageId": "67QSQDT2GO6THW3X3CWBAE5Q",
-   "stock": 1,
-   "sku": "BB-19215896",
-   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
+   "stock": 1,
+   "sku": "TG-036",
+   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg"
   },
   {
    "id": "UN32PURUGOAQGW27ZO54GNET",
@@ -802,23 +841,24 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7",
-    "32 GB",
-    "512 GB",
+    "32 GB RAM",
+    "512 GB SSD",
     "Quadro"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/0e830f183646a22e21db5735b2f42ecdcc18892a/original.jpeg",
    "imageId": "V2IZKXHTWGLSGBTAHVMCLXJW",
-   "stock": 1,
-   "sku": "BB-18971442",
-   "localImage": "/shop-img/V2IZKXHTWGLSGBTAHVMCLXJW.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A slim 15.6-inch ThinkPad workstation with NVIDIA Quadro graphics.",
+   "stock": 1,
+   "sku": "TG-037",
+   "localImage": "/shop-img/V2IZKXHTWGLSGBTAHVMCLXJW.jpg"
   },
   {
    "id": "JM2KK4OE4YZHEJ563QAMDM5Q",
    "variationId": "7SEXKBDRYMAAYV75HIT4575F",
-   "slug": "lenovo-thinkpad-t14-gen-2-touch-fhd",
-   "name": "Lenovo ThinkPad T14 Gen 2 Touch FHD",
+   "slug": "lenovo-thinkpad-t14-gen-2-tg-038",
+   "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
@@ -829,11 +869,12 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a5aa218e363614ec9743e313de3613b86d30bf5a/original.jpeg",
    "imageId": "M34WRT7XOYSCWC35ILZVHKHE",
-   "stock": 1,
-   "sku": "BB-18943428",
-   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
+   "stock": 1,
+   "sku": "TG-038",
+   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg"
   },
   {
    "id": "2L4PMNOK7SKU52B4QBVNYKAS",
@@ -846,36 +887,38 @@
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i5-1135G7",
-    "16 GB",
-    "keyboard"
+    "16 GB RAM",
+    "with keyboard"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b349a05794d86d8000c787f5bfbbf51c3632619d/original.jpeg",
    "imageId": "F2SISGK36EAXCNW36S5WZLDJ",
-   "stock": 1,
-   "sku": "BB-18907603",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A Surface Pro with a 13-inch 120 Hz touch screen.",
+   "stock": 1,
+   "sku": "TG-039",
+   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
   },
   {
    "id": "NSE3BMRLXDSPB4FSDD2FAERX",
    "variationId": "2RYDUTB25TASEIPC67KYQ2FC",
-   "slug": "lenovo-thinkpad-x1-yoga-gen-6",
+   "slug": "lenovo-thinkpad-x1-yoga-gen-6-tg-040",
    "name": "Lenovo ThinkPad X1 Yoga Gen 6",
    "category": "2-in-1 & tablets",
    "price": 62900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
-    "14″ touch 2-in-1"
+    "14″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/dffcc83d776140bfa849c29030bb0f6e4e3fce7e/original.jpeg",
    "imageId": "R6HDXZMDO6ANZFCNY2KSXV4Q",
-   "stock": 1,
-   "sku": "BB-18171632",
-   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A premium 14-inch ThinkPad 2-in-1 with a touch screen.",
+   "stock": 1,
+   "sku": "TG-040",
+   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg"
   },
   {
    "id": "M5HMSIOYXSVEILV4W4OUAQG3",
@@ -892,33 +935,35 @@
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5daf20d21bde5a1f55e38ce21083c6a38802356d/original.jpeg",
    "imageId": "CKWIZMBUGBBQW3HDIL3YSDNO",
-   "stock": 1,
-   "sku": "BB-17852042",
-   "localImage": "/shop-img/CKWIZMBUGBBQW3HDIL3YSDNO.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A budget-friendly 14-inch ThinkPad for everyday tasks.",
+   "stock": 1,
+   "sku": "TG-041",
+   "localImage": "/shop-img/CKWIZMBUGBBQW3HDIL3YSDNO.jpg"
   },
   {
    "id": "YUH4SH4QBE45WYDDHUM6JLXU",
    "variationId": "5S5BAA462YKCG7G4SECRP2GH",
-   "slug": "microsoft-surface-pro-9-512-gb",
-   "name": "Microsoft Surface Pro 9 (512 GB)",
+   "slug": "microsoft-surface-pro-9-tg-042",
+   "name": "Microsoft Surface Pro 9",
    "category": "2-in-1 & tablets",
    "price": 101900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Good)",
    "specs": [
     "i7-1255U",
-    "16 GB",
-    "512 GB"
+    "16 GB RAM",
+    "512 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b349a05794d86d8000c787f5bfbbf51c3632619d/original.jpeg",
    "imageId": "F2SISGK36EAXCNW36S5WZLDJ",
-   "stock": 1,
-   "sku": "BB-17649635",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg",
    "cover": true,
-   "photoNote": ""
+   "photoNote": "",
+   "blurb": "A Surface Pro tablet that turns into a laptop with a keyboard cover.",
+   "stock": 1,
+   "sku": "TG-042",
+   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
   },
   {
    "id": "2A6RFHUWNJFOIOJ6PQTDVYUD",
@@ -933,13 +978,14 @@
     "i5-1035G7",
     "Sandstone"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
-   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "image": "/tg-photos/tgcard-surface-laptop-4.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "Photo is for illustration only. It shows a similar Surface Laptop, not this actual unit. Real photos of this unit are available on request by email.",
+   "blurb": "A light 13.5-inch Surface Laptop for browsing, school and email.",
    "stock": 1,
-   "sku": "BB-15621828",
-   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg",
-   "cover": false,
-   "photoNote": "Photo is for illustration only. It shows a similar Surface Laptop, not this actual unit. Real photos of this unit are available on request by email."
+   "sku": "TG-043",
+   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
   },
   {
    "id": "UTEMQMI36ZKMYWTN2QSGCI2O",
@@ -952,17 +998,18 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i5",
-    "16 GB",
-    "256 GB",
-    "keyboard"
+    "16 GB RAM",
+    "256 GB SSD",
+    "with keyboard"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b349a05794d86d8000c787f5bfbbf51c3632619d/original.jpeg",
    "imageId": "F2SISGK36EAXCNW36S5WZLDJ",
-   "stock": 1,
-   "sku": "BB-15560817",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg",
    "cover": true,
-   "photoNote": "Photo is for illustration only. It shows a similar Surface Pro, not this actual unit. Real photos of this unit are available on request by email."
+   "photoNote": "Photo is for illustration only. It shows a similar Surface Pro, not this actual unit. Real photos of this unit are available on request by email.",
+   "blurb": "A classic Surface Pro tablet with keyboard, at a low price.",
+   "stock": 1,
+   "sku": "TG-044",
+   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
   },
   {
    "id": "VSOUE5LYCBYHCTIAAWXPTLH7",
@@ -975,82 +1022,89 @@
    "condition": "New",
    "specs": [
     "Core Ultra 7",
-    "16 GB",
-    "512 GB"
+    "16 GB RAM",
+    "512 GB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c604ef9bded77de6d1e6d1dcd461fc64b117860b/original.jpeg",
-   "imageId": "VZ233EZVEGOKJ3TGIWN5SQX4",
+   "image": "/tg-photos/tgcard-dell-pro-16-plus.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A brand-new 16-inch Dell business laptop with an Intel Core Ultra 7.",
    "stock": 1,
    "sku": "TG-045",
-   "localImage": "/shop-img/VZ233EZVEGOKJ3TGIWN5SQX4.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-dell-pro-16-plus.jpg"
   },
   {
    "id": "VQHGQBXK7PKDQHW3PXLHBMH7",
    "variationId": "VMF4Y7UK7LOTI32B5XW3WEAS",
-   "slug": "microsoft-surface-laptop-4-15-32-gb",
-   "name": "Microsoft Surface Laptop 4, 15″ (32 GB)",
+   "slug": "microsoft-surface-laptop-4",
+   "name": "Microsoft Surface Laptop 4",
    "category": "Business laptops",
    "price": 94900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
+    "15″",
     "i7",
-    "32 GB",
-    "1 TB"
+    "32 GB RAM",
+    "1 TB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
-   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "image": "/tg-photos/tgcard-surface-laptop-4.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
    "sku": "TG-046",
-   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
   },
   {
    "id": "UECNH35EQMIFI4TE7JLR57KX",
    "variationId": "BNKDY6JXQHC6JNZ2QSVXT4I7",
-   "slug": "microsoft-surface-laptop-4-15",
-   "name": "Microsoft Surface Laptop 4, 15″",
+   "slug": "microsoft-surface-laptop-4-tg-047",
+   "name": "Microsoft Surface Laptop 4",
    "category": "Business laptops",
    "price": 74900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
+    "15″",
     "i7",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
-   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "image": "/tg-photos/tgcard-surface-laptop-4.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
    "sku": "TG-047",
-   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
   },
   {
    "id": "GU37MUMOKCNO6ANW3GYQ44T7",
    "variationId": "OWACOXXGGH25XLGNBYWIKB5W",
-   "slug": "microsoft-surface-laptop-4-135",
-   "name": "Microsoft Surface Laptop 4, 13.5″",
+   "slug": "microsoft-surface-laptop-4-tg-048",
+   "name": "Microsoft Surface Laptop 4",
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
+    "13.5″",
     "i5",
-    "16 GB",
-    "256 GB"
+    "16 GB RAM",
+    "256 GB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/74108864c75b040ffffe1dbbc2e5512bd7b73d2e/original.jpeg",
-   "imageId": "B2JYE4HYZ5NUSGCYBSIFXXNB",
+   "image": "/tg-photos/tgcard-surface-laptop-4.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
    "sku": "TG-048",
-   "localImage": "/shop-img/B2JYE4HYZ5NUSGCYBSIFXXNB.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
   },
   {
    "id": "HF2C7GM43LQMXX7JSW2RI22Q",
@@ -1063,40 +1117,42 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7-1265U",
-    "32 GB",
-    "512 GB",
+    "32 GB RAM",
+    "512 GB SSD",
     "14″"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/aa5f47c64debed4b96d8a10ac3887cabe336b0b2/original.jpeg",
-   "imageId": "GJEC2SNNZG2RBUXXGRUJFYQD",
+   "image": "/tg-photos/tgcard-latitude-7430.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A light 14-inch Dell business laptop with a 12th-gen i7.",
    "stock": 1,
    "sku": "TG-049",
-   "localImage": "/shop-img/GJEC2SNNZG2RBUXXGRUJFYQD.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-latitude-7430.jpg"
   },
   {
    "id": "Z6CDXB35DJ24GVX2536GE5QR",
    "variationId": "N77ZEPYMM5OJYT73JMJCDWIZ",
-   "slug": "lenovo-thinkpad-t14-gen-2-touch-i7",
-   "name": "Lenovo ThinkPad T14 Gen 2 Touch (i7)",
+   "slug": "lenovo-thinkpad-t14-gen-2-tg-050",
+   "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "Core i7",
-    "16 GB",
-    "256 GB",
+    "16 GB RAM",
+    "256 GB SSD",
     "14″ WUXGA touch"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/db5899e1c3870a58245fb0d829df1fed782b52f8/original.jpeg",
-   "imageId": "PKI753CTQJBKK4ADCYR3UJ2Y",
+   "image": "/tg-photos/tgcard-t14-gen2-touch.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
    "sku": "TG-050",
-   "localImage": "/shop-img/PKI753CTQJBKK4ADCYR3UJ2Y.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-t14-gen2-touch.jpg"
   },
   {
    "id": "GRPU3TFFDQNIMUGHLWWC24UK",
@@ -1109,44 +1165,46 @@
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "Core i7",
-    "32 GB",
-    "1 TB"
+    "32 GB RAM",
+    "1 TB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ec32637c726781c43a8e98909183256ad082b77f/original.jpeg",
-   "imageId": "IJ7EQUO7YNSOUNTL5LXED4MT",
+   "image": "/tg-photos/tgcard-thinkpad-p53.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A 15.6-inch ThinkPad workstation with 32 GB RAM and 1 TB storage.",
    "stock": 1,
    "sku": "TG-051",
-   "localImage": "/shop-img/IJ7EQUO7YNSOUNTL5LXED4MT.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-thinkpad-p53.jpg"
   },
   {
    "id": "2ENCV3QJTQNODU25ITGHM4J3",
    "variationId": "WUKFQ7L6VZHOBQNH2C7CWEEH",
-   "slug": "macbook-pro-16-i9-display-piece",
-   "name": "MacBook Pro 16″ (i9, display piece)",
+   "slug": "apple-macbook-pro-16-intel",
+   "name": "Apple MacBook Pro 16″ (Intel)",
    "category": "Business laptops",
    "price": 109900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "Core i9",
-    "32 GB",
-    "1 TB"
+    "32 GB RAM",
+    "1 TB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7791dd86507c974955401652a8daa19ad12c2038/original.jpeg",
-   "imageId": "VJ5H4XMMTEOTPPYBQTC77CZA",
+   "image": "/tg-photos/tgcard-macbook-pro-16.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A 16-inch Intel MacBook Pro with 32 GB RAM and 1 TB storage.",
    "stock": 1,
    "sku": "TG-052",
-   "localImage": "/shop-img/VJ5H4XMMTEOTPPYBQTC77CZA.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-macbook-pro-16.jpg"
   },
   {
    "id": "QQHUNZHXFNR5AGYYP3W7IN7A",
    "variationId": "HH2L3EYNL4PETZQI3EWVURHP",
-   "slug": "macbook-pro-14-2021-m1-pro",
-   "name": "MacBook Pro 14″ (2021) M1 Pro",
+   "slug": "apple-macbook-pro-14-2021",
+   "name": "Apple MacBook Pro 14″ (2021)",
    "category": "Business laptops",
    "price": 112900,
    "currency": "CAD",
@@ -1155,19 +1213,20 @@
     "Apple M1 Pro",
     "Space Grey"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/be3aa0e3cc709a1463fb84124fe24fa3f0d068ff/original.jpeg",
-   "imageId": "QY5GD2BAJOV35DR4Y2NQMNDZ",
+   "image": "/tg-photos/tgcard-macbook-pro-14.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A 14-inch MacBook Pro with Apple's M1 Pro chip.",
    "stock": 1,
    "sku": "TG-053",
-   "localImage": "/shop-img/QY5GD2BAJOV35DR4Y2NQMNDZ.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-macbook-pro-14.jpg"
   },
   {
    "id": "UOCBS5PX5JRTOUWWJAUW3RLA",
    "variationId": "GQ5MTO7SLNMWB37TATNJLSPQ",
-   "slug": "dell-latitude-7320-2-in-1",
-   "name": "Dell Latitude 7320 2-in-1",
+   "slug": "dell-latitude-7320-detachable",
+   "name": "Dell Latitude 7320 Detachable",
    "category": "2-in-1 & tablets",
    "price": 44900,
    "currency": "CAD",
@@ -1176,56 +1235,58 @@
     "i7-1185G7",
     "13.3″ touch"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/4b88c34c2f308b0c535190731986ff9f62c5662a/original.jpeg",
-   "imageId": "X3LEUVRNDZE3QIXQCIKQ4PWP",
+   "image": "/tg-photos/tgcard-latitude-7320-2in1.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A 13-inch Dell tablet with a detachable keyboard.",
    "stock": 1,
    "sku": "TG-054",
-   "localImage": "/shop-img/X3LEUVRNDZE3QIXQCIKQ4PWP.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-latitude-7320-2in1.jpg"
   },
   {
    "id": "YB7WI5KH7IWDWFEMCJFKYEMY",
    "variationId": "GPG7BLCDJT7RR46MJHRXQVRP",
-   "slug": "microsoft-surface-pro-8-i7-512-gb",
-   "name": "Microsoft Surface Pro 8 (i7, 512 GB)",
+   "slug": "microsoft-surface-pro-8-tg-055",
+   "name": "Microsoft Surface Pro 8",
    "category": "2-in-1 & tablets",
    "price": 109900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
     "i7",
-    "16 GB",
-    "512 GB"
+    "16 GB RAM",
+    "512 GB SSD"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5516f89034efcac9806dec203680f4a40466ad78/original.jpeg",
-   "imageId": "SSL5PTA3X2CNMEYE76YO5KLO",
+   "image": "/tg-photos/tgcard-surface-pro.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A Surface Pro with a 13-inch 120 Hz touch screen.",
    "stock": 1,
    "sku": "TG-055",
-   "localImage": "/shop-img/SSL5PTA3X2CNMEYE76YO5KLO.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-surface-pro.jpg"
   },
   {
    "id": "ZEXFZSPISUYS4ZH37NSW7K5S",
    "variationId": "F23B5G24MYB6LMW4QDCGI6ME",
-   "slug": "dell-precision-5550-display-piece",
-   "name": "Dell Precision 5550 (display piece)",
+   "slug": "dell-precision-5550",
+   "name": "Dell Precision 5550",
    "category": "Workstations",
    "price": 84900,
    "currency": "CAD",
    "condition": "Tested & used – Prestige condition (Excellent)",
    "specs": [
-    "Mobile workstation",
-    "15.6″"
+    "15.6″ mobile workstation"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/03a1cf4bf10a161b53ad39bf32e8012547949c03/original.jpeg",
-   "imageId": "65LIL42UUXOKTZHU7HTND24M",
+   "image": "/tg-photos/tgcard-precision-5560.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "Photo is for illustration only. It shows the Dell Precision 5560, which looks the same. Real photos of this unit are available by email on request.",
+   "blurb": "A 15.6-inch Dell mobile workstation in a slim body.",
    "stock": 1,
    "sku": "TG-056",
-   "localImage": "/shop-img/65LIL42UUXOKTZHU7HTND24M.jpg",
-   "cover": false,
-   "photoNote": ""
+   "localImage": "/tg-photos/tgcard-precision-5560.jpg"
   },
   {
    "id": "PFTKFC47EMDQIGDIQM3B3OAS",
@@ -1239,13 +1300,675 @@
    "specs": [
     "Easy-to-use flip phone"
    ],
-   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/da72f35295b5968ca0c9ac4cfd18a135d5a55b72/original.jpeg",
-   "imageId": "6NUFU5TW3EF6GE7L3UPEWQ4J",
+   "image": "/tg-photos/tgcard-doro-626.jpg",
+   "imageId": null,
+   "cover": true,
+   "photoNote": "",
+   "blurb": "A simple flip phone with big buttons, made for easy calling.",
    "stock": 1,
    "sku": "TG-057",
-   "localImage": "/shop-img/6NUFU5TW3EF6GE7L3UPEWQ4J.jpg",
+   "localImage": "/tg-photos/tgcard-doro-626.jpg"
+  },
+  {
+   "id": "MH3CCHGSPPDZIM4RVBCSPJQM",
+   "variationId": "IX3FHNLVLZSHHDEAGYI3OGGM",
+   "slug": "mixie-x1000-wireless-keyboard-and-mouse-combo",
+   "name": "Mixie X1000 Wireless Keyboard and Mouse Combo",
+   "category": "Keyboards & mice",
+   "price": 10100,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Full-size keyboard",
+    "wireless mouse"
+   ],
+   "image": "/tg-photos/sku-TG-058.jpg",
+   "imageId": null,
    "cover": false,
-   "photoNote": ""
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 3,
+   "sku": "TG-058",
+   "localImage": "/tg-photos/sku-TG-058.jpg"
+  },
+  {
+   "id": "EAGF6CXCN6LIP5SB5LCGKIV2",
+   "variationId": "LJLESWWTWHUC65KZ6ZWCPS2Q",
+   "slug": "corsair-k70-core-rgb-mechanical-keyboard",
+   "name": "Corsair K70 CORE RGB Mechanical Keyboard",
+   "category": "Keyboards & mice",
+   "price": 7500,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Full-size",
+    "RGB backlight",
+    "red linear switches"
+   ],
+   "image": "/tg-photos/sku-TG-059.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-059",
+   "localImage": "/tg-photos/sku-TG-059.jpg"
+  },
+  {
+   "id": "J5WA4KHEBH2TNL6AD74VVAQZ",
+   "variationId": "QH5VUKQCIY5FUOSXBAADLIHE",
+   "slug": "xtrike-me-mini-rgb-60-keyboard",
+   "name": "Xtrike Me Mini RGB 60% Keyboard",
+   "category": "Keyboards & mice",
+   "price": 14900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Compact 60% layout",
+    "RGB backlight"
+   ],
+   "image": "/tg-photos/sku-TG-060.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-060",
+   "localImage": "/tg-photos/sku-TG-060.jpg"
+  },
+  {
+   "id": "HX6M235UA5KLV3XPEIOIZ5NK",
+   "variationId": "XH652WJRNC3JGXBD2RYSPWXZ",
+   "slug": "xtrike-me-gm-319-rgb-gaming-mouse-white",
+   "name": "Xtrike Me GM-319 RGB Gaming Mouse, White",
+   "category": "Keyboards & mice",
+   "price": 2500,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Wired",
+    "RGB lighting"
+   ],
+   "image": "/tg-photos/sku-TG-061.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-061",
+   "localImage": "/tg-photos/sku-TG-061.jpg"
+  },
+  {
+   "id": "RJWKWN3EKUOTJ5T5ABEVRQZX",
+   "variationId": "K52OSKM7W2JAZ7M4YOD4VLSA",
+   "slug": "belkin-soundform-surround-over-ear-headphones-white",
+   "name": "Belkin SoundForm Surround Over-Ear Headphones, White",
+   "category": "Audio",
+   "price": 7999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Wireless over-ear headphones"
+   ],
+   "image": "/tg-photos/sku-TG-062.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-062",
+   "localImage": "/tg-photos/sku-TG-062.jpg"
+  },
+  {
+   "id": "IK2S4HHNSUD6E6SUETECQV2Y",
+   "variationId": "OMZ7BKLYLMPJCIT322FOZ7IV",
+   "slug": "google-pixel-buds-pro",
+   "name": "Google Pixel Buds Pro",
+   "category": "Audio",
+   "price": 14900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "True wireless earbuds",
+    "noise cancelling"
+   ],
+   "image": "/tg-photos/sku-TG-063.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-063",
+   "localImage": "/tg-photos/sku-TG-063.jpg"
+  },
+  {
+   "id": "D2BQRVKAB3A24KKRCU6UTOQL",
+   "variationId": "GRTJDAJ5Z2QJL4ABT3WASJP2",
+   "slug": "sudio-k2-over-ear-headphones-white",
+   "name": "Sudio K2 Over-Ear Headphones, White",
+   "category": "Audio",
+   "price": 7500,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Wireless",
+    "noise cancelling"
+   ],
+   "image": "/tg-photos/sku-TG-064.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-064",
+   "localImage": "/tg-photos/sku-TG-064.jpg"
+  },
+  {
+   "id": "VQMLMTOJTTDWZHGCH5QOXC7V",
+   "variationId": "X6AIDF4IYCKO4TLAMBY52WYY",
+   "slug": "sudio-a3-true-wireless-earbuds",
+   "name": "Sudio A3 True Wireless Earbuds",
+   "category": "Audio",
+   "price": 7999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "True wireless earbuds"
+   ],
+   "image": "/tg-photos/sku-TG-065.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-065",
+   "localImage": "/tg-photos/sku-TG-065.jpg"
+  },
+  {
+   "id": "NDFEQ7VV2IJUW3KZNJ36T3FJ",
+   "variationId": "PWTSXWCHDAATBID4A22HBZSJ",
+   "slug": "groovies-kids-headphones",
+   "name": "Groovies Kids Headphones",
+   "category": "Audio",
+   "price": 9999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Kids headphones"
+   ],
+   "image": "/tg-photos/sku-TG-066.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-066",
+   "localImage": "/tg-photos/sku-TG-066.jpg"
+  },
+  {
+   "id": "PRDX7LZVGJ3GJHV22ZDYWCFB",
+   "variationId": "MSQOH7FIR5HP4A25UNOVLAA6",
+   "slug": "open-ear-bone-conduction-headphones",
+   "name": "Open-Ear Bone Conduction Headphones",
+   "category": "Audio",
+   "price": 7900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Open-ear",
+    "wireless"
+   ],
+   "image": "/tg-photos/sku-TG-067.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-067",
+   "localImage": "/tg-photos/sku-TG-067.jpg"
+  },
+  {
+   "id": "UACPOZ56VRW4GRAN7IEKHX3V",
+   "variationId": "M5BNOSFRAHZPMHQNPGW5A2YE",
+   "slug": "hoco-wireless-over-ear-headphones",
+   "name": "Hoco Wireless Over-Ear Headphones",
+   "category": "Audio",
+   "price": 6999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Wireless over-ear headphones"
+   ],
+   "image": "/tg-photos/sku-TG-068.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 4,
+   "sku": "TG-068",
+   "localImage": "/tg-photos/sku-TG-068.jpg"
+  },
+  {
+   "id": "6LI5AOP2ULED4DZTMBS5JMJK",
+   "variationId": "JX4D3ZQ2PYQ4A4CZV4BUKSMB",
+   "slug": "tandg-tg672-bluetooth-speaker-red",
+   "name": "T&G TG672 Bluetooth Speaker, Red",
+   "category": "Speakers",
+   "price": 7999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Portable Bluetooth speaker"
+   ],
+   "image": "/tg-photos/sku-TG-069.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-069",
+   "localImage": "/tg-photos/sku-TG-069.jpg"
+  },
+  {
+   "id": "BNBAUIKPF564ACWAFV34W2WC",
+   "variationId": "PCWEP4G7BR7ASDXWLCLC5IE7",
+   "slug": "sony-srs-xb100-bluetooth-speaker-light-grey",
+   "name": "Sony SRS-XB100 Bluetooth Speaker, Light Grey",
+   "category": "Speakers",
+   "price": 4999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Compact",
+    "waterproof"
+   ],
+   "image": "/tg-photos/sku-TG-070.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-070",
+   "localImage": "/tg-photos/sku-TG-070.jpg"
+  },
+  {
+   "id": "WATYMHPWMJW3PTIZ2YAEKB2Y",
+   "variationId": "NMNN2LHUFYONPUC3MITYGCZC",
+   "slug": "monster-shock-plus-bluetooth-speaker",
+   "name": "Monster Shock Plus Bluetooth Speaker",
+   "category": "Speakers",
+   "price": 6000,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Portable Bluetooth speaker"
+   ],
+   "image": "/tg-photos/sku-TG-071.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-071",
+   "localImage": "/tg-photos/sku-TG-071.jpg"
+  },
+  {
+   "id": "U6Z2Y3FQDPYY4WHOMRNGDGN7",
+   "variationId": "SVUBZUOXFFLINRC7CGE7G6BI",
+   "slug": "moxell-vg-sp28-led-portable-speaker",
+   "name": "Moxell VG-SP28 LED Portable Speaker",
+   "category": "Speakers",
+   "price": 4999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Portable Bluetooth speaker",
+    "LED lights"
+   ],
+   "image": "/tg-photos/sku-TG-072.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-072",
+   "localImage": "/tg-photos/sku-TG-072.jpg"
+  },
+  {
+   "id": "G6IU3AOAWWDMOV4ULNIL4ZPW",
+   "variationId": "JW72NDC35AAPPCURVAY4LZOB",
+   "slug": "blueseed-portable-bluetooth-speaker",
+   "name": "Blueseed Portable Bluetooth Speaker",
+   "category": "Speakers",
+   "price": 6099,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Portable Bluetooth speaker"
+   ],
+   "image": "/tg-photos/sku-TG-073.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-073",
+   "localImage": "/tg-photos/sku-TG-073.jpg"
+  },
+  {
+   "id": "ER5WNPTPA4M4XDNZZM34YVYI",
+   "variationId": "UBPTJEPXB7WN53TIM2ZFMDKX",
+   "slug": "mophie-wireless-charging-base",
+   "name": "Mophie Wireless Charging Base",
+   "category": "Charging & power",
+   "price": 4599,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Qi wireless charger"
+   ],
+   "image": "/tg-photos/sku-TG-074.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-074",
+   "localImage": "/tg-photos/sku-TG-074.jpg"
+  },
+  {
+   "id": "33UUFSFNR26L4O3QIUUCWO3V",
+   "variationId": "V5OGEHN3AIQAPDGS3IVIXZLO",
+   "slug": "digipower-5-port-home-charger",
+   "name": "Digipower 5-Port Home Charger",
+   "category": "Charging & power",
+   "price": 4999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "5 USB ports"
+   ],
+   "image": "/tg-photos/sku-TG-075.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-075",
+   "localImage": "/tg-photos/sku-TG-075.jpg"
+  },
+  {
+   "id": "YUH7VNJDMFORGJJEQOF6C5AL",
+   "variationId": "BLQGE5O4PPCJQND2UF32O7IW",
+   "slug": "belkin-boostcharge-power-bank",
+   "name": "Belkin BoostCharge Power Bank",
+   "category": "Charging & power",
+   "price": 6999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Portable power bank"
+   ],
+   "image": "/tg-photos/sku-TG-076.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-076",
+   "localImage": "/tg-photos/sku-TG-076.jpg"
+  },
+  {
+   "id": "DBBV65Y3IXJS7PLRL7TBT7RT",
+   "variationId": "DVK67DX7WHX3K7OP4GSYOLJ7",
+   "slug": "samsung-25w-usb-c-wall-charger",
+   "name": "Samsung 25W USB-C Wall Charger",
+   "category": "Charging & power",
+   "price": 2499,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "25W Super Fast Charging"
+   ],
+   "image": "/tg-photos/sku-TG-077.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-077",
+   "localImage": "/tg-photos/sku-TG-077.jpg"
+  },
+  {
+   "id": "QQYDDNQLS5RTRMUK5R4U3YYJ",
+   "variationId": "HDXHTQ4P5OD7B74KHPLFXNW2",
+   "slug": "apple-usb-c-power-adapter",
+   "name": "Apple USB-C Power Adapter",
+   "category": "Charging & power",
+   "price": 2599,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "USB-C wall charger"
+   ],
+   "image": "/tg-photos/sku-TG-078.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 3,
+   "sku": "TG-078",
+   "localImage": "/tg-photos/sku-TG-078.jpg"
+  },
+  {
+   "id": "RZZK4DEHJBLT2ODXOQYGUT4L",
+   "variationId": "4XLTZWBLET2ITYO6HMR3J3CR",
+   "slug": "lg-wireless-charging-pad",
+   "name": "LG Wireless Charging Pad",
+   "category": "Charging & power",
+   "price": 3599,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Qi wireless charger"
+   ],
+   "image": "/tg-photos/sku-TG-079.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-079",
+   "localImage": "/tg-photos/sku-TG-079.jpg"
+  },
+  {
+   "id": "QJP7OBSLLRTEPQM3Y3K7VB4I",
+   "variationId": "RW7BX5ISXJLZN2UICQDD4PRI",
+   "slug": "universal-usb-c-laptop-charger",
+   "name": "Universal USB-C Laptop Charger",
+   "category": "Charging & power",
+   "price": 6500,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "USB-C laptop charger"
+   ],
+   "image": "/tg-photos/sku-TG-080.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-080",
+   "localImage": "/tg-photos/sku-TG-080.jpg"
+  },
+  {
+   "id": "E5N74DDE36EZDQYWTZ5FRAHF",
+   "variationId": "URKKDHARS327TIH7QBU3UFPZ",
+   "slug": "best-buy-essentials-displayport-to-hdmi-cable-18-m",
+   "name": "Best Buy Essentials DisplayPort to HDMI Cable, 1.8 m",
+   "category": "Cables & adapters",
+   "price": 1999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "6 ft cable"
+   ],
+   "image": "/tg-photos/sku-TG-081.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-081",
+   "localImage": "/tg-photos/sku-TG-081.jpg"
+  },
+  {
+   "id": "XRUMUT2Z3N3BIIXQ7GF6SNVI",
+   "variationId": "ORUQIYTGNJ7VMRDMR7ATCXS4",
+   "slug": "best-buy-essentials-hdmi-to-vga-adapter",
+   "name": "Best Buy Essentials HDMI to VGA Adapter",
+   "category": "Cables & adapters",
+   "price": 2999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "HDMI to VGA"
+   ],
+   "image": "/tg-photos/sku-TG-082.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-082",
+   "localImage": "/tg-photos/sku-TG-082.jpg"
+  },
+  {
+   "id": "JLGQMSPSGJAF2AYXDNTTTVCW",
+   "variationId": "UQITK7MRLXEAW7YICQYTONK4",
+   "slug": "insignia-usb-30-to-hdmi-adapter",
+   "name": "Insignia USB 3.0 to HDMI Adapter",
+   "category": "Cables & adapters",
+   "price": 3999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "USB 3.0 to HDMI"
+   ],
+   "image": "/tg-photos/sku-TG-083.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-083",
+   "localImage": "/tg-photos/sku-TG-083.jpg"
+  },
+  {
+   "id": "QACCAJMUBRSXLXT5RX4MVKJP",
+   "variationId": "54UFACCHMHKOEUV4543D2ICP",
+   "slug": "microsoft-surface-power-supply",
+   "name": "Microsoft Surface Power Supply",
+   "category": "Cables & adapters",
+   "price": 7999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Surface Connect charger"
+   ],
+   "image": "/tg-photos/sku-TG-084.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-084",
+   "localImage": "/tg-photos/sku-TG-084.jpg"
+  },
+  {
+   "id": "6RQO26RMGCAMNKM4ICUU736L",
+   "variationId": "7TCPYSE7TQFORQEA6JR5NPTM",
+   "slug": "hoco-bike-phone-mount",
+   "name": "Hoco Bike Phone Mount",
+   "category": "Phone accessories",
+   "price": 2599,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Handlebar phone holder"
+   ],
+   "image": "/tg-photos/sku-TG-085.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-085",
+   "localImage": "/tg-photos/sku-TG-085.jpg"
+  },
+  {
+   "id": "HT26GH43Z6IP67XLFODQTAIW",
+   "variationId": "7ZUUNRNJ5S5EE2J5LZOJ2U2K",
+   "slug": "fitbit-blaze-smartwatch",
+   "name": "Fitbit Blaze Smartwatch",
+   "category": "Wearables",
+   "price": 6999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Fitness smartwatch"
+   ],
+   "image": "/tg-photos/sku-TG-086.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-086",
+   "localImage": "/tg-photos/sku-TG-086.jpg"
+  },
+  {
+   "id": "FCNXP37H7GMTLX5JHAAATKJI",
+   "variationId": "X2AYK5IPKB67U2D4PHDJ7BGF",
+   "slug": "choetech-smartwatch",
+   "name": "Choetech Smartwatch",
+   "category": "Wearables",
+   "price": 8999,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Smartwatch"
+   ],
+   "image": "/tg-photos/sku-TG-087.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-087",
+   "localImage": "/tg-photos/sku-TG-087.jpg"
+  },
+  {
+   "id": "UWQ7GHGULW2YGXLH7ESYBNCL",
+   "variationId": "UZOJYB3CGAKT5OE6P2GR5WER",
+   "slug": "tp-link-archer-c20-ac750-wi-fi-router",
+   "name": "TP-Link Archer C20 AC750 Wi-Fi Router",
+   "category": "Networking",
+   "price": 14900,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Dual-band AC750"
+   ],
+   "image": "/tg-photos/sku-TG-088.jpg",
+   "imageId": null,
+   "cover": false,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 2,
+   "sku": "TG-088",
+   "localImage": "/tg-photos/sku-TG-088.jpg"
   }
  ]
 }

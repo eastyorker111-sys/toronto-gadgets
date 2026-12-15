@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { addToCart } from "../lib/cart";
-import { conditionBadge, money, photo, productHref, type ShopItem } from "../lib/shop";
+import { catLabel, conditionBadge, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
 export function cartLineFor(p: ShopItem) {
   return { variationId: p.variationId, id: p.id, slug: p.slug, name: p.name, price: p.price, condition: p.condition, image: photo(p).src };
 }
-export default function ProductCard({ p, priority }: { p: ShopItem; priority?: boolean }) {
+export default function ProductCard({ p, priority, options }: { p: ShopItem; priority?: boolean; options?: ShopItem[] }) {
+  const many = (options?.length || 1) > 1;
   const [added, setAdded] = useState(false);
   const img = photo(p);
   const href = productHref(p);
@@ -25,11 +26,14 @@ export default function ProductCard({ p, priority }: { p: ShopItem; priority?: b
         {p.condition && <span className={isNew(p) ? "badge new" : "badge"}>{conditionBadge(p.condition)}</span>}
       </Link>
       <div className="pbody">
+        <p className="pcat">{catLabel(p.category)}</p>
         <h3><Link href={href} prefetch={false}>{p.name}</Link></h3>
-        <p className="spec">{p.specs.slice(0, 3).join(" · ")}</p>
-        <div className="price">{money(p.price)}</div>
+        <p className="spec">{many ? `${options!.length} configurations to choose from` : p.specs.slice(0, 3).join(" · ")}</p>
+        <div className="price">{many && <small>from </small>}{money(p.price)}</div>
         <div className={p.stock ? "stock" : "stock out"}>{p.stock ? "In stock · Toronto" : "Sold out"}</div>
-        {p.stock ? (
+        {many ? (
+          <Link className="add" href={href} prefetch={false}>Choose an option</Link>
+        ) : p.stock ? (
           <button type="button" className={added ? "add added" : "add"} onClick={() => { addToCart(cartLineFor(p), 1, p.stock); setAdded(true); setTimeout(() => setAdded(false), 1800); }}>
             {added ? <><Icon name="check" size={16} /> Added to cart</> : "Add to cart"}
           </button>

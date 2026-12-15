@@ -5,11 +5,30 @@ import snapshot from "../data/shop.json";
 export type ShopItem = {
   id: string; variationId: string; slug: string; name: string; category: string;
   price: number; currency: string; condition: string; specs: string[];
-  image: string | null; imageId: string | null; cover?: boolean; photoNote?: string; localImage?: string | null; stock: number; sku: string;
+  image: string | null; imageId: string | null; cover?: boolean; photoNote?: string; blurb?: string; localImage?: string | null; stock: number; sku: string;
 };
 export const shopItems = (snapshot as { items: ShopItem[] }).items;
-export const shopCategories = ["Business laptops", "Workstations", "2-in-1 & tablets", "Desktops", "Phones"]
-  .filter((c) => shopItems.some((i) => i.category === c));
+// The shop is organised in departments. Square category names map to the label shown here.
+export const CATEGORY_LABELS: Record<string, string> = {
+  "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds",
+};
+export const catLabel = (c: string) => CATEGORY_LABELS[c] || c;
+export const DEPARTMENTS: { key: string; label: string; blurb: string; categories: string[] }[] = [
+  { key: "computers", label: "Computers", blurb: "Laptops, workstations, 2-in-1s and desktops, checked and tested in Toronto.", categories: ["Laptops", "Mobile workstations", "2-in-1 & tablets", "Desktops"] },
+  { key: "audio", label: "Audio", blurb: "New headphones, earbuds and speakers.", categories: ["Headphones & earbuds", "Speakers"] },
+  { key: "accessories", label: "Accessories", blurb: "New keyboards, mice, chargers, cables and networking gear.", categories: ["Keyboards & mice", "Charging & power", "Cables & adapters", "Networking"] },
+  { key: "phones", label: "Phones & wearables", blurb: "Easy phones, phone accessories and wearables.", categories: ["Phones", "Phone accessories", "Wearables"] },
+];
+export const departmentOf = (item: { category: string }) =>
+  DEPARTMENTS.find((d) => d.categories.includes(catLabel(item.category)))?.key || "accessories";
+export const shopCategories = DEPARTMENTS.flatMap((d) => d.categories).filter((c) => shopItems.some((i) => catLabel(i.category) === c));
+
+/** Listings of the same model (same name) are shown as one product with several options. */
+export function groupByModel<T extends ShopItem>(items: T[]): { key: string; items: T[] }[] {
+  const map = new Map<string, T[]>();
+  for (const i of items) { const k = i.name.toLowerCase(); map.set(k, [...(map.get(k) || []), i]); }
+  return [...map.entries()].map(([key, list]) => ({ key, items: list.sort((a, b) => Number(!a.stock) - Number(!b.stock) || a.price - b.price) }));
+}
 
 export const money = (cents: number) =>
   (cents / 100).toLocaleString("en-CA", { style: "currency", currency: "CAD", minimumFractionDigits: cents % 100 ? 2 : 0 });
