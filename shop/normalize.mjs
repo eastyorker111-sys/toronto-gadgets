@@ -1,6 +1,8 @@
 // Turns Square Catalog + Inventory API responses into the simple product list the shop uses.
 // Shared by the build (scripts/sync-square.mjs) and the Worker (worker/shop.ts).
 
+import { SKU_IMAGES } from "./sku-images.mjs";
+
 export const SHOP_LOCATION_ID = "4YZBJZ6EVX673"; // Square location "Toronto Gadgets"
 
 export function slugify(name) {
@@ -40,7 +42,7 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     const categoryId = (d.categories && d.categories[0]?.id) || d.reporting_category?.id || d.category_id;
     const category = byId.get(categoryId)?.category_data?.name || "Other";
     const imageId = (d.image_ids || [])[0];
-    const image = imageId ? byId.get(imageId)?.image_data?.url || null : null;
+    const image = (imageId ? byId.get(imageId)?.image_data?.url || null : null) || SKU_IMAGES[vd.sku] || null;
     // Our own wide product cards (named tgcard-*) fill the frame; other photos are shown whole.
     const cover = /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
     const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);

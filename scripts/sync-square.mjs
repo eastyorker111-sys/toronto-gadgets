@@ -46,6 +46,8 @@ await mkdir("public/shop-img", { recursive: true });
 let downloaded = 0;
 for (const item of snapshot.items) {
   item.localImage = null;
+  // Photos kept in the site itself (see shop/sku-images.mjs) are already local.
+  if (item.image?.startsWith("/")) { item.localImage = item.image; continue; }
   if (!item.image || !item.imageId) continue;
   const ext = /\.png$/i.test(item.image) ? "png" : "jpg";
   const file = `public/shop-img/${item.imageId}.${ext}`;
