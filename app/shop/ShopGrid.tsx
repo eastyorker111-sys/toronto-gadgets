@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ProductCard from "./ProductCard";
 import { useLiveShop } from "../lib/useLiveShop";
 import { DEPARTMENTS, catLabel, departmentOf, groupByModel } from "../lib/shop";
@@ -32,6 +32,10 @@ export default function ShopGrid() {
     return g.sort((a, b) => inStockFirst(a, b) || deptOrder(a, b));
   }, [items, dept, cat, cond, sort, q]);
   const pick = (k: string) => { setDept(k); setCat("All"); };
+  useEffect(() => {
+    const d = new URLSearchParams(window.location.search).get("dept");
+    if (d && DEPARTMENTS.some((x) => x.key === d)) setDept(d);
+  }, []);
   return (
     <>
       <div className="shell shop-depts" role="group" aria-label="Department">

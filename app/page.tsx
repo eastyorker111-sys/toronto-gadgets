@@ -8,6 +8,10 @@ const homepageCategories = ["servers", "laptops", "workstations", "network", "st
   .flatMap((slug) => catalog.filter((category) => category.slug === slug));
 const faqs = [
   [
+    "Where does your shop stock come from?",
+    "Our stock comes from a range of auctions, retailers and liquidation channels. Every item is checked and tested by us before it goes on sale, and used items are labelled by condition. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.",
+  ],
+  [
     "Can I request an item that is not listed?",
     "Yes. Enter your own model, part number or product link in the quote form. You can also describe your requirements and ask us to suggest options.",
   ],
@@ -53,7 +57,7 @@ export default function Home() {
       <nav className="shell paths" aria-label="Choose how to buy">
         <Link className="path shop rise" href="/shop">
           <span className="ico"><Icon name="bag" size={22} /></span>
-          <div><small>For individuals</small><strong>Shop our inventory</strong><span className="d">Fixed prices. Buy online, pick up in Toronto or get it delivered.</span></div>
+          <div><small>For individuals</small><strong>Shop our inventory</strong><span className="d">Tested computers, plus new audio, accessories and wearables. Fixed prices.</span></div>
           <span className="go" aria-hidden="true">→</span>
         </Link>
         <Link className="path biz rise" href="/contact">
@@ -64,29 +68,29 @@ export default function Home() {
       </nav>
       <section className="shell hero">
         <div className="hero-copy">
-          <p className="eyebrow">Toronto-based. Built around your requirements.</p>
+          <p className="eyebrow">Toronto Gadgets · Tech for home &amp; business</p>
           <h1>
-            The right hardware.<br />For your business.
+            Tested tech.<br />For home and business.
           </h1>
           <p className="intro">
-            From a single laptop to your next infrastructure project. Tell us what you need. We’ll help you source it.
+            Shop tested laptops and tablets, plus new headphones, speakers, chargers and smartwatches at fixed prices. Running a business? Send us your list and we’ll quote it.
           </p>
           <div className="hero-actions">
-            <Link className="button" href="/contact?mode=custom">
-              Start your request ↗
+            <Link className="button" href="/shop">
+              Shop the store ↗
             </Link>
-            <Link className="text-link" href="#technology">
-              Explore technology
+            <Link className="text-link" href="/contact?mode=custom">
+              Get a business quote
             </Link>
           </div>
           <p className="hero-note">
-            Pricing by quotation. Your own models and item lists welcome.
+            Every item is checked and tested before sale, with our own 15-day warranty.
           </p>
         </div>
         <figure className="hero-visual">
           <Image
             src="/brand/hero-adobe-teal.png"
-            alt="Illustrative business laptop, workstation and server for Toronto Gadgets technology sourcing"
+            alt="Illustrative laptop, workstation and server, Toronto Gadgets"
             width={2304}
             height={1792}
             priority
@@ -104,6 +108,7 @@ export default function Home() {
       <section className="shell technology-section" id="technology">
         <div className="section-heading">
           <div>
+            <p className="eyebrow">FOR BUSINESSES · SOURCING BY QUOTE</p>
             <h2>What does your business need?</h2>
           </div>
           <p>
@@ -193,7 +198,7 @@ export default function Home() {
         </div>
       </section>
       <section className="shell faq-section">
-        <h2>Before you request a quote.</h2>
+        <h2>Common questions.</h2>
         {faqs.map(([q, a]) => (
           <details key={q}>
             <summary>{q}</summary>

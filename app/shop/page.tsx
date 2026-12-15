@@ -2,7 +2,6 @@ import Link from "next/link";
 import "./shop.css";
 import ShopGrid from "./ShopGrid";
 import Icon from "../components/Icon";
-import { shopItems } from "../lib/shop";
 export const metadata = {
   title: "Shop laptops, audio & accessories in Toronto | Toronto Gadgets",
   description: "Tested & used laptops and workstations, plus new headphones, speakers, chargers, cables and keyboards. Toronto pickup, GTA delivery and shipping across Canada.",
@@ -16,7 +15,7 @@ export default function Shop() {
           <div className="rise">
             <p className="eyebrow">FOR INDIVIDUALS · SHOP OUR INVENTORY</p>
             <h1>Tested computers.<br />New accessories.</h1>
-            <p>Laptops and workstations we check and test ourselves, plus new headphones, speakers, chargers, cables and keyboards. {shopItems.length} items in stock in Toronto, each with our 15-day warranty.</p>
+            <p>Laptops, tablets and workstations we check and test ourselves, plus new headphones, speakers, chargers, keyboards and smartwatches. Our stock comes from a range of auctions, retailers and liquidation channels, and every item is tested before it goes on sale, with our 15-day warranty.</p>
           </div>
           <ul className="shop-perks rise">
             <li><Icon name="shield" />Checked &amp; tested by us</li>

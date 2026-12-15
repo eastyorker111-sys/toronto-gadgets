@@ -108,6 +108,8 @@ export default function AboutPage() {
             Alongside business sourcing, we sell from our own stock in Toronto:
             laptops and workstations that we check and test ourselves, plus new
             headphones, speakers, chargers, cables, keyboards and networking gear.
+            Our stock comes from a range of auctions, retailers and liquidation
+            channels, and every item is checked and tested before it goes on sale.
           </p>
         </div>
         <div className="feature-grid">
