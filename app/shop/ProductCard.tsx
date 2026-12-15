@@ -16,7 +16,7 @@ export default function ProductCard({ p, priority }: { p: ShopItem; priority?: b
     <article className="product-card reveal">
       <Link href={href} prefetch={false} className="pimg" tabIndex={-1} aria-hidden="true">
         {img.src.startsWith("/") ? (
-          <Image src={img.src} width={600} height={444} alt="" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px" priority={priority} className={img.placeholder ? "placeholder" : undefined} />
+          <Image src={img.src} width={600} height={444} alt="" sizes="(max-width:760px) 50vw, (max-width:1000px) 33vw, 290px" priority={priority} className={img.placeholder ? "placeholder" : img.cover ? "cover" : undefined} />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={img.src} alt="" loading="lazy" />

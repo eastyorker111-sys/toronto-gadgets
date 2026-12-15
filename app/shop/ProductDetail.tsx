@@ -21,7 +21,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
       <section className="pdp">
         <div className="pdp-gallery rise">
           {img.src.startsWith("/") ? (
-            <Image src={img.src} width={1200} height={900} alt={p.name} priority sizes="(max-width:760px) 100vw, 55vw" className={img.placeholder ? "placeholder" : undefined} />
+            <Image src={img.src} width={1200} height={900} alt={p.name} priority sizes="(max-width:760px) 100vw, 55vw" className={img.placeholder ? "placeholder" : img.cover ? "cover" : undefined} />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={img.src} alt={p.name} />

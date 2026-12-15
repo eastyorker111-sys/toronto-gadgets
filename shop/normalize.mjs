@@ -41,6 +41,8 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     const category = byId.get(categoryId)?.category_data?.name || "Other";
     const imageId = (d.image_ids || [])[0];
     const image = imageId ? byId.get(imageId)?.image_data?.url || null : null;
+    // Our own wide product cards (named tgcard-*) fill the frame; other photos are shown whole.
+    const cover = /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
     const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);
     const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
     let slug = slugify(d.name);
@@ -58,6 +60,7 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
       specs: specLine ? specLine.split(/,\s*/) : [],
       image,
       imageId: imageId || null,
+      cover,
       stock: Math.max(0, Math.floor(stock[variation.id] ?? 0)),
       sku: vd.sku || "",
     });

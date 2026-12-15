@@ -5,7 +5,7 @@ import snapshot from "../data/shop.json";
 export type ShopItem = {
   id: string; variationId: string; slug: string; name: string; category: string;
   price: number; currency: string; condition: string; specs: string[];
-  image: string | null; imageId: string | null; localImage?: string | null; stock: number; sku: string;
+  image: string | null; imageId: string | null; cover?: boolean; localImage?: string | null; stock: number; sku: string;
 };
 export const shopItems = (snapshot as { items: ShopItem[] }).items;
 export const shopCategories = ["Business laptops", "Workstations", "2-in-1 & tablets", "Desktops", "Phones"]
@@ -25,10 +25,11 @@ const categoryArt: Record<string, string> = {
   "2-in-1 & tablets": "/categories/mobile.png", Desktops: "/categories/workstations.png", Phones: "/categories/mobile.png",
 };
 /** Local optimised photo when the build downloaded it, else Square's URL, else category artwork. */
-export function photo(item: ShopItem): { src: string; placeholder: boolean } {
-  if (item.localImage) return { src: item.localImage, placeholder: false };
-  if (item.image) return { src: item.image, placeholder: false };
-  return { src: categoryArt[item.category] || "/categories/laptops.png", placeholder: true };
+export function photo(item: ShopItem): { src: string; placeholder: boolean; cover: boolean } {
+  const cover = !!item.cover;
+  if (item.localImage) return { src: item.localImage, placeholder: false, cover };
+  if (item.image) return { src: item.image, placeholder: false, cover };
+  return { src: categoryArt[item.category] || "/categories/laptops.png", placeholder: true, cover: false };
 }
 export const productHref = (item: ShopItem) =>
   shopItems.some((s) => s.slug === item.slug) ? `/shop/${item.slug}` : `/shop/item?id=${item.id}`;
