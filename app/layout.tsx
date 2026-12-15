@@ -9,12 +9,14 @@ import "./brand.css";
 import "./motion.css";
 
 const plex = localFont({ src: "./fonts/IBMPlexSans.ttf", weight: "100 700", display: "swap" });
-const plexCond = localFont({
+const fraunces = localFont({
   src: [
-    { path: "./fonts/ibm-plex-sans-condensed-latin-600-normal.woff2", weight: "600" },
-    { path: "./fonts/ibm-plex-sans-condensed-latin-700-normal.woff2", weight: "700" },
+    { path: "./fonts/fraunces-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/fraunces-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/fraunces-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/fraunces-latin-600-italic.woff2", weight: "600", style: "italic" },
   ],
-  variable: "--font-cond",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -164,7 +166,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className={`${plex.className} ${plexCond.variable}`}>
+      <body className={`${plex.className} ${fraunces.variable}`}>
         <Analytics />
 
         <a className="skip-link" href="#main-content">

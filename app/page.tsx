@@ -19,7 +19,7 @@ const HERO: { cut: string; slug: string; label: string; x: number; y: number; w:
   { cut: "hp", slug: "sudio-k2-over-ear-headphones-white", label: "Sudio K2", x: 64, y: 0, w: 30 },
   { cut: "watch", slug: "choetech-smartwatch", label: "Smartwatch", x: 72, y: 50, w: 25 },
   { cut: "sony", slug: "sony-srs-xb100-bluetooth-speaker-light-grey", label: "Sony XB100", x: 2, y: 56, w: 18 },
-  { cut: "buds", slug: "google-pixel-buds-pro", label: "Pixel Buds Pro", x: 40, y: 64, w: 16 },
+  { cut: "buds", slug: "google-pixel-buds-pro", label: "Pixel Buds Pro", x: 30, y: 70, w: 15 },
   { cut: "spk", slug: "blueseed-portable-bluetooth-speaker", label: "Blueseed", x: 2, y: 6, w: 24 },
 ];
 const INDEX: { key: string; title: string; text: string; cut: string; href: string }[] = [
@@ -92,7 +92,7 @@ export default function Home() {
         <div className="mag-hero-copy">
           <h1>
             <span className="ln"><span>Good tech.</span></span>
-            <span className="ln"><span className="outline">Fair prices.</span></span>
+            <span className="ln"><span className="it">Fair prices.</span></span>
             <span className="ln"><span>Toronto.</span></span>
           </h1>
           <p className="lead">Laptops, headphones, speakers, smartwatches, chargers and IT gear. Sourced from auctions and retailers, tested by us, sold at fixed prices with our own warranty.</p>
@@ -154,7 +154,7 @@ export default function Home() {
       {picks.length > 0 && (
         <section className="shell mag-sec" id="picks">
           <div className="kick"><span>Popular right now</span><span>Fresh off the test bench</span></div>
-          <h2 className="big">This week&apos;s picks.</h2>
+          <h2 className="big">This week&apos;s <em className="it">picks.</em></h2>
           <div className="picks">
             {picks.map(({ p, cut }, i) => (
               <Link key={p!.id} href={`/shop/${p!.slug}`} className="pick" style={{ ["--r" as string]: `${[-2, 1.5, -1, 2, 1, -1.5, 2, -2][i]}deg` }}>
@@ -170,7 +170,7 @@ export default function Home() {
       )}
       <section className="mag-spread" id="business">
         <div className="l">
-          <h2>Buying for a team?</h2>
+          <h2>Buying for a <em className="it">team?</em></h2>
           <p>Send us your list of models, quantities and destination. We source it and send a clear quote. Submitting a request does not place an order.</p>
           <Link className="mbtn c" href="/contact">Request a quote →</Link>
         </div>
@@ -182,7 +182,7 @@ export default function Home() {
         </ul>
       </section>
       <section className="shell mag-sec">
-        <div className="src"><h2 className="big">Sourced smart.<br />Sold fair.</h2><p>We buy from auctions, retailers and liquidation lots, test every piece here, and pass the savings on. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
+        <div className="src"><h2 className="big">Sourced smart.<br /><em className="it">Sold fair.</em></h2><p>We buy from auctions, retailers and liquidation lots, test every piece here, and pass the savings on. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
         <div className="nums">
           <div><b data-n={inStock.length}>{inStock.length}</b><span>items in stock</span></div>
           <div><b data-n={DEPARTMENTS.length}>{DEPARTMENTS.length}</b><span>departments</span></div>
