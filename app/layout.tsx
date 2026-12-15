@@ -9,6 +9,14 @@ import "./brand.css";
 import "./motion.css";
 
 const plex = localFont({ src: "./fonts/IBMPlexSans.ttf", weight: "100 700", display: "swap" });
+const plexCond = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-condensed-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/ibm-plex-sans-condensed-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-cond",
+  display: "swap",
+});
 
 /* ─── METADATA ─── */
 export const metadata: Metadata = {
@@ -156,7 +164,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className={plex.className}>
+      <body className={`${plex.className} ${plexCond.variable}`}>
         <Analytics />
 
         <a className="skip-link" href="#main-content">
