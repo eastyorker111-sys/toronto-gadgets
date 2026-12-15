@@ -19,7 +19,7 @@
 .mag-hero .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .mag-hero .ln>span{display:block}
 .mag-hero .it,.mag .it{font-style:italic;font-weight:500}
-.mag-hero .char{display:inline-block}
+.mag-hero .char{display:inline-block}.mag-hero .hw{display:inline-block;white-space:nowrap}
 .mag-hero .lead{font-size:clamp(17px,2.4vh,20px);line-height:1.55;max-width:30em;margin:clamp(16px,3vh,28px) 0 clamp(18px,3vh,30px);color:var(--teal)}
 .mag .acts{display:flex;gap:14px;flex-wrap:wrap}
 .mbtn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:999px;font-weight:600;font-size:16px;background:var(--teal);color:var(--champ)!important;position:relative;overflow:hidden;isolation:isolate}

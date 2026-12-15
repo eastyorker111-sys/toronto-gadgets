@@ -97,7 +97,7 @@
 @media(max-width:1000px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust-row{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.shop-hero .shell{display:block;padding-top:32px}.shop-hero h1{font-size:34px}.shop-perks{margin-top:22px;grid-template-columns:1fr 1fr}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.product-card h3{font-size:13px}.price{font-size:17px}.product-card .spec{display:none}.product-card .pbody{padding:10px 11px 12px}
-.shop-search{min-width:0;width:100%}.shop-selects{width:100%;justify-content:space-between}
+.shop-search{min-width:0;width:100%}.shop-selects{width:100%;justify-content:space-between;gap:8px}.shop-selects select{flex:1 1 0;min-width:0;max-width:48%}
 .b2b-strip{display:block}.b2b-strip .button{margin-top:14px}.trust-row{grid-template-columns:1fr}.pdp,.cart{grid-template-columns:1fr;gap:22px}.pdp h1{font-size:28px}.cart h1{font-size:30px}
 .pdp-info div{grid-template-columns:20px 1fr}.pdp-info div span{grid-column:2}.summary{position:static}
 .paths{grid-template-columns:1fr;gap:10px;padding-top:20px}.path{padding:16px}.path strong{font-size:18px}}

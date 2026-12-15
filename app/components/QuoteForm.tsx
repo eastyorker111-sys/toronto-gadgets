@@ -49,6 +49,11 @@ export default function QuoteForm({
   const [draft, setDraft] = useState<ReturnType<typeof prepareQuote> | null>(null);
   const [copyMessage, setCopyMessage] = useState("");
   const started = useRef(false);
+  const draftRef = useRef<HTMLElement>(null);
+  // The form hides once the request is prepared, so bring the prepared request into view.
+  useEffect(() => {
+    if (draft) draftRef.current?.scrollIntoView({ block: "start" });
+  }, [draft]);
   const update = (id: number, patch: Partial<Item>) =>
     setItems((current) =>
       current.map((item) => (item.id === id ? { ...item, ...patch } : item)),
@@ -75,7 +80,7 @@ export default function QuoteForm({
   }
   return (
     <div>
-    {draft && <section className="quote-success quote-form" aria-label="Review your WhatsApp request">
+    {draft && <section ref={draftRef} className="quote-success quote-form" aria-label="Review your WhatsApp request">
       <p className="eyebrow">REQUEST PREPARED — NOT SENT</p>
       <h2>Review, then send in WhatsApp.</h2>
       <p>We receive your request only after you press Send in WhatsApp. The number is shared across our businesses; keep “Toronto Gadgets” and the reference in your message.</p>

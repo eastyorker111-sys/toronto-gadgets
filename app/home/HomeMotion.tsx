@@ -26,7 +26,7 @@ export default function HomeMotion() {
 
       const ctx = gsap.context(() => {
         /* Hero: letters rise into place, products drop in turning */
-        const split = new SplitText(".mag-hero h1 .ln>span", { type: "chars", charsClass: "char" });
+        const split = new SplitText(".mag-hero h1 .ln>span", { type: "words,chars", wordsClass: "hw", charsClass: "char" });
         gsap.timeline({ defaults: { ease: "expo.out" } })
           .from(split.chars, { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.025 })
           .from(".mag-hero .lead", { y: 30, opacity: 0, duration: 1 }, "-=.8")
