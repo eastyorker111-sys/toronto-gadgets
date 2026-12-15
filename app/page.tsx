@@ -34,6 +34,7 @@ const PICKS: [string, string][] = [
   ["microsoft-surface-pro-9", "spro"], ["belkin-boostcharge-power-bank", "pbank"], ["choetech-smartwatch", "watch"], ["mophie-wireless-charging-base", "charge"],
 ];
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
+const VALUES = ["Tested by hand", "15-day warranty", "Free Toronto pickup", "Honest grades", "Secure checkout", "Ships across Canada"];
 const WORDS = ["Laptops", "Headphones", "Speakers", "Smartwatches", "Chargers", "Keyboards", "Tablets", "Power banks"];
 const shortCond = (c: string) => (c.startsWith("Tested") ? `Tested · ${/\((\w+)\)/.exec(c)?.[1] || "used"}` : c || "New");
 const faqs = [
@@ -91,18 +92,18 @@ export default function Home() {
       <section className="shell mag-hero">
         <div className="mag-hero-copy">
           <h1>
-            <span className="ln"><span>Good tech.</span></span>
-            <span className="ln"><span className="it">Fair prices.</span></span>
-            <span className="ln"><span>Toronto.</span></span>
+            <span className="ln"><span>Premium tech,</span></span>
+            <span className="ln"><span className="it">for less.</span></span>
+            <span className="ln"><span>Tested in Toronto.</span></span>
           </h1>
-          <p className="lead">Laptops, headphones, speakers, smartwatches, chargers and IT gear. Sourced from auctions and retailers, tested by us, sold at fixed prices with our own warranty.</p>
+          <p className="lead">Save on laptops, headphones, smartwatches and IT gear. Every item is tested by hand, graded honestly and backed by our 15-day warranty. Pay securely online, or pick up free in Toronto.</p>
           <div className="acts">
             <Link className="mbtn" href="/shop">Shop the store →</Link>
             <Link className="mbtn o" href="/contact">Business quote</Link>
           </div>
           <div className="meta">
             <div><b>{inStock.length}</b>items in stock</div>
-            <div><b>15 days</b>our warranty</div>
+            <div><b>15 days</b>warranty on every item</div>
             <div><b>$0</b>pickup in Toronto</div>
           </div>
         </div>
@@ -122,11 +123,11 @@ export default function Home() {
         </div>
       </section>
       <div className="mag-mq" aria-hidden="true">
-        <div className="row a">{[...WORDS, ...WORDS].map((w, i) => <span key={i}>{w}</span>)}</div>
+        <div className="row a">{[...VALUES, ...VALUES].map((w, i) => <span key={i}>{w}</span>)}</div>
         <div className="row b">{[...WORDS, ...WORDS].reverse().map((w, i) => <span key={i}>{w}</span>)}</div>
       </div>
       <section className="shell mag-sec" id="departments">
-        <div className="kick"><span>Shop by department</span><span>Five departments, one shop</span></div>
+        <div className="kick"><span>Shop by department</span><span>Five departments, one checkout</span></div>
         <div className="mag-index">
           {INDEX.map((d) => {
             const f = d.key === "business" ? null : fromPrice(d.key);
@@ -146,7 +147,7 @@ export default function Home() {
         <div className="shell">
           <div className="kick"><span>How we test</span><span>Checked by hand in Toronto</span></div>
           <div className="grid">
-            <p className="words">Every gadget is checked by hand in Toronto. Used devices are graded Excellent, Good or Fair, so the price always matches what you get. If it doesn&apos;t pass, it doesn&apos;t go on sale.</p>
+            <p className="words">We power on and test every device before it&apos;s listed. Used items get an honest grade, Excellent, Good or Fair, so you know exactly what you&apos;re paying for. If it fails a test, it never reaches the shop.</p>
             <ul className="tests">{TESTS.map((t) => <li key={t} className="ok"><b aria-hidden="true">✓</b>{t}</li>)}</ul>
           </div>
         </div>
@@ -154,7 +155,7 @@ export default function Home() {
       {picks.length > 0 && (
         <section className="shell mag-sec" id="picks">
           <div className="kick"><span>Popular right now</span><span>Fresh off the test bench</span></div>
-          <h2 className="big">This week&apos;s <em className="it">picks.</em></h2>
+          <h2 className="big">Worth it <em className="it">this week.</em></h2>
           <div className="picks">
             {picks.map(({ p, cut }, i) => (
               <Link key={p!.id} href={`/shop/${p!.slug}`} className="pick" style={{ ["--r" as string]: `${[-2, 1.5, -1, 2, 1, -1.5, 2, -2][i]}deg` }}>
@@ -170,8 +171,8 @@ export default function Home() {
       )}
       <section className="mag-spread" id="business">
         <div className="l">
-          <h2>Buying for a <em className="it">team?</em></h2>
-          <p>Send us your list of models, quantities and destination. We source it and send a clear quote. Submitting a request does not place an order.</p>
+          <h2>Equip your <em className="it">whole team.</em></h2>
+          <p>Laptops, networking and accessories for offices of any size. Send your list and we find the models, compare the options and reply with one clear quote. No obligation: a request is not an order.</p>
           <Link className="mbtn c" href="/contact">Request a quote →</Link>
         </div>
         <ul>
@@ -182,7 +183,7 @@ export default function Home() {
         </ul>
       </section>
       <section className="shell mag-sec">
-        <div className="src"><h2 className="big">Sourced smart.<br /><em className="it">Sold fair.</em></h2><p>We buy from auctions, retailers and liquidation lots, test every piece here, and pass the savings on. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
+        <div className="src"><h2 className="big">Why our prices<br /><em className="it">are lower.</em></h2><p>We buy smart, from auctions, retailer overstock and liquidation lots, then test every piece ourselves. Those savings go straight into the price tag. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
         <div className="nums">
           <div><b data-n={inStock.length}>{inStock.length}</b><span>items in stock</span></div>
           <div><b data-n={DEPARTMENTS.length}>{DEPARTMENTS.length}</b><span>departments</span></div>

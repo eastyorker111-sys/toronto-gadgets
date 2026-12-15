@@ -2,7 +2,7 @@
    cut-out products that float and turn, teal bands. Motion lives in app/home/HomeMotion.tsx. */
 .mag{--teal:#293b3b;--deep:#1c2929;--champ:#ecd8a8;--champ2:#f3e6c4;--onteal:#cad5cf;--line:2px solid #293b3b;background:var(--champ);color:var(--teal);overflow-x:clip}
 .mag h1,.mag h2,.mag h3,.mag .words,.mag .nums b,.mag-mq span,.mag .meta b{font-family:var(--font-display),Georgia,serif}
-.mag h1,.mag-sec h2,.mag-spread h2,.mag-index h3{font-weight:600;letter-spacing:-.025em;line-height:.95;margin:0;color:var(--teal)}
+.mag h1,.mag-sec h2,.mag-spread h2,.mag-index h3{font-weight:600;letter-spacing:-.02em;line-height:1.04;margin:0;color:var(--teal)}
 .mag a{text-decoration:none}
 
 /* two doors */
@@ -15,7 +15,7 @@
 
 /* hero */
 .mag-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;padding-top:clamp(20px,4vh,46px);padding-bottom:clamp(30px,6vh,70px);min-height:calc(100svh - 170px)}
-.mag-hero h1{font-size:clamp(52px,min(8.4vw,14vh),140px)}
+.mag-hero h1{font-size:clamp(40px,min(5.4vw,9.5vh),88px)}
 .mag-hero .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .mag-hero .ln>span{display:block}
 .mag-hero .it,.mag .it{font-style:italic;font-weight:500}
@@ -29,7 +29,7 @@
 .mbtn.o::before{background:var(--teal)}.mbtn.o:hover{color:var(--champ)!important}
 .mbtn.c{background:var(--champ);color:var(--teal)!important}.mbtn.c::before{background:#fff}
 .mag .meta{display:flex;gap:30px;margin-top:clamp(18px,4vh,40px);font-size:14px;font-weight:500;flex-wrap:wrap}
-.mag .meta b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.mag .meta b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}
 
 /* floating, turning products (no boxes) */
 .collage{position:relative;height:min(600px,calc(100svh - 230px));min-height:420px;max-width:min(100%,calc((100svh - 230px) * 1.05))}
@@ -43,14 +43,14 @@
 /* marquee */
 .mag-mq{background:var(--teal);color:var(--champ);overflow:hidden;border-block:var(--line);padding:6px 0}
 .mag-mq .row{display:flex;width:max-content}
-.mag-mq span{font-size:clamp(44px,7vw,96px);font-weight:600;letter-spacing:-.02em;padding:4px 26px;white-space:nowrap;display:flex;align-items:center;gap:52px;line-height:1.05}
+.mag-mq span{font-size:clamp(30px,4.2vw,58px);font-weight:600;letter-spacing:-.02em;padding:4px 26px;white-space:nowrap;display:flex;align-items:center;gap:52px;line-height:1.05}
 .mag-mq span::after{content:"✦";font-size:.4em}
-.mag-mq .row.b span{font-style:italic;font-weight:500;color:#cdb98a;font-size:clamp(34px,5vw,64px)}
+.mag-mq .row.b span{font-style:italic;font-weight:500;color:#cdb98a;font-size:clamp(24px,3vw,40px)}
 
 /* sections */
 .mag-sec{padding-top:100px;padding-bottom:100px}
 .mag .kick{display:flex;justify-content:space-between;border-top:var(--line);padding-top:12px;margin-bottom:40px;font-size:14px;font-weight:600;gap:12px;flex-wrap:wrap}
-.mag .big{font-size:clamp(48px,7vw,104px);margin-bottom:56px}
+.mag .big{font-size:clamp(34px,4.2vw,62px);margin-bottom:40px}
 .mag .mline{overflow:hidden;padding-bottom:.05em}
 .mag-note{font-size:15px;max-width:44em;margin:28px 0 0;opacity:.8}
 
@@ -62,7 +62,7 @@
 .mag-index a:hover{color:var(--champ);padding-left:24px;padding-right:24px}
 .mag-index a:hover h3{color:var(--champ)}
 .mag-index a:hover::before{transform:none}
-.mag-index h3{font-size:clamp(38px,6vw,84px);transition:color .3s}
+.mag-index h3{font-size:clamp(28px,3.4vw,50px);transition:color .3s}
 .mag-index small{font-size:15px;font-weight:500;max-width:18em;text-align:right}
 .mag-index .pr{font-size:20px;font-weight:700;white-space:nowrap}
 .mag-cursor{position:fixed;left:0;top:0;width:300px;height:300px;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-8deg);transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
@@ -73,7 +73,7 @@
 .mag-story{background:var(--deep);color:var(--champ);padding:100px 0}
 .mag-story .kick{border-color:var(--champ)}
 .mag-story .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:60px;align-items:start}
-.mag-story .words{font-size:clamp(36px,5vw,72px);font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;color:var(--champ)}
+.mag-story .words{font-size:clamp(24px,2.9vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;color:var(--champ)}
 .mag.gs .mag-story .words .w{color:rgba(236,216,168,.16);transition:color .4s}
 .mag.gs .mag-story .words .w.lit{color:var(--champ)}
 .mag-story .tests{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -96,10 +96,10 @@
 /* business spread */
 .mag-spread{background:var(--teal);color:#edf0ed;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .mag-spread .l{padding:clamp(30px,6vw,90px);border-right:1px solid #3d5554}
-.mag-spread h2{color:var(--champ);font-size:clamp(48px,6vw,90px)}
+.mag-spread h2{color:var(--champ);font-size:clamp(34px,3.8vw,56px)}
 .mag-spread .l p{color:var(--onteal);font-size:19px;max-width:26em;margin:26px 0 30px}
 .mag-spread ul{list-style:none;margin:0;padding:0}
-.mag-spread li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px clamp(24px,5vw,60px);border-bottom:1px solid #3d5554;font-size:clamp(24px,2.6vw,36px);font-weight:600;letter-spacing:-.02em;color:#edf0ed;transition:background .35s,padding .35s}
+.mag-spread li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:30px clamp(24px,5vw,60px);border-bottom:1px solid #3d5554;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.02em;color:#edf0ed;transition:background .35s,padding .35s}
 .mag-spread li a:hover{background:#314746;padding-left:clamp(34px,6vw,74px)}
 .mag-spread li span{font-size:15px;font-weight:400;color:var(--onteal);letter-spacing:0;text-align:right}
 
@@ -109,12 +109,12 @@
 .mag .src p{font-size:19px;max-width:30em;margin:0}
 .mag .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:var(--line);border-bottom:var(--line)}
 .mag .nums div{padding:34px 24px;border-right:var(--line)}.mag .nums div:last-child{border:0}
-.mag .nums b{display:block;font-size:clamp(48px,6vw,86px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.mag .nums b{display:block;font-size:clamp(34px,3.6vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1}
 .mag .nums span{font-weight:500}
 
 /* kept sections on the champagne page */
 .mag .technology-section,.mag .faq-section{padding-top:80px}
-.mag .technology-section h2,.mag .faq-section h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(40px,5vw,72px);letter-spacing:-.03em;line-height:.95}
+.mag .technology-section h2,.mag .faq-section h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(30px,3.2vw,46px);letter-spacing:-.03em;line-height:1.02}
 .mag .faq-section details{border-color:rgba(41,59,59,.35)}
 
 /* site header joins the magazine look */
