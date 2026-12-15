@@ -6,6 +6,13 @@ import Icon from "./components/Icon";
 import HomeShopRow from "./shop/HomeShopRow";
 const homepageCategories = ["servers", "laptops", "workstations", "network", "storage", "mobile", "peripherals"]
   .flatMap((slug) => catalog.filter((category) => category.slug === slug));
+const RIBBON = ["Checked & tested by us", "15-day Toronto Gadgets warranty", "Free pickup in Toronto", "GTA delivery & Canada shipping", "Secure Square checkout", "Business quotes for any quantity"];
+function TrustRibbon() {
+  const list = (hidden?: boolean) => (
+    <ul aria-hidden={hidden || undefined}>{RIBBON.map((t) => <li key={t}>{t}</li>)}</ul>
+  );
+  return <div className="trust-ribbon"><div className="track">{list()}{list(true)}</div></div>;
+}
 const faqs = [
   [
     "Where does your shop stock come from?",
@@ -104,6 +111,7 @@ export default function Home() {
         <Link href="#technology"><div><strong>Let me explore</strong><span>Browse technology we can source</span></div><b aria-hidden="true">↓</b></Link>
       </nav>
       </div>
+      <TrustRibbon />
       <HomeShopRow />
       <section className="shell technology-section" id="technology">
         <div className="section-heading">

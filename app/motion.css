@@ -1,0 +1,66 @@
+/* Motion & design touches (2026-12-15). Brand palette only: #293B3B, #EDF0ED, #ECD8A8, #3D6666.
+   CSS-only (no JS libraries), transform/opacity only, and everything is off for reduced motion. */
+
+/* Trust ribbon under the hero */
+.trust-ribbon{background:#22302f;color:#cad5cf;border-top:1px solid #344b4a;overflow:hidden;font-size:13px;letter-spacing:.01em}
+.trust-ribbon .track{display:flex;width:max-content;gap:0}
+.trust-ribbon ul{display:flex;gap:42px;margin:0;padding:13px 21px;list-style:none;white-space:nowrap}
+.trust-ribbon li{display:flex;align-items:center;gap:42px}
+.trust-ribbon li::after{content:'';width:5px;height:5px;border-radius:50%;background:#ecd8a8;opacity:.8}
+
+/* Department tiles and cards: hover polish */
+.dept-tile{position:relative;overflow:hidden}
+.dept-tile::after{content:'→';position:absolute;right:16px;bottom:14px;color:var(--teal);font-size:18px;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.dept-tile:hover::after{opacity:1;transform:none}
+.dept-tile .dimg img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dept-tile:hover .dimg img{transform:scale(1.06)}
+.dept-tile:hover{border-color:#ecd8a8}
+.category-card img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
+.category-card{overflow:hidden}
+.category-card:hover img{transform:scale(1.03);filter:saturate(1.08)}
+.category-link span{display:inline-block;transition:transform .2s}
+.category-card:hover .category-link span{transform:translateX(4px)}
+.button{transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(41,59,59,.18)}
+
+/* Nav: champagne-on-dark underline grows from the left */
+.desktop-nav a:not(.button){position:relative}
+.desktop-nav a:not(.button)::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--dark);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.desktop-nav a:not(.button):hover::after,.desktop-nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* Section headings get a short champagne accent */
+.home-shop .section-heading h2::after,.technology-section .section-heading h2::after,.process-layout h2::after,.mission-grid h2::after{content:'';display:block;width:44px;height:3px;border-radius:2px;background:#ecd8a8;margin-top:14px}
+
+@media (prefers-reduced-motion:no-preference){
+  /* Ribbon scrolls slowly; pauses on hover */
+  .trust-ribbon .track{animation:tg-marquee 38s linear infinite}
+  .trust-ribbon:hover .track{animation-play-state:paused}
+
+  /* Hero: staggered entrance (transform only, so the first paint is not delayed) + slow settle of the equipment scene */
+  .hero-copy>*{animation:tg-lift .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}
+  .hero-copy>:nth-child(4){animation-delay:.24s}.hero-copy>:nth-child(5){animation-delay:.32s}
+  .hero-visual img{animation:tg-settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero .eyebrow::before{animation:tg-pulse 2.6s ease-in-out infinite}
+  .paths .path{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}.paths .path+.path{animation-delay:.1s}
+  .sourcing-routes a{animation:rise .7s cubic-bezier(.2,.7,.2,1) .35s both}
+
+  /* Scroll reveals (browsers without scroll timelines simply show everything) */
+  @supports (animation-timeline:view()){
+    .dept-tile,.home-shop .product-card,.category-card,.step,.faq-section details,.mission-grid>*,.feature-card,.trust-row>div,.closing>*{
+      animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+    .dept-tile:nth-child(2),.category-card:nth-child(4n+2),.step:nth-child(2){animation-range:entry 4% entry 40%}
+    .dept-tile:nth-child(3),.category-card:nth-child(4n+3),.step:nth-child(3){animation-range:entry 8% entry 45%}
+    .dept-tile:nth-child(4),.category-card:nth-child(4n+4){animation-range:entry 12% entry 50%}
+    .section-heading h2::after,.process-layout h2::after,.mission-grid h2::after{transform-origin:left;animation:tg-draw linear both;animation-timeline:view();animation-range:entry 20% entry 60%}
+    /* Header gets a soft shadow once the page scrolls */
+    .site-header{animation:tg-header linear both;animation-timeline:scroll(root);animation-range:0 120px}
+  }
+}
+@keyframes tg-marquee{to{transform:translateX(-50%)}}
+@keyframes tg-settle{from{transform:scale(1.06)}to{transform:none}}
+@keyframes tg-lift{from{transform:translateY(14px)}to{transform:none}}
+@keyframes tg-pulse{0%,100%{box-shadow:0 0 0 0 rgba(236,216,168,.55)}50%{box-shadow:0 0 0 6px rgba(236,216,168,0)}}
+@keyframes tg-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tg-header{to{box-shadow:0 6px 22px rgba(41,59,59,.16)}}
+@media (prefers-reduced-motion:reduce){.dept-tile .dimg img,.category-card img,.button{transition:none}.button:hover,.dept-tile:hover .dimg img,.category-card:hover img{transform:none}}
