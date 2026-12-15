@@ -69,7 +69,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             <div><Icon name="pin" /><b>Pickup</b><span>Free in Toronto by appointment, usually next business day</span></div>
             <div><Icon name="truck" /><b>Delivery</b><span>GTA delivery $15, same or next business day · Canada shipping $20</span></div>
             <div><Icon name="card" /><b>Payment</b><span>Secure Square checkout: card, Apple Pay or Google Pay</span></div>
-            <div><Icon name="shield" /><b>Warranty &amp; returns</b><span>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. <Link href="/returns">Details ↗</Link></span></div>
+            <div><Icon name="shield" /><b>Warranty &amp; returns</b><span>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. Manufacturer warranty is not included or guaranteed. <Link href="/returns">Details ↗</Link></span></div>
             <div><Icon name="search" /><b>Real photos</b><span>Price is based on condition. <a href={`mailto:sales@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for photos of this unit.</span></div>
             <div><Icon name="briefcase" /><b>Business?</b><span>Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}`}>Get a business quote ↗</Link></span></div>
           </div>

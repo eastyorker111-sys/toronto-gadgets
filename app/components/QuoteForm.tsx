@@ -259,7 +259,7 @@ export default function QuoteForm({
           name="message"
           rows={3}
           maxLength={6000}
-          placeholder="Budget and currency, new or refurbished preference, alternatives, warranty requirements, or additional items."
+          placeholder="Budget and currency, new or used preference, alternatives, warranty requirements, or additional items."
         />
       </fieldset>
       <fieldset className="quote-fields">

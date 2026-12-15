@@ -26,6 +26,7 @@ export default function Shop() {
         </div>
       </section>
       <ShopGrid />
+      <p className="shell reseller-note shop-disclaimer">Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by any brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products. Some product photos are stock images; condition, model and what’s included are always as written in the listing.</p>
       <div className="shell">
         <div className="b2b-strip reveal">
           <div><p className="eyebrow">FOR BUSINESSES</p><h2>Buying for a business, or need 5+ units?</h2><p>Get volume pricing and sourcing for any model. Our quote service is unchanged.</p></div>

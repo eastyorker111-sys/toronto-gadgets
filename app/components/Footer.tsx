@@ -33,6 +33,7 @@ export default function Footer() {
             <Link href="/tg-networking">TG Networking</Link>
             <Link href="/blog">Insights</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
+            <Link href="/terms">Terms of sale</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/contact">Request a quote</Link>
             <Link href="/contact?mode=custom">Request your own item</Link>
@@ -50,7 +51,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="footer-disclaimer">
-          Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by Apple, Dell, Lenovo, HP, Microsoft, Sony, Google, Samsung, Corsair, Belkin, Best Buy or any other brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products we sell.
+          Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by Apple, Dell, Lenovo, HP, Microsoft, Google, Samsung, Sony, JBL, Logitech, Corsair, Belkin, LG, Fitbit, TP-Link, Best Buy or any other brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products we sell.
         </p>
         <div className="footer-bottom">
           <span>
