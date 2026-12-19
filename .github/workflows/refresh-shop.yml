@@ -1,0 +1,37 @@
+name: Refresh shop products from Square
+
+# Every 6 hours, copy the live shop list into app/data/shop.json. When it changed, the commit
+# makes Cloudflare rebuild the site, so new Square products get their own Google-indexable page
+# and appear in the sitemap and the Google Merchant Center feed.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-shop
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cloudflare-hosting
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/refresh-shop-snapshot.mjs
+      - name: Commit when products changed
+        run: |
+          if git diff --quiet app/data/shop.json; then exit 0; fi
+          git config user.name "toronto-gadgets-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/data/shop.json
+          git commit -m "Shop: refresh products from Square"
+          git push origin HEAD:cloudflare-hosting

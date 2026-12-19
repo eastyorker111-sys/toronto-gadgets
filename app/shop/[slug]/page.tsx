@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import "../shop.css";
 import ProductDetail from "../ProductDetail";
 import { catLabel, money, shopItems } from "../../lib/shop";
+// @ts-ignore plain JS module shared with the build scripts
+import { productJsonLd } from "../../../shop/google.mjs";
 export function generateStaticParams() { return shopItems.map((p) => ({ slug: p.slug })); }
 export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -19,18 +21,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const p = shopItems.find((x) => x.slug === slug);
   if (!p) notFound();
-  const ld = {
-    "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.sku, category: catLabel(p.category),
-    description: [p.blurb, p.specs.join(", "), p.condition].filter(Boolean).join(". "),
-    brand: { "@type": "Brand", name: p.name.startsWith("MacBook") ? "Apple" : p.name.split(" ")[0] },
-    ...(p.localImage ? { image: `https://torontogadgets.com${p.localImage}` } : {}),
-    offers: {
-      "@type": "Offer", url: `https://torontogadgets.com/shop/${p.slug}`, priceCurrency: "CAD", price: (p.price / 100).toFixed(2),
-      availability: p.stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      itemCondition: p.condition === "New" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
-      seller: { "@type": "Organization", name: "Toronto Gadgets" },
-    },
-  };
+  const ld = productJsonLd(p, catLabel(p.category));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
