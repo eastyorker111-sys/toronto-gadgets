@@ -99,7 +99,8 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   try{
     let data:any;
     // If Square ever refuses the pre-filled details, still open checkout: the payment note keeps them.
-    try{data=await link(true);}catch(e){console.error('payment link with details failed',String(e));data=await link(false);}
-    return json({url:data.payment_link?.url});
+    let prefillError='';
+    try{data=await link(true);}catch(e){prefillError=String(e).match(/"code":"[A-Z_]+"|"field":"[a-z_.\[\]0-9]+"/g)?.join(',')||'unknown';console.error('payment link with details failed',String(e));data=await link(false);}
+    return json({url:data.payment_link?.url,...(prefillError?{prefill:prefillError}:{})});
   }catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},502);}
 }
