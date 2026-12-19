@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { shopItems, type ShopItem } from "./shop";
 let pending: Promise<ShopItem[] | null> | null = null;
 function fetchLive() {
-  pending ??= fetch("/api/shop/catalog")
+  pending ??= fetch("/api/shop/catalog", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => (d?.items ? (d.items as ShopItem[]).map((i) => ({ ...i, localImage: shopItems.find((s) => s.id === i.id && s.imageId === i.imageId)?.localImage ?? null })) : null))
     .catch(() => null);

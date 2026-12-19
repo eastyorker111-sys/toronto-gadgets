@@ -37,11 +37,14 @@ export async function handleShop(request:Request,env:ShopEnv,ctx?:{waitUntil:(p:
   if(url.pathname==='/api/shop/catalog'&&request.method==='GET'){
     // Cached for 60 seconds at the edge so busy pages make at most one Square call a minute.
     const cache=(caches as any).default as Cache;const key=new Request(url.origin+'/api/shop/catalog');
-    const hit=await cache.match(key);if(hit) return hit;
+    // The zone's cache settings can stretch the stored copy to hours, so check its age ourselves
+    // and never let browsers keep it (they would show items added since as missing).
+    const hit=await cache.match(key);
+    if(hit){const body=await hit.text();const at=Date.parse(JSON.parse(body).updatedAt||'');if(Date.now()-at<60_000) return json(JSON.parse(body),200,'no-store');}
     try{
-      const res=json({updatedAt:new Date().toISOString(),items:await liveCatalog(env)},200,'public, max-age=60');
-      ctx?.waitUntil(cache.put(key,res.clone()));
-      return res;
+      const body={updatedAt:new Date().toISOString(),items:await liveCatalog(env)};
+      ctx?.waitUntil(cache.put(key,json(body,200,'public, max-age=60')));
+      return json(body,200,'no-store');
     }catch{return json({error:'Products are temporarily unavailable.'},503);}
   }
   if(url.pathname==='/api/shop/checkout'&&request.method==='POST') return checkout(request,env,url);
