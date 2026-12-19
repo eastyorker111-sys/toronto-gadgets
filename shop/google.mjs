@@ -56,13 +56,14 @@ export function productTitle(item) {
 
 export function productDescription(item) {
   const cond = item.condition.startsWith("Tested")
-    ? "Tested and used, in prestige condition. Not refurbished or upgraded; the price is based on the device's condition."
+    ? "Tested and used, graded in prestige condition. Not refurbished or upgraded; the price is based on the device's condition."
     : item.condition === "Open box" ? "Open box." : "New.";
   return [
     item.blurb,
     item.specs.length ? `Specs: ${item.specs.join(", ")}.` : "",
     cond,
     item.photoNote,
+    `Sold by Toronto Gadgets, an independent reseller${brandOf(item.name) ? ` not affiliated with ${brandOf(item.name)}` : ""}. Every device is sourced locally, checked and graded before sale.`,
     "Comes with the Toronto Gadgets warranty: 15 days to return for a major issue.",
     "Free pickup in Toronto, GTA delivery or tracked shipping across Canada.",
   ].filter(Boolean).join(" ").slice(0, 5000);
