@@ -1,58 +1,135 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { guides } from "../guides";
+import { allGuides, extraBusiness, guideProducts } from "../all-guides";
+import ProductCard from "../../shop/ProductCard";
+import "../../shop/shop.css";
+import "../../magazine.css";
+import "../guides.css";
 
+const SITE = "https://torontogadgets.com";
 export const dynamicParams = false;
-export function generateStaticParams() { return guides.map(({ slug }) => ({ slug })); }
+export function generateStaticParams() { return allGuides.map(({ slug }) => ({ slug })); }
 type Props = { params: Promise<{ slug: string }> };
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+const find = async (params: Props["params"]) => {
   const { slug } = await params;
-  const guide = guides.find(g => g.slug === slug);
-  if (!guide) notFound();
+  const g = allGuides.find((x) => x.slug === slug);
+  if (!g) notFound();
+  return g;
+};
+const longDate = (d: string) => new Date(d).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const g = await find(params);
+  const url = `${SITE}${g.href}`;
   return {
-    title: `${guide.title} | Toronto Gadgets`, description: guide.description,
-    alternates: { canonical: `https://torontogadgets.com/blog/${slug}` },
-    openGraph: { type: "article", title: guide.title, description: guide.description,
-      url: `https://torontogadgets.com/blog/${slug}`, publishedTime: "2026-10-30",
-      images: [{ url: "/brand/social-share.png", width: 1200, height: 630 }] }
+    title: { absolute: g.seoTitle }, description: g.description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.date, siteName: "Toronto Gadgets", locale: "en_CA", images: [{ url: "/brand/social-share.png", width: 1200, height: 630 }] },
   };
 }
+
 export default async function GuidePage({ params }: Props) {
-  const { slug } = await params;
-  const guide = guides.find(g => g.slug === slug);
-  if (!guide) notFound();
-  const url = `https://torontogadgets.com/blog/${slug}`;
+  const g = await find(params);
+  const url = `${SITE}${g.href}`;
+  const products = guideProducts(g);
+  const others = [...allGuides.filter((x) => x.slug !== g.slug && x.audience === g.audience), ...(g.audience === "business" ? extraBusiness : [])].slice(0, 4);
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "BlogPosting", headline: guide.title,
-      description: guide.description, datePublished: "2026-10-30", dateModified: "2026-10-30",
-      mainEntityOfPage: url, image: "https://torontogadgets.com/brand/social-share.png",
-      author: { "@type": "Organization", name: "Toronto Gadgets", url: "https://torontogadgets.com/about" },
-      publisher: { "@type": "Organization", name: "Toronto Gadgets", logo: { "@type": "ImageObject", url: "https://torontogadgets.com/brand/tg-symbol.png" } } },
+    {
+      "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
+      datePublished: g.date, dateModified: g.date, mainEntityOfPage: url, inLanguage: "en-CA",
+      image: [`${SITE}/tg-cut/${g.cut}.webp`, `${SITE}/brand/social-share.png`],
+      author: { "@type": "Organization", name: "Toronto Gadgets", url: `${SITE}/about` },
+      publisher: { "@type": "Organization", name: "Toronto Gadgets", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/brand/tg-symbol.png` } },
+      ...(products.length ? { mentions: products.map(({ p }) => ({ "@type": "Product", name: p.name, url: `${SITE}/shop/${p.slug}` })) } : {}),
+    },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://torontogadgets.com/" },
-      { "@type": "ListItem", position: 2, name: "Insights", item: "https://torontogadgets.com/blog" },
-      { "@type": "ListItem", position: 3, name: guide.title, item: url }
-    ] }
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE}/blog` },
+      { "@type": "ListItem", position: 3, name: g.title, item: url },
+    ] },
+    ...(g.faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []),
   ];
-  return <article className="shell article-page sourcing-guide">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <div className="guide-inner">
-      <nav aria-label="Breadcrumb"><Link href="/">Home</Link><span> / </span><Link href="/blog">Insights</Link></nav>
-      <p className="guide-byline">By <Link href="/about">Toronto Gadgets</Link> · <time dateTime="2026-10-30">October 30, 2026</time> · {guide.readTime}</p>
-      <h1>{guide.title}</h1><p className="guide-intro">{guide.intro}</p>
-      <nav className="guide-contents" aria-label="On this page"><strong>In this guide</strong><ol>
-        {guide.sections.map((section, i) => <li key={section.title}><a href={`#section-${i + 1}`}>{section.title}</a></li>)}
-      </ol></nav>
-      <div className="prose-custom">
-        {guide.sections.map((section, i) => <section key={section.title} id={`section-${i + 1}`}>
-          <h2>{section.title}</h2>{section.paragraphs.map(p => <p key={p}>{p}</p>)}
-          {section.checklist && <ul>{section.checklist.map(item => <li key={item}>{item}</li>)}</ul>}
-        </section>)}
-        {guide.sources && <section><h2>Check the original requirements</h2><ul>{guide.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ul><p>Requirements can change. Check the version relevant to your proposed equipment and software.</p></section>}
+
+  return (
+    <div className="mag gd">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <header className="shell gd-head">
+        <div className="gd-head-copy">
+          <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Guides</Link></nav>
+          <p className="gd-kicker">{g.kicker}</p>
+          <h1>{g.title}</h1>
+          <p className="gd-dek">{g.dek}</p>
+          <p className="gd-by">By <Link href="/about">Toronto Gadgets</Link> · <time dateTime={g.date}>{longDate(g.date)}</time> · {g.readTime}</p>
+          {products.length > 0 && <a className="mbtn" href="#shop">See {products.length} in stock ↓</a>}
+          {g.cta && <Link className="mbtn" href={g.cta.href}>{g.cta.label} →</Link>}
+        </div>
+        <div className="gd-art" aria-hidden="true">
+          <span className="obj"><Image src={`/tg-cut/${g.cut}.webp`} alt="" width={720} height={720} priority sizes="(max-width:960px) 60vw, 34vw" /></span>
+          <span className="sh" />
+        </div>
+      </header>
+
+      <div className="shell gd-body">
+        <aside className="gd-toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <ol>
+            <li><a href="#quick">Quick answer</a></li>
+            {g.sections.map((s, i) => <li key={s.title}><a href={`#s${i + 1}`}>{s.title}</a></li>)}
+            {products.length > 0 && <li><a href="#shop">In stock now</a></li>}
+            {g.faq.length > 0 && <li><a href="#faq">Questions</a></li>}
+          </ol>
+        </aside>
+        <article className="gd-prose">
+          <section id="quick" className="gd-quick"><h2>Quick answer</h2><p>{g.quick}</p></section>
+          {g.sections.map((s, i) => (
+            <section key={s.title} id={`s${i + 1}`}>
+              <h2>{s.title}</h2>
+              {s.blocks.map((b, j) => {
+                if ("p" in b) return <p key={j}>{b.p}</p>;
+                if ("tip" in b) return <p key={j} className="gd-tip">{b.tip}</p>;
+                if ("list" in b) return b.ordered
+                  ? <ol key={j} className="gd-steps">{b.list.map((x) => <li key={x}>{x}</li>)}</ol>
+                  : <ul key={j}>{b.list.map((x) => <li key={x}>{x}</li>)}</ul>;
+                return (
+                  <div key={j} className="gd-table" role="region" aria-label={`${s.title} table`} tabIndex={0}>
+                    <table><thead><tr>{b.table.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr></thead>
+                      <tbody>{b.table.rows.map((r) => <tr key={r.join("|")}>{r.map((c, k) => k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{c}</td>)}</tr>)}</tbody></table>
+                  </div>
+                );
+              })}
+            </section>
+          ))}
+          {g.sources && g.sources.length > 0 && (
+            <section className="gd-sources"><h2>Sources</h2><ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}</ul><p>Specs and support dates can change. Check the source for the exact model.</p></section>
+          )}
+        </article>
       </div>
-      <aside className="guide-request"><h2>Bring your requirements. We’ll start there.</h2><p>Your own models, links and lists are welcome. All pricing by quotation.</p><div className="guide-actions"><Link className="button" href="/contact?mode=custom">Request your own items ↗</Link><Link className="text-link" href={guide.category}>{guide.categoryLabel} ↗</Link></div></aside>
-      <nav className="guide-related" aria-label="Related guides"><h2>Continue planning</h2>{guides.filter(g => g.slug !== slug).map(g => <Link key={g.slug} href={`/blog/${g.slug}`}>{g.title} ↗</Link>)}<Link href="/blog/it-hardware-procurement-guide">IT hardware procurement checklist ↗</Link></nav>
+
+      {products.length > 0 && g.shop && (
+        <section className="shell gd-shop" id="shop">
+          <div className="kick"><span>{g.shop.title}</span><Link href={g.shop.href}>See the whole shop →</Link></div>
+          <div className="product-grid">{products.map(({ p, options }) => <ProductCard key={p.id} p={p} options={options} />)}</div>
+          <p className="mag-note">Tested in Toronto · 15-day warranty · free pickup or Canada Post tracked shipping. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p>
+        </section>
+      )}
+
+      {g.faq.length > 0 && (
+        <section className="shell gd-faq" id="faq">
+          <div className="kick"><span>Questions</span><span>{g.faq.length}</span></div>
+          {g.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        </section>
+      )}
+
+      <section className="shell gd-more">
+        <div className="kick"><span>Keep reading</span><Link href="/blog">All guides →</Link></div>
+        <div className="mag-index">
+          {others.map((o) => (
+            <Link key={o.href} href={o.href}><h3>{o.title}</h3><small>{o.kicker}</small><span className="pr">{o.readTime}</span></Link>
+          ))}
+        </div>
+      </section>
     </div>
-  </article>;
+  );
 }

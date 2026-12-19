@@ -1,0 +1,82 @@
+/* Guides (/blog): same champagne "magazine" look as the home page. Moderate headline sizes. */
+.gd{padding-bottom:40px}
+.gd a{color:inherit}
+.gd-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;opacity:.8}
+.gd h1{font-size:clamp(32px,3.6vw,54px);max-width:16em}
+.gd-dek{font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:34em;margin:18px 0 0}
+.gd-by{font-size:14px;margin:18px 0 24px;opacity:.85}.gd-by a{text-decoration:underline;text-underline-offset:3px}
+.gd-crumbs{display:flex;gap:8px;font-size:14px;margin-bottom:22px;opacity:.8}.gd-crumbs a:hover{text-decoration:underline}
+.gd .mbtn+.mbtn{margin-left:10px}
+
+/* article head with a floating product */
+.gd-head{display:grid;box-shadow:none;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:30px;align-items:center;padding-top:44px;padding-bottom:40px;border-bottom:var(--line)}
+.gd-art{position:relative;perspective:900px;width:min(100%,380px);justify-self:center}
+.gd-art .obj{display:block;filter:drop-shadow(0 26px 22px rgba(41,59,59,.32)) drop-shadow(0 4px 6px rgba(41,59,59,.18))}
+.gd-art img{width:100%;height:auto;display:block}
+.gd-art .sh{position:absolute;left:14%;right:14%;bottom:-6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(41,59,59,.3),rgba(41,59,59,0));z-index:-1}
+
+/* body: sticky contents + readable column */
+.gd-body{display:grid;grid-template-columns:230px minmax(0,720px);gap:60px;padding-top:50px;padding-bottom:30px}
+.gd-toc{position:sticky;top:120px;align-self:start;font-size:14px;border-top:var(--line);padding-top:12px}
+.gd-toc ol{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.gd-toc a{opacity:.75}.gd-toc a:hover{opacity:1;text-decoration:underline}
+.gd-prose{font-size:18px;line-height:1.7}
+.gd-prose section{scroll-margin-top:120px;margin-bottom:44px}
+.gd-prose h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;color:var(--teal)}
+.gd-prose p{margin:0 0 16px}
+.gd-prose ul,.gd-prose ol{margin:0 0 18px;padding-left:22px;list-style:disc}.gd-prose ol{list-style:decimal}.gd-prose li{margin:8px 0}
+.gd-prose a{text-decoration:underline;text-underline-offset:3px}
+.gd-quick{background:var(--teal);color:var(--champ);padding:26px 28px;border-radius:18px}
+.gd-quick h2{color:var(--champ);font-size:22px;margin-bottom:10px}
+.gd-quick p{margin:0;color:var(--champ2)}
+.gd-tip{border-left:4px solid var(--teal);background:var(--champ2);padding:14px 18px;border-radius:0 12px 12px 0;font-weight:500}
+.gd-prose .gd-steps{counter-reset:s;list-style:none;padding-left:0!important}
+.gd-steps li{counter-increment:s;position:relative;padding-left:46px;margin:14px 0}
+.gd-steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:var(--champ);font-weight:700;font-size:15px;display:grid;place-items:center}
+.gd-table{overflow-x:auto;margin:0 0 18px;border:var(--line);border-radius:14px}
+.gd-table table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;min-width:520px}
+.gd-table th,.gd-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(41,59,59,.25)}
+.gd-table thead th{background:var(--teal);color:var(--champ);font-weight:600}
+.gd-table tbody tr:last-child>*{border-bottom:0}
+.gd-table tbody th{font-weight:700}
+.gd-sources{font-size:15px}.gd-sources p{opacity:.75}
+
+/* products, FAQ, more */
+.gd-shop,.gd-faq,.gd-more{padding-top:50px;padding-bottom:30px}
+.gd-shop .kick a,.gd-more .kick a{text-decoration:underline;text-underline-offset:3px}
+.gd-faq details{border-bottom:1px solid rgba(41,59,59,.35);padding:18px 0}
+.gd-faq summary{cursor:pointer;font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(19px,1.7vw,24px)}
+.gd-faq details p{margin:12px 0 0;max-width:46em;font-size:17px;line-height:1.6}
+.gd-more .mag-index h3{font-size:clamp(20px,2.1vw,30px)}
+
+/* hub */
+.gd-hub-head{padding-top:50px;padding-bottom:36px}
+.gd-hub-head h1{font-size:clamp(36px,4.4vw,66px);max-width:14em}
+.gd-lead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center;border-block:var(--line);padding:36px 0}
+.gd-lead h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;line-height:1.08;margin:0 0 14px}
+.gd-lead p{font-size:18px;line-height:1.55;max-width:30em;margin:0 0 24px}
+.gd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px 28px;padding-top:44px;padding-bottom:20px}
+.gd-card{display:flex;flex-direction:column;gap:6px;border-top:var(--line);padding-top:16px}
+.gd-card .im{display:block;width:62%;margin:6px auto 14px;perspective:700px;filter:drop-shadow(0 18px 16px rgba(41,59,59,.28))}
+.gd-card .im img{width:100%;height:auto;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gd-card:hover .im img{transform:rotateY(20deg) translateY(-8px) scale(1.04)}
+.gd-card h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:22px;line-height:1.18;letter-spacing:-.01em;margin:0}
+.gd-card p{margin:4px 0 0;font-size:16px;line-height:1.5}
+.gd-card small{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px}
+.gd-card:hover h2{text-decoration:underline;text-underline-offset:4px}
+
+@media (prefers-reduced-motion:no-preference){
+  .gd-art .obj{animation:tg-swing 6s ease-in-out infinite alternate}
+  .gd-art .sh{animation:tg-shad 6s ease-in-out infinite alternate}
+}
+@media (max-width:960px){
+  .gd-head,.gd-lead{grid-template-columns:minmax(0,1fr)}
+  .gd-art{width:min(70%,300px)}
+  .gd-body{grid-template-columns:minmax(0,1fr);gap:20px}
+  .gd-toc{display:none}
+}
+@media (max-width:600px){
+  .gd-prose{font-size:17px}
+  .gd .mbtn+.mbtn{margin:10px 0 0}
+  .gd-quick{padding:20px}
+}

@@ -58,6 +58,9 @@ export default function Navigation() {
           <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} onClick={close}>
             Shop inventory
           </Link>
+          <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>
+            Guides
+          </Link>
           <Link
             href="/services"
             aria-current={pathname === "/services" ? "page" : undefined}
@@ -110,7 +113,7 @@ export default function Navigation() {
           {[
             ["/services", "Sourcing services"],
             ["/about", "About us"],
-            ["/blog", "Insights"],
+            ["/blog", "Buying guides"],
           ].map(([href, label]) => (
             <Link
               key={href}

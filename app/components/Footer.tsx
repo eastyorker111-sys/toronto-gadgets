@@ -31,7 +31,7 @@ export default function Footer() {
             <Link href="/about">About us</Link>
             <Link href="/services">Sourcing services</Link>
             <Link href="/tg-networking">TG Networking</Link>
-            <Link href="/blog">Insights</Link>
+            <Link href="/blog">Buying guides</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <Link href="/terms">Terms of sale</Link>
             <Link href="/privacy">Privacy</Link>
