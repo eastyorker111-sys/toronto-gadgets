@@ -35,10 +35,23 @@ export function imageUrl(item) {
 
 export const productUrl = (item) => `${SITE}/shop/${item.slug}`;
 
+// The kind of product, added to titles when the name doesn't say it, because buyers search for it
+// ("used ThinkPad laptop", "Surface Pro 2-in-1").
+const KIND = { "Business laptops": "Laptop", Workstations: "Workstation Laptop", "2-in-1 & tablets": "2-in-1 Laptop", Desktops: "Workstation" };
+export function productKind(item) {
+  const k = KIND[item.category];
+  if (!k) return "";
+  const n = item.name.toLowerCase();
+  if (k === "2-in-1 Laptop" && /2-in-1|detachable/.test(n)) return "Laptop";
+  if (/laptop|macbook|workstation/.test(n)) return "";
+  return k;
+}
+export const nameWithKind = (item) => [item.name, productKind(item)].filter(Boolean).join(" ");
+
 export function productTitle(item) {
   const specs = item.specs.filter((s) => !/^we confirm/i.test(s)).slice(0, 3).join(", ");
   const cond = conditionWords(item.condition);
-  return [item.name + (specs ? `, ${specs}` : ""), cond && cond !== "New" ? cond : ""].filter(Boolean).join(" – ").slice(0, 150);
+  return [nameWithKind(item) + (specs ? `, ${specs}` : ""), cond && cond !== "New" ? cond : ""].filter(Boolean).join(" – ").slice(0, 150);
 }
 
 export function productDescription(item) {
