@@ -3,7 +3,7 @@
 export const PROVINCES = ['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'];
 const s = (v, max = 120) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
-/** Returns { errors: {field: message}, clean } for the chosen method (pickup | gta | ship). */
+/** Returns { errors: {field: message}, clean } for the chosen method (pickup | ship). */
 export function validateCustomer(input, method) {
   const c = input || {};
   const clean = {
@@ -27,7 +27,6 @@ export function validateCustomer(input, method) {
     if (clean.noUnit) clean.unit = '';
     if (!clean.city) errors.city = 'Enter your city.';
     if (!PROVINCES.includes(clean.province)) errors.province = 'Choose your province.';
-    else if (method === 'gta' && clean.province !== 'ON') errors.province = 'GTA delivery is for Ontario addresses. Choose “Ship in Canada” instead.';
     const pc = clean.postal.replace(/\s/g, '');
     if (!/^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z]\d[ABCEGHJ-NPRSTV-Z]\d$/.test(pc)) errors.postal = 'Enter a valid postal code, e.g. M4C 1A1.';
     else clean.postal = `${pc.slice(0, 3)} ${pc.slice(3)}`;

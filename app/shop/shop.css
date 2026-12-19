@@ -143,3 +143,4 @@
 .details .nounit input{accent-color:var(--dark)}
 .details .ferr{color:#8a3b30;font-size:12px}
 .order-no{font-size:18px}.order-no strong{letter-spacing:.5px}
+.ship-rates{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}.ship-rates th,.ship-rates td{border:1px solid var(--line);padding:8px 10px;text-align:left}.ship-rates thead th{background:var(--surface)}

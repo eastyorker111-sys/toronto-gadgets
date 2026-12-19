@@ -1,6 +1,8 @@
 // Helpers that describe shop products for Google: Product structured data on each product page
 // and the Google Merchant Center product feed (public/google-shopping-feed.xml, made at build).
 
+import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
+
 export const SITE = "https://torontogadgets.com";
 
 // Brand names as they start a product name. Longest first so "Best Buy Essentials" wins over "Best".
@@ -65,12 +67,12 @@ export function productDescription(item) {
     item.photoNote,
     `Sold by Toronto Gadgets, an independent reseller${brandOf(item.name) ? ` not affiliated with ${brandOf(item.name)}` : ""}. Every device is sourced locally, checked and graded before sale.`,
     "Comes with the Toronto Gadgets warranty: 15 days to return for a major issue.",
-    "Free pickup in Toronto, GTA delivery or tracked shipping across Canada.",
+    "Free pickup in Toronto or Canada Post tracked shipping across Canada.",
   ].filter(Boolean).join(" ").slice(0, 5000);
 }
 
-// Fulfilment and returns, matching the cart (app/lib/shop.ts FULFILMENT) and the /returns page.
-export const SHIPPING_CA = { price: "20.00", handlingDays: [0, 1], transitDays: [2, 5] };
+// Shipping (Canada Post, tracked) and returns, matching the cart (shop/shipping.mjs) and the /returns page.
+export const HANDLING_DAYS = [0, 1];
 export const RETURN_DAYS = 15;
 
 /** schema.org Product for a product page. */
@@ -95,16 +97,16 @@ export function productJsonLd(item, category) {
       availability: item.stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: schemaCondition(item.condition),
       seller: { "@type": "Organization", "@id": `${SITE}/#organization`, name: "Toronto Gadgets" },
-      shippingDetails: {
+      shippingDetails: Object.entries(ZONES).map(([zone, z]) => ({
         "@type": "OfferShippingDetails",
-        shippingRate: { "@type": "MonetaryAmount", value: SHIPPING_CA.price, currency: "CAD" },
-        shippingDestination: { "@type": "DefinedRegion", addressCountry: "CA" },
+        shippingRate: { "@type": "MonetaryAmount", value: unitRate(item.category, zone), currency: "CAD" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: "CA", addressRegion: z.provinces },
         deliveryTime: {
           "@type": "ShippingDeliveryTime",
-          handlingTime: { "@type": "QuantitativeValue", minValue: SHIPPING_CA.handlingDays[0], maxValue: SHIPPING_CA.handlingDays[1], unitCode: "DAY" },
-          transitTime: { "@type": "QuantitativeValue", minValue: SHIPPING_CA.transitDays[0], maxValue: SHIPPING_CA.transitDays[1], unitCode: "DAY" },
+          handlingTime: { "@type": "QuantitativeValue", minValue: HANDLING_DAYS[0], maxValue: HANDLING_DAYS[1], unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: TRANSIT[zone][0], maxValue: TRANSIT[zone][1], unitCode: "DAY" },
         },
-      },
+      })),
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "CA",
@@ -134,7 +136,7 @@ export function merchantFeed(items, catLabel = (c) => c) {
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
 ${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}    <g:identifier_exists>no</g:identifier_exists>
     <g:product_type>${esc(catLabel(i.category))}</g:product_type>
-    <g:shipping><g:country>CA</g:country><g:service>Standard</g:service><g:price>${SHIPPING_CA.price} CAD</g:price></g:shipping>
+${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.map((pr) => `    <g:shipping><g:country>CA</g:country><g:region>${pr}</g:region><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`)).join("\n")}
   </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>

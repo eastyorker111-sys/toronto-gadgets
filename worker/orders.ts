@@ -99,12 +99,13 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ['Total paid',`${total} (incl. HST)`],
     ];
     const dash=`https://app.squareup.com/dashboard/sales/transactions/${pid}`;
-    const text=[`New website order #${number}`,'',...rows.map(([k,v])=>`${k}: ${v}`),'','Items:',...lines.map((l:any)=>`- ${l.text}: ${l.price}`),'',`Square: ${dash}`,'Reply to this email to write to the customer.'].join('\n');
+    const next=needsAddress?'Next: ship with Canada Post (tracked; signature for laptops, tablets, phones and desktops), then reply to this email with the tracking number.':'Next: text or WhatsApp the customer to set a pickup time.';
+    const text=[`New website order #${number}`,'',...rows.map(([k,v])=>`${k}: ${v}`),'','Items:',...lines.map((l:any)=>`- ${l.text}: ${l.price}`),'',next,`Square: ${dash}`,'Reply to this email to write to the customer.'].join('\n');
     const html=`<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2b26;max-width:560px">
 <h2 style="margin:0 0 4px">New website order #${esc(number)}</h2><p style="margin:0 0 16px;color:#5b6b64">${esc(total)} paid · ${esc(d.method)}</p>
 <table style="border-collapse:collapse;width:100%">${rows.map(([k,v])=>`<tr><td style="padding:6px 10px 6px 0;color:#5b6b64;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;font-weight:600">${esc(v)}</td></tr>`).join('')}</table>
 <h3 style="margin:20px 0 6px">Items</h3><table style="border-collapse:collapse;width:100%">${lines.map((l:any)=>`<tr><td style="padding:4px 0">${esc(l.text)}</td><td style="padding:4px 0;text-align:right">${esc(l.price)}</td></tr>`).join('')}</table>
-<p style="margin-top:20px"><a href="${esc(dash)}">Open in Square</a> · Reply to this email to write to the customer.</p></div>`;
+<p style="margin-top:20px;padding:10px 12px;background:#eef3ef;border-radius:6px">${esc(next)}</p><p><a href="${esc(dash)}">Open in Square</a> · Reply to this email to write to the customer.</p></div>`;
     const replyTo=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(d.email)?{email:d.email,name:d.name||d.email}:undefined;
     await env.ORDER_EMAIL.send({
       from:{email:env.ORDER_FROM||'orders@torontogadgets.com',name:'Toronto Gadgets orders'},

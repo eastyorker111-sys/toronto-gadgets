@@ -7,6 +7,8 @@ import { addToCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { catLabel, conditionBadge, isTested, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
+// @ts-ignore plain JS module shared with the Worker
+import { CLASSES, shipClass } from "../../shop/shipping.mjs";
 export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const { items } = useLiveShop();
   const p = items.find((i) => i.id === initial.id) || initial;
@@ -67,7 +69,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           )}
           <div className="pdp-info">
             <div><Icon name="pin" /><b>Pickup</b><span>Free in Toronto by appointment, usually next business day</span></div>
-            <div><Icon name="truck" /><b>Delivery</b><span>GTA delivery $15, same or next business day · Canada shipping $20</span></div>
+            <div><Icon name="truck" /><b>Shipping</b><span>Canada Post, tracked: {money(CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates.near)} Ontario &amp; Quebec · {money(CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates.far)} other provinces · {money(CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates.north)} territories, plus HST{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}. Tracking number emailed when it ships.</span></div>
             <div><Icon name="card" /><b>Payment</b><span>Secure Square checkout: card, Apple Pay or Google Pay</span></div>
             <div><Icon name="shield" /><b>Warranty &amp; returns</b><span>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. Manufacturer warranty is not included or guaranteed. <Link href="/returns">Details ↗</Link></span></div>
             <div><Icon name="search" /><b>Real photos</b><span>Price is based on condition. <a href={`mailto:sales@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for photos of this unit.</span></div>

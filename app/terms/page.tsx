@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../shop/shop.css";
+import { money } from "../lib/shop";
+// @ts-ignore plain JS module shared with the Worker
+import { CLASSES, ZONES } from "../../shop/shipping.mjs";
 export const metadata: Metadata = {
   title: "Terms of sale | Toronto Gadgets",
-  description: "Terms for buying from the Toronto Gadgets online shop: prices, payment, pickup and delivery, condition, warranty and returns.",
+  description: "Terms for buying from the Toronto Gadgets online shop: prices, payment, pickup and Canada Post shipping, condition, warranty and returns.",
   alternates: { canonical: "https://torontogadgets.com/terms" },
 };
 export default function Terms() {
@@ -14,8 +17,13 @@ export default function Terms() {
       <p>These terms apply to purchases from the Toronto Gadgets online shop. Toronto Gadgets is a trade name of East Yorker Corp, based in Toronto, Ontario, Canada. Business quotes are confirmed separately in each quote.</p>
       <h2>Prices and payment</h2>
       <p>Prices are in Canadian dollars. HST is added at checkout. Payment is taken by Square on its own secure checkout page; we never see your card details. Your order is confirmed once payment is complete. If an item sells out or a price is listed in error, we will contact you and refund any payment in full.</p>
-      <h2>Pickup, delivery and shipping</h2>
-      <p>Free pickup in Toronto by appointment. GTA delivery is $15 and shipping within Canada is $20, plus HST. We confirm timing by email or phone after you order.</p>
+      <h2 id="shipping">Pickup and shipping</h2>
+      <p>Free pickup in Toronto by appointment. Everything else ships with Canada Post, always with tracking: we email your tracking number when your order ships, usually within 1 business day. Laptops, tablets, phones and desktops ship with signature on delivery. Shipping prices, plus HST:</p>
+      <table className="ship-rates">
+        <thead><tr><th></th>{Object.values(ZONES).map((z) => <th key={z.label}>{z.label}</th>)}</tr></thead>
+        <tbody>{Object.values(CLASSES).map((c) => <tr key={c.label}><th>{c.label}</th>{Object.keys(ZONES).map((z) => <td key={z}>{money(c.rates[z as keyof typeof c.rates])}</td>)}</tr>)}</tbody>
+      </table>
+      <p>Each laptop, tablet, phone or desktop ships in its own box at the price above. Accessories ship free in the same box, or at the accessories price when the order has no computer.</p>
       <h2>Condition</h2>
       <p>Every listing states its condition: New (never used), Open box (box opened, item unused) or Tested &amp; used – Excellent, Good or Fair. Used items are checked and tested by us. They are not refurbished or upgraded, and prices are based on each item’s condition. What’s included is as written in the listing.</p>
       <h2>Photos</h2>

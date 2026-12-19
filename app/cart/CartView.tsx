@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
-import { FULFILMENT, HST, conditionBadge, money, type FulfilmentKey } from "../lib/shop";
+import { FULFILMENT, HST, conditionBadge, money, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
+// @ts-ignore plain JS module shared with the Worker (what Square charges)
+import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "Toronto", province: "ON", postal: "" };
 export default function CartView() {
@@ -22,9 +24,10 @@ export default function CartView() {
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   useEffect(() => setReady(true), []);
   // Keep the cart in step with live Square prices and stock.
-  const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
+  const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, category: it?.category ?? shopItems.find((s) => s.variationId === l.variationId)?.category ?? "", price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
-  const fee = FULFILMENT.find((f) => f.key === method)!.fee;
+  const fee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
+  const zoneLabel: string = ZONES[zoneOf(cust.province) as keyof typeof ZONES].label;
   const tax = Math.round((sub + fee) * HST);
   const blocked = rows.some((r) => r.stock < r.quantity);
   async function checkout() {
@@ -83,7 +86,7 @@ export default function CartView() {
           {FULFILMENT.map((f) => (
             <label key={f.key} className={method === f.key ? "choice on" : "choice"}>
               <input type="radio" name="method" value={f.key} checked={method === f.key} onChange={() => setMethod(f.key)} />
-              <div><strong>{f.label} · {f.fee ? money(f.fee) : "Free"}</strong><br />{f.note}</div>
+              <div><strong>{f.label}{f.key === "pickup" ? " · Free" : ""}</strong><br />{f.note}</div>
             </label>
           ))}
         </div>
@@ -114,7 +117,7 @@ export default function CartView() {
           </>)}
         </div>
         <div className="row first"><span>Subtotal</span><span>{money(sub)}</span></div>
-        <div className="row"><span>{FULFILMENT.find((f) => f.key === method)!.label}</span><span>{fee ? money(fee) : "Free"}</span></div>
+        <div className="row"><span>{method === "ship" ? `Canada Post, tracked (${cust.province}, ${zoneLabel})` : "Pickup in Toronto"}</span><span>{fee ? money(fee) : "Free"}</span></div>
         <div className="row"><span>HST (13%)</span><span>{money(tax)}</span></div>
         <div className="row total"><span>Total</span><span>{money(sub + fee + tax)}</span></div>
         <button type="button" className="paybtn" disabled={busy || blocked} onClick={checkout}>{busy ? "Opening secure checkout…" : "Checkout securely with Square ↗"}</button>

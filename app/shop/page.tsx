@@ -4,7 +4,7 @@ import ShopGrid from "./ShopGrid";
 import Icon from "../components/Icon";
 export const metadata = {
   title: "Shop laptops, audio & accessories in Toronto | Toronto Gadgets",
-  description: "Tested & used laptops and workstations, plus new headphones, speakers, chargers, cables and keyboards. Toronto pickup, GTA delivery and shipping across Canada.",
+  description: "Tested & used laptops and workstations, plus new headphones, speakers, chargers, cables and keyboards. Free Toronto pickup or Canada Post tracked shipping across Canada.",
   alternates: { canonical: "/shop" },
 };
 export default function Shop() {
@@ -20,7 +20,7 @@ export default function Shop() {
           <ul className="shop-perks rise">
             <li><Icon name="shield" />Checked &amp; tested by us</li>
             <li><Icon name="pin" />Free Toronto pickup</li>
-            <li><Icon name="truck" />GTA delivery &amp; Canada shipping</li>
+            <li><Icon name="truck" />Canada Post, tracked</li>
             <li><Icon name="card" />Secure Square checkout</li>
           </ul>
         </div>
@@ -35,7 +35,7 @@ export default function Shop() {
       </div>
       <section className="trust-band"><div className="shell trust-row">
         <div><Icon name="card" size={22} /><strong>Secure Square checkout</strong>Visa, Mastercard, Amex, Apple Pay, Google Pay. We never see your card.</div>
-        <div><Icon name="pin" size={22} /><strong>Pickup or delivery</strong>Free Toronto pickup by appointment. GTA delivery $15. Canada shipping $20.</div>
+        <div><Icon name="pin" size={22} /><strong>Pickup or shipping</strong>Free Toronto pickup by appointment. Canada Post tracked shipping across Canada from $20. <a href="/terms#shipping">Rates</a></div>
         <div><Icon name="shield" size={22} /><strong>Checked, with a warranty</strong>15 days to return for a major issue. Email us to arrange it. <a href="/returns">Details</a></div>
         <div><Icon name="chat" size={22} /><strong>Real help</strong>WhatsApp, phone or email before and after you buy.</div>
       </div></section>

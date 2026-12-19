@@ -4,6 +4,8 @@
 import {normalizeCatalog,SHOP_LOCATION_ID} from '../shop/normalize.mjs';
 // @ts-ignore plain JS module shared with the cart page
 import {validateCustomer,addressLine} from '../shop/customer.mjs';
+// @ts-ignore plain JS module shared with the cart page
+import {shippingFee} from '../shop/shipping.mjs';
 import {orderStatus,type OrderEnv} from './orders';
 
 export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&OrderEnv;
@@ -12,9 +14,8 @@ type Item={id:string;variationId:string;slug:string;name:string;category:string;
 export const API='https://connect.squareup.com/v2';
 const HST_TAX_ID='IYWOWTG5RMCAZULSQFAKBQCM'; // "Sales Tax" 13% HST at the Toronto Gadgets location
 export const FULFILMENT={
-  pickup:{label:'Pickup in Toronto',fee:0},
-  gta:{label:'GTA delivery',fee:1500},
-  ship:{label:'Shipping in Canada',fee:2000},
+  pickup:{label:'Pickup in Toronto'},
+  ship:{label:'Canada Post shipping, tracked'},
 } as const;
 const MAX_QTY=5;
 const json=(body:unknown,status=200,cache='no-store')=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':cache,'X-Robots-Tag':'noindex'}});
@@ -61,24 +62,25 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   if(!allowed.includes(origin)&&origin!==url.origin) return json({error:'Please check out from torontogadgets.com.'},403);
   let body:any;try{body=await request.json();}catch{return json({error:'Bad request.'},400);}
   const method=body?.method as keyof typeof FULFILMENT;
-  if(!FULFILMENT[method]) return json({error:'Choose pickup, GTA delivery or shipping.'},400);
+  if(!FULFILMENT[method]) return json({error:'Choose pickup or Canada Post shipping.'},400);
   const {errors,clean:cust}=validateCustomer(body?.customer,method);
   if(Object.keys(errors).length) return json({error:'Please fill in the highlighted details.',fields:errors},400);
   const lines=Array.isArray(body?.lines)?body.lines.slice(0,30):[];
   if(!lines.length) return json({error:'Your cart is empty.'},400);
   let items:Item[];try{items=await liveCatalog(env);}catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},503);}
   const byVariation=new Map(items.map(i=>[i.variationId,i]));
-  const lineItems:any[]=[];const problems:string[]=[];
+  const lineItems:any[]=[];const problems:string[]=[];const shipLines:{category:string;quantity:number}[]=[];
   for(const l of lines){
     const item=byVariation.get(String(l?.variationId||''));const qty=Math.floor(Number(l?.quantity));
     if(!item){problems.push('An item in your cart is no longer available.');continue;}
     if(!(qty>=1&&qty<=MAX_QTY)){problems.push(`Please check the quantity for ${item.name}.`);continue;}
     if(item.stock<qty){problems.push(item.stock?`Only ${item.stock} ${item.name} left.`:`${item.name} just sold out.`);continue;}
-    lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});
+    lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});shipLines.push({category:item.category,quantity:qty});
   }
   if(problems.length) return json({error:problems.join(' '),items},409);
   const f=FULFILMENT[method];
-  if(f.fee) lineItems.push({name:f.label,quantity:'1',base_price_money:{amount:f.fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
+  const fee=method==='ship'?shippingFee(shipLines,cust.province):0;
+  if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
   const site=url.origin;
   const name=`${cust.firstName} ${cust.lastName}`;const addr=addressLine(cust);
   // Kept on the Square order so the order email (worker/orders.ts) and the dashboard have them.

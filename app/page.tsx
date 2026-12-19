@@ -188,7 +188,7 @@ export default function Home() {
           <div><b data-n={inStock.length}>{inStock.length}</b><span>items in stock</span></div>
           <div><b data-n={DEPARTMENTS.length}>{DEPARTMENTS.length}</b><span>departments</span></div>
           <div><b data-n={15}>15</b><span>day warranty</span></div>
-          <div><b>GTA</b><span>delivery &amp; Canada shipping</span></div>
+          <div><b>Tracked</b><span>Canada Post shipping</span></div>
         </div>
       </section>
       <section className="shell technology-section" id="technology">

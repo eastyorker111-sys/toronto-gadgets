@@ -53,10 +53,10 @@ export function photo(item: ShopItem): { src: string; placeholder: boolean; cove
 export const productHref = (item: ShopItem) =>
   shopItems.some((s) => s.slug === item.slug) ? `/shop/${item.slug}` : `/shop/item?id=${item.id}`;
 
+// Shipping is Canada Post only, always tracked; the fee depends on the items and province (shop/shipping.mjs).
 export const FULFILMENT = [
-  { key: "pickup", label: "Pickup in Toronto", fee: 0, note: "We confirm a time by text or WhatsApp." },
-  { key: "gta", label: "GTA delivery", fee: 1500, note: "Same or next business day." },
-  { key: "ship", label: "Ship in Canada", fee: 2000, note: "Tracked, 2–5 business days." },
+  { key: "pickup", label: "Pickup in Toronto", note: "Free. We confirm a time by text or WhatsApp." },
+  { key: "ship", label: "Canada Post, tracked", note: "Anywhere in Canada. We email your tracking number when it ships." },
 ] as const;
 export type FulfilmentKey = (typeof FULFILMENT)[number]["key"];
 export const HST = 0.13;
