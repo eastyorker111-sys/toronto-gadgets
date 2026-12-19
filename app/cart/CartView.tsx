@@ -6,6 +6,10 @@ import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { FULFILMENT, HST, conditionBadge, money, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
+// @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
+import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
+type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
+const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "Toronto", province: "ON", postal: "" };
 export default function CartView() {
   const lines = useCart();
   const { items, live } = useLiveShop();
@@ -13,6 +17,9 @@ export default function CartView() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
+  const [cust, setCust] = useState<Customer>(EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   useEffect(() => setReady(true), []);
   // Keep the cart in step with live Square prices and stock.
   const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
@@ -21,15 +28,26 @@ export default function CartView() {
   const tax = Math.round((sub + fee) * HST);
   const blocked = rows.some((r) => r.stock < r.quantity);
   async function checkout() {
+    const errors: Record<string, string> = validateCustomer(cust, method).errors;
+    setFieldErrors(errors);
+    if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })) }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })) }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
+      if (d.fields) setFieldErrors(d.fields);
       setError(r.status === 503 && !live ? "Online checkout is being switched on. Message us on WhatsApp or call +1 (437) 237-6895 to buy now." : d.error || "Checkout didn’t start. Please try again.");
     } catch { setError("Checkout didn’t start. Check your connection and try again."); }
     setBusy(false);
   }
+  const field = (k: keyof Customer, label: string, auto: string, type = "text", wide = false) => (
+    <div className={wide ? "f wide" : "f"}>
+      <label htmlFor={`c-${k}`}>{label}</label>
+      <input id={`c-${k}`} type={type} value={cust[k] as string} onChange={set(k)} autoComplete={auto} required aria-invalid={!!fieldErrors[k]} />
+      {fieldErrors[k] && <span className="ferr">{fieldErrors[k]}</span>}
+    </div>
+  );
   if (!ready) return <div className="shell cart-empty" />;
   if (!rows.length) return (
     <div className="shell cart-empty rise"><Icon name="bag" size={40} /><h1>Your cart is empty</h1><p>Browse tested laptops, workstations and tablets in stock in Toronto.</p><Link className="button" href="/shop">Shop our inventory →</Link></div>
@@ -68,6 +86,32 @@ export default function CartView() {
               <div><strong>{f.label} · {f.fee ? money(f.fee) : "Free"}</strong><br />{f.note}</div>
             </label>
           ))}
+        </div>
+        <h2 className="details-h">Your details</h2>
+        <p className="paynote">All fields are required. We email your receipt and order number, and use your phone to arrange {method === "pickup" ? "pickup" : "delivery"}.</p>
+        <div className="details">
+          {field("firstName", "First name", "given-name")}
+          {field("lastName", "Last name", "family-name")}
+          {field("email", "Email", "email", "email", true)}
+          {field("phone", "Phone", "tel", "tel", true)}
+          {method !== "pickup" && (<>
+            {field("address", "Street address", "address-line1", "text", true)}
+            <div className="f wide">
+              <label htmlFor="c-unit">Apartment / suite / unit</label>
+              <input id="c-unit" value={cust.unit} onChange={set("unit")} autoComplete="address-line2" disabled={cust.noUnit} placeholder={cust.noUnit ? "No unit" : "e.g. 1204"} aria-invalid={!!fieldErrors.unit} />
+              <label className="nounit"><input type="checkbox" checked={cust.noUnit} onChange={set("noUnit")} /> No unit (house)</label>
+              {fieldErrors.unit && <span className="ferr">{fieldErrors.unit}</span>}
+            </div>
+            {field("city", "City", "address-level2")}
+            <div className="f">
+              <label htmlFor="c-province">Province</label>
+              <select id="c-province" value={cust.province} onChange={set("province")} autoComplete="address-level1" aria-invalid={!!fieldErrors.province}>
+                {PROVINCES.map((p: string) => <option key={p} value={p}>{p}</option>)}
+              </select>
+              {fieldErrors.province && <span className="ferr">{fieldErrors.province}</span>}
+            </div>
+            {field("postal", "Postal code", "postal-code")}
+          </>)}
         </div>
         <div className="row first"><span>Subtotal</span><span>{money(sub)}</span></div>
         <div className="row"><span>{FULFILMENT.find((f) => f.key === method)!.label}</span><span>{fee ? money(fee) : "Free"}</span></div>

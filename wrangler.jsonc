@@ -24,9 +24,16 @@
     "NETWORK_HUB_ENABLED": "true",
     "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev",
     "UPGRADE_PASSWORD_HASHES": "false",
-    "SHOP_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev"
+    "SHOP_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev",
+    "ORDER_NOTIFY_TO": "torontogadgets1001@gmail.com",
+    "ORDER_FROM": "orders@torontogadgets.com"
   },
   "observability": { "enabled": true },
+  // Order emails to the business inbox (free: a verified Email Routing destination). See worker/orders.ts.
+  "send_email": [
+    { "name": "ORDER_EMAIL", "allowed_destination_addresses": ["torontogadgets1001@gmail.com"] }
+  ],
+  "triggers": { "crons": ["*/10 * * * *"] },
   // Worker Previews (non-production branches, built by Workers Builds with `wrangler preview`).
   // Uses the same D1 database so TG Networking sign-in works on previews too.
   "previews": {

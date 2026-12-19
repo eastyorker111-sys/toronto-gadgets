@@ -3,6 +3,7 @@
 // only /api/* runs this code (see run_worker_first in wrangler.jsonc).
 import {handleSuppliers} from './suppliers';
 import {handleShop,type ShopEnv} from './shop';
+import {sweepOrders} from './orders';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options':'nosniff',
@@ -23,5 +24,9 @@ export default {
     const out=new Response(res.body,res);
     for(const [k,v] of Object.entries(API_HEADERS)) if(!out.headers.has(k)) out.headers.set(k,v);
     return out;
+  },
+  // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts).
+  async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
+    ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
   }
 };

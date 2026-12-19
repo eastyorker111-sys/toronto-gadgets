@@ -129,3 +129,17 @@
 .sourcing-line{font-size:14px;opacity:.75;margin:0 0 30px;max-width:720px}
 @media(max-width:760px){.dept-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dept-tile strong{font-size:15px}.dept-tile span:last-child{display:none}}
 .dept-tile .dimg img.cover{object-fit:cover;padding:0}
+
+/* Cart: customer details (required before Square checkout) */
+.summary .details-h{margin-top:22px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px 10px;margin:10px 0 6px}
+.details .f{display:flex;flex-direction:column;gap:4px;min-width:0}.details .f.wide{grid-column:1/-1}
+.details label{font-size:12px;font-weight:600;color:var(--dark)}
+.details input:not([type=checkbox]),.details select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;width:100%}
+.details input:focus,.details select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.details [aria-invalid=true]{border-color:#8a3b30;background:#fbf3f1}
+.details input:disabled{background:#eef1ef;color:#7a8580}
+.details .nounit{display:flex;align-items:center;gap:6px;font-weight:400;font-size:12px;margin-top:2px;cursor:pointer}
+.details .nounit input{accent-color:var(--dark)}
+.details .ferr{color:#8a3b30;font-size:12px}
+.order-no{font-size:18px}.order-no strong{letter-spacing:.5px}

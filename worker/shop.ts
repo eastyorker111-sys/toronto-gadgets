@@ -2,11 +2,14 @@
 // Needs the Worker secret SQUARE_ACCESS_TOKEN. Card details never touch this site.
 // @ts-ignore plain JS module shared with the build script
 import {normalizeCatalog,SHOP_LOCATION_ID} from '../shop/normalize.mjs';
+// @ts-ignore plain JS module shared with the cart page
+import {validateCustomer,addressLine} from '../shop/customer.mjs';
+import {orderStatus,type OrderEnv} from './orders';
 
-export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string};
+export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&OrderEnv;
 type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
 
-const API='https://connect.squareup.com/v2';
+export const API='https://connect.squareup.com/v2';
 const HST_TAX_ID='IYWOWTG5RMCAZULSQFAKBQCM'; // "Sales Tax" 13% HST at the Toronto Gadgets location
 export const FULFILMENT={
   pickup:{label:'Pickup in Toronto',fee:0},
@@ -16,7 +19,7 @@ export const FULFILMENT={
 const MAX_QTY=5;
 const json=(body:unknown,status=200,cache='no-store')=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':cache,'X-Robots-Tag':'noindex'}});
 
-async function square(env:ShopEnv,path:string,body:unknown){
+export async function square(env:ShopEnv,path:string,body:unknown){
   const r=await fetch(API+path,{method:'POST',headers:{Authorization:`Bearer ${env.SQUARE_ACCESS_TOKEN}`,'Square-Version':'2025-10-16','Content-Type':'application/json'},body:JSON.stringify(body)});
   const data:any=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(`Square ${path} ${r.status} ${JSON.stringify(data.errors||'').slice(0,300)}`);
@@ -48,6 +51,7 @@ export async function handleShop(request:Request,env:ShopEnv,ctx?:{waitUntil:(p:
     }catch{return json({error:'Products are temporarily unavailable.'},503);}
   }
   if(url.pathname==='/api/shop/checkout'&&request.method==='POST') return checkout(request,env,url);
+  if(url.pathname==='/api/shop/order'&&request.method==='GET') return json(await orderStatus(env,url.searchParams.get('orderId')||'',ctx));
   return json({error:'Not found'},404);
 }
 
@@ -58,6 +62,8 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   let body:any;try{body=await request.json();}catch{return json({error:'Bad request.'},400);}
   const method=body?.method as keyof typeof FULFILMENT;
   if(!FULFILMENT[method]) return json({error:'Choose pickup, GTA delivery or shipping.'},400);
+  const {errors,clean:cust}=validateCustomer(body?.customer,method);
+  if(Object.keys(errors).length) return json({error:'Please fill in the highlighted details.',fields:errors},400);
   const lines=Array.isArray(body?.lines)?body.lines.slice(0,30):[];
   if(!lines.length) return json({error:'Your cart is empty.'},400);
   let items:Item[];try{items=await liveCatalog(env);}catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},503);}
@@ -74,13 +80,24 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   const f=FULFILMENT[method];
   if(f.fee) lineItems.push({name:f.label,quantity:'1',base_price_money:{amount:f.fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
   const site=url.origin;
+  const name=`${cust.firstName} ${cust.lastName}`;const addr=addressLine(cust);
+  // Kept on the Square order so the order email (worker/orders.ts) and the dashboard have them.
+  const metadata:Record<string,string>={tg_method:f.label,tg_name:name,tg_email:cust.email,tg_phone:cust.phone};
+  if(addr) metadata.tg_address=addr.slice(0,255);
+  const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};
+  if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
+  const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
+    idempotency_key:crypto.randomUUID(),
+    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,pricing_options:{auto_apply_taxes:true},...(extra?{metadata}:{})},
+    checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
+    ...(extra?{pre_populated_data:prefill}:{}),
+    // The details also ride on the payment note, which Square shows on the payment in the dashboard.
+    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}`.slice(0,500),
+  });
   try{
-    const data=await square(env,'/online-checkout/payment-links',{
-      idempotency_key:crypto.randomUUID(),
-      order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,pricing_options:{auto_apply_taxes:true}},
-      checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
-      payment_note:`Website order: ${f.label}`,
-    });
+    let data:any;
+    // If Square ever refuses the pre-filled details, still open checkout: the payment note keeps them.
+    try{data=await link(true);}catch(e){console.error('payment link with details failed',String(e));data=await link(false);}
     return json({url:data.payment_link?.url});
   }catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},502);}
 }
