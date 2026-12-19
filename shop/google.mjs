@@ -56,7 +56,7 @@ export function productTitle(item) {
 
 export function productDescription(item) {
   const cond = item.condition.startsWith("Tested")
-    ? "Tested and used, graded in prestige condition. Not refurbished or upgraded; the price is based on the device's condition."
+    ? "Tested and used, checked and graded in prestige condition. The price is based on the device's condition."
     : item.condition === "Open box" ? "Open box." : "New.";
   return [
     item.blurb,
