@@ -55,7 +55,7 @@ export const productHref = (item: ShopItem) =>
 
 // Shipping is Canada Post only, always tracked; the fee depends on the items and province (shop/shipping.mjs).
 export const FULFILMENT = [
-  { key: "pickup", label: "Pickup in Toronto", note: "Free. We confirm a time by text or WhatsApp." },
+  { key: "pickup", label: "Pickup in Toronto", note: "We confirm a time by text or WhatsApp." },
   { key: "ship", label: "Canada Post, tracked", note: "Anywhere in Canada. We email your tracking number when it ships." },
 ] as const;
 export type FulfilmentKey = (typeof FULFILMENT)[number]["key"];

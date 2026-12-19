@@ -11,7 +11,7 @@ import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
 import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
-const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "Toronto", province: "ON", postal: "" };
+const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
 export default function CartView() {
   const lines = useCart();
   const { items, live } = useLiveShop();
