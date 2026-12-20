@@ -43,7 +43,7 @@ export const metadata: Metadata = {
       "Shop tested laptops and tech in Toronto, or get a business quote for any model.",
     images: [
       {
-        url: "https://torontogadgets.com/opengraph-image?v=20261030-approved-colours",
+        url: "https://torontogadgets.com/opengraph-image?v=20261220-shop",
         width: 1200,
         height: 630,
         alt: "Toronto Gadgets: tech for home and business in Toronto",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     title: "Toronto Gadgets | Enterprise Technology Sourcing",
     description:
       "Shop tested laptops and tech in Toronto, or get a business quote for any model.",
-    images: ["https://torontogadgets.com/opengraph-image?v=20261030-approved-colours"],
+    images: ["https://torontogadgets.com/opengraph-image?v=20261220-shop"],
   },
   icons: {
     icon: [{ url: "/favicon-96.png?v=20261030-teal-brand", sizes: "96x96", type: "image/png" }],
