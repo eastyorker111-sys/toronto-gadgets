@@ -31,7 +31,6 @@ export default function HomeMotion() {
           .from(split.chars, { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.025 })
           .from(".mag-hero .lead", { y: 30, opacity: 0, duration: 1 }, "-=.8")
           .from(".mag-hero .acts>*", { y: 24, opacity: 0, stagger: 0.08, duration: 0.9 }, "-=.7")
-          .from(".mag-hero .meta>div", { y: 20, opacity: 0, stagger: 0.08, duration: 0.8 }, "-=.6")
           .from(".fl img", { y: -160, opacity: 0, rotationY: 180, scale: 0.6, stagger: 0.12, duration: 1.6 }, 0.3)
           .from(".fl em", { scale: 0, opacity: 0, stagger: 0.08, duration: 0.7, ease: "back.out(2.5)" }, "-=.8");
         gsap.utils.toArray<HTMLElement>(".fl").forEach((el, i) => {
@@ -69,9 +68,8 @@ export default function HomeMotion() {
           const s2 = new SplitText(h, { type: "lines,words", linesClass: "mline" });
           gsap.from(s2.words, { yPercent: 110, duration: 1.1, stagger: 0.04, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
         });
-        gsap.from(".pick", { y: 120, rotate: (i: number) => (i % 2 ? 8 : -8), opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".picks", start: "top 80%" } });
-        gsap.from(".mag-spread li", { xPercent: 20, opacity: 0, stagger: 0.1, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".mag-spread", start: "top 70%" } });
-        gsap.from(".mag-spread h2", { yPercent: 40, opacity: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".mag-spread", start: "top 70%" } });
+        gsap.from(".tg-depts .dept", { y: 60, opacity: 0, duration: 1, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".tg-depts", start: "top 85%" } });
+        gsap.from(".home-doors .door", { y: 70, opacity: 0, stagger: 0.12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".home-doors", start: "top 80%" } });
         gsap.utils.toArray<HTMLElement>(".nums [data-n]").forEach((b) => {
           const n = Number(b.dataset.n); const o = { v: 0 };
           gsap.to(o, { v: n, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 90%" }, onUpdate: () => { b.textContent = String(Math.round(o.v)); } });

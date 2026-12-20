@@ -1,130 +1,110 @@
 "use client";
+// Site header (Dec 2026 "one look" design): warranty strip, one short menu row with search,
+// a For business menu that keeps every B2B page, and the cart.
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Brand from "./Brand";
-import NetworkBrand from "./NetworkBrand";
+import Icon from "./Icon";
 import catalog from "../data/catalog.json";
 import { useCart } from "../lib/cart";
+import { DEPARTMENTS } from "../lib/shop";
+
+const SHOP_LINKS: [string, string][] = [["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string])];
+const QUICK: [string, string][] = [["computers", "Computers"], ["audio", "Audio"], ["accessories", "Accessories"]];
+const BUSINESS: [string, string][] = [
+  ["/contact", "Get a business quote"],
+  ["/contact?mode=custom", "Request your own item"],
+  ["/services", "Sourcing services"],
+  ...catalog.map((c) => [`/${c.slug}`, c.title] as [string, string]),
+  ["/tg-networking", "TG Networking"],
+  ["/about", "About us"],
+];
+
 export default function Navigation() {
   const pathname = usePathname();
+  const router = useRouter();
   const menuButton = useRef<HTMLButtonElement>(null);
+  const shopMenu = useRef<HTMLDetailsElement>(null);
+  const bizMenu = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false);
-  const dropdown = useRef<HTMLDetailsElement>(null);
+  const [q, setQ] = useState("");
   const count = useCart().reduce((n, l) => n + l.quantity, 0);
   const close = () => {
     setOpen(false);
-    if (dropdown.current) dropdown.current.open = false;
+    [shopMenu, bizMenu].forEach((m) => m.current && (m.current.open = false));
   };
+  const search = (e: React.FormEvent) => {
+    e.preventDefault();
+    close();
+    router.push(q.trim() ? `/shop?q=${encodeURIComponent(q.trim())}` : "/shop");
+  };
+  const escMenu = (m: React.RefObject<HTMLDetailsElement | null>) => (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && m.current) { m.current.open = false; m.current.querySelector("summary")?.focus(); }
+  };
+  const onlyOne = (m: React.RefObject<HTMLDetailsElement | null>) => () => {
+    [shopMenu, bizMenu].forEach((o) => o !== m && o.current && (o.current.open = false));
+  };
+  const cartLabel = `Cart, ${count} ${count === 1 ? "item" : "items"}`;
+  const searchBox = (id: string) => (
+    <form className="tg-search" role="search" onSubmit={search}>
+      <Icon name="search" size={17} />
+      <label htmlFor={id} className="sr-only">Search the shop</label>
+      <input id={id} type="search" placeholder="Search the shop" value={q} onChange={(e) => setQ(e.target.value)} />
+    </form>
+  );
   return (
     <header
-      className={pathname.startsWith('/tg-networking/account')?'site-header portal-header':'site-header'}
+      className={pathname.startsWith("/tg-networking/account") ? "tg-hdr portal-header" : "tg-hdr"}
       onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
-          close();
-          menuButton.current?.focus();
-        }
+        if (event.key === "Escape" && open) { close(); menuButton.current?.focus(); }
       }}
     >
-      <div className="shell nav-row">
-        <Link href="/" aria-label="Toronto Gadgets home" onClick={close}>
+      <p className="tg-ann">
+        <span>Tested by hand in Toronto</span><i aria-hidden="true">|</i>
+        <span><b>15-day warranty</b> on everything</span><i aria-hidden="true">|</i>
+        <span>Free pickup · Canada Post tracked shipping</span>
+      </p>
+      <div className="shell tg-row">
+        <Link href="/" aria-label="Toronto Gadgets home" onClick={close} className="tg-logo">
           <Brand />
         </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <details
-            className="technology-menu"
-            ref={dropdown}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && dropdown.current) {
-                dropdown.current.open = false;
-                dropdown.current.querySelector("summary")?.focus();
-              }
-            }}
-          >
-            <summary>
-              Technology <span aria-hidden="true">⌄</span>
-            </summary>
-            <div>
-              {catalog.map((c) => (
-                <Link key={c.slug} href={`/${c.slug}`} onClick={close}>
-                  {c.title} ↗
-                </Link>
-              ))}
-              <Link href="/contact?mode=custom" onClick={close}>
-                Request your own item ↗
-              </Link>
-            </div>
+        <nav className="tg-nav" aria-label="Main navigation">
+          <details className="tg-dd" ref={shopMenu} onKeyDown={escMenu(shopMenu)} onToggle={onlyOne(shopMenu)}>
+            <summary aria-current={pathname.startsWith("/shop") ? "page" : undefined}>Shop <span aria-hidden="true">▾</span></summary>
+            <div>{SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}</div>
           </details>
-          <Link href="/shop" aria-current={pathname.startsWith("/shop") ? "page" : undefined} onClick={close}>
-            Shop inventory
-          </Link>
-          <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>
-            Guides
-          </Link>
-          <Link
-            href="/services"
-            aria-current={pathname === "/services" ? "page" : undefined}
-            onClick={close}
-          >
-            Sourcing services
-          </Link>
-          <Link
-            href="/about"
-            aria-current={pathname === "/about" ? "page" : undefined}
-            onClick={close}
-          >
-            About us
-          </Link>
-          <Link href="/tg-networking" className="network-nav" aria-label="TG Networking" aria-current={pathname.startsWith('/tg-networking')?'page':undefined} onClick={close}><NetworkBrand /></Link>
-          <Link href="/cart" className="cart-pill" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} aria-current={pathname.startsWith("/cart") ? "page" : undefined} onClick={close}>
-            Cart <em key={count} className={count ? "bump" : undefined}>{count || ""}</em>
-          </Link>
-          <Link className="button" href="/contact" onClick={close}>
-            Business quote ↗
-          </Link>
+          {QUICK.map(([key, label]) => <Link key={key} href={`/shop?dept=${key}`} onClick={close}>{label}</Link>)}
+          <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>Guides</Link>
         </nav>
-        <Link href="/cart" className="cart-pill mobile-cart" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`} onClick={close}>
-          Cart <em>{count || ""}</em>
+        {searchBox("tg-search-desktop")}
+        <details className="tg-dd tg-biz" ref={bizMenu} onKeyDown={escMenu(bizMenu)} onToggle={onlyOne(bizMenu)}>
+          <summary>For business <span aria-hidden="true">▾</span></summary>
+          <div>{BUSINESS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}</div>
+        </details>
+        <Link href="/cart" className="tg-cart" aria-label={cartLabel} aria-current={pathname.startsWith("/cart") ? "page" : undefined} onClick={close}>
+          <Icon name="bag" size={19} /><span className="t">Cart</span> <em key={count} className={count ? "bump" : undefined}>{count}</em>
         </Link>
         <button
           ref={menuButton}
-          className="menu-toggle"
+          className="tg-menu-btn"
           aria-controls={open ? "mobile-nav" : undefined}
           aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close ×" : "Menu ☰"}
+          {open ? <span aria-hidden="true" className="x">×</span> : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>}
         </button>
       </div>
       {open && (
-        <nav
-          className="mobile-nav shell"
-          id="mobile-nav"
-          aria-label="Mobile navigation"
-        >
-          <Link href="/shop" className="mobile-primary" onClick={close}>For individuals: shop our inventory ↗</Link>
-          <Link href="/contact" className="mobile-primary" onClick={close}>For businesses: get a quote ↗</Link>
-          <Link href="/cart" onClick={close}>Cart ({count}) ↗</Link>
-          {catalog.map((c) => (
-            <Link key={c.slug} href={`/${c.slug}`} onClick={close}>
-              {c.title} ↗
-            </Link>
-          ))}
-          {[
-            ["/services", "Sourcing services"],
-            ["/about", "About us"],
-            ["/blog", "Buying guides"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              onClick={close}
-            >
-              {label} ↗
-            </Link>
-          ))}
-          <Link href="/tg-networking" className="network-nav" aria-label="TG Networking" onClick={close}><NetworkBrand /></Link>
+        <nav className="tg-mnav shell" id="mobile-nav" aria-label="Mobile navigation">
+          {searchBox("tg-search-mobile")}
+          <p className="h">Shop</p>
+          {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
+          <Link href="/blog" onClick={close}>Buying guides</Link>
+          <Link href="/cart" onClick={close}>Cart ({count})</Link>
+          <p className="h">For business</p>
+          {BUSINESS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
         </nav>
       )}
     </header>

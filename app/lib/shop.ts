@@ -5,7 +5,7 @@ import snapshot from "../data/shop.json";
 export type ShopItem = {
   id: string; variationId: string; slug: string; name: string; category: string;
   price: number; currency: string; condition: string; specs: string[];
-  image: string | null; imageId: string | null; cover?: boolean; photoNote?: string; blurb?: string; localImage?: string | null; stock: number; sku: string;
+  image: string | null; imageId: string | null; cover?: boolean; float?: string | null; photoNote?: string; blurb?: string; localImage?: string | null; stock: number; sku: string;
 };
 export const shopItems = (snapshot as { items: ShopItem[] }).items;
 // The shop is organised in departments. Square category names map to the label shown here.
@@ -44,7 +44,9 @@ const categoryArt: Record<string, string> = {
   "2-in-1 & tablets": "/categories/mobile.png", Desktops: "/categories/workstations.png", Phones: "/categories/mobile.png",
 };
 /** Local optimised photo when the build downloaded it, else Square's URL, else category artwork. */
-export function photo(item: ShopItem): { src: string; placeholder: boolean; cover: boolean } {
+export function photo(item: ShopItem): { src: string; placeholder: boolean; cover: boolean; float?: boolean } {
+  // A cut-out photo (transparent background) floats on the page with a shadow, no box.
+  if (item.float) return { src: item.float, placeholder: false, cover: false, float: true };
   const cover = !!item.cover;
   if (item.localImage) return { src: item.localImage, placeholder: false, cover };
   if (item.image) return { src: item.image, placeholder: false, cover };
@@ -60,3 +62,18 @@ export const FULFILMENT = [
 ] as const;
 export type FulfilmentKey = (typeof FULFILMENT)[number]["key"];
 export const HST = 0.13;
+
+/** Short grade for chips: "Excellent", "Good", "Fair", "New" or "Open box". */
+export function grade(condition: string): { label: string; tone: "ok" | "good" | "fair" | "new" } {
+  const m = /\((\w+)\)\s*$/.exec(condition || "");
+  if (condition?.startsWith("Tested") && m) {
+    const g = m[1];
+    return { label: `Tested · ${g}`, tone: g === "Excellent" ? "ok" : g === "Good" ? "good" : "fair" };
+  }
+  return { label: condition || "New", tone: "new" };
+}
+export const GRADE_TEXT: Record<string, string> = {
+  Excellent: "Very light or no signs of use. Looks close to new.",
+  Good: "Light scratches or scuffs you can see up close. Nothing that affects use.",
+  Fair: "Clear signs of use. Works fully, at the lowest price.",
+};

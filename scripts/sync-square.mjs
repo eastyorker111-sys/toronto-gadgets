@@ -3,6 +3,7 @@
 // with the rest of the site's images. Without a token it keeps the committed snapshot.
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { normalizeCatalog, SHOP_LOCATION_ID } from "../shop/normalize.mjs";
+import { SKU_FLOATS } from "../shop/sku-floats.mjs";
 
 const dataFile = "app/data/shop.json";
 const token = process.env.SQUARE_ACCESS_TOKEN;
@@ -45,6 +46,8 @@ if (token) {
 await mkdir("public/shop-img", { recursive: true });
 let downloaded = 0;
 for (const item of snapshot.items) {
+  // Cut-out photos live in public/tg-float (shop/sku-floats.mjs), also for the committed snapshot.
+  item.float = SKU_FLOATS.has(item.sku) ? `/tg-float/${item.sku}.webp` : null;
   item.localImage = null;
   // Photos kept in the site itself (see shop/sku-images.mjs) are already local.
   if (item.image?.startsWith("/")) { item.localImage = item.image; continue; }

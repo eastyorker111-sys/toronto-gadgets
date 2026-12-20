@@ -1,27 +1,59 @@
 "use client";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import ProductCard from "./ProductCard";
 import { useLiveShop } from "../lib/useLiveShop";
-import { DEPARTMENTS, catLabel, departmentOf, groupByModel } from "../lib/shop";
+import { DEPARTMENTS, catLabel, departmentOf, grade, groupByModel, money, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
+// @ts-ignore plain JS module shared with the build scripts
+import { brandOf } from "../../shop/google.mjs";
+
 const SORTS = { featured: "Featured", low: "Price: low to high", high: "Price: high to low" } as const;
-const CONDITIONS = ["All conditions", "New & open box", "Tested & used"] as const;
+const GRADES = ["Tested · Excellent", "Tested · Good", "Tested · Fair", "New", "Open box"];
+/** Floating cut-outs shown on the department tabs. */
+const TAB_ART: Record<string, string> = { computers: "p53", audio: "head2", accessories: "charge", phones: "watch" };
+const brandName = (p: ShopItem) => brandOf(p.name) || (p.name.startsWith("MacBook") ? "Apple" : "");
+
 export default function ShopGrid() {
   const { items } = useLiveShop();
   const [dept, setDept] = useState("all");
   const [cat, setCat] = useState("All");
-  const [cond, setCond] = useState<(typeof CONDITIONS)[number]>("All conditions");
+  const [grades, setGrades] = useState<string[]>([]);
+  const [brands, setBrands] = useState<string[]>([]);
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sort, setSort] = useState<keyof typeof SORTS>("featured");
   const [q, setQ] = useState("");
-  const depts = DEPARTMENTS.filter((d) => items.some((i) => departmentOf(i) === d.key));
+  const [drawer, setDrawer] = useState(false);
+
+  const params = useSearchParams();
+  useEffect(() => {
+    const d = params.get("dept");
+    setDept(d && DEPARTMENTS.some((x) => x.key === d) ? d : "all");
+    setCat("All"); setBrands([]); setMaxPrice(null);
+    setQ(params.get("q") || "");
+  }, [params]);
+
+  const inDept = (p: ShopItem) => dept === "all" || departmentOf(p) === dept;
+  const deptItems = items.filter(inDept);
   const current = DEPARTMENTS.find((d) => d.key === dept);
   const chips = current ? current.categories.filter((c) => items.some((i) => catLabel(i.category) === c)) : [];
+  const brandCount = (b: string) => deptItems.filter((i) => brandName(i) === b).length;
+  const allBrands = [...new Set(deptItems.map(brandName).filter(Boolean))].sort((a, b) => brandCount(b) - brandCount(a) || a.localeCompare(b));
+  const [allB, setAllB] = useState(false);
+  const shownBrands = allB ? allBrands : allBrands.slice(0, 8).concat(brands.filter((b) => allBrands.indexOf(b) >= 8));
+  const top = Math.max(0, ...deptItems.map((i) => i.price));
+  const cap = maxPrice ?? top;
+  const count = (k: string) => items.filter((i) => k === "all" || departmentOf(i) === k).length;
+
   const groups = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = items.filter((p) =>
-      (dept === "all" || departmentOf(p) === dept) &&
+      inDept(p) &&
       (cat === "All" || catLabel(p.category) === cat) &&
-      (cond === "All conditions" || (cond === "Tested & used" ? p.condition.startsWith("Tested") : !p.condition.startsWith("Tested"))) &&
+      (!grades.length || grades.includes(grade(p.condition).label)) &&
+      (!brands.length || brands.includes(brandName(p))) &&
+      p.price <= cap &&
       words.every((w) => `${p.name} ${p.specs.join(" ")} ${catLabel(p.category)}`.toLowerCase().includes(w)));
     const g = groupByModel(list);
     const lead = (x: (typeof g)[0]) => x.items[0];
@@ -30,40 +62,93 @@ export default function ShopGrid() {
     if (sort === "low") return g.sort((a, b) => inStockFirst(a, b) || lead(a).price - lead(b).price);
     if (sort === "high") return g.sort((a, b) => inStockFirst(a, b) || lead(b).price - lead(a).price);
     return g.sort((a, b) => inStockFirst(a, b) || deptOrder(a, b));
-  }, [items, dept, cat, cond, sort, q]);
-  const pick = (k: string) => { setDept(k); setCat("All"); };
-  useEffect(() => {
-    const d = new URLSearchParams(window.location.search).get("dept");
-    if (d && DEPARTMENTS.some((x) => x.key === d)) setDept(d);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, dept, cat, grades, brands, cap, sort, q]);
+
+  const pick = (k: string) => {
+    setDept(k); setCat("All"); setBrands([]); setMaxPrice(null);
+    const url = k === "all" ? "/shop" : `/shop?dept=${k}`;
+    history.replaceState(null, "", url);
+  };
+  const toggle = (list: string[], set: (v: string[]) => void, v: string) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+  const active = grades.length + brands.length + (maxPrice !== null ? 1 : 0) + (cat !== "All" ? 1 : 0);
+  const clear = () => { setGrades([]); setBrands([]); setMaxPrice(null); setCat("All"); setQ(""); };
+
+  const filters = (
+    <>
+      {chips.length > 1 && (
+        <fieldset className="fg">
+          <legend>Type</legend>
+          {["All", ...chips].map((c) => (
+            <label key={c}><input type="radio" name="cat" checked={c === cat} onChange={() => setCat(c)} /><span>{c === "All" ? `All ${current!.label.toLowerCase()}` : c}</span></label>
+          ))}
+        </fieldset>
+      )}
+      <fieldset className="fg">
+        <legend>Condition</legend>
+        {GRADES.filter((g) => deptItems.some((i) => grade(i.condition).label === g)).map((g) => (
+          <label key={g}><input type="checkbox" checked={grades.includes(g)} onChange={() => toggle(grades, setGrades, g)} /><span>{g}</span></label>
+        ))}
+      </fieldset>
+      {allBrands.length > 1 && (
+        <fieldset className="fg">
+          <legend>Brand</legend>
+          {shownBrands.map((b) => (
+            <label key={b}><input type="checkbox" checked={brands.includes(b)} onChange={() => toggle(brands, setBrands, b)} /><span>{b} <small>({brandCount(b)})</small></span></label>
+          ))}
+          {allBrands.length > 8 && <button type="button" className="more" onClick={() => setAllB(!allB)}>{allB ? "Show fewer" : `Show all ${allBrands.length} brands`}</button>}
+        </fieldset>
+      )}
+      {top > 0 && (
+        <fieldset className="fg">
+          <legend>Price</legend>
+          <label className="range"><span className="sr-only">Highest price</span>
+            <input type="range" min={0} max={top} step={500} value={cap} onChange={(e) => setMaxPrice(Number(e.target.value) >= top ? null : Number(e.target.value))} />
+          </label>
+          <p className="rl"><span>Up to</span><b>{money(cap)}</b></p>
+        </fieldset>
+      )}
+      {active > 0 && <button type="button" className="clear" onClick={clear}>Clear filters</button>}
+    </>
+  );
+
   return (
     <>
-      <div className="shell shop-depts" role="group" aria-label="Department">
-        <button type="button" className={dept === "all" ? "on" : ""} aria-pressed={dept === "all"} onClick={() => pick("all")}>Everything</button>
-        {depts.map((d) => (
-          <button key={d.key} type="button" className={d.key === dept ? "on" : ""} aria-pressed={d.key === dept} onClick={() => pick(d.key)}>{d.label}</button>
+      <div className="shell tg-dtabs" role="group" aria-label="Department">
+        {[{ key: "all", label: "Everything" }, ...DEPARTMENTS.filter((d) => count(d.key))].map((d) => (
+          <button key={d.key} type="button" className={d.key === dept ? "on" : ""} aria-pressed={d.key === dept} onClick={() => pick(d.key)}>
+            {TAB_ART[d.key] ? <Image src={`/tg-cut/${TAB_ART[d.key]}.webp`} alt="" width={120} height={120} /> : <b aria-hidden="true">All</b>}
+            <span>{d.label}<i>{count(d.key)} items</i></span>
+          </button>
         ))}
       </div>
-      {current && (
-        <div className="shell shop-filters" role="group" aria-label="Category">
-          <p className="dept-blurb">{current.blurb}</p>
-          {["All", ...chips].map((c) => (
-            <button key={c} type="button" className={c === cat ? "on" : ""} aria-pressed={c === cat} onClick={() => setCat(c)}>{c === "All" ? `All ${current.label.toLowerCase()}` : c}</button>
-          ))}
-        </div>
-      )}
-      <div className="shell shop-toolbar">
-        <label className="shop-search"><Icon name="search" size={16} /><input type="search" placeholder="Search, e.g. ThinkPad, earbuds, USB-C" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the shop" /></label>
-        <div className="shop-selects">
-          <span aria-live="polite">{groups.length} {groups.length === 1 ? "product" : "products"}</span>
-          <select value={cond} onChange={(e) => setCond(e.target.value as typeof cond)} aria-label="Condition">{CONDITIONS.map((c) => <option key={c}>{c}</option>)}</select>
-          <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)} aria-label="Sort">{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      <div className="shell tg-shopbody">
+        <aside className={drawer ? "tg-filters open" : "tg-filters"} aria-label="Filters">
+          <div className="dh"><b>Filters</b><button type="button" onClick={() => setDrawer(false)} aria-label="Close filters">×</button></div>
+          <label className="fsearch"><Icon name="search" size={16} /><span className="sr-only">Search the shop</span><input type="search" placeholder="Search, e.g. ThinkPad" value={q} onChange={(e) => setQ(e.target.value)} /></label>
+          {filters}
+          <button type="button" className="tg-btn show" onClick={() => setDrawer(false)}>Show {groups.length} products</button>
+        </aside>
+        <div>
+          <div className="tg-bar">
+            <span aria-live="polite"><b>{groups.length}</b> {groups.length === 1 ? "product" : "products"}{q && <> for “{q}”</>}</span>
+            <label className="sort"><span className="sr-only">Sort</span>
+              <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+            </label>
+          </div>
+          <section className="tg-grid" aria-label="Products">
+            {groups.map((g, i) => <ProductCard key={g.key} p={g.items[0]} options={g.items} priority={i < 3} />)}
+            {!groups.length && <p className="shop-empty">Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button> or <a href="/contact?mode=custom">tell us what you need</a> and we’ll find it.</p>}
+          </section>
         </div>
       </div>
-      <section className="shell product-grid" aria-label="Products">
-        {groups.map((g, i) => <ProductCard key={g.key} p={g.items[0]} options={g.items} priority={i < 4} />)}
-        {!groups.length && <p className="shop-empty">Nothing matches yet. <a href="/contact?mode=custom">Tell us what you need</a> and we’ll find it.</p>}
-      </section>
+      <div className="tg-fbar">
+        <button type="button" className="tg-btn ghost" onClick={() => setDrawer(true)}><Icon name="filter" size={18} /> Filter{active ? ` (${active})` : ""}</button>
+        <label className="tg-btn ghost"><span className="sr-only">Sort</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        </label>
+      </div>
+      {drawer && <div className="tg-scrim" onClick={() => setDrawer(false)} aria-hidden="true" />}
     </>
   );
 }

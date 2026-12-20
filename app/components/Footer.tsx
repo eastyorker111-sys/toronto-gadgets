@@ -1,63 +1,55 @@
 import Link from "next/link";
-import Brand from "./Brand";
+import Image from "next/image";
 import catalog from "../data/catalog.json";
 import { contactLinks } from "../data/contact";
+import { DEPARTMENTS } from "../lib/shop";
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="tg-foot">
       <div className="shell">
-        <div className="footer-grid">
-          <div>
-            <Link href="/" aria-label="Toronto Gadgets home">
-              <Brand />
+        <div className="cols">
+          <div className="about">
+            <Link href="/" aria-label="Toronto Gadgets home" className="sym">
+              <Image src="/brand/tg-symbol.png" width={663} height={522} alt="" />
             </Link>
-            <p>
-              Toronto-based tech for home and business.
-              <br />
-              Shop our inventory, or get a business quote.
+            <p>Tested tech for home and business. Shop our inventory online, or get a business quote.</p>
+            <p className="contact">
+              <a href="tel:+14372376895">+1 (437) 237-6895</a>
+              <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>
+              <a href={contactLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
             </p>
           </div>
           <div>
-            <h3>Technology</h3>
-            {catalog.map((c) => (
-              <Link key={c.slug} href={`/${c.slug}`}>
-                {c.title}
-              </Link>
-            ))}
+            <h3>Shop</h3>
+            <Link href="/shop">Everything</Link>
+            {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}>{d.label}</Link>)}
+            <Link href="/cart">Cart</Link>
           </div>
           <div>
-            <h3>Toronto Gadgets</h3>
-            <Link href="/shop">Shop</Link>
-            <Link href="/about">About us</Link>
-            <Link href="/services">Sourcing services</Link>
-            <Link href="/tg-networking">TG Networking</Link>
-            <Link href="/blog">Buying guides</Link>
+            <h3>Help</h3>
             <Link href="/returns">Warranty &amp; returns</Link>
+            <Link href="/terms#shipping">Shipping</Link>
+            <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>
+            <Link href="/blog">Buying guides</Link>
             <Link href="/terms">Terms of sale</Link>
             <Link href="/privacy">Privacy</Link>
-            <Link href="/contact">Request a quote</Link>
-            <Link href="/contact?mode=custom">Request your own item</Link>
           </div>
           <div>
-            <h3>Let’s connect</h3>
-            <a href="tel:+14372376895">+1 (437) 237-6895</a>
-            <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>
-            <p>
-              Toronto, Ontario, Canada
-            </p>
-            <a href={contactLinks.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram ↗
-            </a>
+            <h3>Business</h3>
+            <Link href="/contact">Get a quote</Link>
+            <Link href="/contact?mode=custom">Request your own item</Link>
+            <Link href="/services">Sourcing services</Link>
+            {catalog.map((c) => <Link key={c.slug} href={`/${c.slug}`}>{c.title}</Link>)}
+            <Link href="/tg-networking">TG Networking</Link>
+            <Link href="/about">About us</Link>
           </div>
         </div>
-        <p className="footer-disclaimer">
+        <p className="big" aria-hidden="true">Toronto Gadgets</p>
+        <p className="disclaimer">
           Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by Apple, Dell, Lenovo, HP, Microsoft, Google, Samsung, Sony, JBL, Logitech, Corsair, Belkin, LG, Fitbit, TP-Link, Best Buy or any other brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products we sell.
         </p>
-        <div className="footer-bottom">
-          <span>
-            © {new Date().getFullYear()} Toronto Gadgets · Trade name of East
-            Yorker Corp
-          </span>
+        <div className="bottom">
+          <span>© {new Date().getFullYear()} Toronto Gadgets · Trade name of East Yorker Corp</span>
           <span>Toronto, Ontario, Canada</span>
         </div>
       </div>

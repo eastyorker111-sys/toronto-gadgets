@@ -7,6 +7,7 @@ import { contactLinks } from "./data/contact";
 import "./globals.css";
 import "./brand.css";
 import "./motion.css";
+import "./tg-look.css";
 
 const plex = localFont({ src: "./fonts/IBMPlexSans.ttf", weight: "100 700", display: "swap" });
 const fraunces = localFont({

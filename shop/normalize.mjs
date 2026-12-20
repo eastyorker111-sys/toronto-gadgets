@@ -3,6 +3,7 @@
 
 import { SKU_IMAGES } from "./sku-images.mjs";
 import { SKU_CARDS } from "./sku-cards.mjs";
+import { SKU_FLOATS } from "./sku-floats.mjs";
 
 export const SHOP_LOCATION_ID = "4YZBJZ6EVX673"; // Square location "Toronto Gadgets"
 
@@ -69,6 +70,8 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
       image,
       imageId: card ? null : imageId || null,
       cover,
+      // Cut-out photo (transparent background) in public/tg-float, so the product floats on the page.
+      float: SKU_FLOATS.has(vd.sku) ? `/tg-float/${vd.sku}.webp` : null,
       photoNote,
       blurb,
       stock: Math.max(0, Math.floor(stock[variation.id] ?? 0)),

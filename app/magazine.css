@@ -1,7 +1,7 @@
 /* Home page: "magazine" design (Dec 2026). Champagne page, IBM Plex Sans Condensed headlines,
    cut-out products that float and turn, teal bands. Motion lives in app/home/HomeMotion.tsx. */
 .mag{--teal:#293b3b;--deep:#1c2929;--champ:#ecd8a8;--champ2:#f3e6c4;--onteal:#cad5cf;--line:2px solid #293b3b;background:var(--champ);color:var(--teal);overflow-x:clip}
-.mag h1,.mag h2,.mag h3,.mag .words,.mag .nums b,.mag-mq span,.mag .meta b{font-family:var(--font-display),Georgia,serif}
+.mag h1,.mag h2,.mag h3,.mag .words,.mag .nums b{font-family:var(--font-display),Georgia,serif}
 .mag h1,.mag-sec h2,.mag-spread h2,.mag-index h3{font-weight:600;letter-spacing:-.02em;line-height:1.04;margin:0;color:var(--teal)}
 .mag a{text-decoration:none}
 
@@ -28,8 +28,6 @@
 .mbtn.o{background:transparent;color:var(--teal)!important;border:var(--line)}
 .mbtn.o::before{background:var(--teal)}.mbtn.o:hover{color:var(--champ)!important}
 .mbtn.c{background:var(--champ);color:var(--teal)!important}.mbtn.c::before{background:#fff}
-.mag .meta{display:flex;gap:30px;margin-top:clamp(18px,4vh,40px);font-size:14px;font-weight:500;flex-wrap:wrap}
-.mag .meta b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}
 
 /* floating, turning products (no boxes) */
 .collage{position:relative;height:min(600px,calc(100svh - 230px));min-height:420px;max-width:min(100%,calc((100svh - 230px) * 1.05))}
@@ -132,7 +130,6 @@
 @keyframes tg-shad{to{transform:scale(.82);opacity:.7}}
 @keyframes tg-spin{from{transform:rotateY(0) scale(1)}50%{transform:rotateY(180deg) scale(1.08)}to{transform:rotateY(360deg) scale(1)}}
 
-@media (max-height:760px) and (min-width:961px){.mag .meta{display:none}}
 @media (max-width:960px){
   .mag-hero,.mag-story .grid,.mag-spread{grid-template-columns:1fr}
   .collage{height:auto;min-height:0;max-width:none;aspect-ratio:1/1.05}
@@ -151,3 +148,62 @@
   .mag-spread li a{flex-direction:column;align-items:flex-start;gap:4px}
   .mag-spread li span{text-align:left}
 }
+
+/* ---------- "one look" home (Dec 2026) ---------- */
+.mag-hero{min-height:calc(100svh - 190px)}
+.mag-hero h1{font-size:clamp(38px,min(4.8vw,8.6vh),72px)}
+.hero-eb{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 14px}
+.home-trust{margin-top:-10px}
+.mag-sec{padding-top:var(--sec);padding-bottom:0}
+.tg-depts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.tg-depts .dept{display:flex;flex-direction:column;background:var(--champ2);border-radius:26px;padding:20px 20px 22px;min-height:300px;color:var(--teal);transition:transform .25s,background .25s}
+.tg-depts .dept:hover{transform:translateY(-4px)}
+.tg-depts .dept:first-child{background:var(--teal);color:var(--champ)}
+.tg-depts .dept:first-child h3,.tg-depts .dept.biz h3{color:var(--champ)}
+.tg-depts .dept.biz{background:var(--deep);color:#d9dfd9}
+.tg-depts .dimg{flex:1;display:grid;place-items:center;min-height:150px;margin-bottom:14px}
+.tg-depts .dimg img{max-height:140px;max-width:90%;width:auto;height:auto;filter:drop-shadow(0 18px 16px rgba(28,41,41,.28));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tg-depts .dept:hover .dimg img{transform:translateY(-8px) rotate(-3deg)}
+.tg-depts h3{font-size:var(--fs-h3);margin:0 0 4px}
+.tg-depts small{font-size:13px;opacity:.8}
+.tg-depts .pr{font-weight:700;font-size:14.5px;margin-top:10px}
+.mag-story{margin-top:var(--sec)}
+.mag-story .grades{display:grid;gap:12px;margin-top:34px;max-width:520px}
+.mag-story .grades>div{display:flex;align-items:center;gap:14px;border-top:1px solid #3d5554;padding-top:12px;color:var(--onteal);font-size:15px}
+.mag-story .grades .tg-chip{width:100px;justify-content:center}
+.mag-story .grades a{color:var(--champ);font-weight:600;text-decoration:underline;margin-top:6px}
+.home-doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:var(--sec)}
+.home-doors .door{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:16px;border-radius:30px;padding:clamp(26px,3.4vw,44px);background:var(--champ2);border:1.5px solid var(--teal);color:var(--teal);min-height:300px;transition:transform .25s}
+.home-doors .door:hover{transform:translateY(-4px)}
+.home-doors .door.biz{background:var(--deep);border-color:var(--deep);color:#d9dfd9}
+.home-doors .eb{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin:0;opacity:.75}
+.home-doors h3{font-size:clamp(30px,3vw,40px);margin:8px 0 10px;color:inherit}
+.home-doors .door.biz h3{color:var(--champ)}
+.home-doors p{margin:0 0 22px;font-size:15.5px}
+.home-doors img{width:100%;height:auto;max-height:220px;object-fit:contain;filter:drop-shadow(0 22px 18px rgba(0,0,0,.3))}
+.home-guides .gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home-guides .guide{display:block;color:var(--teal)}
+.home-guides .gimg{display:grid;place-items:center;aspect-ratio:16/10;background:var(--champ2);border-radius:24px;margin-bottom:14px}
+.home-guides .gimg img{max-height:70%;max-width:75%;width:auto;height:auto;filter:drop-shadow(0 18px 16px rgba(28,41,41,.25));transition:transform .4s}
+.home-guides .guide:hover .gimg img{transform:translateY(-6px)}
+.home-guides .eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.7}
+.home-guides b{display:block;font-family:var(--font-display),Georgia,serif;font-size:21px;line-height:1.2;margin-top:4px}
+.mag .tg-card h3{color:var(--teal)}
+@media (max-width:1100px){.tg-depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:960px){
+  .collage{order:-1;aspect-ratio:1/.85;margin:0 -10px}
+  .mag-hero{gap:10px;padding-top:10px}
+  .home-doors{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .tg-depts{grid-template-columns:1fr 1fr;gap:12px}
+  .tg-depts .dept{min-height:210px;padding:16px;border-radius:22px}
+  .tg-depts .dimg{min-height:96px}.tg-depts .dimg img{max-height:92px}
+  .tg-depts small{display:none}
+  .home-guides .gl{grid-template-columns:1fr}
+  .home-doors .door{grid-template-columns:1fr}.home-doors img{max-height:150px;justify-self:end;width:auto}
+  .mag-hero .acts .mbtn{flex:1;justify-content:center}
+}
+.tg-depts .dimg img{height:140px;width:auto;max-width:90%;object-fit:contain}
+.home-guides .gimg img{height:62%;width:auto;max-width:75%;object-fit:contain}
+@media (max-width:760px){.tg-depts .dimg img{height:92px}.mag-hero .acts{display:grid;grid-template-columns:1fr;gap:10px}}

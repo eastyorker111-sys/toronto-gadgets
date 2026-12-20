@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
-import { FULFILMENT, HST, conditionBadge, money, shopItems, type FulfilmentKey } from "../lib/shop";
+import { FULFILMENT, HST, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
@@ -55,13 +55,25 @@ export default function CartView() {
   if (!rows.length) return (
     <div className="shell cart-empty rise"><Icon name="bag" size={40} /><h1>Your cart is empty</h1><p>Browse tested laptops, workstations and tablets in stock in Toronto.</p><Link className="button" href="/shop">Shop our inventory →</Link></div>
   );
+  const steps = (
+    <ol className="tg-steps" aria-label="Checkout steps">
+      <li className="on"><i>1</i>Cart</li><li className="ln" aria-hidden="true" /><li className="on"><i>2</i>Your details</li><li className="ln" aria-hidden="true" /><li><i>3</i>Pay with Square</li>
+    </ol>
+  );
+  const payBtn = <button type="button" className="tg-btn paybtn" disabled={busy || blocked} onClick={checkout}>{busy ? "Opening secure checkout…" : "Checkout securely with Square →"}</button>;
   return (
-    <div className="shell cart">
+    <div className="shell tg-cartp">
+      {steps}
+      <div className="cg">
       <div>
         <h1>Your cart</h1>
-        {rows.map((r) => (
+        {rows.map((r) => {
+          const live = items.find((i) => i.variationId === r.variationId);
+          const src = live ? photo(live).src : r.image;
+          const fl = !!live?.float;
+          return (
           <div className="cart-line" key={r.variationId}>
-            <Link href={`/shop/${r.slug}`}>{r.image.startsWith("/") ? <Image src={r.image} width={200} height={160} alt="" sizes="96px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={r.image} alt="" />}</Link>
+            <Link href={`/shop/${r.slug}`} className={fl ? "th fl" : "th bl"}>{src.startsWith("/") ? <Image src={src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" />}</Link>
             <div>
               <h3><Link href={`/shop/${r.slug}`}>{r.name}</Link></h3>
               <p>{conditionBadge(r.condition)}</p>
@@ -77,21 +89,21 @@ export default function CartView() {
             </div>
             <strong>{money(r.price * r.quantity)}</strong>
           </div>
-        ))}
+        );})}
         <p className="continue"><Link href="/shop">← Continue shopping</Link></p>
-      </div>
-      <aside className="summary">
-        <h2>How do you want it?</h2>
-        <div role="radiogroup" aria-label="Pickup or delivery">
+        <h2 className="h3">How do you want it?</h2>
+        <div role="radiogroup" aria-label="Pickup or delivery" className="ship">
           {FULFILMENT.map((f) => (
             <label key={f.key} className={method === f.key ? "choice on" : "choice"}>
               <input type="radio" name="method" value={f.key} checked={method === f.key} onChange={() => setMethod(f.key)} />
-              <div><strong>{f.label}{f.key === "pickup" ? " · Free" : ""}</strong><br />{f.note}</div>
+              <Icon name={f.key === "pickup" ? "pin" : "truck"} size={24} />
+              <div><strong>{f.label}</strong><span>{f.note}</span></div>
+              <em>{f.key === "pickup" ? "Free" : method === "ship" ? money(fee) : "from $20"}</em>
             </label>
           ))}
         </div>
-        <h2 className="details-h">Your details</h2>
-        <p className="paynote">All fields are required. We email your receipt and order number, and use your phone to arrange {method === "pickup" ? "pickup" : "delivery"}.</p>
+        <h2 className="h3" id="details">Your details</h2>
+        <p className="paynote left">All fields are required. We email your receipt and order number, and use your phone to arrange {method === "pickup" ? "pickup" : "delivery"}.</p>
         <div className="details">
           {field("firstName", "First name", "given-name")}
           {field("lastName", "Last name", "family-name")}
@@ -116,16 +128,28 @@ export default function CartView() {
             {field("postal", "Postal code", "postal-code")}
           </>)}
         </div>
-        <div className="row first"><span>Subtotal</span><span>{money(sub)}</span></div>
+      </div>
+      <aside className="summary">
+        <h2>Order summary</h2>
+        <div className="row first"><span>Subtotal ({rows.reduce((n, r) => n + r.quantity, 0)} {rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
         <div className="row"><span>{method === "ship" ? `Canada Post, tracked (${cust.province}, ${zoneLabel})` : "Pickup in Toronto"}</span><span>{fee ? money(fee) : "Free"}</span></div>
         <div className="row"><span>HST (13%)</span><span>{money(tax)}</span></div>
         <div className="row total"><span>Total</span><span>{money(sub + fee + tax)}</span></div>
-        <button type="button" className="paybtn" disabled={busy || blocked} onClick={checkout}>{busy ? "Opening secure checkout…" : "Checkout securely with Square ↗"}</button>
+        {payBtn}
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
-        <p className="cart-returns"><Icon name="shield" size={15} /><span>Covered by the Toronto Gadgets 15-day warranty (our own, not the manufacturer’s): contact us within 15 days about a major defect. Email us to arrange it. <Link href="/returns">Warranty &amp; returns</Link></span></p>
-        <p className="paynote">Buying for a business? <Link href="/contact">Get a quote instead ↗</Link></p>
+        <ul className="mini">
+          <li><Icon name="shield" size={16} /><span>15-day Toronto Gadgets warranty (our own, not the manufacturer’s). <Link href="/returns">Details</Link></span></li>
+          <li><Icon name="bench" size={16} /><span>Every device tested by hand</span></li>
+          <li><Icon name="chat" size={16} /><span>Questions? WhatsApp or info@torontogadgets.com</span></li>
+          <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact">Get a quote instead</Link></span></li>
+        </ul>
       </aside>
+      </div>
+      <div className="tg-sticky cart-sticky">
+        <div><b>{money(sub + fee + tax)}</b><span>incl. HST</span></div>
+        <a className="tg-btn" href="#details">Checkout</a>
+      </div>
     </div>
   );
 }
