@@ -23,7 +23,7 @@ const HERO: { cut: string; slug: string; label: string; x: number; y: number; w:
   { cut: "hp", slug: "sudio-k2-over-ear-headphones-white", label: "Sudio K2", x: 64, y: 0, w: 30 },
   { cut: "watch", slug: "choetech-smartwatch", label: "Smartwatch", x: 72, y: 50, w: 25 },
   { cut: "sony", slug: "sony-srs-xb100-bluetooth-speaker-light-grey", label: "Sony XB100", x: 2, y: 56, w: 18 },
-  { cut: "buds", slug: "google-pixel-buds-pro", label: "Pixel Buds Pro", x: 30, y: 70, w: 15 },
+  { cut: "buds", slug: "google-pixel-buds-pro", label: "Pixel Buds Pro", x: 50, y: 72, w: 15 },
   { cut: "spk", slug: "blueseed-portable-bluetooth-speaker", label: "Blueseed", x: 2, y: 6, w: 24 },
 ];
 const INDEX: { key: string; title: string; text: string; cut: string; href: string }[] = [
@@ -132,7 +132,6 @@ export default function Home() {
             );
           })}
         </div>
-        <p className="mag-note">Our stock comes from a range of auctions, retailers and liquidation channels. Every item is checked and tested by us before it goes on sale.</p>
       </section>
       <section className="mag-story" id="how-we-test">
         <div className="shell">
@@ -171,7 +170,7 @@ export default function Home() {
         <div className="src"><h2 className="big">Why our prices<br /><em className="it">are lower.</em></h2><p>We buy smart, from auctions, retailer overstock and liquidation lots, then test every piece ourselves. Those savings go straight into the price tag. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
         <div className="nums">
           <div><b data-n={inStock.length}>{inStock.length}</b><span>items in stock</span></div>
-          <div><b data-n={DEPARTMENTS.length}>{DEPARTMENTS.length}</b><span>departments</span></div>
+          <div><b data-n={INDEX.length}>{INDEX.length}</b><span>departments</span></div>
           <div><b data-n={15}>15</b><span>day warranty</span></div>
           <div><b>Tracked</b><span>Canada Post shipping</span></div>
         </div>

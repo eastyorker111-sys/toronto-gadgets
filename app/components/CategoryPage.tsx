@@ -34,7 +34,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
           <p className="intro">{c.description}</p>
           <p className="category-brands">{c.brands}</p>
           <Link className="button" href={quote}>
-            Request a quote ↗
+            Request a quote →
           </Link>
         </div>
         <figure>
@@ -91,7 +91,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
                 href={`${quote}&item=${encodeURIComponent(name)}`}
                 aria-label={`Request a quote for ${name}`}
               >
-                Quote this model <span aria-hidden="true">↗</span>
+                Quote this model <span aria-hidden="true">→</span>
               </Link>
             </article>
           ))}
@@ -107,7 +107,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
           </p>
         </div>
         <Link className="button" href={`${quote}&mode=custom`}>
-          Request your own item ↗
+          Request your own item →
         </Link>
       </section>
       <nav
@@ -120,7 +120,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
             .filter((cat) => cat.slug !== c.slug)
             .map((cat) => (
               <Link key={cat.slug} href={`/${cat.slug}`}>
-                {cat.title} ↗
+                {cat.title} →
               </Link>
             ))}
         </div>

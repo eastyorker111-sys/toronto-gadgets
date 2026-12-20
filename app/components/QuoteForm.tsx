@@ -91,7 +91,7 @@ export default function QuoteForm({
       <p role="status">{copyMessage}</p>
       <a className="button" href={draft.url} target="_blank" rel="noopener noreferrer" data-quote-handoff="true" onClick={() => measure("whatsapp_handoff")}>Open WhatsApp to send ↗</a>
       <button type="button" className="secondary-button" onClick={() => setDraft(null)}>Edit request</button>
-      <p>This is an enquiry, not an order or payment. If WhatsApp is unavailable, copy the request into an email to <a href="mailto:torontogadgets1001@gmail.com">torontogadgets1001@gmail.com</a>.</p>
+      <p>This is an enquiry, not an order or payment. If WhatsApp is unavailable, copy the request into an email to <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>.</p>
     </section>}
     <form
       className="quote-form"
@@ -99,7 +99,7 @@ export default function QuoteForm({
       onSubmit={submit}
       onFocus={() => { if (!started.current) { measure("quote_start"); started.current = true; } }}
     >
-      <noscript><p>Enable JavaScript to prepare a request, or contact <a href="https://wa.me/14372376895">Toronto Gadgets on WhatsApp</a> or email torontogadgets1001@gmail.com.</p></noscript>
+      <noscript><p>Enable JavaScript to prepare a request, or contact <a href="https://wa.me/14372376895">Toronto Gadgets on WhatsApp</a> or email info@torontogadgets.com.</p></noscript>
       <fieldset className="quote-fields">
         <legend>1. What do you need?</legend>
         <p className="field-help">

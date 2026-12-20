@@ -44,7 +44,7 @@ export default function ShopGrid() {
   const shownBrands = allB ? allBrands : allBrands.slice(0, 8).concat(brands.filter((b) => allBrands.indexOf(b) >= 8));
   const top = Math.max(0, ...deptItems.map((i) => i.price));
   const cap = maxPrice ?? top;
-  const count = (k: string) => items.filter((i) => k === "all" || departmentOf(i) === k).length;
+  const count = (k: string) => groupByModel(items.filter((i) => k === "all" || departmentOf(i) === k)).length;
 
   const groups = useMemo(() => {
     const words = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -118,7 +118,7 @@ export default function ShopGrid() {
         {[{ key: "all", label: "Everything" }, ...DEPARTMENTS.filter((d) => count(d.key))].map((d) => (
           <button key={d.key} type="button" className={d.key === dept ? "on" : ""} aria-pressed={d.key === dept} onClick={() => pick(d.key)}>
             {TAB_ART[d.key] ? <Image src={`/tg-cut/${TAB_ART[d.key]}.webp`} alt="" width={120} height={120} /> : <b aria-hidden="true">All</b>}
-            <span>{d.label}<i>{count(d.key)} items</i></span>
+            <span>{d.label}<i>{count(d.key)} products</i></span>
           </button>
         ))}
       </div>

@@ -41,6 +41,12 @@ export default function Analytics() {
     return () => { window.removeEventListener("storage", sync); document.removeEventListener("click", clicks); };
   }, []);
   useEffect(() => {
+    // The footer "Cookie choices" link reopens the panel once a choice is made.
+    const reopen = () => setOpen(true);
+    window.addEventListener("tg-open-cookies", reopen);
+    return () => window.removeEventListener("tg-open-cookies", reopen);
+  }, []);
+  useEffect(() => {
     if (ready) setMeasurementConsent(choice === "accepted");
     if (!ready || choice !== "accepted") { lastPage.current = ""; return; }
     if (lastPage.current !== pathname) { measure("page_view"); lastPage.current = pathname; }
@@ -53,7 +59,7 @@ export default function Analytics() {
   }
   if (!ready) return null;
   return <>
-    <button type="button" className="cookie-settings" onClick={() => setOpen(!open)} aria-expanded={open}>Cookie choices</button>
+    {choice === null && !open && <button type="button" className="cookie-settings" onClick={() => setOpen(!open)} aria-expanded={open}>Cookie choices</button>}
     {open && <section className="cookie-panel" aria-label="Cookie choices">
       <h2>Your privacy choices</h2>
       <p>With your permission, Google Analytics measures page visits, contact-button clicks and quote progress. We exclude your contact details and item descriptions. Your quote works without analytics. <a href="/privacy">Privacy information</a></p>

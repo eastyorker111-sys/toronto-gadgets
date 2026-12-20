@@ -53,7 +53,8 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     const photoNote = lines.find((l) => /^photo is for illustration/i.test(l)) || "";
     const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
     // The first plain sentence after the spec line is the short "about this product" text.
-    const blurb = lines.slice(1).find((l) => !/^(condition:|photo is for|sold by|fully tested|prices are|brand new|used item|box has been)/i.test(l)) || "";
+    // Brand voice: never "like new" (say Excellent condition).
+    const blurb = (lines.slice(1).find((l) => !/^(condition:|photo is for|sold by|fully tested|prices are|brand new|used item|box has been)/i.test(l)) || "").replace(/\blike[- ]new\b\.?/gi, "Excellent condition.");
     let slug = slugify(d.name);
     if (seen.has(slug)) slug = `${slug}-${slugify(vd.sku || o.id)}`;
     seen.add(slug);

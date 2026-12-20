@@ -18,15 +18,15 @@ export default function Returns() {
       <p>Every item is covered by the <strong>Toronto Gadgets 15-day warranty</strong>. If it has a major defect, contact us within <strong>15 days</strong> of delivery or pickup and we’ll repair it, replace it or refund you.</p>
       <p>Damage after purchase, such as a broken screen or water damage, isn’t covered. This is our own warranty, not a manufacturer warranty. Your rights under Ontario consumer law are not affected.</p>
       <h2>How to arrange a return</h2>
-      <p className="returns-address"><Icon name="chat" size={20} /><span>Email <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a> or <a href="mailto:sales@torontogadgets.com">sales@torontogadgets.com</a> with your order details, and we’ll arrange the return with you.</span></p>
+      <p className="returns-address"><Icon name="chat" size={20} /><span>Email <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a> with your order details, and we’ll arrange the return with you.</span></p>
       <p>Please keep your Square receipt (emailed to you when you paid) and everything that came with the device.</p>
       <h2>See the actual device before you buy</h2>
-      <p>Prices are based on each device’s condition. Email <a href="mailto:sales@torontogadgets.com">sales@torontogadgets.com</a> and we’ll send you real photos of the unit.</p>
+      <p>Prices are based on each device’s condition. Email <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a> and we’ll send you real photos of the unit.</p>
       <h2>Questions?</h2>
       <p>Call or WhatsApp <a href="tel:+14372376895">+1 (437) 237-6895</a>, or email <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>.</p>
       <h2>About our photos</h2>
       <p>Some product photos are stock images. Condition, model and what’s included are always as written in the listing.</p>
-      <p><Link href="/shop" className="text-link">Back to the shop ↗</Link></p>
+      <p><Link href="/shop" className="text-link">Back to the shop →</Link></p>
       <p className="reseller-note">Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by any brand we sell. Brand and product names belong to their owners and are used only to describe the products.</p>
     </article>
   );

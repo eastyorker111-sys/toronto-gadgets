@@ -38,7 +38,7 @@ export default function AboutPage() {
       <PageHeader
         label="About us"
         eyebrow="TORONTO ROOTS. YOUR BUSINESS IN MIND."
-        title="A sourcing partner, built around you."
+        title="Business tech, sourced around you."
         description="Toronto Gadgets helps businesses find technology for the way they work. We start with your requirements and bring the sourcing options together."
       />
       <section className="story-grid">
@@ -124,7 +124,7 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <p><Link href="/shop" className="text-link">Browse the shop ↗</Link></p>
+        <p><Link href="/shop" className="text-link">Browse the shop →</Link></p>
       </section>
       <section className="content-section">
         <div className="section-heading">
@@ -191,7 +191,7 @@ export default function AboutPage() {
           </p>
         </div>
         <Link href="/contact" className="button">
-          Request a quote ↗
+          Request a quote →
         </Link>
       </section>
     </div>

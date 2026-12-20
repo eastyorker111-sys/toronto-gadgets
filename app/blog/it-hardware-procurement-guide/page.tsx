@@ -48,7 +48,7 @@ const breadcrumbJsonLd = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Blog",
+      name: "Guides",
       item: "https://torontogadgets.com/blog",
     },
     {
@@ -83,7 +83,7 @@ export default function ProcurementGuidePage() {
               href="/blog"
               className="hover:text-[#3d6666] transition-colors"
             >
-              Blog
+              Guides
             </Link>
             <span className="mx-2">/</span>
             <span className="text-[#465754]">

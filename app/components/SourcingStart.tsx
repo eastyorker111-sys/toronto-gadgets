@@ -37,7 +37,7 @@ export default function SourcingStart() {
           </select>
         </div>
         <button className="button" type="submit">
-          Build my request <span aria-hidden="true">↗</span>
+          Build my request <span aria-hidden="true">→</span>
         </button>
       </form>
       <p className="start-note">

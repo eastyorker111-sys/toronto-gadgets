@@ -49,7 +49,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             )}
             {p.condition && <span className={`tg-chip ${g.tone} big`}>{g.label}</span>}
           </div>
-          <p className="pn"><Icon name="check" size={15} />{img.placeholder ? "Photo coming soon." : p.photoNote || "Photo shows the model."} <a href={`mailto:sales@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for real photos of this unit.</p>
+          <p className="pn"><Icon name="check" size={15} />{img.placeholder ? "Photo coming soon." : p.photoNote || "Photo shows the model."} <a href={`mailto:info@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for real photos of this unit.</p>
         </div>
         <div className="info rise">
           <p className="eb">{[brand, catLabel(p.category), p.sku].filter(Boolean).join(" · ")}</p>

@@ -36,8 +36,8 @@ export default function ContactPage() {
           </p>
           <h3>Contact directly</h3>
           <a href="tel:+14372376895">+1 (437) 237-6895</a>
-          <a href="mailto:torontogadgets1001@gmail.com">
-            torontogadgets1001@gmail.com
+          <a href="mailto:info@torontogadgets.com">
+            info@torontogadgets.com
           </a>
           <a href={contactLinks.whatsApp} target="_blank" rel="noopener noreferrer">
             Chat on WhatsApp ↗

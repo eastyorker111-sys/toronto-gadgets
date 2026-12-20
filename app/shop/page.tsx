@@ -12,7 +12,7 @@ export default function Shop() {
     <div className="tg-shop">
       <section className="shell tg-shead">
         <h1>Shop</h1>
-        <p>Tested computers and new accessories. Every item is checked by us, comes with our 15-day warranty, and can be picked up free in Toronto or shipped with tracking. Our stock comes from auctions, retailers and liquidation channels.</p>
+        <p>Tested computers and new accessories. Every item is checked by us, comes with our 15-day warranty, and can be picked up free in Toronto or shipped with tracking.</p>
       </section>
       <Suspense fallback={<div className="shell tg-grid-wait" />}>
         <ShopGrid />

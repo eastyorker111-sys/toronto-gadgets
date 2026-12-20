@@ -112,3 +112,38 @@ body{font-size:var(--fs-body);line-height:1.55}
 .tg-foot :focus-visible{outline-color:var(--champagne)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Footer cookie link (pill only shows before a choice is made) */
+.tg-foot .foot-cookie{display:block;background:none;border:0;padding:0;margin:7px 0;font:inherit;color:#cfd6d1;cursor:pointer;text-align:left}
+.tg-foot .foot-cookie:hover{color:var(--champagne)}
+@media (max-width:860px),(pointer:coarse){.tg-foot .foot-cookie{margin:0;padding:11px 0;min-height:44px}}
+/* WhatsApp bubble: smaller on phones so it never sits on text or buttons */
+@media (max-width:760px){
+  .whatsapp-link{right:12px!important;bottom:14px}
+  .whatsapp-link .whatsapp-icon{width:44px;height:44px}
+  .whatsapp-link .whatsapp-icon svg{width:22px;height:22px}
+}
+
+/* ---------- Older pages (About, Contact, Services, business catalogue, old guides) in the one look ---------- */
+:is(.content-page,.category-page,.quote-page,.article-page,.network-page) h1{font-family:var(--font-display),Georgia,serif!important;font-weight:600!important;font-size:var(--fs-h1)!important;letter-spacing:-.025em;line-height:1.04;color:var(--dark)!important}
+:is(.content-page,.category-page,.quote-page,.article-page) h2{font-family:var(--font-display),Georgia,serif!important;font-weight:600!important;font-size:var(--fs-h2)!important;letter-spacing:-.02em;line-height:1.1;color:var(--dark)!important}
+:is(.content-page,.category-page,.quote-page,.article-page) h3{font-family:var(--font-display),Georgia,serif!important;font-weight:600!important;font-size:var(--fs-h3)!important;letter-spacing:-.01em;color:var(--dark)!important}
+/* no boxes: cards become open rows with a rule on top */
+:is(.feature-card,.model-card,.service-card,.responsibility-grid>*,.other-categories a,.quote-aside,.custom-request,.company-details){background:transparent!important;border:0!important;border-top:1.5px solid var(--dark)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0 0!important}
+.custom-request{padding-top:28px!important}
+.model-card:hover,.feature-card:hover,.service-card:hover{transform:none!important;box-shadow:none!important}
+/* section side notes sit under the heading, not floating at the right */
+.section-heading{display:block!important}
+.section-heading>p{max-width:44em;margin:12px 0 0!important;font-size:16px!important;color:var(--muted)}
+/* buttons match the shop */
+:is(.content-page,.category-page,.quote-page,.article-page) .button,.article-page a[class*="bg-gradient"]{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px!important;border-radius:999px!important;background:var(--dark)!important;color:var(--champagne)!important;border:0!important;font-weight:600;box-shadow:none!important}
+/* old guides (Tailwind markup) */
+.article-page [class*="font-black"],.article-page [class*="font-bold"].text-lg{font-family:var(--font-display),Georgia,serif!important;font-weight:600!important;color:var(--dark)!important}
+.article-page [class*="font-black"]{font-size:var(--fs-h1)!important;line-height:1.05}
+.article-page .text-lg.font-bold{font-size:var(--fs-h3)!important}
+.article-page .prose-custom{font-size:17px!important;line-height:1.65!important;color:var(--ink)!important}
+.article-page [class*="bg-[#e1e7e2]"]{background:transparent!important;border:0!important;border-top:1.5px solid var(--dark)!important;border-radius:0!important;text-align:left!important;padding:24px 0 0!important}
+.article-page a[class*="text-[#3d6666]"]{color:var(--dark)!important;text-decoration:underline;text-underline-offset:3px}
+/* eyebrows */
+:is(.content-page,.category-page,.quote-page) .eyebrow{font-size:12.5px;letter-spacing:.12em;font-weight:600;color:var(--muted)}
+@media (max-width:900px){body:has(.tg-sticky) .cookie-settings,body:has(.tg-fbar) .cookie-settings{bottom:84px!important}}

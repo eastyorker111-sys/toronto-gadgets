@@ -1,6 +1,6 @@
 import Link from "next/link";
+import CookieLink from "./CookieLink";
 import Image from "next/image";
-import catalog from "../data/catalog.json";
 import { contactLinks } from "../data/contact";
 import { DEPARTMENTS } from "../lib/shop";
 export default function Footer() {
@@ -33,13 +33,14 @@ export default function Footer() {
             <Link href="/blog">Buying guides</Link>
             <Link href="/terms">Terms of sale</Link>
             <Link href="/privacy">Privacy</Link>
+            <CookieLink />
           </div>
           <div>
             <h3>Business</h3>
             <Link href="/contact">Get a quote</Link>
             <Link href="/contact?mode=custom">Request your own item</Link>
             <Link href="/services">Sourcing services</Link>
-            {catalog.map((c) => <Link key={c.slug} href={`/${c.slug}`}>{c.title}</Link>)}
+            <Link href="/laptops">Business catalogue</Link>
             <Link href="/tg-networking">TG Networking</Link>
             <Link href="/about">About us</Link>
           </div>

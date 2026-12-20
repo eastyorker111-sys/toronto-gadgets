@@ -23,6 +23,6 @@ export default function Privacy() {
     <p>A sourcing enquiry does not subscribe you to marketing. Any future marketing subscription will be separate from communications needed to handle your request.</p>
     <h2>Access, correction and retention</h2>
     <p>We retain information for the enquiry, order, support and recordkeeping purposes for which it is needed, including applicable legal obligations. Contact us to request access, correction or deletion, withdraw optional consent, or raise a privacy concern. We may need to verify your identity and explain any records we must retain.</p>
-    <p>Contact the Toronto Gadgets owner at <a href="mailto:torontogadgets1001@gmail.com">torontogadgets1001@gmail.com</a> or <a href="tel:+14372376895">+1 (437) 237-6895</a>. Toronto, Ontario, Canada — M4H 1L4.</p>
+    <p>Contact the Toronto Gadgets owner at <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a> or <a href="tel:+14372376895">+1 (437) 237-6895</a>. Toronto, Ontario, Canada — M4H 1L4.</p>
   </article>;
 }

@@ -23,7 +23,7 @@ export default function HomeShopRow() {
     <section className="shell home-shop">
       <div className="section-heading">
         <div><p className="eyebrow">FOR INDIVIDUALS · TORONTO GADGETS SHOP</p><h2>Shop by department.</h2></div>
-        <p>Tested laptops and tablets, plus new headphones, speakers, chargers, keyboards and smartwatches, all at fixed prices. Free pickup in Toronto or Canada Post tracked shipping across Canada. <Link href="/shop">Shop everything ↗</Link></p>
+        <p>Tested laptops and tablets, plus new headphones, speakers, chargers, keyboards and smartwatches, all at fixed prices. Free pickup in Toronto or Canada Post tracked shipping across Canada. <Link href="/shop">Shop everything →</Link></p>
       </div>
       <nav className="dept-tiles" aria-label="Shop departments">
         {DEPARTMENTS.map((d) => (

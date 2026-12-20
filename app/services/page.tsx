@@ -153,7 +153,7 @@ export default function ServicesPage() {
           </p>
         </div>
         <Link href="/contact?mode=custom" className="button">
-          Build your request ↗
+          Build your request →
         </Link>
       </section>
     </div>

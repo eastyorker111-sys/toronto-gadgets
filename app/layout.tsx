@@ -99,7 +99,7 @@ const organizationJsonLd = {
     "@type": "ContactPoint",
     telephone: "+1-437-237-6895",
     contactType: "sales",
-    email: "torontogadgets1001@gmail.com",
+    email: "info@torontogadgets.com",
     availableLanguage: ["English", "Urdu", "Arabic"],
   },
   sameAs: [
@@ -119,9 +119,9 @@ const localBusinessJsonLd = {
   url: "https://torontogadgets.com",
   image: "https://torontogadgets.com/opengraph-image",
   telephone: "+1-437-237-6895",
-  email: "torontogadgets1001@gmail.com",
+  email: "info@torontogadgets.com",
   description:
-    "Toronto tech store and business sourcing partner for laptops, workstations, servers and network equipment.",
+    "Toronto tech store and business sourcing for laptops, workstations, servers and network equipment.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Toronto",
