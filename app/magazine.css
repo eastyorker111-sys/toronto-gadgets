@@ -156,8 +156,8 @@
 .home-trust{margin-top:-10px}
 .mag-sec{padding-top:var(--sec);padding-bottom:0}
 .tg-depts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.tg-depts .dept{display:flex;flex-direction:column;background:var(--champ2);border-radius:26px;padding:20px 20px 22px;min-height:300px;color:var(--teal);transition:transform .25s,background .25s}
-.tg-depts .dept:hover{transform:translateY(-4px)}
+.tg-depts .dept{display:flex;flex-direction:column;background:var(--champ2);border-radius:26px;padding:20px 20px 22px;min-height:300px;color:var(--teal);transition:translate .25s,background .25s}
+.tg-depts .dept:hover{translate:0 -4px}
 .tg-depts .dept:first-child{background:var(--teal);color:var(--champ)}
 .tg-depts .dept:first-child h3,.tg-depts .dept.biz h3{color:var(--champ)}
 .tg-depts .dept.biz{background:var(--deep);color:#d9dfd9}
@@ -173,8 +173,8 @@
 .mag-story .grades .tg-chip{width:100px;justify-content:center}
 .mag-story .grades a{color:var(--champ);font-weight:600;text-decoration:underline;margin-top:6px}
 .home-doors{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:var(--sec)}
-.home-doors .door{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:16px;border-radius:30px;padding:clamp(26px,3.4vw,44px);background:var(--champ2);border:1.5px solid var(--teal);color:var(--teal);min-height:300px;transition:transform .25s}
-.home-doors .door:hover{transform:translateY(-4px)}
+.home-doors .door{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:16px;border-radius:30px;padding:clamp(26px,3.4vw,44px);background:var(--champ2);border:1.5px solid var(--teal);color:var(--teal);min-height:300px;transition:translate .25s}
+.home-doors .door:hover{translate:0 -4px}
 .home-doors .door.biz{background:var(--deep);border-color:var(--deep);color:#d9dfd9}
 .home-doors .eb{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin:0;opacity:.75}
 .home-doors h3{font-size:clamp(30px,3vw,40px);margin:8px 0 10px;color:inherit}

@@ -68,8 +68,8 @@ export default function HomeMotion() {
           const s2 = new SplitText(h, { type: "lines,words", linesClass: "mline" });
           gsap.from(s2.words, { yPercent: 110, duration: 1.1, stagger: 0.04, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
         });
-        gsap.from(".tg-depts .dept", { y: 60, opacity: 0, duration: 1, stagger: 0.07, ease: "expo.out", scrollTrigger: { trigger: ".tg-depts", start: "top 85%" } });
-        gsap.from(".home-doors .door", { y: 70, opacity: 0, stagger: 0.12, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".home-doors", start: "top 80%" } });
+        gsap.from(".tg-depts .dept", { y: 60, opacity: 0, duration: 1, stagger: 0.07, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".tg-depts", start: "top 85%" } });
+        gsap.from(".home-doors .door", { y: 70, opacity: 0, stagger: 0.12, duration: 1.1, ease: "expo.out", clearProps: "transform,opacity", scrollTrigger: { trigger: ".home-doors", start: "top 80%" } });
         gsap.utils.toArray<HTMLElement>(".nums [data-n]").forEach((b) => {
           const n = Number(b.dataset.n); const o = { v: 0 };
           gsap.to(o, { v: n, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: b, start: "top 90%" }, onUpdate: () => { b.textContent = String(Math.round(o.v)); } });
