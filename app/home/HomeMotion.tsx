@@ -31,9 +31,9 @@ export default function HomeMotion() {
           .from(split.chars, { yPercent: 115, rotate: 8, duration: 1.2, stagger: 0.025 })
           .from(".mag-hero .lead", { y: 30, opacity: 0, duration: 1 }, "-=.8")
           .from(".mag-hero .acts>*", { y: 24, opacity: 0, stagger: 0.08, duration: 0.9 }, "-=.7")
-          .from(".fl img", { y: -160, opacity: 0, rotationY: 180, scale: 0.6, stagger: 0.12, duration: 1.6 }, 0.3)
-          .from(".fl em", { scale: 0, opacity: 0, stagger: 0.08, duration: 0.7, ease: "back.out(2.5)" }, "-=.8");
-        gsap.utils.toArray<HTMLElement>(".fl").forEach((el, i) => {
+          .from(".collage .fl img", { y: -160, opacity: 0, rotationY: 180, scale: 0.6, stagger: 0.12, duration: 1.6 }, 0.3)
+          .from(".collage .fl em", { scale: 0, opacity: 0, stagger: 0.08, duration: 0.7, ease: "back.out(2.5)" }, "-=.8");
+        gsap.utils.toArray<HTMLElement>(".collage .fl").forEach((el, i) => {
           el.addEventListener("pointerenter", () => gsap.fromTo(el.querySelector("img"), { rotationY: 0 }, { rotationY: 360, duration: 1.3, ease: "expo.out" }));
           gsap.to(el, { y: -(60 + i * 30), ease: "none", scrollTrigger: { trigger: ".mag-hero", start: "top top", end: "bottom top", scrub: true } });
         });
@@ -77,7 +77,7 @@ export default function HomeMotion() {
       }, root);
 
       /* Hero products follow the pointer a little (depth) */
-      const fls = Array.from(document.querySelectorAll<HTMLElement>(".fl"));
+      const fls = Array.from(document.querySelectorAll<HTMLElement>(".collage .fl"));
       const onMove = (e: PointerEvent) => {
         const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
         fls.forEach((el) => { const d = Number(el.dataset.depth) || 10; el.style.translate = `${-x * d}px ${-y * d}px`; });

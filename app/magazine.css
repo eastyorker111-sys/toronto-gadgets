@@ -31,12 +31,12 @@
 
 /* floating, turning products (no boxes) */
 .collage{position:relative;height:min(600px,calc(100svh - 230px));min-height:420px;max-width:min(100%,calc((100svh - 230px) * 1.05))}
-.fl{position:absolute;perspective:900px;display:block}
-.fl .obj{display:block;filter:drop-shadow(0 26px 22px rgba(41,59,59,.32)) drop-shadow(0 4px 6px rgba(41,59,59,.18))}
-.fl img{width:100%;height:auto;display:block}
-.fl .sh{position:absolute;left:12%;right:12%;bottom:-8%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(41,59,59,.3),rgba(41,59,59,0));z-index:-1}
-.fl em{position:absolute;left:50%;bottom:-14%;translate:-50% 0;background:var(--teal);color:var(--champ);font-style:normal;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 16px -8px rgba(41,59,59,.6)}
-.fl em small{font-weight:500;opacity:.8;margin-right:6px}
+.collage .fl{position:absolute;perspective:900px;display:block}
+.collage .fl .obj{display:block;filter:drop-shadow(0 26px 22px rgba(41,59,59,.32)) drop-shadow(0 4px 6px rgba(41,59,59,.18))}
+.collage .fl img{width:100%;height:auto;display:block}
+.collage .fl .sh{position:absolute;left:12%;right:12%;bottom:-8%;height:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(41,59,59,.3),rgba(41,59,59,0));z-index:-1}
+.collage .fl em{position:absolute;left:50%;bottom:-14%;translate:-50% 0;background:var(--teal);color:var(--champ);font-style:normal;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 16px -8px rgba(41,59,59,.6)}
+.collage .fl em small{font-weight:500;opacity:.8;margin-right:6px}
 
 /* marquee */
 .mag-mq{background:var(--teal);color:var(--champ);overflow:hidden;border-block:var(--line);padding:6px 0}
@@ -119,8 +119,8 @@
 .site-header{border-bottom:2px solid #293b3b}
 
 @media (prefers-reduced-motion:no-preference){
-  .fl .obj{animation:tg-swing 6s ease-in-out infinite alternate}
-  .fl .sh{animation:tg-shad 6s ease-in-out infinite alternate}
+  .collage .fl .obj{animation:tg-swing 6s ease-in-out infinite alternate}
+  .collage .fl .sh{animation:tg-shad 6s ease-in-out infinite alternate}
   .pick .im img{animation:tg-swing 7s ease-in-out infinite alternate}
   .pick:hover .im img{animation:tg-spin 1.2s cubic-bezier(.2,.7,.2,1)}
   .mag-mq .row.a{animation:tg-marquee 40s linear infinite}
@@ -144,7 +144,7 @@
   .mag-doors{grid-template-columns:1fr}.mag-doors a+a{border-left:0;border-top:var(--line);padding-left:4px}
   .mag-doors a{grid-template-columns:1fr auto}.mag-doors small{grid-column:1/-1}
   .mag-index a{grid-template-columns:1fr;gap:6px}.mag-index .pr{font-size:16px}
-  .fl em{font-size:11px;padding:4px 9px}.fl em small{display:none}
+  .collage .fl em{font-size:11px;padding:4px 9px}.collage .fl em small{display:none}
   .mag-spread li a{flex-direction:column;align-items:flex-start;gap:4px}
   .mag-spread li span{text-align:left}
 }
