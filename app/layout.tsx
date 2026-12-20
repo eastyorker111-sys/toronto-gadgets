@@ -62,7 +62,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico?v=20261030-teal-brand",
     apple: { url: "/apple-touch-icon.png?v=20261030-teal-brand", sizes: "180x180", type: "image/png" },
   },
-  verification: { google: "googleea6943a147d163fe" },
+  verification: {
+    google: "googleea6943a147d163fe",
+    other: { "p:domain_verify": "398a9ef61ec3f42403b2ff7dda34ce43" },
+  },
   category: "technology",
 };
 
