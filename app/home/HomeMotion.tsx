@@ -37,7 +37,7 @@ export default function HomeMotion() {
           el.addEventListener("pointerenter", () => gsap.fromTo(el.querySelector("img"), { rotationY: 0 }, { rotationY: 360, duration: 1.3, ease: "expo.out" }));
           gsap.to(el, { y: -(60 + i * 30), ease: "none", scrollTrigger: { trigger: ".mag-hero", start: "top top", end: "bottom top", scrub: true } });
         });
-        gsap.to(".mag-hero h1", { y: -80, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".mag-hero", start: "top top", end: "bottom top", scrub: true } });
+        if (window.matchMedia("(min-width: 961px)").matches) gsap.to(".mag-hero-copy", { y: -60, opacity: 0.35, ease: "none", scrollTrigger: { trigger: ".mag-hero", start: "top top", end: "bottom top", scrub: true } });
 
         /* Department rows slide in */
         gsap.utils.toArray<HTMLElement>(".mag-index a").forEach((a) => {
