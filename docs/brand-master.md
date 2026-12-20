@@ -35,3 +35,7 @@ Updated 20 December 2026. Nabil approved the "one look everywhere" design (mocku
 - Website: this repo (`app/tg-look.css`, `app/shop/shop.css`, `app/magazine.css`).
 - Instagram/Facebook post 1080×1080, story 1080×1920, Marketplace/Kijiji first photo 1200×1200, Google cover 1024×576, Facebook cover 1640×720: templates and exports in the Brand Kit folder (`Brand Kit/` in project files).
 - Never mention Tech Xperts or 1616 Gerrard. Independent reseller wording stays.
+
+
+## Every ad shows the name and website
+Every ad, post, listing photo and cover on every platform shows the TG symbol with "Toronto Gadgets" and torontogadgets.com (Nabil, 2026-12-20). Listing text ends with: "TG Toronto Gadgets · More tested laptops and accessories: torontogadgets.com". Templates: /mnt/project-files/brand-kit-2026-12/.
