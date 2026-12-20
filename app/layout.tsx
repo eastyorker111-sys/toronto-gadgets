@@ -9,7 +9,7 @@ import "./brand.css";
 import "./motion.css";
 import "./tg-look.css";
 
-const plex = localFont({ src: "./fonts/IBMPlexSans.ttf", weight: "100 700", display: "swap" });
+const plex = localFont({ src: "./fonts/IBMPlexSans-latin.woff2", weight: "100 700", display: "swap" });
 const fraunces = localFont({
   src: [
     { path: "./fonts/fraunces-latin-600-normal.woff2", weight: "600", style: "normal" },
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#3d6666",
+  themeColor: "#ecd8a8",
 };
 
 /* ─── STRUCTURED DATA ─── */
