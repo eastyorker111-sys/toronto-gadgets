@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T17:20:08.375Z",
+ "updatedAt": "2026-12-20T21:35:11.711Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -148,7 +148,7 @@
    "category": "Workstations",
    "price": 92900,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "Open box",
    "specs": [
     "i7-1165G7",
     "16 GB RAM",
@@ -169,7 +169,7 @@
    "slug": "lenovo-thinkpad-t14-gen-7",
    "name": "Lenovo ThinkPad T14 Gen 7",
    "category": "Business laptops",
-   "price": 266900,
+   "price": 254900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -288,6 +288,8 @@
    "condition": "Tested & used (Good)",
    "specs": [
     "i7-10850H",
+    "32 GB RAM",
+    "512 GB SSD",
     "15.6″ FHD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c4d743442f25cab9e9870f39f9123852225094e2/original.jpeg",
@@ -305,7 +307,7 @@
    "slug": "hp-zbook-power-g9",
    "name": "HP ZBook Power G9",
    "category": "Workstations",
-   "price": 144900,
+   "price": 92900,
    "currency": "CAD",
    "condition": "Tested & used (Fair)",
    "specs": [
@@ -352,7 +354,7 @@
    "slug": "hp-elitebook-860-g9",
    "name": "HP EliteBook 860 G9",
    "category": "Business laptops",
-   "price": 98900,
+   "price": 97900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -428,8 +430,8 @@
    "condition": "Tested & used (Good)",
    "specs": [
     "i7-10850H",
-    "64 GB RAM",
-    "1 TB SSD"
+    "32 GB RAM",
+    "512 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e73dc5369419abed22410450465ac4461dced612/original.jpeg",
    "imageId": "6OVJBZIBCLITDHGZTZKPU4GJ",
@@ -493,7 +495,7 @@
    "category": "Workstations",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used (Excellent)",
+   "condition": "New",
    "specs": [
     "i7-12800H",
     "16 GB RAM",
@@ -516,7 +518,7 @@
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used (Excellent)",
+   "condition": "New",
    "specs": [
     "i7-12800H",
     "32 GB RAM",
@@ -585,7 +587,7 @@
    "category": "Workstations",
    "price": 67900,
    "currency": "CAD",
-   "condition": "Tested & used (Excellent)",
+   "condition": "New",
    "specs": [
     "i7",
     "16 GB RAM",
@@ -609,7 +611,7 @@
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1135G7",
     "32 GB RAM",
@@ -630,7 +632,7 @@
    "slug": "lenovo-thinkpad-x1-yoga-gen-6",
    "name": "Lenovo ThinkPad X1 Yoga Gen 6",
    "category": "2-in-1 & tablets",
-   "price": 71900,
+   "price": 62900,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -677,7 +679,7 @@
    "category": "Business laptops",
    "price": 49900,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1245U",
     "16 GB RAM",
@@ -838,7 +840,7 @@
    "category": "Workstations",
    "price": 99900,
    "currency": "CAD",
-   "condition": "Tested & used (Excellent)",
+   "condition": "Open box",
    "specs": [
     "i7",
     "32 GB RAM",
@@ -860,7 +862,7 @@
    "slug": "lenovo-thinkpad-t14-gen-2-tg-038",
    "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
-   "price": 54900,
+   "price": 49900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -884,7 +886,7 @@
    "category": "2-in-1 & tablets",
    "price": 71900,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1135G7",
     "16 GB RAM",
@@ -1017,7 +1019,7 @@
    "slug": "dell-pro-16-plus",
    "name": "Dell Pro 16 Plus",
    "category": "Business laptops",
-   "price": 189900,
+   "price": 194900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -2309,7 +2311,7 @@
    "cover": false,
    "float": "/tg-float/TG-103.webp",
    "photoNote": "",
-   "blurb": "A light 13-inch ThinkPad (2024 model) with an Intel Core Ultra 7. Like new.",
+   "blurb": "A light 13-inch ThinkPad (2024 model) with an Intel Core Ultra 7. Excellent condition.",
    "stock": 1,
    "sku": "TG-103"
   },
