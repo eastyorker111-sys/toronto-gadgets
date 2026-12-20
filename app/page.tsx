@@ -97,7 +97,7 @@ export default function Home() {
           </h1>
           <p className="lead">Save on laptops, headphones, smartwatches and IT gear. Every item is tested by hand, graded honestly and backed by our 15-day warranty. Pay securely online, or pick up free in Toronto.</p>
           <div className="acts">
-            <Link className="mbtn" href="/shop">Shop {inStock.length} items →</Link>
+            <Link className="mbtn" href="/shop">Shop now →</Link>
             <Link className="mbtn o" href="/contact">Business quote</Link>
           </div>
         </div>
@@ -152,7 +152,7 @@ export default function Home() {
       </section>
       {picks.length > 0 && (
         <section className="shell mag-sec" id="picks">
-          <div className="tg-sh"><h2>Fresh off the test bench</h2><Link href="/shop">Shop all {inStock.length} <Icon name="arrow" size={18} /></Link></div>
+          <div className="tg-sh"><h2>Fresh off the test bench</h2><Link href="/shop">Shop all <Icon name="arrow" size={18} /></Link></div>
           <div className="tg-grid four">{picks.slice(0, 8).map(({ p }) => <ProductCard key={p!.id} p={p!} />)}</div>
         </section>
       )}
@@ -169,8 +169,8 @@ export default function Home() {
       <section className="shell mag-sec">
         <div className="src"><h2 className="big">Why our prices<br /><em className="it">are lower.</em></h2><p>We buy smart, from auctions, retailer overstock and liquidation lots, then test every piece ourselves. Those savings go straight into the price tag. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
         <div className="nums">
-          <div><b data-n={inStock.length}>{inStock.length}</b><span>items in stock</span></div>
-          <div><b data-n={INDEX.length}>{INDEX.length}</b><span>departments</span></div>
+          <div><b>Graded</b><span>New to Fair, in plain words</span></div>
+          <div><b>Free</b><span>Toronto pickup</span></div>
           <div><b data-n={15}>15</b><span>day warranty</span></div>
           <div><b>Tracked</b><span>Canada Post shipping</span></div>
         </div>

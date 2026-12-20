@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import "../shop.css";
 import ProductDetail from "../ProductDetail";
-import { catLabel, money, shopItems } from "../../lib/shop";
+import { catLabel, grade, money, shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts
 import { productJsonLd, nameWithKind } from "../../../shop/google.mjs";
 export function generateStaticParams() { return shopItems.map((p) => ({ slug: p.slug })); }
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const p = shopItems.find((x) => x.slug === slug);
   if (!p) return {};
-  const cond = p.condition.startsWith("Tested") ? "Tested & used, prestige condition" : p.condition;
+  const cond = p.condition.startsWith("Tested") ? `Tested & used, ${grade(p.condition).label}` : p.condition;
   const kind = nameWithKind(p);
   return {
     title: `${nameWithKind(p)}${p.specs[0] ? `, ${p.specs[0]}` : ""} – ${money(p.price)} | Toronto Gadgets`,

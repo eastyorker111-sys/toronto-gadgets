@@ -25,7 +25,7 @@ export default function Terms() {
       </table>
       <p>Each laptop, tablet, phone or desktop ships in its own box at the price above. Accessories ship free in the same box, or at the accessories price when the order has no computer.</p>
       <h2>Condition</h2>
-      <p>Every listing states its condition: New (never used), Open box (box opened, item unused) or Tested &amp; used – Excellent, Good or Fair. Used items are checked and tested by us. They are not refurbished or upgraded, and prices are based on each item’s condition. What’s included is as written in the listing.</p>
+      <p>Every listing states its condition: New (never used), Open box (box opened, item unused) or Tested &amp; used – Grade A Excellent, Grade B Good or Grade C Fair. Used items are checked and tested by us, and prices are based on each item’s condition. What’s included is as written in the listing.</p>
       <h2>Photos</h2>
       <p>Some product photos are stock images and may show a similar model or colour. The item you receive is the exact model and condition described in the listing. Real photos are available by email on request.</p>
       <h2>Warranty and returns</h2>

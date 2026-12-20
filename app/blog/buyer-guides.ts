@@ -228,9 +228,9 @@ export const buyerGuides: BuyerGuide[] = [
         ],
       },
       {
-        title: "Why we don't say “refurbished”",
+        title: "What “tested & used” means",
         blocks: [
-          { p: "Refurbished usually means parts were repaired or replaced. We do not do that. Our devices are sourced locally, checked and graded, then sold as they are, with the condition written on every listing. Prices follow the condition, so a Fair laptop costs less than the same model in Excellent." },
+          { p: "Our devices are sourced locally, fully tested and graded, then sold with the condition written on every listing. The specs on the listing are exactly what you get. Prices follow the condition, so a Fair laptop costs less than the same model in Excellent." },
           { tip: "Want to see the exact unit? Email info@torontogadgets.com and we will send real photos before you buy." },
         ],
       },
@@ -238,7 +238,7 @@ export const buyerGuides: BuyerGuide[] = [
     shop: { title: "Tested & used, in stock now", href: "/shop", match: tested },
     faq: [
       ["Is a Fair grade laptop worth it?", "Yes, if looks matter less than price. Fair devices pass the same tests as Excellent ones and have the same 15-day warranty."],
-      ["Are your laptops refurbished?", "No. They are tested and used, not repaired or upgraded. Each listing states its real condition."],
+      ["What does tested & used mean?", "Every used device is fully tested and given a grade: A Excellent, B Good or C Fair. Each listing states its real condition and exact specs."],
       ["What does the warranty cover?", "Major issues found within 15 days. It does not cover damage after purchase, such as a broken screen or water damage."],
     ],
   },

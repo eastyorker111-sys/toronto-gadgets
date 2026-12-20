@@ -66,7 +66,7 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
       category,
       price: vd.price_money.amount, // cents
       currency: vd.price_money.currency,
-      condition: vd.name === "Regular" ? "" : vd.name,
+      condition: cleanCondition(vd.name),
       specs: specLine ? specLine.split(/,\s*/) : [],
       image,
       imageId: card ? null : imageId || null,
@@ -82,8 +82,19 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
   return items;
 }
 
+/** One wording everywhere: "Tested & used (Excellent|Good|Fair)", "Open box" or "New".
+ * Older Square names like "Tested & used – Prestige condition (Good)" are cleaned here. */
+export function cleanCondition(name) {
+  if (!name || name === "Regular") return "";
+  const g = /(Excellent|Good|Fair)/i.exec(name);
+  if (/tested|used/i.test(name) && g) return `Tested & used (${g[1][0].toUpperCase()}${g[1].slice(1).toLowerCase()})`;
+  if (/open/i.test(name)) return "Open box";
+  if (/^new/i.test(name)) return "New";
+  return name;
+}
+
 /** Short badge text, e.g. "Tested & used · Excellent". */
 export function conditionBadge(condition) {
   const m = /^Tested & used.*\((\w+)\)/.exec(condition || "");
-  return m ? `Tested & used · ${m[1]}` : condition || "";
+  return m ? `Grade ${{ Excellent: "A", Good: "B", Fair: "C" }[m[1]]} · ${m[1]}` : condition || "";
 }

@@ -36,7 +36,7 @@ export const money = (cents: number) =>
 export const isTested = (c: string) => c.startsWith("Tested");
 export function conditionBadge(condition: string) {
   const m = /^Tested & used.*\((\w+)\)/.exec(condition || "");
-  return m ? `Tested & used · ${m[1]}` : condition || "";
+  return m ? `Grade ${LETTER[m[1]]} · ${m[1]}` : condition || "";
 }
 
 const categoryArt: Record<string, string> = {
@@ -63,17 +63,24 @@ export const FULFILMENT = [
 export type FulfilmentKey = (typeof FULFILMENT)[number]["key"];
 export const HST = 0.13;
 
-/** Short grade for chips: "Excellent", "Good", "Fair", "New" or "Open box". */
-export function grade(condition: string): { label: string; tone: "ok" | "good" | "fair" | "new" } {
+const LETTER: Record<string, string> = { Excellent: "A", Good: "B", Fair: "C" };
+export type Tone = "ok" | "good" | "fair" | "open" | "new";
+/** Grade shown on chips and the condition meter. Same colours on every channel:
+ * New black, Open box purple, Excellent green, Good blue, Fair amber. Level 1 (Fair) to 5 (New). */
+export function grade(condition: string): { label: string; word: string; tone: Tone; level: number } {
   const m = /\((\w+)\)\s*$/.exec(condition || "");
   if (condition?.startsWith("Tested") && m) {
-    const g = m[1];
-    return { label: `Tested · ${g}`, tone: g === "Excellent" ? "ok" : g === "Good" ? "good" : "fair" };
+    const w = m[1];
+    const tone = w === "Excellent" ? "ok" : w === "Good" ? "good" : "fair";
+    return { label: `Grade ${LETTER[w] || ""} · ${w}`, word: w, tone, level: w === "Excellent" ? 3 : w === "Good" ? 2 : 1 };
   }
-  return { label: condition || "New", tone: "new" };
+  if (condition === "Open box") return { label: "Open box", word: "Open box", tone: "open", level: 4 };
+  return { label: condition || "New", word: condition || "New", tone: "new", level: 5 };
 }
 export const GRADE_TEXT: Record<string, string> = {
-  Excellent: "Very light or no signs of use. Looks close to new.",
-  Good: "Light scratches or scuffs you can see up close. Nothing that affects use.",
-  Fair: "Clear signs of use. Works fully, at the lowest price.",
+  New: "Sealed, never used.",
+  "Open box": "Box opened, unused or barely used. All accessories included.",
+  Excellent: "Used, looks close to new. No marks you can see at arm's length, clean screen, battery 80%+.",
+  Good: "Used, light wear. Small scuffs or light scratches on the lid or bottom, screen clean, battery 70%+.",
+  Fair: "Used, visible wear, lowest price. Clear scratches or shiny keys, works 100%, battery 60%+.",
 };

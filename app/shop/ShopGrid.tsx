@@ -10,7 +10,7 @@ import Icon from "../components/Icon";
 import { brandOf } from "../../shop/google.mjs";
 
 const SORTS = { featured: "Featured", low: "Price: low to high", high: "Price: high to low" } as const;
-const GRADES = ["Tested · Excellent", "Tested · Good", "Tested · Fair", "New", "Open box"];
+const GRADES = ["New", "Open box", "Grade A · Excellent", "Grade B · Good", "Grade C · Fair"];
 /** Floating cut-outs shown on the department tabs. */
 const TAB_ART: Record<string, string> = { computers: "p53", audio: "head2", accessories: "charge", phones: "watch" };
 const brandName = (p: ShopItem) => brandOf(p.name) || (p.name.startsWith("MacBook") ? "Apple" : "");
@@ -118,7 +118,7 @@ export default function ShopGrid() {
         {[{ key: "all", label: "Everything" }, ...DEPARTMENTS.filter((d) => count(d.key))].map((d) => (
           <button key={d.key} type="button" className={d.key === dept ? "on" : ""} aria-pressed={d.key === dept} onClick={() => pick(d.key)}>
             {TAB_ART[d.key] ? <Image src={`/tg-cut/${TAB_ART[d.key]}.webp`} alt="" width={120} height={120} /> : <b aria-hidden="true">All</b>}
-            <span>{d.label}<i>{count(d.key)} products</i></span>
+            <span>{d.label}</span>
           </button>
         ))}
       </div>
@@ -127,11 +127,11 @@ export default function ShopGrid() {
           <div className="dh"><b>Filters</b><button type="button" onClick={() => setDrawer(false)} aria-label="Close filters">×</button></div>
           <label className="fsearch"><Icon name="search" size={16} /><span className="sr-only">Search the shop</span><input type="search" placeholder="Search, e.g. ThinkPad" value={q} onChange={(e) => setQ(e.target.value)} /></label>
           {filters}
-          <button type="button" className="tg-btn show" onClick={() => setDrawer(false)}>Show {groups.length} products</button>
+          <button type="button" className="tg-btn show" onClick={() => setDrawer(false)}>Show results</button>
         </aside>
         <div>
           <div className="tg-bar">
-            <span aria-live="polite"><b>{groups.length}</b> {groups.length === 1 ? "product" : "products"}{q && <> for “{q}”</>}</span>
+            <span aria-live="polite">{q ? <>Results for “{q}”</> : groups.length ? "" : "No products match these filters."}</span>
             <label className="sort"><span className="sr-only">Sort</span>
               <select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
             </label>

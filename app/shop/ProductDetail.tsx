@@ -29,8 +29,6 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const brand = p.name.startsWith("MacBook") ? "Apple" : p.name.split(" ")[0];
   const related = items.filter((x) => x.id !== p.id && x.stock && x.name !== p.name).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category) || Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
   const g = grade(p.condition);
-  const gWord = /\((\w+)\)\s*$/.exec(p.condition || "")?.[1] || "";
-  const level = gWord === "Excellent" ? 3 : gWord === "Good" ? 2 : 1;
   const rates = CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates;
   const guides = guidesFor(p);
   const add = () => { addToCart(cartLineFor(p), qty, p.stock); setAdded(true); };
@@ -57,14 +55,12 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           {p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
           <div className="price"><b>{money(p.price)}</b><span>plus HST</span></div>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
-          {isTested(p.condition) ? (
+          {p.condition ? (
             <div className="meter">
-              <div className="mt"><span>Condition</span><b className={g.tone}>{gWord}</b></div>
-              <div className="bars" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={n <= level ? `on ${g.tone}` : ""} />)}</div>
-              <p>{GRADE_TEXT[gWord]} Tested &amp; used, not refurbished or upgraded. Price is based on condition.</p>
+              <div className="mt"><span>Condition</span><b className={g.tone}>{g.label}</b></div>
+              <div className="bars" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= g.level ? `on ${g.tone}` : ""} />)}</div>
+              <p>{GRADE_TEXT[g.word]}{isTested(p.condition) ? " Fully tested, works 100%. Price is based on condition." : ""}</p>
             </div>
-          ) : p.condition ? (
-            <div className="meter"><div className="mt"><span>Condition</span><b>{p.condition}</b></div><p>{p.condition === "New" ? "Brand new." : "Box has been opened. Item checked by us."}</p></div>
           ) : null}
           {options.length > 1 && (
             <div className="cfg" role="group" aria-label="Choose a configuration">

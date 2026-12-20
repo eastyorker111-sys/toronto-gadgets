@@ -9,7 +9,7 @@
    "category": "Workstations",
    "price": 101900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-9750H",
     "128 GB RAM",
@@ -33,7 +33,7 @@
    "category": "Desktops",
    "price": 254900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i9",
     "64 GB RAM",
@@ -56,7 +56,7 @@
    "category": "Workstations",
    "price": 160900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-11800H",
     "64 GB RAM",
@@ -80,7 +80,7 @@
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-11800H",
     "32 GB RAM",
@@ -104,7 +104,7 @@
    "category": "Business laptops",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 5 135U",
     "256 GB SSD"
@@ -126,7 +126,7 @@
    "category": "Workstations",
    "price": 279900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i7 12th gen",
     "16″ FHD+"
@@ -148,7 +148,7 @@
    "category": "Workstations",
    "price": 92900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-1165G7",
     "16 GB RAM",
@@ -285,7 +285,7 @@
    "category": "Workstations",
    "price": 84900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-10850H",
     "15.6″ FHD"
@@ -307,7 +307,7 @@
    "category": "Workstations",
    "price": 144900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Fair)",
+   "condition": "Tested & used (Fair)",
    "specs": [
     "i7-12800H",
     "32 GB RAM",
@@ -330,7 +330,7 @@
    "category": "2-in-1 & tablets",
    "price": 96900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5",
     "16 GB RAM",
@@ -354,7 +354,7 @@
    "category": "Business laptops",
    "price": 98900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5",
     "32 GB RAM",
@@ -379,7 +379,7 @@
    "category": "Workstations",
    "price": 118900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-12700H",
     "16 GB RAM",
@@ -402,7 +402,7 @@
    "category": "Workstations",
    "price": 245900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-13700HX",
     "NVIDIA RTX",
@@ -425,7 +425,7 @@
    "category": "Workstations",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-10850H",
     "64 GB RAM",
@@ -448,7 +448,7 @@
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-12800H",
     "15.6″ touch",
@@ -471,7 +471,7 @@
    "category": "2-in-1 & tablets",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 5",
     "13.3″ touch"
@@ -493,7 +493,7 @@
    "category": "Workstations",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-12800H",
     "16 GB RAM",
@@ -516,7 +516,7 @@
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-12800H",
     "32 GB RAM",
@@ -540,7 +540,7 @@
    "category": "Workstations",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-11800H",
     "32 GB RAM",
@@ -563,7 +563,7 @@
    "category": "Business laptops",
    "price": 126900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 5",
     "14″ FHD+"
@@ -585,7 +585,7 @@
    "category": "Workstations",
    "price": 67900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7",
     "16 GB RAM",
@@ -609,7 +609,7 @@
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1135G7",
     "32 GB RAM",
@@ -632,7 +632,7 @@
    "category": "2-in-1 & tablets",
    "price": 71900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1145G7",
     "32 GB RAM",
@@ -655,7 +655,7 @@
    "category": "Workstations",
    "price": 71900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-8850H",
     "32 GB RAM"
@@ -677,7 +677,7 @@
    "category": "Business laptops",
    "price": 49900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1245U",
     "16 GB RAM",
@@ -700,7 +700,7 @@
    "category": "2-in-1 & tablets",
    "price": 75900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Fair)",
+   "condition": "Tested & used (Fair)",
    "specs": [
     "i7-1255U",
     "16 GB RAM",
@@ -723,7 +723,7 @@
    "category": "Business laptops",
    "price": 75900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1345U",
     "32 GB RAM",
@@ -746,7 +746,7 @@
    "category": "Workstations",
    "price": 94900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-11850H",
     "64 GB RAM",
@@ -770,7 +770,7 @@
    "category": "Business laptops",
    "price": 45900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1145G7",
     "16 GB RAM",
@@ -794,7 +794,7 @@
    "category": "Business laptops",
    "price": 67900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1235U",
     "16 GB RAM",
@@ -817,7 +817,7 @@
    "category": "Business laptops",
    "price": 71900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1145G7 vPro"
    ],
@@ -838,7 +838,7 @@
    "category": "Workstations",
    "price": 99900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7",
     "32 GB RAM",
@@ -862,7 +862,7 @@
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i5",
     "14″ FHD touch"
@@ -884,7 +884,7 @@
    "category": "2-in-1 & tablets",
    "price": 71900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1135G7",
     "16 GB RAM",
@@ -907,7 +907,7 @@
    "category": "2-in-1 & tablets",
    "price": 62900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "14″ touch"
    ],
@@ -928,7 +928,7 @@
    "category": "Business laptops",
    "price": 50900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "Core i5 10th gen",
     "14″ FHD"
@@ -950,7 +950,7 @@
    "category": "2-in-1 & tablets",
    "price": 101900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i7-1255U",
     "16 GB RAM",
@@ -973,7 +973,7 @@
    "category": "Business laptops",
    "price": 50900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "i5-1035G7",
     "Sandstone"
@@ -995,7 +995,7 @@
    "category": "2-in-1 & tablets",
    "price": 75900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5",
     "16 GB RAM",
@@ -1042,7 +1042,7 @@
    "category": "Business laptops",
    "price": 94900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "15″",
     "i7",
@@ -1066,7 +1066,7 @@
    "category": "Business laptops",
    "price": 74900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "15″",
     "i7",
@@ -1090,7 +1090,7 @@
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "13.5″",
     "i5",
@@ -1114,7 +1114,7 @@
    "category": "Business laptops",
    "price": 69900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-1265U",
     "32 GB RAM",
@@ -1138,7 +1138,7 @@
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i7",
     "16 GB RAM",
@@ -1162,7 +1162,7 @@
    "category": "Workstations",
    "price": 94900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i7",
     "32 GB RAM",
@@ -1185,7 +1185,7 @@
    "category": "Business laptops",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i9",
     "32 GB RAM",
@@ -1208,7 +1208,7 @@
    "category": "Business laptops",
    "price": 112900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Apple M1 Pro",
     "Space Grey"
@@ -1230,7 +1230,7 @@
    "category": "2-in-1 & tablets",
    "price": 44900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-1185G7",
     "13.3″ touch"
@@ -1252,7 +1252,7 @@
    "category": "2-in-1 & tablets",
    "price": 109900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i7",
     "16 GB RAM",
@@ -1275,7 +1275,7 @@
    "category": "Workstations",
    "price": 84900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "15.6″ mobile workstation"
    ],
@@ -2297,7 +2297,7 @@
    "category": "Business laptops",
    "price": 139900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 7",
     "32 GB RAM",
@@ -2321,7 +2321,7 @@
    "category": "Business laptops",
    "price": 104900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 5",
     "16 GB RAM",
@@ -2345,7 +2345,7 @@
    "category": "2-in-1 & tablets",
    "price": 59900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i5",
     "8 GB RAM",
@@ -2394,7 +2394,7 @@
    "category": "2-in-1 & tablets",
    "price": 44900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i5",
     "8 GB RAM",
@@ -2419,7 +2419,7 @@
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-8265U",
     "16 GB RAM",
@@ -2443,7 +2443,7 @@
    "category": "Workstations",
    "price": 104900,
    "currency": "CAD",
-   "condition": "Tested & used – Good condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "Core i7",
     "32 GB RAM",
@@ -2467,7 +2467,7 @@
    "category": "Business laptops",
    "price": 64900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Ryzen 5 PRO 8540U",
     "16 GB RAM",
@@ -2491,7 +2491,7 @@
    "category": "Business laptops",
    "price": 94900,
    "currency": "CAD",
-   "condition": "Tested & used – Good condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "Core i7 10th gen",
     "32 GB RAM",
@@ -2515,7 +2515,7 @@
    "category": "Business laptops",
    "price": 54900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "Core i5-1035G7",
     "16 GB RAM",
@@ -2540,7 +2540,7 @@
    "category": "Business laptops",
    "price": 59900,
    "currency": "CAD",
-   "condition": "Tested & used – Fair condition (Fair)",
+   "condition": "Tested & used (Fair)",
    "specs": [
     "Core i5-1145G7",
     "32 GB RAM",
@@ -2565,7 +2565,7 @@
    "category": "2-in-1 & tablets",
    "price": 174900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i7 (11th gen)",
     "16 GB RAM",
@@ -2589,7 +2589,7 @@
    "category": "Business laptops",
    "price": 69900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Good)",
+   "condition": "Tested & used (Good)",
    "specs": [
     "Core i5-1145G7",
     "32 GB RAM",
@@ -2614,7 +2614,7 @@
    "category": "Business laptops",
    "price": 79900,
    "currency": "CAD",
-   "condition": "Tested & used – Prestige condition (Excellent)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "13.5″ touch",
     "Core i5",

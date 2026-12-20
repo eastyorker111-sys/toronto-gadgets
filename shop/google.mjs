@@ -2,6 +2,7 @@
 // and the Google Merchant Center product feed (public/google-shopping-feed.xml, made at build).
 
 import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
+import { conditionBadge } from "./normalize.mjs";
 
 export const SITE = "https://torontogadgets.com";
 
@@ -33,7 +34,7 @@ export const schemaCondition = (condition) =>
 /** Short condition words for titles, e.g. "Tested & used (Excellent)". */
 export function conditionWords(condition) {
   const m = /^Tested & used.*\((\w+)\)/.exec(condition || "");
-  return m ? `Tested & used (${m[1]})` : condition || "";
+  return m ? `Tested & used, ${conditionBadge(condition).replace(" · ", " ")}` : condition || "";
 }
 
 /** Absolute photo URL Google can fetch, or "" when the product has no photo yet. */
@@ -66,7 +67,7 @@ export function productTitle(item) {
 
 export function productDescription(item) {
   const cond = item.condition.startsWith("Tested")
-    ? "Tested and used, checked and graded in prestige condition. The price is based on the device's condition."
+    ? `Tested and used, ${conditionBadge(item.condition)}. Fully tested. The price is based on the device's condition.`
     : item.condition === "Open box" ? "Open box." : "New.";
   return [
     item.blurb,

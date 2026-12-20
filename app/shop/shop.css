@@ -240,10 +240,10 @@
 .tg-pdp .blurb{font-size:16px;margin:0 0 14px}
 .meter{background:var(--surface);border-radius:18px;padding:15px 18px;margin-bottom:16px}
 .meter .mt{display:flex;justify-content:space-between;font-size:14px}
-.meter .mt b{color:var(--ok)}.meter .mt b.good{color:var(--good)}.meter .mt b.fair{color:var(--fair)}
-.meter .bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.meter .mt b{color:var(--ok)}.meter .mt b.good{color:var(--good)}.meter .mt b.fair{color:var(--fair)}.meter .mt b.open{color:var(--open)}.meter .mt b.new{color:var(--dark)}
+.meter .bars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
 .meter .bars i{height:7px;border-radius:9px;background:var(--soft)}
-.meter .bars i.on{background:var(--ok)}.meter .bars i.on.good{background:var(--good)}.meter .bars i.on.fair{background:var(--fair)}
+.meter .bars i.on{background:var(--ok)}.meter .bars i.on.good{background:var(--good)}.meter .bars i.on.fair{background:var(--fair)}.meter .bars i.on.open{background:var(--open)}.meter .bars i.on.new{background:var(--dark)}
 .meter p{font-size:13.5px;color:var(--muted);margin:0}
 .cfg{display:grid;gap:8px;margin-bottom:16px}
 .cfg .lbl{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin:0 0 2px}
