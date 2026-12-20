@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Plain-English guides to buying used laptops, Surface Pros and workstations in Toronto: what to check, which model to pick, and how our condition grades work.",
   alternates: { canonical: `${SITE}/blog` },
-  openGraph: { type: "website", title: "Buying guides | Toronto Gadgets", description: "Pick the right laptop, check it like a pro, and save.", url: `${SITE}/blog` },
+  openGraph: { type: "website", title: "Buying guides | Toronto Gadgets", description: "Pick the right laptop, check it like a pro, and save.", url: `${SITE}/blog`, images: [{ url: "/brand/social-share.png", width: 1200, height: 630 }] },
 };
 
 const home = allGuides.filter((g) => g.audience === "home");
