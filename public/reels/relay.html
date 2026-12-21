@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><p>Sending video…</p>
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');
+ const b=await (await fetch('/reels/'+f)).arrayBuffer();
+ window.opener.postMessage({tgReel:f,buf:b},'*',[b]); setTimeout(()=>window.close(),300);})();
+</script>
