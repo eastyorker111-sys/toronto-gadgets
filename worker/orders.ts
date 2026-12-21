@@ -44,7 +44,10 @@ export async function orderStatus(env:OrderEnv,orderId:string,ctx:Ctx){
     if(!isWebsite(order)||!isPaid(order)) return {paid:false};
     const p=notifyOrder(env,order).catch(e=>console.error('order email failed',String(e)));
     ctx?ctx.waitUntil(p):await p;
-    return {paid:true,number:orderNumber(order),survey:surveyInfo(order)};
+    // Older or retried checkouts carry no tg_email; Square's payment has the buyer's email then.
+    let buyerEmail='';
+    if(!order.metadata?.tg_email&&paymentId(order)) buyerEmail=(await sq(env,`/payments/${paymentId(order)}`).catch(()=>({})))?.payment?.buyer_email_address||'';
+    return {paid:true,number:orderNumber(order),survey:surveyInfo(order,buyerEmail)};
   }catch{return {paid:false};}
 }
 
@@ -55,11 +58,11 @@ function addBusinessDays(from:Date,n:number){
   return d.toISOString().slice(0,10);
 }
 /** Google Customer Reviews opt-in data: Google emails the survey after the estimated delivery date. */
-function surveyInfo(order:any){
+function surveyInfo(order:any,fallbackEmail=''){
   const m=order.metadata||{};
-  const email=String(m.tg_email||'').trim();
+  const email=String(m.tg_email||fallbackEmail||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
-  const pickup=/pickup/i.test(String(m.tg_method||''));
+  const pickup=/pickup/i.test(String(m.tg_method||order.tenders?.[0]?.note||''));
   const province=(String(m.tg_address||'').match(/,\s*([A-Z]{2})\s+[A-Z]\d[A-Z]/)||[])[1]||'ON';
   // Pickup: ready within 2 business days. Shipping: 1 handling day + the slowest transit for the zone.
   const days=pickup?2:1+TRANSIT[zoneOf(province) as keyof typeof TRANSIT][1];
