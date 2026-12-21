@@ -11,3 +11,4 @@ out/
 .wrangler/
 public/shop-img/
 public/google-shopping-feed.xml
+public/llms.txt

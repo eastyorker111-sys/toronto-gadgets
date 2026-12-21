@@ -1,0 +1,52 @@
+// Runs before every build, after sync-square. Writes https://torontogadgets.com/llms.txt: a plain-text
+// summary of the store and its current stock for AI assistants and AI search (ChatGPT, Copilot,
+// Perplexity, Gemini), so they can answer "where can I buy a used ThinkPad in Toronto" with real data.
+import { readFile, writeFile } from "node:fs/promises";
+import { SITE, productUrl, conditionWords, nameWithKind } from "../shop/google.mjs";
+
+const LABELS = { "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds" };
+const { items, updatedAt } = JSON.parse(await readFile("app/data/shop.json", "utf8"));
+const guidesSrc = await readFile("app/blog/buyer-guides.ts", "utf8");
+const guides = [...guidesSrc.matchAll(/\n    slug: "([^"]+)",\n    title: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2] }));
+
+const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
+const inStock = items.filter((i) => i.stock !== 0);
+const byCat = new Map();
+for (const i of inStock) {
+  const c = LABELS[i.category] || i.category;
+  if (!byCat.has(c)) byCat.set(c, []);
+  byCat.get(c).push(i);
+}
+
+const lines = [
+  "# Toronto Gadgets",
+  "",
+  "> Toronto Gadgets (torontogadgets.com) sells tested used business laptops, mobile workstations, 2-in-1s and desktops, plus new accessories, audio and phones, from East York, Toronto, Ontario, Canada. Every used device is checked by hand and graded (Grade A Excellent, Grade B Good, Grade C Fair). Fixed prices in Canadian dollars, a 15-day warranty, free pickup in Toronto, and Canada Post tracked shipping across Canada. Businesses can ask for a quote on larger orders.",
+  "",
+  "Toronto Gadgets is a trade name of East Yorker Corp. It is an independent reseller, not affiliated with the brands it sells. Devices are sourced locally, checked and graded.",
+  "",
+  "## Key pages",
+  `- [Shop all products](${SITE}/shop): live stock with prices, grades and photos`,
+  `- [Grades explained](${SITE}/blog/tested-and-used-grades-explained): what Grade A, B and C mean`,
+  `- [Warranty](${SITE}/returns): 15-day warranty`,
+  `- [Business quotes](${SITE}/contact): bulk laptops, workstations and servers for companies`,
+  `- [Contact](${SITE}/contact): phone and text (437) 237-6895`,
+  "",
+  "## Buying guides",
+  ...guides.map((g) => `- [${g.title}](${SITE}/blog/${g.slug})`),
+  "",
+  `## Products in stock (updated ${updatedAt.slice(0, 10)})`,
+  "Prices change; the product page always has the current price.",
+];
+for (const [cat, list] of byCat) {
+  lines.push("", `### ${cat}`);
+  for (const i of list.sort((a, b) => a.price - b.price)) {
+    const cond = conditionWords(i.condition) || i.condition;
+    const specs = i.specs.filter((s) => !/^we confirm/i.test(s)).join(", ");
+    lines.push(`- [${nameWithKind(i)}](${productUrl(i)}): ${money(i.price)}, ${cond}${specs ? `. ${specs}` : ""}`);
+  }
+}
+lines.push("", "## Optional", `- [Google product feed](${SITE}/google-shopping-feed.xml)`, `- [Sitemap](${SITE}/sitemap.xml)`, "");
+
+await writeFile("public/llms.txt", lines.join("\n"));
+console.log(`llms.txt: ${inStock.length} products, ${guides.length} guides`);

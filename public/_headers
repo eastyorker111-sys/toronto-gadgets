@@ -24,3 +24,6 @@
 
 /opengraph-image
   Content-Type: image/png
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
