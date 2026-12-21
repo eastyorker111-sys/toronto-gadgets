@@ -387,4 +387,4 @@ body:has(.tg-sticky) .whatsapp-link,body:has(.tg-fbar) .whatsapp-link{transition
 .tg-cartp .code-box{margin-top:14px;display:grid;gap:6px}.tg-cartp .code-box label{font-size:13px;font-weight:600}
 .tg-cartp .code-box>div{display:flex;gap:8px}
 .tg-cartp .code-box input{flex:1;min-width:0;background:var(--surface);border:1.5px solid var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
-.tg-cartp .code-box .tg-btn{border-radius:999px;padding:0 18px;min-height:44px}
+.tg-cartp .code-box .tg-btn{flex:none;border-radius:999px;padding:0 16px;min-height:44px;font-size:15px}
