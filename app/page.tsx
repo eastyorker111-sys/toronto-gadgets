@@ -6,6 +6,7 @@ import Image from "next/image";
 import HomeMotion from "./home/HomeMotion";
 import TrustBar from "./components/TrustBar";
 import ProductCard from "./shop/ProductCard";
+import RepairsCard from "./repairs/RepairsCard";
 import Icon from "./components/Icon";
 import { buyerGuides } from "./blog/buyer-guides";
 import { DEPARTMENTS, departmentOf, money, shopItems } from "./lib/shop";
@@ -43,6 +44,10 @@ const faqs = [
   [
     "Where does your shop stock come from?",
     "Our stock comes from a range of auctions, retailers and liquidation channels. Every item is checked and tested by us before it goes on sale, and used items are labelled by condition. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.",
+  ],
+  [
+    "Do you repair phones, laptops and Macs?",
+    "Yes. We repair cellphones, laptops, MacBooks, iMacs and desktops, and we do memory (RAM) and storage (SSD) upgrades. Send us the model and what is wrong, and we give you a price before any work starts.",
   ],
   [
     "Can I request an item that is not listed?",
@@ -133,6 +138,7 @@ export default function Home() {
           })}
         </div>
       </section>
+      <section className="shell mag-sec" id="repairs"><RepairsCard /></section>
       <section className="mag-story" id="how-we-test">
         <div className="shell">
           <div className="kick"><span>How we test</span><span>Checked by hand in Toronto</span></div>

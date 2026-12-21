@@ -12,7 +12,7 @@ export default function Footer() {
             <Link href="/" aria-label="Toronto Gadgets home" className="sym">
               <Image src="/brand/tg-symbol.png" width={663} height={522} alt="" />
             </Link>
-            <p>Tested tech for home and business. Shop our inventory online, or get a business quote.</p>
+            <p>Tested tech for home and business, plus phone, laptop, Mac and desktop repairs. We proudly serve Toronto and all of Canada.</p>
             <p className="contact">
               <a href="tel:+14372376895">+1 (437) 237-6895</a>
               <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>
@@ -28,6 +28,7 @@ export default function Footer() {
           </div>
           <div>
             <h3>Help</h3>
+            <Link href="/repairs">Repairs &amp; upgrades</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <Link href="/terms#shipping">Shipping</Link>
             <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>
@@ -41,6 +42,7 @@ export default function Footer() {
             <Link href="/contact">Get a quote</Link>
             <Link href="/contact?mode=custom">Request your own item</Link>
             <Link href="/services">Sourcing services</Link>
+            <Link href="/repairs#business">IT setup &amp; storage</Link>
             <Link href="/laptops">Business catalogue</Link>
             <Link href="/tg-networking">TG Networking</Link>
             <Link href="/about">About us</Link>

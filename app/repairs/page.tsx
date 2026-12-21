@@ -1,0 +1,105 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import RepairPicker from "./RepairPicker";
+import RepairArt from "./RepairArt";
+import { REPAIR_PAGES } from "../data/repair-pages";
+import { REPAIRS, repairWhatsApp } from "../data/repairs";
+import "../magazine.css";
+import "../blog/guides.css";
+import "../used/used.css";
+import "./repairs.css";
+
+const SITE = "https://torontogadgets.com";
+const url = `${SITE}/repairs`;
+
+export const metadata: Metadata = {
+  title: { absolute: "Phone, Laptop & Mac Repair in East York, Toronto | Toronto Gadgets" },
+  description: "Cellphone, laptop, MacBook, iMac and desktop repair in East York, Toronto. RAM and SSD upgrades, and IT setup for offices, clinics and schools. Price first, then we start.",
+  alternates: { canonical: url },
+};
+
+const STEPS: [string, string][] = [
+  ["Tell us what's wrong", "Text, WhatsApp or call with the model and a photo if you can."],
+  ["Get your price", "We tell you the cost and the timing before any work starts."],
+  ["Drop it off", "We arrange a time in East York that suits you."],
+  ["Pick it up, working", "We test it with you before you take it home."],
+];
+
+const FAQ: [string, string][] = [
+  ["What do you repair?", "Cellphones, laptops, MacBooks, iMacs, desktops and workstations. If yours isn't on the list, ask us anyway. If we can't fix it, we'll tell you."],
+  ["How much will it cost?", "It depends on the model and the part. Send us the model and what's wrong, and we'll give you a price before any work starts."],
+  ["How long does it take?", "That depends on the repair and whether the part has to be ordered. We tell you the timing together with the price."],
+  ["Can you add more memory or storage to my laptop?", "Often, yes. Some thin laptops and newer Macs have memory that can't be changed. Send us the model and we'll check it first."],
+  ["Will my files be safe?", "Please back up your phone or computer first if you can. If it won't turn on, tell us and we'll talk through the options before we touch anything."],
+  ["Is it worth fixing?", "Sometimes it isn't, and we'll say so. We also sell tested used laptops with a 15-day warranty, so you can compare both options."],
+  ["Do you work with businesses?", "Yes. We set up computers, storage and network equipment for offices, clinics, hospitals and schools, and we repair and upgrade the machines you already have."],
+];
+
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Repairs", item: url },
+  ] },
+  ...REPAIRS.map((r) => ({
+    "@context": "https://schema.org", "@type": "Service", name: r.name, serviceType: r.name, url: `${url}#${r.key}`,
+    description: `${r.text} ${r.points.join(", ")}.`,
+    provider: { "@id": `${SITE}/#localbusiness` },
+    areaServed: [{ "@type": "City", name: "Toronto" }, { "@type": "Country", name: "Canada" }],
+  })),
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
+
+export default function RepairsPage() {
+  return (
+    <div className="mag gd rp">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <header className="shell gd-head">
+        <div className="gd-head-copy">
+          <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Repairs</span></nav>
+          <h1>Broken? <em className="it">We fix it.</em></h1>
+          <p className="gd-dek">Phone, laptop, Mac and desktop repairs in East York, Toronto. Upgrades and IT setup too. You get a price before any work starts.</p>
+          <div className="acts">
+            <a className="mbtn" href={repairWhatsApp("repair")} target="_blank" rel="noopener noreferrer">WhatsApp us →</a>
+            <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
+          </div>
+        </div>
+        <div className="rp-pair" aria-hidden="true">
+          <span className="l"><RepairArt name="apple" priority /></span>
+          <span className="p"><RepairArt name="phones" /></span>
+        </div>
+      </header>
+
+      <RepairPicker />
+
+      <section className="shell rp-grid" aria-label="Repair services">
+        {REPAIRS.map((r) => (
+          <article key={r.key} id={r.key} className={r.key === "business" ? "biz" : undefined}>
+            <span className="art"><RepairArt name={r.key} /></span>
+            <h2>{r.name}</h2>
+            <p>{r.text}</p>
+            <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            {r.key === "business"
+              ? <Link href="/contact?mode=custom&item=IT%20setup">Get a business quote →</Link>
+              : <a href={repairWhatsApp(r.ask)} target="_blank" rel="noopener noreferrer" aria-label={`Get a price for ${r.name} on WhatsApp`}>Get a price →</a>}
+          </article>
+        ))}
+      </section>
+
+      <section className="shell us-more">
+        <div className="kick"><span>Find your device</span></div>
+        <div className="us-links">{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+      </section>
+
+      <section className="shell rp-steps">
+        <div className="kick"><span>How it works</span><span>Price first, then we start</span></div>
+        <ol>{STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      </section>
+
+      <section className="shell gd-faq" id="faq">
+        <div className="kick"><span>Questions</span><Link href="/shop?dept=computers">Or shop tested laptops →</Link></div>
+        {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        <p className="mag-note">We proudly serve Toronto and all of Canada. Toronto Gadgets is an independent repair and resale business, not affiliated with or authorized by Apple, Samsung, Google or the other brands we repair.</p>
+      </section>
+    </div>
+  );
+}

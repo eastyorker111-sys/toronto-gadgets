@@ -16,6 +16,7 @@ const BUSINESS: [string, string][] = [
   ["/contact", "Get a business quote"],
   ["/contact?mode=custom", "Request your own item"],
   ["/services", "Sourcing services"],
+  ["/repairs#business", "Repairs & IT setup"],
   ...catalog.map((c) => [`/${c.slug}`, c.title] as [string, string]),
   ["/tg-networking", "TG Networking"],
   ["/about", "About us"],
@@ -75,6 +76,7 @@ export default function Navigation() {
             <div>{SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}</div>
           </details>
           {QUICK.map(([key, label]) => <Link key={key} href={`/shop?dept=${key}`} onClick={close}>{label}</Link>)}
+          <Link href="/repairs" aria-current={pathname.startsWith("/repairs") ? "page" : undefined} onClick={close}>Repairs</Link>
           <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>Guides</Link>
         </nav>
         {searchBox("tg-search-desktop")}
@@ -99,6 +101,7 @@ export default function Navigation() {
       {open && (
         <nav className="tg-mnav shell" id="mobile-nav" aria-label="Mobile navigation">
           {searchBox("tg-search-mobile")}
+          <Link href="/repairs" onClick={close}><b>Repairs &amp; upgrades</b></Link>
           <p className="h">Shop</p>
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
           <Link href="/used" onClick={close}>Shop by model</Link>

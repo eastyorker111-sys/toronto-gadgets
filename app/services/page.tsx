@@ -146,6 +146,18 @@ export default function ServicesPage() {
       </section>
       <section className="custom-request">
         <div>
+          <h2>Need something repaired, upgraded or set up?</h2>
+          <p>
+            We repair phones, laptops, Macs and desktops, fit more memory and
+            storage, and set up IT for offices, clinics, hospitals and schools.
+          </p>
+        </div>
+        <Link href="/repairs" className="button">
+          See repairs &amp; IT setup →
+        </Link>
+      </section>
+      <section className="custom-request">
+        <div>
           <h2>Your project doesn’t need to fit a catalogue.</h2>
           <p>
             Request multiple items or describe what you need help finding. Scope

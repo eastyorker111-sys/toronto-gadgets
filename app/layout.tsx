@@ -4,6 +4,7 @@ import Analytics from "./components/Analytics";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import { contactLinks } from "./data/contact";
+import { REPAIRS } from "./data/repairs";
 import "./globals.css";
 import "./brand.css";
 import "./motion.css";
@@ -121,7 +122,16 @@ const localBusinessJsonLd = {
   telephone: "+1-437-237-6895",
   email: "info@torontogadgets.com",
   description:
-    "Toronto tech store and business sourcing for laptops, workstations, servers and network equipment.",
+    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, upgrades, and IT setup for businesses.",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Repairs, upgrades and IT setup",
+    url: "https://torontogadgets.com/repairs",
+    itemListElement: REPAIRS.map((r) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: r.name, url: `https://torontogadgets.com/repairs#${r.key}` },
+    })),
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Toronto",

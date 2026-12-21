@@ -1,0 +1,38 @@
+// Repair, upgrade and IT services. Used by /repairs, the home page card and the structured data.
+export type Repair = { key: string; name: string; text: string; points: string[]; ask: string };
+
+export const REPAIRS: Repair[] = [
+  {
+    key: "phones", name: "Cellphone repair", ask: "phone",
+    text: "iPhone, Samsung, Google Pixel and more.",
+    points: ["Cracked screens", "Batteries", "Charging ports", "Cameras & speakers"],
+  },
+  {
+    key: "laptops", name: "Laptop repair", ask: "laptop",
+    text: "Dell, HP, Lenovo, Microsoft Surface and other brands.",
+    points: ["Screens & hinges", "Keyboards & trackpads", "Batteries & charging", "Slow or won't start"],
+  },
+  {
+    key: "apple", name: "Apple & Mac repair", ask: "Apple device",
+    text: "MacBook, iMac, Mac mini, iPhone and iPad.",
+    points: ["Screens", "Batteries", "Keyboards", "macOS problems"],
+  },
+  {
+    key: "desktops", name: "Desktop repair", ask: "desktop",
+    text: "Home PCs, office towers and workstations.",
+    points: ["No power or no picture", "Overheating & noise", "Part replacement", "Windows problems"],
+  },
+  {
+    key: "upgrades", name: "RAM & SSD upgrades", ask: "computer upgrade",
+    text: "Make the computer you already own faster.",
+    points: ["More memory (RAM)", "Bigger, faster SSD", "Files moved to the new drive", "Fresh Windows setup"],
+  },
+  {
+    key: "business", name: "IT setup for business", ask: "business IT setup",
+    text: "Offices, clinics, hospitals and schools, small or large.",
+    points: ["New computers set up", "Storage & backup", "Network equipment", "Repairs for your team"],
+  },
+];
+
+export const repairWhatsApp = (what: string) =>
+  `https://api.whatsapp.com/send?phone=14372376895&text=${encodeURIComponent(`Hi Toronto Gadgets, I need help with my ${what}. Model: `)}`;
