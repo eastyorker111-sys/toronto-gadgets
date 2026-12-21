@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.title} in Toronto (East York) | Toronto Gadgets` },
     description: `${p.intro} In East York, Toronto. You get a price before any work starts.`,
     alternates: { canonical: `${SITE}/repairs/${p.slug}` },
+    openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
   };
 }
 

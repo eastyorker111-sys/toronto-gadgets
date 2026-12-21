@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: "Phone, Laptop & Mac Repair in East York, Toronto | Toronto Gadgets" },
   description: "Cellphone, laptop, MacBook, iMac and desktop repair in East York, Toronto. RAM and SSD upgrades, and IT setup for offices, clinics and schools. Price first, then we start.",
   alternates: { canonical: url },
+  openGraph: { type: "website", siteName: "Toronto Gadgets", url: url, title: "Broken? We fix it. Repairs at Toronto Gadgets", description: "Phone, laptop, Mac and desktop repairs in East York, Toronto. You get a price before any work starts.", images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
 };
 
 const STEPS: [string, string][] = [
