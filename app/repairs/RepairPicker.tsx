@@ -39,6 +39,9 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
   const [error, setError] = useState("");
   const hp = useRef<HTMLInputElement>(null);
   const live = useRef<Photo[]>([]);
+  const thanks = useRef<HTMLElement>(null);
+  // The form is much taller than the thank-you note, so bring the note back into view.
+  useEffect(() => { if (state === "done") thanks.current?.scrollIntoView({ block: "center" }); }, [state]);
   useEffect(() => { live.current = photos; }, [photos]);
   useEffect(() => () => live.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
 
@@ -84,7 +87,7 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
 
   if (state === "done") {
     return (
-      <section className="shell" id="quote"><div className="rp-pick" role="status">
+      <section ref={thanks} className="shell" id="quote"><div className="rp-pick" role="status">
         <h2>Got your picture. Thank you!</h2>
         <p>We&apos;ll look at it and send your price to {contact}. Nothing starts until you say yes.</p>
       </div></section>
