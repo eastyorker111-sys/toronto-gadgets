@@ -6,7 +6,9 @@ import {normalizeCatalog,SHOP_LOCATION_ID} from '../shop/normalize.mjs';
 import {validateCustomer,addressLine} from '../shop/customer.mjs';
 // @ts-ignore plain JS module shared with the cart page
 import {shippingFee} from '../shop/shipping.mjs';
-import {orderStatus,type OrderEnv} from './orders';
+// @ts-ignore plain JS module shared with the cart page
+import {normCode,discountCents,codeLabel,MIN_ORDER} from '../shop/discount.mjs';
+import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
 
 export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&OrderEnv;
 type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
@@ -52,8 +54,43 @@ export async function handleShop(request:Request,env:ShopEnv,ctx?:{waitUntil:(p:
     }catch{return json({error:'Products are temporarily unavailable.'},503);}
   }
   if(url.pathname==='/api/shop/checkout'&&request.method==='POST') return checkout(request,env,url);
+  if(url.pathname==='/api/shop/code'&&request.method==='GET'){
+    const r=await lookUpCode(env,url.searchParams.get('code'));
+    if('error' in r) return json({error:r.error},r.status);
+    return json({code:r.code,kind:r.kind,value:r.value,label:codeLabel(r),minOrder:MIN_ORDER});
+  }
   if(url.pathname==='/api/shop/order'&&request.method==='GET') return json(await orderStatus(env,url.searchParams.get('orderId')||'',ctx));
   return json({error:'Not found'},404);
+}
+
+type Code={id:string;code:string;kind:'amount'|'percent';value:number};
+/** A code is a Square catalog discount (Items > Discounts) whose name matches it, at this location. */
+async function findCode(env:ShopEnv,code:string):Promise<Code|null>{
+  let cursor:string|undefined;
+  do{
+    const p=await square(env,'/catalog/search',{object_types:['DISCOUNT'],limit:100,cursor});
+    for(const o of p.objects||[]){
+      const d=o.discount_data||{};
+      if(o.is_deleted||normCode(d.name)!==code) continue;
+      const here=o.present_at_all_locations?!(o.absent_at_location_ids||[]).includes(SHOP_LOCATION_ID):(o.present_at_location_ids||[]).includes(SHOP_LOCATION_ID);
+      if(!here) continue;
+      if(d.discount_type==='FIXED_AMOUNT'&&Number(d.amount_money?.amount)>0) return {id:o.id,code,kind:'amount',value:Number(d.amount_money.amount)};
+      const pct=Number(d.percentage);
+      if(d.discount_type==='FIXED_PERCENTAGE'&&pct>0&&pct<=100) return {id:o.id,code,kind:'percent',value:pct};
+    }
+    cursor=p.cursor;
+  }while(cursor);
+  return null;
+}
+async function lookUpCode(env:ShopEnv,raw:unknown):Promise<Code|{error:string;status:number}>{
+  const code=normCode(raw);
+  if(!code) return {error:'Enter a code.',status:400};
+  try{
+    const found=await findCode(env,code);
+    if(!found) return {error:'That code isn’t valid. Check the spelling or ask us.',status:404};
+    if(await codeUsedBy(env,found.id)) return {error:'That code has already been used. Each code works once.',status:410};
+    return found;
+  }catch{return {error:'Codes can’t be checked right now. Please try again.',status:503};}
 }
 
 async function checkout(request:Request,env:ShopEnv,url:URL){
@@ -78,6 +115,18 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});shipLines.push({category:item.category,quantity:qty});
   }
   if(problems.length) return json({error:problems.join(' '),items},409);
+  // Discount code: checked again here so a code can't be made up, reused or used under the minimum.
+  let code:Code|null=null;let off=0;
+  if(normCode(body?.code)){
+    const r=await lookUpCode(env,body.code);
+    if('error' in r) return json({error:r.error,codeError:true},r.status===503?503:400);
+    code=r;
+    const sub=lineItems.reduce((s,l)=>s+(byVariation.get(l.catalog_object_id)?.price||0)*Number(l.quantity),0);
+    off=discountCents(code,sub);
+    if(!off) return json({error:`Discount codes work on orders of $${MIN_ORDER/100} or more (before shipping and HST).`,codeError:true},400);
+  }
+  // Sent as the exact dollars the cart showed (worked out on the items only); Square spreads it over the order.
+  const discounts=code?[{uid:'code',name:`Code ${code.code}`,metadata:{tg_discount_id:code.id},scope:'ORDER',type:'FIXED_AMOUNT',amount_money:{amount:off,currency:'CAD'}}]:[];
   const f=FULFILMENT[method];
   const fee=method==='ship'?shippingFee(shipLines,cust.province):0;
   if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
@@ -86,15 +135,16 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   // Kept on the Square order so the order email (worker/orders.ts) and the dashboard have them.
   const metadata:Record<string,string>={tg_method:f.label,tg_name:name,tg_email:cust.email,tg_phone:cust.phone};
   if(addr) metadata.tg_address=addr.slice(0,255);
+  if(code) metadata.tg_code=code.code;
   const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
     idempotency_key:crypto.randomUUID(),
-    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,pricing_options:{auto_apply_taxes:true},...(extra?{metadata}:{})},
+    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,...(discounts.length?{discounts}:{}),pricing_options:{auto_apply_taxes:true},...(extra?{metadata}:{})},
     checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
     ...(extra?{pre_populated_data:prefill}:{}),
     // The details also ride on the payment note, which Square shows on the payment in the dashboard.
-    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}`.slice(0,500),
+    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}${code?` | Code ${code.code}`:''}`.slice(0,500),
   });
   try{
     let data:any;

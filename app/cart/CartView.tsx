@@ -10,6 +10,9 @@ import Icon from "../components/Icon";
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
 import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
+// @ts-ignore plain JS module shared with the Worker (what Square takes off)
+import { discountCents, normCode, MIN_ORDER } from "../../shop/discount.mjs";
+type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
 export default function CartView() {
@@ -21,6 +24,11 @@ export default function CartView() {
   const [ready, setReady] = useState(false);
   const [cust, setCust] = useState<Customer>(EMPTY);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [codeText, setCodeText] = useState("");
+  const [code, setCode] = useState<Code | null>(null);
+  const [codeMsg, setCodeMsg] = useState("");
+  const [codeBusy, setCodeBusy] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   useEffect(() => setReady(true), []);
   // Keep the cart in step with live Square prices and stock.
@@ -28,18 +36,31 @@ export default function CartView() {
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
   const fee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
   const zoneLabel: string = ZONES[zoneOf(cust.province) as keyof typeof ZONES].label;
-  const tax = Math.round((sub + fee) * HST);
+  const off: number = discountCents(code, sub);
+  const tax = Math.round((sub + fee - off) * HST);
   const blocked = rows.some((r) => r.stock < r.quantity);
+  async function applyCode() {
+    const c = normCode(codeText);
+    if (!c) { setCodeMsg("Enter a code."); return; }
+    setCodeBusy(true); setCodeMsg("");
+    try {
+      const r = await fetch(`/api/shop/code?code=${encodeURIComponent(c)}`, { cache: "no-store" });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.code) { setCode(d); setCodeText(""); } else setCodeMsg(d.error || "That code isn’t valid.");
+    } catch { setCodeMsg("Couldn’t check the code. Check your connection and try again."); }
+    setCodeBusy(false);
+  }
   async function checkout() {
     const errors: Record<string, string> = validateCustomer(cust, method).errors;
     setFieldErrors(errors);
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })) }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "" }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       if (d.fields) setFieldErrors(d.fields);
+      if (d.codeError) { setCode(null); setCodeOpen(true); setCodeMsg(d.error); }
       setError(r.status === 503 && !live ? "Online checkout is being switched on. Message us on WhatsApp or call +1 (437) 237-6895 to buy now." : d.error || "Checkout didn’t start. Please try again.");
     } catch { setError("Checkout didn’t start. Check your connection and try again."); }
     setBusy(false);
@@ -133,8 +154,22 @@ export default function CartView() {
         <h2>Order summary</h2>
         <div className="row first"><span>Subtotal ({rows.reduce((n, r) => n + r.quantity, 0)} {rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
         <div className="row"><span>{method === "ship" ? `Canada Post, tracked (${cust.province}, ${zoneLabel})` : "Pickup in Toronto"}</span><span>{fee ? money(fee) : "Free"}</span></div>
+        {code && (off ? (
+          <div className="row code-on"><span>Code <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></span><span>−{money(off)}</span></div>
+        ) : (
+          <p className="code-note">Code <b>{code.code}</b> works on orders of {money(MIN_ORDER)} or more. <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></p>
+        ))}
         <div className="row"><span>HST (13%)</span><span>{money(tax)}</span></div>
-        <div className="row total"><span>Total</span><span>{money(sub + fee + tax)}</span></div>
+        <div className="row total"><span>Total</span><span>{money(sub + fee - off + tax)}</span></div>
+        {!code && (codeOpen ? (
+          <div className="code-box">
+            <label htmlFor="c-code">Discount code</label>
+            <div><input id="c-code" value={codeText} onChange={(e) => { setCodeText(e.target.value); setCodeMsg(""); }} onKeyDown={(e) => { if (e.key === "Enter") applyCode(); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="e.g. SAM25" aria-invalid={!!codeMsg} /><button type="button" className="tg-btn ghost" onClick={applyCode} disabled={codeBusy}>{codeBusy ? "Checking…" : "Apply"}</button></div>
+            {codeMsg && <span className="ferr" role="alert">{codeMsg}</span>}
+          </div>
+        ) : (
+          <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>Have a discount code?</button>
+        ))}
         {payBtn}
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
@@ -147,7 +182,7 @@ export default function CartView() {
       </aside>
       </div>
       <div className="tg-sticky cart-sticky">
-        <div><b>{money(sub + fee + tax)}</b><span>incl. HST</span></div>
+        <div><b>{money(sub + fee - off + tax)}</b><span>incl. HST</span></div>
         <a className="tg-btn" href="#details">Checkout</a>
       </div>
     </div>

@@ -105,7 +105,25 @@ function details(order:any,payment:any){
   };
 }
 
+/** Discount codes work once: a paid order that used one marks it used (by Square discount id). */
+const USED_TABLE='CREATE TABLE IF NOT EXISTS shop_used_codes (discount_id TEXT PRIMARY KEY, code TEXT NOT NULL, order_id TEXT NOT NULL, used_at TEXT NOT NULL)';
+async function markCodeUsed(env:OrderEnv,order:any){
+  const db=env.DB as D1|undefined;if(!db) return;
+  const used=(order.discounts||[]).map((d:any)=>({...d,id:d.metadata?.tg_discount_id||d.catalog_object_id})).filter((d:any)=>d.id);
+  if(!used.length) return;
+  await db.prepare(USED_TABLE).run();
+  for(const d of used) await db.prepare('INSERT OR IGNORE INTO shop_used_codes (discount_id, code, order_id, used_at) VALUES (?, ?, ?, ?)').bind(d.id,String(order.metadata?.tg_code||d.name||''),String(order.id),new Date().toISOString()).run();
+}
+/** The order that already used this Square discount, or '' if it is still unused. */
+export async function codeUsedBy(env:OrderEnv,discountId:string):Promise<string>{
+  const db=env.DB as D1|undefined;if(!db) return '';
+  await db.prepare(USED_TABLE).run();
+  const row=await db.prepare('SELECT order_id FROM shop_used_codes WHERE discount_id = ?').bind(discountId).first();
+  return row?.order_id?String(row.order_id):'';
+}
+
 export async function notifyOrder(env:OrderEnv,order:any){
+  await markCodeUsed(env,order).catch(e=>console.error('mark code used failed',order.id,String(e)));
   if(!env.ORDER_EMAIL||!env.ORDER_NOTIFY_TO) return;
   if(!(await claim(env,order.id))) return;
   try{
@@ -123,6 +141,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ...(needsAddress?[['Address',d.address||d.squareAddr||'Not given'] as [string,string]]:[]),
       ...(d.squareEmail&&d.squareEmail!==d.email?[['Email used at Square',d.squareEmail] as [string,string]]:[]),
       ...(needsAddress&&d.squareAddr&&d.address&&squash(d.squareAddr)!==squash(d.address)?[['Address changed at Square checkout to',d.squareAddr] as [string,string]]:[]),
+      ...(order.metadata?.tg_code?[['Discount code',`${order.metadata.tg_code}: ${money(order.total_discount_money)} off (now used up)`] as [string,string]]:[]),
       ['Total paid',`${total} (incl. HST)`],
     ];
     const dash=`https://app.squareup.com/dashboard/sales/transactions/${pid}`;
