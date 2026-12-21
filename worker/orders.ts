@@ -6,6 +6,8 @@
 import {SHOP_LOCATION_ID} from '../shop/normalize.mjs';
 // @ts-ignore plain JS module
 import {prettyPhone} from '../shop/customer.mjs';
+// @ts-ignore plain JS module
+import {TRANSIT,zoneOf} from '../shop/shipping.mjs';
 
 type SendEmail={send:(m:any)=>Promise<unknown>};
 type D1={prepare:(q:string)=>{bind:(...a:unknown[])=>{run:()=>Promise<any>;first:()=>Promise<any>};run:()=>Promise<any>}};
@@ -30,7 +32,11 @@ const isWebsite=(o:any)=>o?.location_id===SHOP_LOCATION_ID&&(o?.source?.name===W
 const isPaid=(o:any)=>o&&o.state!=='CANCELED'&&(o.tenders||[]).length>0&&Number(o.net_amount_due_money?.amount??1)===0;
 export const orderNumber=(o:any)=>paymentId(o).slice(0,4);
 
-/** For the thank-you page: only the order number and whether it is paid (no personal details). */
+/**
+ * For the thank-you page: the order number, whether it is paid, and what the Google Customer Reviews
+ * opt-in needs (buyer email, country, estimated delivery date). The order id is the long random id
+ * Square puts in the buyer's own redirect link, so only the buyer sees these.
+ */
 export async function orderStatus(env:OrderEnv,orderId:string,ctx:Ctx){
   if(!/^[A-Za-z0-9_-]{10,64}$/.test(orderId)) return {paid:false};
   try{
@@ -38,8 +44,26 @@ export async function orderStatus(env:OrderEnv,orderId:string,ctx:Ctx){
     if(!isWebsite(order)||!isPaid(order)) return {paid:false};
     const p=notifyOrder(env,order).catch(e=>console.error('order email failed',String(e)));
     ctx?ctx.waitUntil(p):await p;
-    return {paid:true,number:orderNumber(order)};
+    return {paid:true,number:orderNumber(order),survey:surveyInfo(order)};
   }catch{return {paid:false};}
+}
+
+// Adds n business days (Mon-Fri) to a date; returns YYYY-MM-DD.
+function addBusinessDays(from:Date,n:number){
+  const d=new Date(from);let left=n;
+  while(left>0){d.setUTCDate(d.getUTCDate()+1);const w=d.getUTCDay();if(w!==0&&w!==6) left--;}
+  return d.toISOString().slice(0,10);
+}
+/** Google Customer Reviews opt-in data: Google emails the survey after the estimated delivery date. */
+function surveyInfo(order:any){
+  const m=order.metadata||{};
+  const email=String(m.tg_email||'').trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
+  const pickup=/pickup/i.test(String(m.tg_method||''));
+  const province=(String(m.tg_address||'').match(/,\s*([A-Z]{2})\s+[A-Z]\d[A-Z]/)||[])[1]||'ON';
+  // Pickup: ready within 2 business days. Shipping: 1 handling day + the slowest transit for the zone.
+  const days=pickup?2:1+TRANSIT[zoneOf(province) as keyof typeof TRANSIT][1];
+  return {email,country:'CA',deliveryDate:addBusinessDays(new Date(order.created_at||Date.now()),days),orderId:String(order.id)};
 }
 
 /** Cron: email any paid website order from the last 2 days that has not been emailed yet. */
