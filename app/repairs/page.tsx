@@ -14,21 +14,21 @@ const url = `${SITE}/repairs`;
 
 export const metadata: Metadata = {
   title: { absolute: "Phone, Laptop & Mac Repair in East York, Toronto | Toronto Gadgets" },
-  description: "Cellphone, laptop, MacBook, iMac and desktop repair in East York, Toronto. RAM and SSD upgrades, and IT setup for offices, clinics and schools. Price first, then we start.",
+  description: "Send a picture and get a repair quote. Cellphone, laptop, Mac and business desktop repair, data recovery and upgrades in East York, Toronto.",
   alternates: { canonical: url },
   openGraph: { type: "website", siteName: "Toronto Gadgets", url: url, title: "Broken? We fix it. Repairs at Toronto Gadgets", description: "Phone, laptop, Mac and desktop repairs in East York, Toronto. You get a price before any work starts.", images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
 };
 
 const STEPS: [string, string][] = [
-  ["Tell us what's wrong", "Text, WhatsApp or call with the model and a photo if you can."],
+  ["Send a picture", "Show us the damage and tell us the model if you know it."],
   ["Get your price", "We tell you the cost and the timing before any work starts."],
   ["Drop it off", "We arrange a time in East York that suits you."],
   ["Pick it up, working", "We test it with you before you take it home."],
 ];
 
 const FAQ: [string, string][] = [
-  ["What do you repair?", "Cellphones, laptops, MacBooks, iMacs, desktops and workstations. If yours isn't on the list, ask us anyway. If we can't fix it, we'll tell you."],
-  ["How much will it cost?", "It depends on the model and the part. Send us the model and what's wrong, and we'll give you a price before any work starts."],
+  ["What do you repair?", "Cellphones, laptops, MacBooks, iMacs, home and business desktops, and workstations. We also do upgrades and data recovery. If yours isn't on the list, ask us anyway. If we can't fix it, we'll tell you."],
+  ["How much will it cost?", "It depends on the model and the part. Send a picture and the model, and we'll give you a price before any work starts. If we need to see the device first, we'll say so."],
   ["How long does it take?", "That depends on the repair and whether the part has to be ordered. We tell you the timing together with the price."],
   ["Can you add more memory or storage to my laptop?", "Often, yes. Some thin laptops and newer Macs have memory that can't be changed. Send us the model and we'll check it first."],
   ["Will my files be safe?", "Please back up your phone or computer first if you can. If it won't turn on, tell us and we'll talk through the options before we touch anything."],
@@ -58,9 +58,9 @@ export default function RepairsPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Repairs</span></nav>
           <h1>Broken? <em className="it">We fix it.</em></h1>
-          <p className="gd-dek">Phone, laptop, Mac and desktop repairs in East York, Toronto. Upgrades and IT setup too. You get a price before any work starts.</p>
+          <p className="gd-dek">Phone, laptop, Mac and desktop repairs, data recovery and upgrades in East York, Toronto. You get a price before any work starts.</p>
           <div className="acts">
-            <a className="mbtn" href={repairWhatsApp("repair")} target="_blank" rel="noopener noreferrer">WhatsApp us →</a>
+            <a className="mbtn" href="#quote">Send a picture →</a>
             <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
           </div>
         </div>
@@ -84,6 +84,7 @@ export default function RepairsPage() {
               : <a href={repairWhatsApp(r.ask)} target="_blank" rel="noopener noreferrer" aria-label={`Get a price for ${r.name} on WhatsApp`}>Get a price →</a>}
           </article>
         ))}
+        <a className="snap" href="#quote"><h2>Not sure what&apos;s wrong?</h2><p>Send us a picture. We&apos;ll take a look and send you a price.</p><b>Send a picture →</b></a>
       </section>
 
       <section className="shell us-more">

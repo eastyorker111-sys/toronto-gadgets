@@ -10,9 +10,12 @@ export default function RepairsCard() {
       <div>
         <p className="eb">Repairs</p>
         <h2>Broken? <em className="it">We fix it.</em></h2>
-        <p>Phones, laptops, Macs and desktops, plus RAM and SSD upgrades. You get a price before any work starts.</p>
+        <p>Send a picture and get a quote. Phones, laptops, Macs, home and business desktops, upgrades and data recovery.</p>
         <ul>{REPAIRS.map((r) => <li key={r.key}><Link href={`/repairs#${r.key}`}>{r.name}</Link></li>)}</ul>
-        <Link href="/repairs" className="tg-btn light">See repairs →</Link>
+        <div className="acts">
+          <Link href="/repairs#quote" className="tg-btn light">Send a picture →</Link>
+          <Link href="/repairs" className="more">See all repairs</Link>
+        </div>
       </div>
       <div className="rp-pair" aria-hidden="true">
         <span className="l"><RepairArt name="apple" /></span>

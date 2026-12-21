@@ -150,6 +150,43 @@ export const REPAIR_PAGES: RepairPage[] = [
     ],
   },
   {
+    slug: "business-desktop-repair-toronto", art: "desktops", title: "Business desktop repair", short: "Business desktops",
+    intro: "Office towers, small form factor PCs and workstations. One machine or a whole office, with one quote.",
+    models: "Dell OptiPlex and Precision, HP EliteDesk, ProDesk and Z workstations, Lenovo ThinkCentre and ThinkStation. The model is on a label on the case.",
+    problems: [
+      ["Won't turn on", "Power supply, board and memory checks."],
+      ["Beeps or blinking lights", "Business PCs use these as error codes. Send us a short description."],
+      ["Slow office PCs", "SSD, more memory and a clean Windows setup."],
+      ["Failing drive", "Files copied to a new drive if the old one still reads."],
+      ["Several PCs at once", "Send the models and how many, and get one price."],
+      ["Workstation parts", "Graphics cards, memory, drives and power supplies."],
+    ],
+    check: ["Find the exact model fast", "Look for the Service Tag on a Dell, or the serial number on an HP or Lenovo. A picture of that label tells us which parts fit."],
+    faq: [
+      ["Is an older business desktop worth fixing?", "Often, yes. They're built to be opened, and parts are easy to find. If it can't run the Windows version you need, we'll tell you first."],
+      ["What about the files on our PCs?", "Back up first if you can. Tell us if a drive holds client or patient records, so we can agree on how it's handled before we start."],
+    ],
+  },
+  {
+    slug: "data-recovery-toronto", art: "recovery", title: "Data recovery", short: "Data recovery",
+    intro: "Lost photos or work files? Stop using the device, send us a picture of it, and we'll tell you what we can try.",
+    models: "Hard drives, SSDs, laptops, desktops, Macs, USB sticks and memory cards. Phones depend on the model and the damage.",
+    problems: [
+      ["Computer won't start", "The files are often fine, even when the computer isn't."],
+      ["Drive not showing up", "External, laptop and desktop drives."],
+      ["Deleted or formatted", "The less it's used afterwards, the better the chances."],
+      ["USB sticks and memory cards", "Photos and documents that won't open."],
+      ["Broken phone", "Sometimes a new screen or port is all it takes to reach your photos."],
+      ["Office computers", "Files moved from a failed PC to a working one."],
+    ],
+    check: ["Clicking or grinding? Turn it off", "A drive that clicks, grinds or was dropped can lose more every time it runs. It may need a specialist lab, and we'll say so instead of guessing."],
+    faq: [
+      ["Can you always get the files back?", "No, and nobody can promise that. We'll tell you what looks possible, and the price, before any work starts."],
+      ["Can you recover a locked or encrypted device?", "Only for the owner, and you'll need your password or recovery key. Without it, encrypted files usually can't be read."],
+      ["How do I avoid this next time?", "Keep a second copy on an external drive or in the cloud. We can set that up for you."],
+    ],
+  },
+  {
     slug: "ssd-ram-upgrade-toronto", art: "upgrades", title: "SSD and RAM upgrades", short: "SSD & RAM upgrades",
     intro: "Keep the computer you know and make it quicker, with more memory and a faster, bigger drive.",
     models: "Laptops, desktops, workstations and many Intel Macs. Send the model and we'll check what fits.",

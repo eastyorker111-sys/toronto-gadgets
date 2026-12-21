@@ -19,13 +19,18 @@ export const REPAIRS: Repair[] = [
   },
   {
     key: "desktops", name: "Desktop repair", ask: "desktop",
-    text: "Home PCs, office towers and workstations.",
+    text: "Business-grade Dell OptiPlex, HP EliteDesk and Lenovo ThinkCentre, workstations and home PCs.",
     points: ["No power or no picture", "Overheating & noise", "Part replacement", "Windows problems"],
   },
   {
     key: "upgrades", name: "RAM & SSD upgrades", ask: "computer upgrade",
     text: "Make the computer you already own faster.",
     points: ["More memory (RAM)", "Bigger, faster SSD", "Files moved to the new drive", "Fresh Windows setup"],
+  },
+  {
+    key: "recovery", name: "Data recovery", ask: "data recovery",
+    text: "Photos and files from a drive, computer or phone that stopped working.",
+    points: ["Hard drives & SSDs", "Dead laptops & desktops", "USB sticks & memory cards", "Deleted files"],
   },
   {
     key: "business", name: "IT setup for business", ask: "business IT setup",

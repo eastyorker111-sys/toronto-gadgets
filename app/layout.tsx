@@ -122,7 +122,7 @@ const localBusinessJsonLd = {
   telephone: "+1-437-237-6895",
   email: "info@torontogadgets.com",
   description:
-    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, upgrades, and IT setup for businesses.",
+    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, data recovery, upgrades, and IT setup for businesses.",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Repairs, upgrades and IT setup",

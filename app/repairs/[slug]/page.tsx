@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import RepairArt from "../RepairArt";
-import { repairWhatsApp } from "../../data/repairs";
+import RepairPicker from "../RepairPicker";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import "../../magazine.css";
 import "../../blog/guides.css";
@@ -54,7 +54,7 @@ export default async function RepairDevicePage({ params }: Props) {
           <h1>{p.title} in Toronto</h1>
           <p className="gd-dek">{p.intro}</p>
           <div className="acts">
-            <a className="mbtn" href={repairWhatsApp(`device (${p.title})`)} target="_blank" rel="noopener noreferrer">Get a price on WhatsApp →</a>
+            <a className="mbtn" href="#quote">Send a picture, get a quote →</a>
             <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
           </div>
         </div>
@@ -66,6 +66,8 @@ export default async function RepairDevicePage({ params }: Props) {
         <ul>{p.problems.map(([t, d]) => <li key={t}><h2>{t}</h2><p>{d}</p></li>)}</ul>
         <p className="mag-note">{p.models}</p>
       </section>
+
+      <RepairPicker device={p.title} problems={p.problems.map(([t]) => t)} />
 
       <section className="shell"><div className="rp-tip"><h2>{p.check[0]}</h2><p>{p.check[1]}</p></div></section>
 

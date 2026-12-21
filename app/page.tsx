@@ -47,7 +47,7 @@ const faqs = [
   ],
   [
     "Do you repair phones, laptops and Macs?",
-    "Yes. We repair cellphones, laptops, MacBooks, iMacs and desktops, and we do memory (RAM) and storage (SSD) upgrades. Send us the model and what is wrong, and we give you a price before any work starts.",
+    "Yes. We repair cellphones, laptops, MacBooks, iMacs and home and business desktops, and we do memory (RAM) and storage (SSD) upgrades and data recovery. Send us a picture and the model, and we give you a price before any work starts.",
   ],
   [
     "Can I request an item that is not listed?",

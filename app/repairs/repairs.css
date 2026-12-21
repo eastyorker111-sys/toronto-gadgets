@@ -65,3 +65,26 @@
 .rp-tip p{margin:0;font-size:17px;max-width:44em}
 @media (max-width:960px){.rp-list ul{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.rp-list ul{grid-template-columns:1fr;gap:18px}.rp-one svg{height:240px}.rp-one img{max-height:240px}}
+
+#quote{scroll-margin-top:16px}
+.rp-pick p{margin:0;font-size:16px}
+.rp-pick .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0;opacity:0}
+.rp-pick .pics{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:18px}
+.rp-pick .add{position:relative;flex:1 1 260px;display:flex;align-items:center;justify-content:center;gap:12px;min-height:112px;padding:0 18px;border:2px dashed rgba(236,216,168,.6);border-radius:18px;font-size:16px;color:var(--champ);cursor:pointer}
+.rp-pick .add:hover,.rp-pick .add:focus-within{border-color:var(--champ);background:rgba(236,216,168,.08)}
+.rp-pick .add input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.rp-pick .add:focus-within{outline:2px solid var(--champ);outline-offset:3px}
+.rp-pick .pic{position:relative;width:112px;height:112px}
+.rp-pick .pic img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.rp-pick .pic button{position:absolute;top:0;right:0;width:44px;min-height:44px;padding:0;font-size:22px;line-height:1;border:0;background:rgba(28,41,41,.8);border-radius:0 18px}
+.rp-pick .err{margin-top:14px;font-weight:600;color:var(--champ)}
+.rp-pick .alt{margin-top:16px;font-size:14.5px}
+.rp-pick .alt a{color:var(--champ);text-decoration:underline;text-underline-offset:3px}
+.rp-grid .snap{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;background:var(--deep);color:#d9dfd9;border-radius:26px;padding:clamp(26px,4vw,52px)}
+.mag .rp-grid .snap h2{font-size:var(--fs-h2);line-height:1.1;color:var(--champ)}
+.rp-grid .snap p{font-size:17px;max-width:30em}
+.rp-grid .snap b{margin-top:22px;color:var(--champ)}
+.rp-grid .snap:hover b{text-decoration:underline;text-underline-offset:3px}
+.rp-card .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.rp-card .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--champ);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:960px){.rp-grid .snap{grid-column:auto}}

@@ -5,6 +5,7 @@ import {handleSuppliers} from './suppliers';
 import {handleShop,type ShopEnv} from './shop';
 import {sweepOrders} from './orders';
 import {handleWatch,sweepWatches} from './watch';
+import {handleRepairQuote,sweepRepairQuotes} from './repair-quote';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options':'nosniff',
@@ -21,6 +22,7 @@ export default {
     const res=pathname==='/api/suppliers'?await handleSuppliers(request)
       :pathname.startsWith('/api/shop/')?await handleShop(request,env,ctx)
       :pathname==='/api/watch'?await handleWatch(request,env)
+      :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
       :new Response('Not found',{status:404});
     // API responses skip the static _headers file, so add the same security headers here.
     const out=new Response(res.body,res);
@@ -28,9 +30,10 @@ export default {
     return out;
   },
   // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts),
-  // and about price watches that now have a match (worker/watch.ts).
+  // and about price watches that now have a match (worker/watch.ts). Also clears day-old repair quote limits (worker/repair-quote.ts).
   async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
     ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
+    ctx.waitUntil(sweepRepairQuotes(env).catch(e=>console.error('repair quote sweep failed',String(e))));
   }
 };

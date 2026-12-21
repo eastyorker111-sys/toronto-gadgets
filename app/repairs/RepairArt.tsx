@@ -46,9 +46,27 @@ function RamAndSsd() {
   );
 }
 
+function HardDrive() {
+  return (
+    <svg viewBox="0 0 220 200" aria-hidden="true" focusable="false">
+      <g transform="rotate(-8 110 100)">
+        <rect x="42" y="10" width="136" height="180" rx="10" fill="#293b3b" />
+        <rect x="50" y="18" width="120" height="164" rx="7" fill="#1c2929" />
+        <circle cx="110" cy="78" r="54" fill="#c9cfc8" /><circle cx="110" cy="78" r="54" fill="none" stroke="#f8efd9" strokeWidth="2" />
+        <path d="M110 78 148 40A54 54 0 0 1 163 86Z" fill="#f8efd9" opacity=".65" />
+        <circle cx="110" cy="78" r="17" fill="#4f605c" /><circle cx="110" cy="78" r="7" fill="#1c2929" />
+        <path d="M146 158 96 100l7-5 54 50Z" fill="#a8703a" /><circle cx="150" cy="152" r="14" fill="#d9a94a" /><circle cx="150" cy="152" r="5" fill="#1c2929" />
+        <rect x="62" y="150" width="52" height="20" rx="3" fill="#2f5a4a" />
+        {[[50, 18], [162, 18], [50, 174], [162, 174]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x + 4} cy={y + 4} r="3" fill="#c9cfc8" />)}
+      </g>
+    </svg>
+  );
+}
+
 export default function RepairArt({ name, priority }: { name: string; priority?: boolean }) {
   if (name === "phones") return <CrackedPhone />;
   if (name === "upgrades") return <RamAndSsd />;
+  if (name === "recovery") return <HardDrive />;
   const [src, width, height] = PHOTO[name];
   return <Image src={src} alt="" width={width} height={height} priority={priority} sizes="(max-width:760px) 60vw, 300px" />;
 }

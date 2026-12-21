@@ -29,7 +29,7 @@ const lines = [
   "## Key pages",
   `- [Shop all products](${SITE}/shop): live stock with prices, grades and photos`,
   `- [Grades explained](${SITE}/blog/tested-and-used-grades-explained): what Grade A, B and C mean`,
-  `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac and desktop repairs, RAM and SSD upgrades, IT setup for businesses`,
+  `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac, home and business desktop repairs, data recovery, RAM and SSD upgrades, quotes by picture, IT setup for businesses`,
   `- [Warranty](${SITE}/returns): 15-day warranty`,
   `- [Business quotes](${SITE}/contact): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): phone and text (437) 237-6895`,
