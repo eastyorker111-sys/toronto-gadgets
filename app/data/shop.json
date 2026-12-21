@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T21:35:11.711Z",
+ "updatedAt": "2026-12-21T15:15:41.157Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -23,8 +23,7 @@
    "photoNote": "",
    "blurb": "A 17-inch ThinkPad workstation with room for huge projects and datasets.",
    "stock": 1,
-   "sku": "TG-001",
-   "localImage": "/shop-img/C23WIQGCCFFLQBVNXTXWFNJ2.jpg"
+   "sku": "TG-001"
   },
   {
    "id": "RDUPHOVI6R3BCYTKWMFPE3V7",
@@ -47,8 +46,7 @@
    "photoNote": "",
    "blurb": "A quiet tower workstation for heavy multitasking, rendering and VMs.",
    "stock": 1,
-   "sku": "TG-002",
-   "localImage": "/shop-img/4P54ITQZZCWLWDIKLRWKQLMA.jpg"
+   "sku": "TG-002"
   },
   {
    "id": "QJBRINI6QL7CL2AB7XPJ6W36",
@@ -72,8 +70,7 @@
    "photoNote": "",
    "blurb": "Thin, light ThinkPad workstation with a 16-inch screen and pro NVIDIA graphics.",
    "stock": 1,
-   "sku": "TG-003",
-   "localImage": "/shop-img/4FXHVF4ZQCNGRBMJ4UUADQEW.jpg"
+   "sku": "TG-003"
   },
   {
    "id": "UEOM4N6PNZC2KUSEEFBX4KKO",
@@ -97,8 +94,7 @@
    "photoNote": "",
    "blurb": "HP's 15.6-inch mobile workstation built for CAD, 3D and data work.",
    "stock": 1,
-   "sku": "TG-004",
-   "localImage": "/shop-img/7IG42WK7LZYTE5BZ6YSE4NG2.jpg"
+   "sku": "TG-004"
   },
   {
    "id": "GT6UWMHJW2L6BUM7W7NW66SX",
@@ -120,8 +116,7 @@
    "photoNote": "",
    "blurb": "A compact 13-inch HP for people who work on the move.",
    "stock": 1,
-   "sku": "TG-005",
-   "localImage": "/shop-img/X2IYHNALOYUZUOSJUSQ7JJUV.jpg"
+   "sku": "TG-005"
   },
   {
    "id": "A6QWEV4NWQJVRKP4OKCINRV3",
@@ -143,8 +138,7 @@
    "photoNote": "",
    "blurb": "A big-screen ThinkPad workstation for design and engineering software.",
    "stock": 1,
-   "sku": "TG-006",
-   "localImage": "/shop-img/PAIQJWJ6RW6XOD44BGT64GON.jpg"
+   "sku": "TG-006"
   },
   {
    "id": "U42EWKXMYW57ADCVQL2IQZLF",
@@ -167,8 +161,7 @@
    "photoNote": "",
    "blurb": "A slim 15.6-inch ThinkPad workstation with a touch screen.",
    "stock": 1,
-   "sku": "TG-007",
-   "localImage": "/shop-img/A3UTRBLBMAN72HQ5UHK47PMU.jpg"
+   "sku": "TG-007"
   },
   {
    "id": "OMTRVJAN4KMVC5RQMAD6OTA2",
@@ -191,8 +184,7 @@
    "photoNote": "",
    "blurb": "The newest ThinkPad T14, with an Intel Core Ultra chip and long battery life.",
    "stock": 1,
-   "sku": "TG-008",
-   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg"
+   "sku": "TG-008"
   },
   {
    "id": "B6GHLA775IAGMHLZGQKK6RLJ",
@@ -200,7 +192,7 @@
    "slug": "microsoft-surface-laptop-8-138",
    "name": "Microsoft Surface Laptop 8, 13.8″",
    "category": "Business laptops",
-   "price": 237900,
+   "price": 300000,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -215,8 +207,7 @@
    "photoNote": "",
    "blurb": "Microsoft's newest Surface Laptop, with a bright 120 Hz touch screen.",
    "stock": 1,
-   "sku": "TG-009",
-   "localImage": "/shop-img/CI4TGSSWXNU5ZRQDL4CEYZHI.jpg"
+   "sku": "TG-009"
   },
   {
    "id": "X2QOIWX5FZR3NLESN4TFVAAY",
@@ -238,8 +229,7 @@
    "photoNote": "",
    "blurb": "Dell's 16-inch pro workstation for demanding creative and technical apps.",
    "stock": 1,
-   "sku": "TG-010",
-   "localImage": "/shop-img/WR5CMYC7N3NTVXICLKURMV55.jpg"
+   "sku": "TG-010"
   },
   {
    "id": "JIVRCVMFGE75NKMF3OXMSETH",
@@ -262,8 +252,7 @@
    "photoNote": "",
    "blurb": "A powerful 16-inch ThinkPad with an i9 chip and NVIDIA graphics.",
    "stock": 1,
-   "sku": "TG-011",
-   "localImage": "/shop-img/CIXJTJEXO2USXGEDKR5A6EI6.jpg"
+   "sku": "TG-011"
   },
   {
    "id": "JTMQ4DFTKRRBIIT3VY767QPK",
@@ -286,8 +275,7 @@
    "photoNote": "",
    "blurb": "The newest ThinkPad T14, with an Intel Core Ultra chip and long battery life.",
    "stock": 1,
-   "sku": "TG-012",
-   "localImage": "/shop-img/ZTJLRCGIUAI46QJVSXMTP5LS.jpg"
+   "sku": "TG-012"
   },
   {
    "id": "G7JXTAHMER2BCLFCKMSYLJOY",
@@ -295,7 +283,7 @@
    "slug": "lenovo-thinkpad-p15-gen-1",
    "name": "Lenovo ThinkPad P15 Gen 1",
    "category": "Workstations",
-   "price": 84900,
+   "price": 100000,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -311,8 +299,7 @@
    "photoNote": "",
    "blurb": "A full-power 15.6-inch ThinkPad workstation with a great keyboard.",
    "stock": 1,
-   "sku": "TG-013",
-   "localImage": "/shop-img/VQTUIDB2MVT5B5JNGBMW6IYA.jpg"
+   "sku": "TG-013"
   },
   {
    "id": "SYGPSH25UK7M6NVTJMGORW2U",
@@ -320,7 +307,7 @@
    "slug": "hp-zbook-power-g9",
    "name": "HP ZBook Power G9",
    "category": "Workstations",
-   "price": 92900,
+   "price": 125000,
    "currency": "CAD",
    "condition": "Tested & used (Fair)",
    "specs": [
@@ -335,8 +322,7 @@
    "photoNote": "",
    "blurb": "A lighter HP workstation that still handles pro apps well.",
    "stock": 1,
-   "sku": "TG-014",
-   "localImage": "/shop-img/77WLYCGF6Y3DZNAD3GR2TDRK.jpg"
+   "sku": "TG-014"
   },
   {
    "id": "2BALDPTORSS36EJ4MILLHT33",
@@ -360,8 +346,7 @@
    "photoNote": "",
    "blurb": "A 13-inch HP 2-in-1 that flips from laptop to tablet.",
    "stock": 1,
-   "sku": "TG-015",
-   "localImage": "/shop-img/VNFO3LIJFVJKUXJ2Y7O6YLHG.jpg"
+   "sku": "TG-015"
   },
   {
    "id": "66U4KEDFQVMHI2I2R6O4N45U",
@@ -386,8 +371,7 @@
    "photoNote": "",
    "blurb": "A 16-inch HP business laptop with plenty of RAM. Mouse included.",
    "stock": 1,
-   "sku": "TG-016",
-   "localImage": "/shop-img/A3PIVO2NI33TW7LNLFMW2CNH.jpg"
+   "sku": "TG-016"
   },
   {
    "id": "7N2GSBODYFJ66FQ4ZJZIDNJO",
@@ -410,8 +394,7 @@
    "photoNote": "",
    "blurb": "An affordable 15.6-inch ThinkPad workstation with a 12th-gen i7.",
    "stock": 1,
-   "sku": "TG-017",
-   "localImage": "/shop-img/CBJH2LGLKE67IJWQISTVF3EM.jpg"
+   "sku": "TG-017"
   },
   {
    "id": "IKKGIORDXUGQ4ZUJHPKKZL4N",
@@ -434,8 +417,7 @@
    "photoNote": "",
    "blurb": "A 16-inch ThinkPad workstation with a 13th-gen i7 and NVIDIA RTX graphics.",
    "stock": 1,
-   "sku": "TG-018",
-   "localImage": "/shop-img/L32JWGWTLNJHV4SVHSVAJCZB.jpg"
+   "sku": "TG-018"
   },
   {
    "id": "IXE5POLNNCFHJY4RRIJB7A7P",
@@ -458,8 +440,7 @@
    "photoNote": "",
    "blurb": "HP's 15.6-inch mobile workstation built for CAD, 3D and data work.",
    "stock": 1,
-   "sku": "TG-019",
-   "localImage": "/shop-img/6OVJBZIBCLITDHGZTZKPU4GJ.jpg"
+   "sku": "TG-019"
   },
   {
    "id": "VX3HOMOJTTFUDEQECFHTTSIV",
@@ -482,8 +463,7 @@
    "photoNote": "",
    "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
    "stock": 1,
-   "sku": "TG-020",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
+   "sku": "TG-020"
   },
   {
    "id": "TOCST33OOZYWJFD7XNXYB2H5",
@@ -505,8 +485,7 @@
    "photoNote": "",
    "blurb": "A 13-inch ThinkPad 2-in-1 with a touch screen and Core Ultra chip.",
    "stock": 1,
-   "sku": "TG-021",
-   "localImage": "/shop-img/JCVYBA6QMXRNVDI5HZM3HYF4.jpg"
+   "sku": "TG-021"
   },
   {
    "id": "4FJEPBNQ7XQUWYP6HSLQDS3K",
@@ -529,8 +508,7 @@
    "photoNote": "",
    "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
    "stock": 1,
-   "sku": "TG-022",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
+   "sku": "TG-022"
   },
   {
    "id": "7BWQHKFVIK5ZUHO4EJKRXX4S",
@@ -554,8 +532,7 @@
    "photoNote": "",
    "blurb": "A sleek 15.6-inch Dell workstation with NVIDIA RTX graphics.",
    "stock": 1,
-   "sku": "TG-023",
-   "localImage": "/shop-img/IQS52UBNIQQ3NJSOPZZR7G2U.jpg"
+   "sku": "TG-023"
   },
   {
    "id": "D7ENVDQGDNETFY3COOJBPSYM",
@@ -578,8 +555,7 @@
    "photoNote": "",
    "blurb": "Thin, light ThinkPad workstation with a 16-inch screen and pro NVIDIA graphics.",
    "stock": 1,
-   "sku": "TG-024",
-   "localImage": "/shop-img/4EI7LTHDK2HCNNUDH2W3XFHG.jpg"
+   "sku": "TG-024"
   },
   {
    "id": "IPYNHZ5QKZNA2EYGMXVZPQIH",
@@ -601,8 +577,7 @@
    "photoNote": "",
    "blurb": "A recent ThinkPad T14 with a Core Ultra chip and a 14-inch FHD+ screen.",
    "stock": 1,
-   "sku": "TG-025",
-   "localImage": "/shop-img/JABVSZOHM54JO3JMPEZGTVPO.jpg"
+   "sku": "TG-025"
   },
   {
    "id": "AGOO2K7IUGTLJOXAYXHLPFK3",
@@ -610,7 +585,7 @@
    "slug": "dell-precision-3580",
    "name": "Dell Precision 3580",
    "category": "Workstations",
-   "price": 67900,
+   "price": 100000,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -626,8 +601,7 @@
    "photoNote": "",
    "blurb": "An entry-level Dell workstation with NVIDIA RTX graphics.",
    "stock": 1,
-   "sku": "TG-026",
-   "localImage": "/shop-img/LZU55LQC7QLFDHPX2Q6UAHY2.jpg"
+   "sku": "TG-026"
   },
   {
    "id": "FX5VNXTFTBT3AG6TYAIRJJKM",
@@ -635,7 +609,7 @@
    "slug": "lenovo-thinkpad-t14-gen-2",
    "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
-   "price": 54900,
+   "price": 59900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -650,8 +624,7 @@
    "photoNote": "",
    "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
-   "sku": "TG-027",
-   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg"
+   "sku": "TG-027"
   },
   {
    "id": "MHQ2U4CPVQVBK6ZBD4SEMLJH",
@@ -674,8 +647,7 @@
    "photoNote": "",
    "blurb": "A premium 14-inch ThinkPad 2-in-1 with a touch screen.",
    "stock": 1,
-   "sku": "TG-028",
-   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg"
+   "sku": "TG-028"
   },
   {
    "id": "EE6XAPG4QUEFX2ILXB2Q7UDD",
@@ -697,8 +669,7 @@
    "photoNote": "",
    "blurb": "An older HP workstation that still runs pro software at a low price.",
    "stock": 1,
-   "sku": "TG-029",
-   "localImage": "/shop-img/IVYRJR6CASMZW4W3CY7JJKE7.jpg"
+   "sku": "TG-029"
   },
   {
    "id": "RZYNNBDE2BQUJUYA4FJELRMD",
@@ -721,8 +692,7 @@
    "photoNote": "",
    "blurb": "The thin and light version of the ThinkPad T14.",
    "stock": 1,
-   "sku": "TG-030",
-   "localImage": "/shop-img/KOX54CQ5WZHTMRMM65EVYL4A.jpg"
+   "sku": "TG-030"
   },
   {
    "id": "2EMVHARVTMPA2N36NDSGJYGR",
@@ -730,7 +700,7 @@
    "slug": "microsoft-surface-pro-9",
    "name": "Microsoft Surface Pro 9",
    "category": "2-in-1 & tablets",
-   "price": 75900,
+   "price": 100000,
    "currency": "CAD",
    "condition": "Tested & used (Fair)",
    "specs": [
@@ -745,8 +715,7 @@
    "photoNote": "",
    "blurb": "A Surface Pro tablet that turns into a laptop with a keyboard cover.",
    "stock": 1,
-   "sku": "TG-031",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
+   "sku": "TG-031"
   },
   {
    "id": "D67EBPDCC5XHEHJKHACYXYR5",
@@ -754,9 +723,9 @@
    "slug": "lenovo-thinkpad-t14-gen-4",
    "name": "Lenovo ThinkPad T14 Gen 4",
    "category": "Business laptops",
-   "price": 75900,
+   "price": 90000,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "Tested & used (Excellent)",
    "specs": [
     "i5-1345U",
     "32 GB RAM",
@@ -769,8 +738,7 @@
    "photoNote": "",
    "blurb": "A 14-inch ThinkPad with a 13th-gen i5 and 32 GB of RAM.",
    "stock": 1,
-   "sku": "TG-032",
-   "localImage": "/shop-img/GBDLBRQGTSYAVRSTZYHLVHAY.jpg"
+   "sku": "TG-032"
   },
   {
    "id": "NSISOAZXSFAPOD3CUZCR5QBV",
@@ -794,8 +762,7 @@
    "photoNote": "",
    "blurb": "A 15.6-inch Dell workstation with 64 GB of RAM.",
    "stock": 1,
-   "sku": "TG-033",
-   "localImage": "/shop-img/QDFLV7KSSRVR6V2ALLZDWI7G.jpg"
+   "sku": "TG-033"
   },
   {
    "id": "VNC6F6K6APYQAUGOHIMKV4TF",
@@ -803,7 +770,7 @@
    "slug": "lenovo-thinkpad-t14-gen-2-tg-034",
    "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
-   "price": 45900,
+   "price": 54900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -819,8 +786,7 @@
    "photoNote": "",
    "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
-   "sku": "TG-034",
-   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg"
+   "sku": "TG-034"
   },
   {
    "id": "XQ6R5SRE4C7XXRJG2IJYH75C",
@@ -843,8 +809,7 @@
    "photoNote": "",
    "blurb": "A 14-inch ThinkPad with a 12th-gen i5, good for everyday work.",
    "stock": 1,
-   "sku": "TG-035",
-   "localImage": "/shop-img/MCEFDLBSOZVAHVG446KPAV3W.jpg"
+   "sku": "TG-035"
   },
   {
    "id": "ZCOHLDUNDAFGBCW3AKMV6FP7",
@@ -865,8 +830,7 @@
    "photoNote": "",
    "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
-   "sku": "TG-036",
-   "localImage": "/shop-img/67QSQDT2GO6THW3X3CWBAE5Q.jpg"
+   "sku": "TG-036"
   },
   {
    "id": "UN32PURUGOAQGW27ZO54GNET",
@@ -890,8 +854,7 @@
    "photoNote": "",
    "blurb": "A slim 15.6-inch ThinkPad workstation with NVIDIA Quadro graphics.",
    "stock": 1,
-   "sku": "TG-037",
-   "localImage": "/shop-img/V2IZKXHTWGLSGBTAHVMCLXJW.jpg"
+   "sku": "TG-037"
   },
   {
    "id": "JM2KK4OE4YZHEJ563QAMDM5Q",
@@ -899,7 +862,7 @@
    "slug": "lenovo-thinkpad-t14-gen-2-tg-038",
    "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
-   "price": 49900,
+   "price": 54900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -913,8 +876,7 @@
    "photoNote": "",
    "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
-   "sku": "TG-038",
-   "localImage": "/shop-img/M34WRT7XOYSCWC35ILZVHKHE.jpg"
+   "sku": "TG-038"
   },
   {
    "id": "2L4PMNOK7SKU52B4QBVNYKAS",
@@ -922,7 +884,7 @@
    "slug": "microsoft-surface-pro-8",
    "name": "Microsoft Surface Pro 8",
    "category": "2-in-1 & tablets",
-   "price": 71900,
+   "price": 85000,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -937,8 +899,7 @@
    "photoNote": "",
    "blurb": "A Surface Pro with a 13-inch 120 Hz touch screen.",
    "stock": 1,
-   "sku": "TG-039",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
+   "sku": "TG-039"
   },
   {
    "id": "NSE3BMRLXDSPB4FSDD2FAERX",
@@ -959,8 +920,7 @@
    "photoNote": "",
    "blurb": "A premium 14-inch ThinkPad 2-in-1 with a touch screen.",
    "stock": 1,
-   "sku": "TG-040",
-   "localImage": "/shop-img/R6HDXZMDO6ANZFCNY2KSXV4Q.jpg"
+   "sku": "TG-040"
   },
   {
    "id": "M5HMSIOYXSVEILV4W4OUAQG3",
@@ -982,8 +942,7 @@
    "photoNote": "",
    "blurb": "A budget-friendly 14-inch ThinkPad for everyday tasks.",
    "stock": 1,
-   "sku": "TG-041",
-   "localImage": "/shop-img/CKWIZMBUGBBQW3HDIL3YSDNO.jpg"
+   "sku": "TG-041"
   },
   {
    "id": "YUH4SH4QBE45WYDDHUM6JLXU",
@@ -991,7 +950,7 @@
    "slug": "microsoft-surface-pro-9-tg-042",
    "name": "Microsoft Surface Pro 9",
    "category": "2-in-1 & tablets",
-   "price": 101900,
+   "price": 100000,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -1006,8 +965,7 @@
    "photoNote": "",
    "blurb": "A Surface Pro tablet that turns into a laptop with a keyboard cover.",
    "stock": 1,
-   "sku": "TG-042",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
+   "sku": "TG-042"
   },
   {
    "id": "2A6RFHUWNJFOIOJ6PQTDVYUD",
@@ -1029,8 +987,7 @@
    "photoNote": "Photo is for illustration only. It shows a similar Surface Laptop, not this actual unit. Real photos of this unit are available on request by email.",
    "blurb": "A light 13.5-inch Surface Laptop for browsing, school and email.",
    "stock": 1,
-   "sku": "TG-043",
-   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
+   "sku": "TG-043"
   },
   {
    "id": "UTEMQMI36ZKMYWTN2QSGCI2O",
@@ -1054,8 +1011,7 @@
    "photoNote": "Photo is for illustration only. It shows a similar Surface Pro, not this actual unit. Real photos of this unit are available on request by email.",
    "blurb": "A classic Surface Pro tablet with keyboard, at a low price.",
    "stock": 1,
-   "sku": "TG-044",
-   "localImage": "/shop-img/F2SISGK36EAXCNW36S5WZLDJ.jpg"
+   "sku": "TG-044"
   },
   {
    "id": "VSOUE5LYCBYHCTIAAWXPTLH7",
@@ -1078,8 +1034,7 @@
    "photoNote": "",
    "blurb": "A brand-new 16-inch Dell business laptop with an Intel Core Ultra 7.",
    "stock": 1,
-   "sku": "TG-045",
-   "localImage": "/tg-photos/tgcard-dell-pro-16-plus.jpg"
+   "sku": "TG-045"
   },
   {
    "id": "VQHGQBXK7PKDQHW3PXLHBMH7",
@@ -1103,8 +1058,7 @@
    "photoNote": "",
    "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
-   "sku": "TG-046",
-   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
+   "sku": "TG-046"
   },
   {
    "id": "UECNH35EQMIFI4TE7JLR57KX",
@@ -1128,8 +1082,7 @@
    "photoNote": "",
    "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
-   "sku": "TG-047",
-   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
+   "sku": "TG-047"
   },
   {
    "id": "GU37MUMOKCNO6ANW3GYQ44T7",
@@ -1153,8 +1106,7 @@
    "photoNote": "",
    "blurb": "A slim Surface Laptop with a sharp touch screen and all-day battery.",
    "stock": 1,
-   "sku": "TG-048",
-   "localImage": "/tg-photos/tgcard-surface-laptop-4.jpg"
+   "sku": "TG-048"
   },
   {
    "id": "HF2C7GM43LQMXX7JSW2RI22Q",
@@ -1178,8 +1130,7 @@
    "photoNote": "",
    "blurb": "A light 14-inch Dell business laptop with a 12th-gen i7.",
    "stock": 1,
-   "sku": "TG-049",
-   "localImage": "/tg-photos/tgcard-latitude-7430.jpg"
+   "sku": "TG-049"
   },
   {
    "id": "Z6CDXB35DJ24GVX2536GE5QR",
@@ -1203,8 +1154,7 @@
    "photoNote": "",
    "blurb": "A dependable 14-inch ThinkPad for school, office and home.",
    "stock": 1,
-   "sku": "TG-050",
-   "localImage": "/tg-photos/tgcard-t14-gen2-touch.jpg"
+   "sku": "TG-050"
   },
   {
    "id": "GRPU3TFFDQNIMUGHLWWC24UK",
@@ -1227,8 +1177,7 @@
    "photoNote": "",
    "blurb": "A 15.6-inch ThinkPad workstation with 32 GB RAM and 1 TB storage.",
    "stock": 1,
-   "sku": "TG-051",
-   "localImage": "/tg-photos/tgcard-thinkpad-p53.jpg"
+   "sku": "TG-051"
   },
   {
    "id": "2ENCV3QJTQNODU25ITGHM4J3",
@@ -1251,8 +1200,7 @@
    "photoNote": "",
    "blurb": "A 16-inch Intel MacBook Pro with 32 GB RAM and 1 TB storage.",
    "stock": 1,
-   "sku": "TG-052",
-   "localImage": "/tg-photos/tgcard-macbook-pro-16.jpg"
+   "sku": "TG-052"
   },
   {
    "id": "QQHUNZHXFNR5AGYYP3W7IN7A",
@@ -1274,8 +1222,7 @@
    "photoNote": "",
    "blurb": "A 14-inch MacBook Pro with Apple's M1 Pro chip.",
    "stock": 1,
-   "sku": "TG-053",
-   "localImage": "/tg-photos/tgcard-macbook-pro-14.jpg"
+   "sku": "TG-053"
   },
   {
    "id": "UOCBS5PX5JRTOUWWJAUW3RLA",
@@ -1297,8 +1244,7 @@
    "photoNote": "",
    "blurb": "A 13-inch Dell tablet with a detachable keyboard.",
    "stock": 1,
-   "sku": "TG-054",
-   "localImage": "/tg-photos/tgcard-latitude-7320-2in1.jpg"
+   "sku": "TG-054"
   },
   {
    "id": "YB7WI5KH7IWDWFEMCJFKYEMY",
@@ -1321,8 +1267,7 @@
    "photoNote": "",
    "blurb": "A Surface Pro with a 13-inch 120 Hz touch screen.",
    "stock": 1,
-   "sku": "TG-055",
-   "localImage": "/tg-photos/tgcard-surface-pro.jpg"
+   "sku": "TG-055"
   },
   {
    "id": "ZEXFZSPISUYS4ZH37NSW7K5S",
@@ -1343,8 +1288,7 @@
    "photoNote": "Photo is for illustration only. It shows the Dell Precision 5560, which looks the same. Real photos of this unit are available by email on request.",
    "blurb": "A 15.6-inch Dell mobile workstation in a slim body.",
    "stock": 1,
-   "sku": "TG-056",
-   "localImage": "/tg-photos/tgcard-precision-5560.jpg"
+   "sku": "TG-056"
   },
   {
    "id": "PFTKFC47EMDQIGDIQM3B3OAS",
@@ -1365,8 +1309,7 @@
    "photoNote": "",
    "blurb": "A simple flip phone with big buttons, made for easy calling.",
    "stock": 1,
-   "sku": "TG-057",
-   "localImage": "/tg-photos/tgcard-doro-626.jpg"
+   "sku": "TG-057"
   },
   {
    "id": "MH3CCHGSPPDZIM4RVBCSPJQM",
@@ -1388,8 +1331,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 3,
-   "sku": "TG-058",
-   "localImage": "/tg-photos/sku-TG-058.jpg"
+   "sku": "TG-058"
   },
   {
    "id": "EAGF6CXCN6LIP5SB5LCGKIV2",
@@ -1412,8 +1354,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-059",
-   "localImage": "/tg-photos/sku-TG-059.jpg"
+   "sku": "TG-059"
   },
   {
    "id": "J5WA4KHEBH2TNL6AD74VVAQZ",
@@ -1435,8 +1376,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-060",
-   "localImage": "/tg-photos/sku-TG-060.jpg"
+   "sku": "TG-060"
   },
   {
    "id": "HX6M235UA5KLV3XPEIOIZ5NK",
@@ -1458,8 +1398,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-061",
-   "localImage": "/tg-photos/sku-TG-061.jpg"
+   "sku": "TG-061"
   },
   {
    "id": "RJWKWN3EKUOTJ5T5ABEVRQZX",
@@ -1480,8 +1419,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-062",
-   "localImage": "/tg-photos/sku-TG-062.jpg"
+   "sku": "TG-062"
   },
   {
    "id": "IK2S4HHNSUD6E6SUETECQV2Y",
@@ -1503,8 +1441,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-063",
-   "localImage": "/tg-photos/sku-TG-063.jpg"
+   "sku": "TG-063"
   },
   {
    "id": "D2BQRVKAB3A24KKRCU6UTOQL",
@@ -1526,8 +1463,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-064",
-   "localImage": "/tg-photos/sku-TG-064.jpg"
+   "sku": "TG-064"
   },
   {
    "id": "VQMLMTOJTTDWZHGCH5QOXC7V",
@@ -1548,8 +1484,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-065",
-   "localImage": "/tg-photos/sku-TG-065.jpg"
+   "sku": "TG-065"
   },
   {
    "id": "NDFEQ7VV2IJUW3KZNJ36T3FJ",
@@ -1570,8 +1505,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-066",
-   "localImage": "/tg-photos/sku-TG-066.jpg"
+   "sku": "TG-066"
   },
   {
    "id": "PRDX7LZVGJ3GJHV22ZDYWCFB",
@@ -1593,8 +1527,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-067",
-   "localImage": "/tg-photos/sku-TG-067.jpg"
+   "sku": "TG-067"
   },
   {
    "id": "UACPOZ56VRW4GRAN7IEKHX3V",
@@ -1615,8 +1548,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 4,
-   "sku": "TG-068",
-   "localImage": "/tg-photos/sku-TG-068.jpg"
+   "sku": "TG-068"
   },
   {
    "id": "6LI5AOP2ULED4DZTMBS5JMJK",
@@ -1637,8 +1569,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-069",
-   "localImage": "/tg-photos/sku-TG-069.jpg"
+   "sku": "TG-069"
   },
   {
    "id": "BNBAUIKPF564ACWAFV34W2WC",
@@ -1660,8 +1591,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-070",
-   "localImage": "/tg-photos/sku-TG-070.jpg"
+   "sku": "TG-070"
   },
   {
    "id": "WATYMHPWMJW3PTIZ2YAEKB2Y",
@@ -1682,8 +1612,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-071",
-   "localImage": "/tg-photos/sku-TG-071.jpg"
+   "sku": "TG-071"
   },
   {
    "id": "U6Z2Y3FQDPYY4WHOMRNGDGN7",
@@ -1705,8 +1634,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-072",
-   "localImage": "/tg-photos/sku-TG-072.jpg"
+   "sku": "TG-072"
   },
   {
    "id": "G6IU3AOAWWDMOV4ULNIL4ZPW",
@@ -1727,8 +1655,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-073",
-   "localImage": "/tg-photos/sku-TG-073.jpg"
+   "sku": "TG-073"
   },
   {
    "id": "ER5WNPTPA4M4XDNZZM34YVYI",
@@ -1749,8 +1676,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-074",
-   "localImage": "/tg-photos/sku-TG-074.jpg"
+   "sku": "TG-074"
   },
   {
    "id": "33UUFSFNR26L4O3QIUUCWO3V",
@@ -1771,8 +1697,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-075",
-   "localImage": "/tg-photos/sku-TG-075.jpg"
+   "sku": "TG-075"
   },
   {
    "id": "YUH7VNJDMFORGJJEQOF6C5AL",
@@ -1793,8 +1718,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-076",
-   "localImage": "/tg-photos/sku-TG-076.jpg"
+   "sku": "TG-076"
   },
   {
    "id": "DBBV65Y3IXJS7PLRL7TBT7RT",
@@ -1815,8 +1739,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-077",
-   "localImage": "/tg-photos/sku-TG-077.jpg"
+   "sku": "TG-077"
   },
   {
    "id": "QQYDDNQLS5RTRMUK5R4U3YYJ",
@@ -1837,8 +1760,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 3,
-   "sku": "TG-078",
-   "localImage": "/tg-photos/sku-TG-078.jpg"
+   "sku": "TG-078"
   },
   {
    "id": "RZZK4DEHJBLT2ODXOQYGUT4L",
@@ -1859,8 +1781,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-079",
-   "localImage": "/tg-photos/sku-TG-079.jpg"
+   "sku": "TG-079"
   },
   {
    "id": "QJP7OBSLLRTEPQM3Y3K7VB4I",
@@ -1881,8 +1802,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-080",
-   "localImage": "/tg-photos/sku-TG-080.jpg"
+   "sku": "TG-080"
   },
   {
    "id": "E5N74DDE36EZDQYWTZ5FRAHF",
@@ -1903,8 +1823,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-081",
-   "localImage": "/tg-photos/sku-TG-081.jpg"
+   "sku": "TG-081"
   },
   {
    "id": "XRUMUT2Z3N3BIIXQ7GF6SNVI",
@@ -1925,8 +1844,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-082",
-   "localImage": "/tg-photos/sku-TG-082.jpg"
+   "sku": "TG-082"
   },
   {
    "id": "JLGQMSPSGJAF2AYXDNTTTVCW",
@@ -1947,8 +1865,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-083",
-   "localImage": "/tg-photos/sku-TG-083.jpg"
+   "sku": "TG-083"
   },
   {
    "id": "QACCAJMUBRSXLXT5RX4MVKJP",
@@ -1969,8 +1886,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-084",
-   "localImage": "/tg-photos/sku-TG-084.jpg"
+   "sku": "TG-084"
   },
   {
    "id": "6RQO26RMGCAMNKM4ICUU736L",
@@ -1991,8 +1907,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-085",
-   "localImage": "/tg-photos/sku-TG-085.jpg"
+   "sku": "TG-085"
   },
   {
    "id": "HT26GH43Z6IP67XLFODQTAIW",
@@ -2013,8 +1928,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-086",
-   "localImage": "/tg-photos/sku-TG-086.jpg"
+   "sku": "TG-086"
   },
   {
    "id": "FCNXP37H7GMTLX5JHAAATKJI",
@@ -2035,8 +1949,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-087",
-   "localImage": "/tg-photos/sku-TG-087.jpg"
+   "sku": "TG-087"
   },
   {
    "id": "UWQ7GHGULW2YGXLH7ESYBNCL",
@@ -2057,8 +1970,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-088",
-   "localImage": "/tg-photos/sku-TG-088.jpg"
+   "sku": "TG-088"
   },
   {
    "id": "AUPRTCCRDJFOG22CGF76ELLL",
@@ -2081,8 +1993,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-089",
-   "localImage": "/tg-photos/sku-TG-089.jpg"
+   "sku": "TG-089"
   },
   {
    "id": "D2UBJW2JINUKZVAI2B65NFAG",
@@ -2105,8 +2016,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 3,
-   "sku": "TG-090",
-   "localImage": "/tg-photos/sku-TG-090.jpg"
+   "sku": "TG-090"
   },
   {
    "id": "Z45T6EKYVLBWFXHDTBMFJNCV",
@@ -2129,8 +2039,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-091",
-   "localImage": "/tg-photos/sku-TG-091.jpg"
+   "sku": "TG-091"
   },
   {
    "id": "A7VUFUPPMCVNW5NS7OPRPAOC",
@@ -2153,8 +2062,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-092",
-   "localImage": "/tg-photos/sku-TG-092.jpg"
+   "sku": "TG-092"
   },
   {
    "id": "XMFFF7ZNDM3W3NLFDPJWSR4E",
@@ -2176,8 +2084,7 @@
    "photoNote": "",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-093",
-   "localImage": "/tg-photos/sku-TG-093.jpg"
+   "sku": "TG-093"
   },
   {
    "id": "7UW44B4ADNYMNGDQS2KLK5AR",
@@ -2200,8 +2107,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 2,
-   "sku": "TG-094",
-   "localImage": "/tg-photos/sku-TG-094.jpg"
+   "sku": "TG-094"
   },
   {
    "id": "6TAXOI2JBYI5W7NJ4MQMMFYQ",
@@ -2224,8 +2130,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 10,
-   "sku": "TG-095",
-   "localImage": "/tg-photos/sku-TG-095.jpg"
+   "sku": "TG-095"
   },
   {
    "id": "WBN5TSSRCXNKDFXN7ECDJPZC",
@@ -2248,8 +2153,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 3,
-   "sku": "TG-096",
-   "localImage": "/tg-photos/sku-TG-096.jpg"
+   "sku": "TG-096"
   },
   {
    "id": "NO4QROPKQ3WOACEQYHMECF6Y",
@@ -2273,8 +2177,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 3,
-   "sku": "TG-097",
-   "localImage": "/tg-photos/sku-TG-097.jpg"
+   "sku": "TG-097"
   },
   {
    "id": "BJ667LYUNJOOQZA7Y7RVIFLV",
@@ -2297,8 +2200,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 1,
-   "sku": "TG-098",
-   "localImage": "/tg-photos/sku-TG-098.jpg"
+   "sku": "TG-098"
   },
   {
    "id": "M4NCC25CPYRB4ZBH36FYEO4S",
@@ -2320,8 +2222,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 10,
-   "sku": "TG-099",
-   "localImage": "/tg-photos/sku-TG-099.jpg"
+   "sku": "TG-099"
   },
   {
    "id": "KDDW4A2KEWNZF3R6OXSKRHUZ",
@@ -2343,8 +2244,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 10,
-   "sku": "TG-100",
-   "localImage": "/tg-photos/sku-TG-100.jpg"
+   "sku": "TG-100"
   },
   {
    "id": "Y2UNRIWEOOU66BKSW7HIGTXK",
@@ -2366,8 +2266,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 10,
-   "sku": "TG-101",
-   "localImage": "/tg-photos/sku-TG-101.jpg"
+   "sku": "TG-101"
   },
   {
    "id": "E7HH2I3DMPIWYYMQUOZGIFBO",
@@ -2390,8 +2289,7 @@
    "photoNote": "Photo is for illustration only and may show a similar model or colour. The item you receive is the exact model described above.",
    "blurb": "",
    "stock": 4,
-   "sku": "TG-102",
-   "localImage": "/tg-photos/sku-TG-102.jpg"
+   "sku": "TG-102"
   },
   {
    "id": "CGK2KYOG4PPDEQXCPVOA76HV",
@@ -2415,8 +2313,7 @@
    "photoNote": "",
    "blurb": "A light 13-inch ThinkPad (2024 model) with an Intel Core Ultra 7. Excellent condition.",
    "stock": 1,
-   "sku": "TG-103",
-   "localImage": "/shop-img/5M7KXIZEIYVLO6RFJEURTE4H.jpg"
+   "sku": "TG-103"
   },
   {
    "id": "IMSB5EYGM4PH4P7OOJYSXJDC",
@@ -2440,8 +2337,7 @@
    "photoNote": "",
    "blurb": "A light 13-inch ThinkPad (2024 model) with an Intel Core Ultra 5.",
    "stock": 1,
-   "sku": "TG-104",
-   "localImage": "/shop-img/5M7KXIZEIYVLO6RFJEURTE4H.jpg"
+   "sku": "TG-104"
   },
   {
    "id": "XEFIRB7LQXX6AYAJAB4OPMA5",
@@ -2466,8 +2362,7 @@
    "photoNote": "",
    "blurb": "Microsoft's 2-in-1 tablet laptop in matte black.",
    "stock": 1,
-   "sku": "TG-105",
-   "localImage": "/shop-img/I2GWCVSPGFWFTZAQQIZMVAA7.jpg"
+   "sku": "TG-105"
   },
   {
    "id": "2GHJS7V7JRYJ5MEJ26DN5ZUS",
@@ -2491,8 +2386,7 @@
    "photoNote": "",
    "blurb": "A compact 13-inch Dell business laptop with Intel Iris Xe graphics.",
    "stock": 1,
-   "sku": "TG-106",
-   "localImage": "/shop-img/O3OXEJZIYE6K3T6YMSLMXBX4.jpg"
+   "sku": "TG-106"
   },
   {
    "id": "2Y5TBVVDG7XF2DB7DZXIXDSB",
@@ -2517,8 +2411,7 @@
    "photoNote": "",
    "blurb": "Microsoft's 2-in-1 tablet laptop in platinum silver.",
    "stock": 1,
-   "sku": "TG-107",
-   "localImage": "/shop-img/GOBFGETEFOPWNXPTTRSAUHWA.jpg"
+   "sku": "TG-107"
   },
   {
    "id": "2RUMNXBFJZU2PUORGU5PGYXS",
@@ -2542,8 +2435,7 @@
    "photoNote": "",
    "blurb": "A full-size 15-inch HP business laptop with a webcam.",
    "stock": 1,
-   "sku": "TG-108",
-   "localImage": "/shop-img/VDOWHBPGBWQE7BYEX6PDJP7U.jpg"
+   "sku": "TG-108"
   },
   {
    "id": "YFV6HHXULBQRKYKNFI3SX2DC",
@@ -2567,8 +2459,7 @@
    "photoNote": "",
    "blurb": "A thin 15-inch ThinkPad mobile workstation.",
    "stock": 1,
-   "sku": "TG-109",
-   "localImage": "/shop-img/KAMAKUX42RZ65EMS3VRPWVHH.jpg"
+   "sku": "TG-109"
   },
   {
    "id": "HQWD5H7L33BRPR2MQMYCBTVI",
@@ -2592,8 +2483,7 @@
    "photoNote": "",
    "blurb": "A 2024 ThinkPad T14 with an AMD Ryzen PRO chip and a touch screen.",
    "stock": 1,
-   "sku": "TG-110",
-   "localImage": "/shop-img/SVBW4F33P7PNJMJKDWI3RHD7.jpg"
+   "sku": "TG-110"
   },
   {
    "id": "WLOEQCYAYFJ3JPN3KMPIU4MB",
@@ -2601,7 +2491,7 @@
    "slug": "lenovo-ideapad-gaming-3",
    "name": "Lenovo IdeaPad Gaming 3",
    "category": "Business laptops",
-   "price": 94900,
+   "price": 99900,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -2617,8 +2507,7 @@
    "photoNote": "",
    "blurb": "A 15-inch Lenovo gaming laptop with NVIDIA GeForce graphics.",
    "stock": 1,
-   "sku": "TG-111",
-   "localImage": "/shop-img/NZZZ2T7ZCXX4BZYID3AH4HBD.jpg"
+   "sku": "TG-111"
   },
   {
    "id": "AGR7LS4V747W3UXI3J4S6QAD",
@@ -2643,8 +2532,7 @@
    "photoNote": "",
    "blurb": "Slim, quiet 13-inch Surface Laptop with a sharp touch screen and Windows 11 Pro.",
    "stock": 1,
-   "sku": "TG-112",
-   "localImage": "/shop-img/R6JC4V2OI27A7FIL3CJNZ6LV.jpg"
+   "sku": "TG-112"
   },
   {
    "id": "32B4WAL4FWSSQPAZE5HDEPKN",
@@ -2669,8 +2557,7 @@
    "photoNote": "",
    "blurb": "A 14-inch business ThinkPad with lots of memory and storage for the price.",
    "stock": 1,
-   "sku": "TG-113",
-   "localImage": "/shop-img/B6WAIGEUHC7QPLY3YPODOHJB.jpg"
+   "sku": "TG-113"
   },
   {
    "id": "RVY2E63Q5JBNGOBREO3PQ4HB",
@@ -2678,7 +2565,7 @@
    "slug": "hp-elitebook-x360-1030-g8",
    "name": "HP EliteBook x360 1030 G8",
    "category": "2-in-1 & tablets",
-   "price": 174900,
+   "price": 85000,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -2694,8 +2581,7 @@
    "photoNote": "",
    "blurb": "HP's premium 2-in-1 business laptop that folds into a tablet.",
    "stock": 1,
-   "sku": "TG-114",
-   "localImage": "/shop-img/J5URB7L57HATPIS6M7NEG2Y4.jpg"
+   "sku": "TG-114"
   },
   {
    "id": "2DX6755YY66GWZDQ7EMYIJWV",
@@ -2720,8 +2606,7 @@
    "photoNote": "",
    "blurb": "A solid 14-inch business laptop with a touch screen and lots of memory.",
    "stock": 1,
-   "sku": "TG-115",
-   "localImage": "/shop-img/KLWC5JFSSCRH66QWNCRHPPCV.jpg"
+   "sku": "TG-115"
   },
   {
    "id": "YPCKHD4TNA7SIX4SZ6QZ64JA",
@@ -2747,8 +2632,7 @@
    "photoNote": "",
    "blurb": "Slim 13.5-inch Surface Laptop with a sharp touch screen.",
    "stock": 1,
-   "sku": "TG-116",
-   "localImage": "/shop-img/VG6TIGGGHP76D43MRMCRKFJN.jpg"
+   "sku": "TG-116"
   }
  ]
 }
