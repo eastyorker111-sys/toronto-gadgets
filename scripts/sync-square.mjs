@@ -1,6 +1,7 @@
 // Runs before every build. Refreshes app/data/shop.json from Square (when SQUARE_ACCESS_TOKEN is
 // set as a build secret) and downloads product photos into public/shop-img/ so they are resized
 // with the rest of the site's images. Without a token it keeps the committed snapshot.
+import { FAMILIES } from "../shop/families.mjs";
 import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { normalizeCatalog, SHOP_LOCATION_ID } from "../shop/normalize.mjs";
 import { SKU_FLOATS } from "../shop/sku-floats.mjs";
@@ -75,8 +76,9 @@ console.log(`sync-square: ${downloaded} photos downloaded`);
 // Keep the shop pages in the sitemap (one line per product).
 const day = new Date().toISOString().slice(0, 10);
 const sitemapFile = "public/sitemap.xml";
-const kept = (await readFile(sitemapFile, "utf8")).split("\n").filter((l) => !l.includes("torontogadgets.com/shop"));
+const kept = (await readFile(sitemapFile, "utf8")).split("\n").filter((l) => !l.includes("torontogadgets.com/shop") && !l.includes("torontogadgets.com/used"));
 const end = kept.findIndex((l) => l.includes("</urlset>"));
 const url = (path, freq, pri) => `  <url><loc>https://torontogadgets.com${path}</loc><lastmod>${day}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
-kept.splice(end, 0, url("/shop", "daily", "0.9"), ...snapshot.items.map((i) => url(`/shop/${i.slug}`, "daily", "0.6")));
+kept.splice(end, 0, url("/shop", "daily", "0.9"), ...snapshot.items.map((i) => url(`/shop/${i.slug}`, "daily", "0.6")),
+  url("/used", "daily", "0.8"), ...FAMILIES.map((f) => url(`/used/${f.slug}`, "daily", "0.8")));
 await writeFile(sitemapFile, kept.join("\n"));

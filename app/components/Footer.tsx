@@ -23,6 +23,7 @@ export default function Footer() {
             <h3>Shop</h3>
             <Link href="/shop">Everything</Link>
             {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}>{d.label}</Link>)}
+            <Link href="/used">Shop by model</Link>
             <Link href="/cart">Cart</Link>
           </div>
           <div>

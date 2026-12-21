@@ -3,6 +3,7 @@
 // Perplexity, Gemini), so they can answer "where can I buy a used ThinkPad in Toronto" with real data.
 import { readFile, writeFile } from "node:fs/promises";
 import { SITE, productUrl, conditionWords, nameWithKind } from "../shop/google.mjs";
+import { FAMILIES, familyHeading, familyItems } from "../shop/families.mjs";
 
 const LABELS = { "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds" };
 const { items, updatedAt } = JSON.parse(await readFile("app/data/shop.json", "utf8"));
@@ -31,6 +32,12 @@ const lines = [
   `- [Warranty](${SITE}/returns): 15-day warranty`,
   `- [Business quotes](${SITE}/contact): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): phone and text (437) 237-6895`,
+  "",
+  "## Shop by model",
+  ...FAMILIES.map((f) => {
+    const n = familyItems(f, items).length;
+    return `- [${familyHeading(f)} in Toronto](${SITE}/used/${f.slug}): ${n ? `${n} in stock` : "none in stock right now, price watch available"}`;
+  }),
   "",
   "## Buying guides",
   ...guides.map((g) => `- [${g.title}](${SITE}/blog/${g.slug})`),

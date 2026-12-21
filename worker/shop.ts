@@ -27,7 +27,7 @@ export async function square(env:ShopEnv,path:string,body:unknown){
   return data;
 }
 
-async function liveCatalog(env:ShopEnv):Promise<Item[]>{
+export async function liveCatalog(env:ShopEnv):Promise<Item[]>{
   const objects:any[]=[],related:any[]=[];let cursor:string|undefined;
   do{const p=await square(env,'/catalog/search',{object_types:['ITEM'],include_related_objects:true,limit:100,cursor});objects.push(...(p.objects||[]));related.push(...(p.related_objects||[]));cursor=p.cursor;}while(cursor);
   const stock:Record<string,number>={};cursor=undefined;
