@@ -8,6 +8,7 @@ import TrustBar from "./components/TrustBar";
 import ProductCard from "./shop/ProductCard";
 import RepairsCard from "./repairs/RepairsCard";
 import Icon from "./components/Icon";
+import ReviewBand from "./components/ReviewBand";
 import { buyerGuides } from "./blog/buyer-guides";
 import { DEPARTMENTS, departmentOf, money, shopItems } from "./lib/shop";
 const homepageCategories = ["servers", "laptops", "workstations", "network", "storage", "mobile", "peripherals"]
@@ -191,6 +192,7 @@ export default function Home() {
             </Link>) : null; })}
         </div>
       </section>
+      <ReviewBand />
       <section className="shell technology-section" id="technology">
         <div className="section-heading">
           <div>
