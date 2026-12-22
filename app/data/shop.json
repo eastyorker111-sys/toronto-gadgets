@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T21:54:05.160Z",
+ "updatedAt": "2026-12-22T21:56:07.979Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -2102,8 +2102,7 @@
    "currency": "CAD",
    "condition": "Open box",
    "specs": [
-    "Open box",
-    "never used",
+    "Unused",
     "Wireless",
     "Active noise cancelling",
     "Boom mic"
@@ -2114,7 +2113,7 @@
    "float": "/tg-float/TG-092.webp",
    "photoNote": "",
    "blurb": "Opened but unused or barely used, fully tested by us.",
-   "stock": 0,
+   "stock": 1,
    "sku": "TG-092"
   },
   {
