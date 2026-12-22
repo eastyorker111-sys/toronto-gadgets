@@ -34,6 +34,7 @@ export default function Footer() {
             <Link href="/repairs">Repairs &amp; upgrades</Link>
             <Link href="/repair-or-replace">Repair or replace?</Link>
             <Link href="/models">Model guides</Link>
+            <Link href="/languages">Other languages</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Review us on Google ↗</a>
             <Link href="/terms#shipping">Shipping</Link>

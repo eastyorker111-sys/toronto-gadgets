@@ -17,6 +17,9 @@ if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/dat
 const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");
 const models = [...modelsSrc.matchAll(/slug: "([^"]+)", name: "([^"]+)"[\s\S]*?ram: "([^"]+)"[\s\S]*?ssd: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], ram: m[3], ssd: m[4] }));
 
+const langSrc = await readFile("app/data/languages.ts", "utf8");
+const langs = [...langSrc.matchAll(/slug: "([^"]+)", code: "[^"]+", name: "([^"]+)", english: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], english: m[3] }));
+
 const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
 const inStock = items.filter((i) => i.stock !== 0);
 const byCat = new Map();
@@ -50,6 +53,10 @@ const lines = [
   "",
   "## Model guides (max RAM, SSD slots, charger, battery; checked against the makers' spec sheets)",
   ...models.map((m) => `- [${m.name}](${SITE}/models/${m.slug}): RAM ${m.ram}, SSD ${m.ssd}`),
+  "",
+  "## In other languages",
+  "Pages about the repairs and shop in the languages most spoken in Toronto and the GTA. The team replies in English, Urdu and Arabic.",
+  ...langs.map((l) => `- [${l.english} (${l.name})](${SITE}/languages/${l.slug})`),
   "",
   "## IT for businesses",
   "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",
