@@ -1,0 +1,35 @@
+/* Product page (Dec 2026): dark stage for the cut-out photo, big spec tiles, "what it's good for". */
+.tg-pdp .main.fl{background:radial-gradient(circle at 50% 46%,#6d8a84 0,#3b5654 34%,var(--deep) 74%)}
+.tg-pdp .main.fl img{filter:drop-shadow(0 34px 26px rgba(0,0,0,.45))}
+.tg-pdp .main.fl .tg-chip.new.big{border-color:transparent}
+.tg-pdp .blurb{font-size:18px;margin:0 0 12px}
+.tg-pdp .sp{font-size:14.5px;color:var(--muted);margin:0}
+.tg-pdp .price b{font-size:52px}
+.tg-pdp .stk{font-weight:500;color:var(--ink)}
+.tg-pdp .tg-btn.on{border-color:var(--ok);color:var(--ok)}
+.pdp-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:52px 0 0;border-block:1.5px solid var(--dark)}
+.pdp-tiles.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.pdp-tiles.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.pdp-tiles.n2{grid-template-columns:1fr 1fr}
+.pdp-tiles>div{padding:22px 16px 22px 18px;border-left:1px solid var(--line)}.pdp-tiles>div:first-child{border:0;padding-left:0}
+.pdp-tiles dt{font-size:14px;font-weight:600;color:var(--muted)}
+.pdp-tiles dd{margin:0}.pdp-tiles b{display:block;font-family:var(--font-display),Georgia,serif;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;line-height:1.15;margin:4px 0;overflow-wrap:anywhere}
+.pdp-tiles span{font-size:14.5px}
+.pdp-fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:44px;margin-top:52px}
+.pdp-fit h2{font-size:clamp(32px,3.4vw,44px);line-height:1.05;margin:0 0 12px}.pdp-fit p{margin:0;color:var(--muted);max-width:24em}
+.pdp-fit ul{list-style:none;margin:0;padding:0}
+.pdp-fit li{display:grid;grid-template-columns:200px 1fr 140px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.pdp-fit li b{font-weight:600;font-size:16.5px}.pdp-fit li>span:last-child{font-size:15px}
+.pdp-fit .bar{height:9px;border-radius:9px;background:var(--soft);overflow:hidden}.pdp-fit .bar i{display:block;height:100%;border-radius:9px;background:var(--dark)}
+.pdp-know{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:44px;margin-top:52px;align-items:start}
+.pdp-know .meter{margin:0}
+.pdp-know .perks{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.pdp-know .perks>div{display:flex;gap:12px;align-items:flex-start}
+.pdp-know .perks svg{flex:none;margin-top:2px}
+.pdp-know .perks b{display:block;font-size:15.5px}.pdp-know .perks span{font-size:14px;color:var(--muted)}.pdp-know .perks b{color:var(--ink)}
+@media(max-width:860px){
+  .tg-pdp .price b{font-size:44px}
+  .pdp-tiles,.pdp-tiles.n4,.pdp-tiles.n3{grid-template-columns:1fr 1fr;margin-top:34px}
+  .pdp-tiles>div,.pdp-tiles>div:first-child{border:0;border-bottom:1px solid var(--line);padding:16px 10px 16px 0}
+  .pdp-fit,.pdp-know{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:40px}
+  .pdp-fit li{grid-template-columns:1fr auto;gap:8px 12px}.pdp-fit .bar{grid-column:1/-1;grid-row:2}
+  .pdp-know .perks{grid-template-columns:1fr}
+}

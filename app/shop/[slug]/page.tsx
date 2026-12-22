@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import "../shop.css";
+import "../tools.css";
+import "../product.css";
 import ProductDetail from "../ProductDetail";
 import { catLabel, grade, money, shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts

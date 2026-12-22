@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allGuides, extraBusiness, guideProducts } from "../all-guides";
 import ProductCard from "../../shop/ProductCard";
+import CompareTray from "../../compare/CompareTray";
 import "../../shop/shop.css";
+import "../../shop/tools.css";
 import "../../magazine.css";
 import "../guides.css";
 
@@ -130,6 +132,7 @@ export default async function GuidePage({ params }: Props) {
           ))}
         </div>
       </section>
+      <CompareTray />
     </div>
   );
 }

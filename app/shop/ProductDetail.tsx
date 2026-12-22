@@ -8,6 +8,10 @@ import { useLiveShop } from "../lib/useLiveShop";
 import { GRADE_TEXT, catLabel, conditionBadge, grade, isTested, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
 import { buyerGuides } from "../blog/buyer-guides";
+import CompareButton from "../compare/CompareButton";
+import CompareTray from "../compare/CompareTray";
+// @ts-ignore plain JS module shared with the tests
+import { fitRows, isComputer, readSpecs, sizeLabel } from "../../shop/specs.mjs";
 // Most specific guide first; the grades guide is added for any tested item.
 const GUIDE_ORDER = ["thinkpad-t14-vs-x13", "used-surface-pro-buying-guide", "used-mobile-workstation-guide", "buy-used-business-laptop-toronto"];
 function guidesFor(p: ShopItem) {
@@ -18,6 +22,18 @@ function guidesFor(p: ShopItem) {
 // @ts-ignore plain JS module shared with the Worker
 import { CLASSES, shipClass } from "../../shop/shipping.mjs";
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
+/** The big spec tiles. A fact the listing doesn't give is left out, never guessed. */
+function specTiles(p: ShopItem): { label: string; value: string; note: string }[] {
+  const s = readSpecs(p);
+  const chip = s.cpuLabel.match(/^(.*?) \((.*)\)$/);
+  return [
+    s.cpu && { label: "Processor", value: chip ? chip[1] : s.cpu, note: chip ? chip[2] : "" },
+    s.ram && { label: "Memory", value: `${s.ram} GB`, note: s.ram >= 64 ? "Room for huge projects" : s.ram >= 32 ? "Quick with lots open" : s.ram >= 16 ? "Plenty for daily work" : "Fine for everyday tasks" },
+    s.storage && { label: "Storage", value: `${sizeLabel(s.storage)} SSD`, note: s.storage >= 1024 ? "Lots of room for files" : "Starts up fast" },
+    s.graphics && { label: "Graphics", value: s.graphics, note: s.gpu || s.graphics === "NVIDIA" ? "Its own graphics chip" : "" },
+    s.screen && { label: "Screen", value: `${s.screen}″`, note: s.touch ? "Touch screen" : s.screen <= 14.5 ? "Easy to carry" : "Room to work" },
+  ].filter((t): t is { label: string; value: string; note: string } => !!t);
+}
 export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const { items } = useLiveShop();
   const p = items.find((i) => i.id === initial.id) || initial;
@@ -32,6 +48,8 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const rates = CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates;
   const guides = guidesFor(p);
   const add = () => { addToCart(cartLineFor(p), qty, p.stock); setAdded(true); };
+  const computer = isComputer(p);
+  const tiles = computer ? specTiles(p) : [];
   const imgClass = img.float ? "fl" : img.placeholder ? "ph" : img.cover ? "cv" : "bl";
   return (
     <div className="shell tg-pdp-wrap">
@@ -52,16 +70,9 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         <div className="info rise">
           <p className="eb">{[brand, catLabel(p.category), p.sku].filter(Boolean).join(" · ")}</p>
           <h1>{p.name}</h1>
-          {p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
-          <div className="price"><b>{money(p.price)}</b><span>plus HST</span></div>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
-          {p.condition ? (
-            <div className="meter">
-              <div className="mt"><span>Condition</span><b className={g.tone}>{g.label}</b></div>
-              <div className="bars" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= g.level ? `on ${g.tone}` : ""} />)}</div>
-              <p>{GRADE_TEXT[g.word]}{isTested(p.condition) ? " Fully tested, works 100%. Price is based on condition." : ""}</p>
-            </div>
-          ) : null}
+          {computer ? <p className="sp">{p.specs.join(" · ")}</p> : p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
+          <div className="price"><b>{money(p.price)}</b><span>plus HST</span></div>
           {options.length > 1 && (
             <div className="cfg" role="group" aria-label="Choose a configuration">
               <p className="lbl">{options.length} configurations</p>
@@ -84,8 +95,9 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
                   {added ? <><Icon name="check" size={18} /> Added to cart</> : <>Add to cart · {money(p.price * qty)}</>}
                 </button>
               </div>
+              {computer && <CompareButton slug={p.slug} name={p.name} className="tg-btn ghost full" />}
               {added && <Link className="tg-btn ghost full" href="/cart">View cart &amp; check out →</Link>}
-              <p className="stk"><span className="tg-dot" />{p.stock} in stock, ready in Toronto</p>
+              <p className="stk"><span className="tg-dot" />In stock in Toronto. Free pickup or tracked shipping. 15-day warranty.</p>
             </>
           ) : (
             <>
@@ -93,13 +105,35 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
               <Link className="tg-btn ghost full" href={`/contact?find=${encodeURIComponent(p.name)}#message`}>Ask us to find one →</Link>
             </>
           )}
-          <div className="perks">
-            <div><Icon name="pin" size={22} /><span><b>Free pickup in Toronto</b>By appointment, usually next business day</span></div>
-            <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {money(rates.north)} territories, plus HST{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}</span></div>
-            <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
-            <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
-          </div>
           <p className="biz"><Icon name="briefcase" size={16} />Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}#business`}>Get a business quote →</Link></p>
+        </div>
+      </section>
+      {tiles.length > 0 && (
+        <dl className={`pdp-tiles n${tiles.length}`} aria-label="Specs">
+          {tiles.map((s) => <div key={s.label}><dt>{s.label}</dt><dd><b>{s.value}</b>{s.note && <span>{s.note}</span>}</dd></div>)}
+        </dl>
+      )}
+      {computer && (
+        <section className="pdp-fit">
+          <div><h2>What it’s <em>good for.</em></h2><p>Our guide, from its processor, memory, graphics and size. Ask us if you use special software.</p></div>
+          <ul>{fitRows(p).map((r: { key: string; label: string; score: number; word: string }) => (
+            <li key={r.key}><b>{r.label}</b><span className="bar" aria-hidden="true"><i style={{ width: `${r.score}%` }} /></span><span>{r.word}</span></li>
+          ))}</ul>
+        </section>
+      )}
+      <section className="pdp-know">
+        {p.condition ? (
+          <div className="meter">
+            <div className="mt"><span>Condition</span><b className={g.tone}>{g.label}</b></div>
+            <div className="bars" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= g.level ? `on ${g.tone}` : ""} />)}</div>
+            <p>{GRADE_TEXT[g.word]}{isTested(p.condition) ? " Fully tested, works 100%. Price is based on condition." : ""}</p>
+          </div>
+        ) : null}
+        <div className="perks">
+          <div><Icon name="pin" size={22} /><span><b>Free pickup in Toronto</b>By appointment, usually next business day</span></div>
+          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {money(rates.north)} territories, plus HST{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}</span></div>
+          <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
+          <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
         </div>
       </section>
       <section className="tg-more">
@@ -135,6 +169,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           {added ? <Link className="tg-btn" href="/cart">View cart →</Link> : <button type="button" className="tg-btn" onClick={add}>Add to cart</button>}
         </div>
       )}
+      <CompareTray />
     </div>
   );
 }

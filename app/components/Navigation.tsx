@@ -10,7 +10,7 @@ import catalog from "../data/catalog.json";
 import { useCart } from "../lib/cart";
 import { DEPARTMENTS } from "../lib/shop";
 
-const SHOP_LINKS: [string, string][] = [["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string])];
+const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string])];
 const QUICK: [string, string][] = [["computers", "Computers"], ["audio", "Audio"], ["accessories", "Accessories"]];
 const BUSINESS: [string, string][] = [
   ["/contact#business", "Get a business quote"],

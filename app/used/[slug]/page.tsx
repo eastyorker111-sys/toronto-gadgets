@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "../../shop/ProductCard";
+import CompareTray from "../../compare/CompareTray";
 import PriceWatch from "../PriceWatch";
 import { grade, groupByModel, money, photo, shopItems } from "../../lib/shop";
 import { allGuides } from "../../blog/all-guides";
 // @ts-ignore plain JS module shared with the build scripts and the worker
 import { FAMILIES, familyBySlug, familyHeading, familyItems } from "../../../shop/families.mjs";
 import "../../shop/shop.css";
+import "../../shop/tools.css";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../used.css";
@@ -143,6 +145,7 @@ export default async function UsedModelPage({ params }: Props) {
         <div className="us-links">{others.map((o) => <Link key={o.slug} href={`/used/${o.slug}`}>{familyHeading(o).replace(/^Used /, "")}</Link>)}</div>
         <p className="mag-note">Toronto Gadgets is an independent reseller, not affiliated with the brands we sell. Devices are sourced locally, checked and graded.</p>
       </section>
+      <CompareTray />
     </div>
   );
 }

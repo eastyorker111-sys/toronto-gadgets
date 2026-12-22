@@ -58,15 +58,18 @@ export default function Analytics() {
     setChoice(next); setOpen(false);
   }
   if (!ready) return null;
-  return <>
-    {choice === null && !open && <button type="button" className="cookie-settings" onClick={() => setOpen(!open)} aria-expanded={open}>Cookie choices</button>}
-    {open && <section className="cookie-panel" aria-label="Cookie choices">
-      <h2>Your privacy choices</h2>
-      <p>With your permission, Google Analytics measures page visits, contact-button clicks and quote progress. We exclude your contact details and item descriptions. Your quote works without analytics. <a href="/privacy">Privacy information</a></p>
-      <p>Current choice: {choice === "accepted" ? "analytics allowed" : "optional tracking off"}.</p>
-      {blocked && <p>Your browser privacy signal keeps optional tracking off.</p>}
-      {storageError && <p>Your browser cannot save this choice; you may be asked again.</p>}
-      <div><button type="button" onClick={() => choose("rejected")}>Reject optional tracking</button><button type="button" disabled={blocked} onClick={() => choose("accepted")}>Accept analytics</button><button type="button" onClick={() => setOpen(false)}>Close</button></div>
-    </section>}
-  </>;
+  if (!open) return null;
+  return (
+    <section className="cookie-bar" aria-label="Cookie choices">
+      <p>
+        {blocked ? "Your browser asks sites not to track, so visit counting stays off." : <>OK to count visits with Google Analytics? No ads.{choice && ` It’s ${choice === "accepted" ? "on" : "off"} now.`}</>}
+        {storageError && " Your browser can’t save this choice, so we may ask again."} <a href="/privacy">Details</a>
+      </p>
+      <div>
+        {blocked
+          ? <button type="button" onClick={() => setOpen(false)}>Close</button>
+          : <><button type="button" onClick={() => choose("rejected")}>No thanks</button><button type="button" onClick={() => choose("accepted")}>OK</button></>}
+      </div>
+    </section>
+  );
 }

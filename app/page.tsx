@@ -1,9 +1,12 @@
 import Link from "next/link";
 import catalog from "./data/catalog.json";
 import "./shop/shop.css";
+import "./shop/tools.css";
 import "./magazine.css";
 import Image from "next/image";
 import HomeMotion from "./home/HomeMotion";
+import FinderStrip from "./find/FinderStrip";
+import CompareTray from "./compare/CompareTray";
 import TrustBar from "./components/TrustBar";
 import ProductCard from "./shop/ProductCard";
 import RepairsCard from "./repairs/RepairsCard";
@@ -138,6 +141,7 @@ export default function Home() {
           })}
         </div>
       </section>
+      <section className="shell mag-sec"><FinderStrip /></section>
       <section className="shell mag-sec" id="repairs"><RepairsCard /></section>
       <section className="mag-story" id="how-we-test">
         <div className="shell">
@@ -242,6 +246,7 @@ export default function Home() {
           </details>
         ))}
       </section>
+      <CompareTray />
       <HomeMotion />
     </div>
   );

@@ -5,6 +5,9 @@ import { useState } from "react";
 import { addToCart } from "../lib/cart";
 import { catLabel, grade, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
+import CompareButton from "../compare/CompareButton";
+// @ts-ignore plain JS module shared with the tests
+import { isComputer } from "../../shop/specs.mjs";
 export function cartLineFor(p: ShopItem) {
   return { variationId: p.variationId, id: p.id, slug: p.slug, name: p.name, price: p.price, condition: p.condition, image: photo(p).src };
 }
@@ -45,6 +48,7 @@ export default function ProductCard({ p, priority, options }: { p: ShopItem; pri
             <Link className="ask" href={`/contact?find=${encodeURIComponent(p.name)}#message`}>Ask us to find one</Link>
           )}
         </div>
+        {isComputer(p) && p.stock > 0 && <CompareButton slug={p.slug} name={p.name} className="cmpb" />}
       </div>
     </article>
   );
