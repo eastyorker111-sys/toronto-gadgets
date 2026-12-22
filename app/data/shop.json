@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T03:52:53.587Z",
+ "updatedAt": "2026-12-22T18:07:11.740Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -246,15 +246,16 @@
    "slug": "lenovo-thinkpad-p1-gen-5",
    "name": "Lenovo ThinkPad P1 Gen 5",
    "category": "Workstations",
-   "price": 288900,
+   "price": 430000,
    "currency": "CAD",
    "condition": "Open box",
    "specs": [
     "i9-12900H",
     "64 GB RAM",
     "2 TB SSD",
-    "NVIDIA 8 GB",
-    "16″ WQXGA"
+    "RTX 3080 Ti 16 GB",
+    "16″ WQXGA",
+    "Windows 11 Pro"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5308173d1b6ef74c1c4dffbd36fc16fd86422d82/original.jpeg",
    "imageId": "CIXJTJEXO2USXGEDKR5A6EI6",
