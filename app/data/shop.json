@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T15:15:41.157Z",
+ "updatedAt": "2026-12-22T00:33:18.661Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -587,19 +587,20 @@
    "category": "Workstations",
    "price": 100000,
    "currency": "CAD",
-   "condition": "New",
+   "condition": "Open box",
    "specs": [
-    "i7",
+    "i7-1360P (13th gen)",
     "16 GB RAM",
     "256 GB SSD",
-    "NVIDIA RTX"
+    "15.6″",
+    "Intel graphics"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/93f322bb1cbb871e06ce406ca938a9f3e5eac5e9/original.jpeg",
    "imageId": "LZU55LQC7QLFDHPX2Q6UAHY2",
    "cover": true,
    "float": "/tg-float/TG-026.webp",
    "photoNote": "",
-   "blurb": "An entry-level Dell workstation with NVIDIA RTX graphics.",
+   "blurb": "A 15.6-inch Dell Precision business workstation with a 13th gen Core i7.",
    "stock": 1,
    "sku": "TG-026"
   },
