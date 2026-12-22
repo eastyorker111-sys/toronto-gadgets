@@ -1,0 +1,13 @@
+.rh{padding-top:44px;padding-bottom:var(--sec)}
+.mag.rh h1{font-size:var(--fs-h1);line-height:1.05;margin:0 0 12px}
+.rh .lead{max-width:60ch;margin:0 0 28px}
+.rh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rh-form{display:grid;gap:16px}
+.rh-form label{display:grid;gap:6px;font-weight:600}
+.rh-form input{font:inherit;font-weight:400;font-size:16px;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--soft);background:var(--cream);color:var(--ink)}
+.rh-note{margin:0;font-size:14.5px;color:var(--muted)}
+.rh-msg{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 18px;padding:20px 22px;border-radius:20px 20px 20px 5px;background:var(--cream)}
+.rh-acts{display:flex;flex-wrap:wrap;gap:10px}
+.rh-acts button{cursor:pointer;font-family:inherit}
+.rh-rule{margin:32px 0 0;padding-top:16px;border-top:1.5px solid var(--dark);font-size:14.5px;color:var(--muted);max-width:75ch}
+@media(max-width:760px){.rh-grid{grid-template-columns:1fr}}

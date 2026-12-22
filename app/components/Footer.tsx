@@ -2,6 +2,8 @@ import Link from "next/link";
 import CookieLink from "./CookieLink";
 import Image from "next/image";
 import { contactLinks } from "../data/contact";
+// @ts-ignore plain JS module
+import { REVIEW_URL } from "../../shop/review.mjs";
 import { DEPARTMENTS } from "../lib/shop";
 export default function Footer() {
   return (
@@ -31,6 +33,7 @@ export default function Footer() {
             <Link href="/contact">Contact us</Link>
             <Link href="/repairs">Repairs &amp; upgrades</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
+            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Review us on Google ↗</a>
             <Link href="/terms#shipping">Shipping</Link>
             <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>
             <Link href="/blog">Buying guides</Link>

@@ -17,7 +17,7 @@ type Ctx={waitUntil:(p:Promise<unknown>)=>void}|undefined;
 const API='https://connect.squareup.com/v2';
 const WEB_SOURCE='Toronto Gadgets website';
 const headers=(env:OrderEnv)=>({Authorization:`Bearer ${env.SQUARE_ACCESS_TOKEN}`,'Square-Version':'2025-10-16','Content-Type':'application/json'});
-async function sq(env:OrderEnv,path:string,body?:unknown){
+export async function sq(env:OrderEnv,path:string,body?:unknown){
   const r=await fetch(API+path,body===undefined?{headers:headers(env)}:{method:'POST',headers:headers(env),body:JSON.stringify(body)});
   const data:any=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(`Square ${path} ${r.status} ${JSON.stringify(data.errors||'').slice(0,300)}`);
@@ -26,10 +26,10 @@ async function sq(env:OrderEnv,path:string,body?:unknown){
 // Compares addresses loosely (case, spaces, punctuation and the word "unit" ignored).
 const squash=(a:string)=>a.toLowerCase().replace(/\bunit\b/g,'').replace(/[^a-z0-9]/g,'').split('').sort().join('');
 const money=(m:any)=>m?`$${(Number(m.amount||0)/100).toFixed(2)}`:'$0.00';
-const esc=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-const paymentId=(o:any)=>o?.tenders?.find((t:any)=>t.payment_id||t.id)?.payment_id||o?.tenders?.[0]?.id||'';
-const isWebsite=(o:any)=>o?.location_id===SHOP_LOCATION_ID&&(o?.source?.name===WEB_SOURCE||!!o?.metadata?.tg_method||String(o?.tenders?.[0]?.note||'').startsWith('Website order'));
-const isPaid=(o:any)=>o&&o.state!=='CANCELED'&&(o.tenders||[]).length>0&&Number(o.net_amount_due_money?.amount??1)===0;
+export const esc=(v:unknown)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+export const paymentId=(o:any)=>o?.tenders?.find((t:any)=>t.payment_id||t.id)?.payment_id||o?.tenders?.[0]?.id||'';
+export const isWebsite=(o:any)=>o?.location_id===SHOP_LOCATION_ID&&(o?.source?.name===WEB_SOURCE||!!o?.metadata?.tg_method||String(o?.tenders?.[0]?.note||'').startsWith('Website order'));
+export const isPaid=(o:any)=>o&&o.state!=='CANCELED'&&(o.tenders||[]).length>0&&Number(o.net_amount_due_money?.amount??1)===0;
 export const orderNumber=(o:any)=>paymentId(o).slice(0,4);
 
 /**
@@ -58,7 +58,7 @@ function addBusinessDays(from:Date,n:number){
   return d.toISOString().slice(0,10);
 }
 /** Google Customer Reviews opt-in data: Google emails the survey after the estimated delivery date. */
-function surveyInfo(order:any,fallbackEmail=''){
+export function surveyInfo(order:any,fallbackEmail=''){
   const m=order.metadata||{};
   const email=String(m.tg_email||fallbackEmail||'').trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return null;
@@ -77,18 +77,18 @@ export async function sweepOrders(env:OrderEnv){
   for(const o of data.orders||[]) if(isWebsite(o)&&isPaid(o)) await notifyOrder(env,o).catch(e=>console.error('order email failed',o.id,String(e)));
 }
 
-async function claim(env:OrderEnv,orderId:string){
+export async function claim(env:OrderEnv,orderId:string){
   const db=env.DB as D1|undefined;if(!db) return true;
   await db.prepare('CREATE TABLE IF NOT EXISTS shop_order_emails (order_id TEXT PRIMARY KEY, sent_at TEXT NOT NULL)').run();
   const r=await db.prepare('INSERT OR IGNORE INTO shop_order_emails (order_id, sent_at) VALUES (?, ?)').bind(orderId,new Date().toISOString()).run();
   return (r?.meta?.changes??0)>0;
 }
-async function release(env:OrderEnv,orderId:string){
+export async function release(env:OrderEnv,orderId:string){
   const db=env.DB as D1|undefined;if(db) await db.prepare('DELETE FROM shop_order_emails WHERE order_id = ?').bind(orderId).run().catch(()=>{});
 }
 
 /** Reads details the cart saved on the order; falls back to the payment note for older orders. */
-function details(order:any,payment:any){
+export function details(order:any,payment:any){
   const m=order.metadata||{};
   const note=String(payment?.note||order.tenders?.[0]?.note||'');
   const parts=note.replace(/^Website order:\s*/,'').split(' | ');

@@ -10,6 +10,9 @@
 /tg-networking/welcome-7f43c9
   X-Robots-Tag: noindex, nofollow, noarchive
 
+/review-helper
+  X-Robots-Tag: noindex, nofollow, noarchive
+
 /media/tg-networking-welcome.mp4
   X-Robots-Tag: noindex, nofollow, noarchive
 

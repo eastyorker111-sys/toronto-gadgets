@@ -208,3 +208,12 @@
 .home-guides .gimg img{height:62%;width:auto;max-width:75%;object-fit:contain}
 @media (max-width:760px){.tg-depts .dimg img{height:92px}.mag-hero .acts{display:grid;grid-template-columns:1fr;gap:10px}}
 @media (max-width:960px){.collage .fl:is(:nth-child(1),:nth-child(n+5)) em{display:none}}
+
+/* ---------- Google review band (home) ---------- */
+.review-band{padding-top:var(--sec)}
+.review-band .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center;border:1.5px solid var(--teal);border-radius:30px;background:var(--champ2);padding:clamp(26px,3.4vw,44px)}
+.mag .review-band h2{font-size:var(--fs-h2);line-height:1.1;margin:0 0 12px}
+.review-band p{margin:0 0 22px;max-width:52ch}
+.review-band figure{margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.review-band figure img{display:block;margin:0 auto 8px}
+@media(max-width:760px){.review-band .in{grid-template-columns:1fr}.review-band figure{display:none}}

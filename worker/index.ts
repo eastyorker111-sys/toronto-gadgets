@@ -4,6 +4,7 @@
 import {handleSuppliers} from './suppliers';
 import {handleShop,type ShopEnv} from './shop';
 import {sweepOrders} from './orders';
+import {sweepReviewAsks} from './reviews';
 import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
 import {handleContact} from './contact';
@@ -32,10 +33,11 @@ export default {
     for(const [k,v] of Object.entries(API_HEADERS)) if(!out.headers.has(k)) out.headers.set(k,v);
     return out;
   },
-  // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts),
+  // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts), about orders due a review ask (worker/reviews.ts),
   // and about price watches that now have a match (worker/watch.ts). Also clears day-old form limits (worker/form-guard.ts).
   async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
     ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
+    ctx.waitUntil(sweepReviewAsks(env).catch(e=>console.error('review sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
     ctx.waitUntil(sweepFormLimits(env).catch(e=>console.error('form limit sweep failed',String(e))));
   }
