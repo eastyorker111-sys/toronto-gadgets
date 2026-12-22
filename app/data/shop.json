@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T18:35:11.973Z",
+ "updatedAt": "2026-12-22T18:36:43.574Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -547,8 +547,7 @@
    "specs": [
     "i7-12800H",
     "32 GB RAM",
-    "512 GB SSD",
-    "non-4K screen"
+    "512 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
