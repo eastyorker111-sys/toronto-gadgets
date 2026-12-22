@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T00:33:18.661Z",
+ "updatedAt": "2026-12-22T02:07:04.368Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -35,8 +35,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "Core i9",
+    "Core i9-10920X",
     "64 GB RAM",
+    "2 TB SSD",
     "12 cores"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/7a9e42935bd8808f3350d47b3a29f926e9a2b631/original.jpeg",
@@ -107,6 +108,7 @@
    "condition": "Tested & used (Excellent)",
    "specs": [
     "Core Ultra 5 135U",
+    "16 GB RAM",
     "256 GB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/73263762aa201a39027fd8925f70b10243cd858a/original.jpeg",
@@ -128,7 +130,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "Core i7 12th gen",
+    "Core i7-12850HX",
+    "64 GB RAM",
+    "RTX A2000",
     "16″ FHD+"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b0973c63ac733298ef39a216568a28f96faf00cf/original.jpeg",
@@ -152,6 +156,7 @@
    "specs": [
     "i7-1165G7",
     "16 GB RAM",
+    "512 GB SSD",
     "15.6″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a38b758fa9695af8311ee536b3eb2c7e706b2d5b/original.jpeg",
@@ -198,6 +203,7 @@
    "specs": [
     "Core Ultra 5 335",
     "32 GB RAM",
+    "256 GB SSD",
     "120 Hz touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1beeb0c977aeb3e59f02a7dd5111fdc913634e5f/original.jpeg",
@@ -220,6 +226,9 @@
    "condition": "Open box",
    "specs": [
     "Core Ultra 7 255H",
+    "16 GB RAM",
+    "256 GB SSD",
+    "RTX PRO 500",
     "16″"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/97544e6f66ae8169234b923e3d2c1a2658a44716/original.jpeg",
@@ -242,8 +251,10 @@
    "condition": "Open box",
    "specs": [
     "i9-12900H",
-    "16″ WQXGA",
-    "NVIDIA"
+    "64 GB RAM",
+    "2 TB SSD",
+    "NVIDIA 8 GB",
+    "16″ WQXGA"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5308173d1b6ef74c1c4dffbd36fc16fd86422d82/original.jpeg",
    "imageId": "CIXJTJEXO2USXGEDKR5A6EI6",
@@ -264,8 +275,11 @@
    "currency": "CAD",
    "condition": "New",
    "specs": [
-    "Copilot+ PC",
+    "Core Ultra 5 325",
+    "32 GB RAM",
+    "512 GB SSD",
     "14″",
+    "Copilot+ PC",
     "model 21WN00BWUS"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/67529d7779848e2a134c5ffde286631f2408f951/original.jpeg",
@@ -385,6 +399,8 @@
    "specs": [
     "i7-12700H",
     "16 GB RAM",
+    "512 GB SSD",
+    "NVIDIA T600",
     "15.6″"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c00f9b2eaa3d5fce470841dc329b428a63f4760d/original.jpeg",
@@ -407,7 +423,9 @@
    "condition": "Tested & used (Good)",
    "specs": [
     "i7-13700HX",
-    "NVIDIA RTX",
+    "32 GB RAM",
+    "1 TB SSD",
+    "RTX 2000 Ada",
     "16″"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/505f8b768d8f57c57bb6ac02c9ab0f98e25991ca/original.jpeg",
@@ -453,8 +471,10 @@
    "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-12800H",
-    "15.6″ touch",
-    "RTX A1000"
+    "32 GB RAM",
+    "512 GB SSD",
+    "RTX A1000",
+    "15.6″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
@@ -475,7 +495,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "Core Ultra 5",
+    "Core Ultra 5 135U",
+    "16 GB RAM",
+    "256 GB SSD",
     "13.3″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/e7fb4d97446aecb1791263ecb4adeea6c2581a74/original.jpeg",
@@ -499,6 +521,7 @@
    "specs": [
     "i7-12800H",
     "16 GB RAM",
+    "256 GB SSD",
     "RTX A1000"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
@@ -546,6 +569,7 @@
    "specs": [
     "i7-11800H",
     "32 GB RAM",
+    "NVIDIA T1200",
     "16″ QHD+"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d568c09eb2ce8fa755d8c83a85b0c635f8b809ab/original.jpeg",
@@ -567,7 +591,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "Core Ultra 5",
+    "Core Ultra 5 125U",
+    "16 GB RAM",
+    "256 GB SSD",
     "14″ FHD+"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/1a9a72b46afb16331c55d72efb64e2c27466ee15/original.jpeg",
@@ -661,7 +687,9 @@
    "condition": "Tested & used (Good)",
    "specs": [
     "i7-8850H",
-    "32 GB RAM"
+    "32 GB RAM",
+    "512 GB SSD",
+    "Quadro P2000"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/d38b1d1bbb3be2b5a444e99dd9bdc3ee9171ab8b/original.jpeg",
    "imageId": "IVYRJR6CASMZW4W3CY7JJKE7",
@@ -822,7 +850,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
-    "i5-1145G7 vPro"
+    "i5-1145G7 vPro",
+    "32 GB RAM",
+    "1 TB SSD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/f4f6ba5b3d96e6914cc6b90276bc3f841d791b01/original.jpeg",
    "imageId": "67QSQDT2GO6THW3X3CWBAE5Q",
@@ -867,7 +897,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "Core i5",
+    "i5-1135G7",
+    "32 GB RAM",
+    "512 GB SSD",
     "14″ FHD touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/a5aa218e363614ec9743e313de3613b86d30bf5a/original.jpeg",
@@ -891,6 +923,7 @@
    "specs": [
     "i5-1135G7",
     "16 GB RAM",
+    "256 GB SSD",
     "with keyboard"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/b349a05794d86d8000c787f5bfbbf51c3632619d/original.jpeg",
@@ -912,6 +945,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
+    "i5-1135G7",
+    "16 GB RAM",
+    "256 GB SSD",
     "14″ touch"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/dffcc83d776140bfa849c29030bb0f6e4e3fce7e/original.jpeg",
@@ -933,7 +969,9 @@
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
-    "Core i5 10th gen",
+    "i5-10210U",
+    "32 GB RAM",
+    "256 GB SSD",
     "14″ FHD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/5daf20d21bde5a1f55e38ce21083c6a38802356d/original.jpeg",
@@ -979,6 +1017,8 @@
    "condition": "Tested & used (Good)",
    "specs": [
     "i5-1035G7",
+    "8 GB RAM",
+    "256 GB SSD",
     "Sandstone"
    ],
    "image": "/tg-photos/tgcard-surface-laptop-4.jpg",
@@ -1214,6 +1254,8 @@
    "condition": "Tested & used (Excellent)",
    "specs": [
     "Apple M1 Pro",
+    "16 GB RAM",
+    "1 TB SSD",
     "Space Grey"
    ],
    "image": "/tg-photos/tgcard-macbook-pro-14.jpg",
@@ -1236,6 +1278,8 @@
    "condition": "Tested & used (Excellent)",
    "specs": [
     "i7-1185G7",
+    "16 GB RAM",
+    "512 GB SSD",
     "13.3″ touch"
    ],
    "image": "/tg-photos/tgcard-latitude-7320-2in1.jpg",
@@ -1280,7 +1324,11 @@
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
-    "15.6″ mobile workstation"
+    "i7-10850H",
+    "32 GB RAM",
+    "512 GB SSD",
+    "Quadro T1000",
+    "15.6″"
    ],
    "image": "/tg-photos/tgcard-precision-5560.jpg",
    "imageId": null,
