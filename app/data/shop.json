@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T20:14:56.853Z",
+ "updatedAt": "2026-12-22T21:54:05.160Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -2100,8 +2100,10 @@
    "category": "Audio",
    "price": 12999,
    "currency": "CAD",
-   "condition": "New",
+   "condition": "Open box",
    "specs": [
+    "Open box",
+    "never used",
     "Wireless",
     "Active noise cancelling",
     "Boom mic"
@@ -2111,7 +2113,7 @@
    "cover": false,
    "float": "/tg-float/TG-092.webp",
    "photoNote": "",
-   "blurb": "",
+   "blurb": "Opened but unused or barely used, fully tested by us.",
    "stock": 0,
    "sku": "TG-092"
   },
