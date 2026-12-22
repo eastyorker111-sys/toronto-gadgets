@@ -1,4 +1,4 @@
-// Repair quotes by picture (free plan): a customer sends 1-4 photos and an email or phone number from
+// Repair quotes by picture (free plan): a customer sends 1-4 photos, an email and a cell number from
 // /repairs, and the owner gets one email with the photos attached, Reply-To set to the customer.
 // Photos are not stored here. D1 keeps only a hashed contact and a time, to stop the form being flooded.
 import type {ShopEnv} from './shop';
@@ -20,10 +20,10 @@ export async function handleRepairQuote(request:Request,env:ShopEnv):Promise<Res
   // One line each, so nothing typed can add lines to the email or its subject.
   const field=(name:string,max:number)=>{const v=form.get(name);return typeof v==='string'?v.replace(/[\u0000-\u001f\u007f]+/g,' ').trim().slice(0,max):'';};
   if(field('website',10)) return json({ok:true}); // honeypot: bots fill every field
-  const contact=field('contact',120),device=field('device',80),problem=field('problem',80),model=field('model',80),note=field('note',600);
-  const who=readContact(contact);
-  if(!who) return json({error:'Please enter an email or a phone number with area code.'},400);
-  const {email,digits}=who;
+  const mail=readContact(field('email',120)),cell=readContact(field('phone',30)),phone=field('phone',30),device=field('device',80),problem=field('problem',80),model=field('model',80),note=field('note',600);
+  if(!mail?.email) return json({error:'Please enter your email address.'},400);
+  if(!cell||cell.email) return json({error:'Please enter your cell number with area code.'},400);
+  const {email}=mail;
 
   const files=(form.getAll('photo') as unknown[]).filter((f):f is File=>typeof f==='object'&&f!==null);
   if(!files.length) return json({error:'Please add at least one picture.'},400);
@@ -31,16 +31,16 @@ export async function handleRepairQuote(request:Request,env:ShopEnv):Promise<Res
   const photos=await Promise.all(files.map(f=>f.arrayBuffer()));
   if(!photos.every(isJpeg)) return json({error:'We could not read that picture. Please try another one.'},400);
 
-  if(!await underDailyLimit(db,'repair_quotes',email||digits,PER_CONTACT,PER_DAY)) return json({error:'We have a lot of requests right now. Please send your picture on WhatsApp.'},429);
+  if(!await underDailyLimit(db,'repair_quotes',email,PER_CONTACT,PER_DAY)) return json({error:'We have a lot of requests right now. Please send your picture on WhatsApp.'},429);
 
   const what=device||'Repair';
-  const rows:[string,string][]=[['Contact',contact],['Repair',what],['Problem',problem||'Not given'],['Model',model||'Not given'],...(note?[['Note',note] as [string,string]]:[])];
-  const next=email?'Reply to this email to send them the price.':'Text or call them with the price.';
+  const rows:[string,string][]=[['Email',email],['Cell',phone],['Repair',what],['Problem',problem||'Not given'],['Model',model||'Not given'],...(note?[['Note',note] as [string,string]]:[])];
+  const next='Reply to this email to send them the price, or text or call their cell.';
   try{
     await e.ORDER_EMAIL.send({
       from:{email:e.ORDER_FROM||'orders@torontogadgets.com',name:'Toronto Gadgets repairs'},
       to:e.ORDER_NOTIFY_TO,
-      ...(email?{replyTo:{email,name:email}}:{}),
+      replyTo:{email,name:email},
       subject:`Repair quote: ${what}${model?`, ${model}`:''}`,
       text:['New repair quote request from the website','',...rows.map(([k,v])=>`${k}: ${v}`),'',`${photos.length} picture${photos.length>1?'s':''} attached. ${next}`].join('\n'),
       html:`<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2b26;max-width:560px"><h2 style="margin:0 0 12px">Repair quote request</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k,v])=>`<tr><td style="padding:6px 10px 6px 0;color:#5b6b64;vertical-align:top">${k}</td><td style="padding:6px 0;font-weight:600">${esc(v)}</td></tr>`).join('')}</table><p style="margin-top:16px;padding:10px 12px;background:#eef3ef;border-radius:6px">${photos.length} picture${photos.length>1?'s':''} attached. ${next}</p></div>`,

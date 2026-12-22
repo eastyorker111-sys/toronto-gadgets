@@ -33,7 +33,8 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
   const [key, setKey] = useState("phones");
   const [problem, setProblem] = useState("");
   const [model, setModel] = useState("");
-  const [contact, setContact] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -69,11 +70,12 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (!photos.length) return setError("Add at least one picture first.");
+    if (phone.replace(/\D/g, "").length < 10) return setError("Please enter your cell number with area code.");
     setError("");
     setState("sending");
     try {
       const form = new FormData();
-      for (const [k, v] of Object.entries({ device: name, problem, model, contact, website: hp.current?.value ?? "" })) form.append(k, v);
+      for (const [k, v] of Object.entries({ device: name, problem, model, email, phone, website: hp.current?.value ?? "" })) form.append(k, v);
       photos.forEach((p, i) => form.append("photo", p.blob, `photo-${i + 1}.jpg`));
       const r = await fetch("/api/repair-quote", { method: "POST", body: form });
       const d = await r.json().catch(() => ({}));
@@ -89,7 +91,7 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
     return (
       <section ref={thanks} className="shell" id="quote"><div className="rp-pick" role="status">
         <h2>Got your picture. Thank you!</h2>
-        <p>We&apos;ll look at it and send your price to {contact}. Nothing starts until you say yes.</p>
+        <p>We&apos;ll look at it and send your price to {email} or {phone}. Nothing starts until you say yes.</p>
       </div></section>
     );
   }
@@ -116,7 +118,7 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
           <label className="add">
             <input type="file" accept="image/*" multiple onChange={(e) => { void add(e.target.files); e.target.value = ""; }} />
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true"><path d="M3 7.5h4L8.8 5h6.4L17 7.5h4V19H3Z" /><circle cx="12" cy="13" r="3.6" /></svg>
-            <span>{photos.length ? "Add another" : "Add pictures of the problem"}</span>
+            <span>{photos.length ? "Add another" : "Add a picture of the problem (needed)"}</span>
           </label>
         )}
       </div>
@@ -124,8 +126,11 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
         <label>Model, if you know it
           <input value={model} maxLength={80} placeholder="iPhone 14, OptiPlex 7010…" onChange={(e) => setModel(e.target.value)} />
         </label>
-        <label>Your email or phone
-          <input value={contact} maxLength={120} required autoComplete="email" placeholder="Where we send your price" onChange={(e) => setContact(e.target.value)} />
+        <label>Your email
+          <input type="email" value={email} maxLength={120} required autoComplete="email" placeholder="you@example.com" onChange={(e) => setEmail(e.target.value)} />
+        </label>
+        <label>Your cell number
+          <input type="tel" value={phone} maxLength={30} required autoComplete="tel" placeholder="416 555 0123" onChange={(e) => setPhone(e.target.value)} />
         </label>
         <input ref={hp} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
         <button className="mbtn c" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Get my quote →"}</button>
