@@ -1,7 +1,7 @@
 /* Product page (Dec 2026): dark stage for the cut-out photo, big spec tiles, "what it's good for". */
-.tg-pdp .main.fl{background:radial-gradient(circle at 50% 46%,#6d8a84 0,#3b5654 34%,var(--deep) 74%)}
-.tg-pdp .main.fl img{filter:drop-shadow(0 34px 26px rgba(0,0,0,.45))}
-.tg-pdp .main.fl .tg-chip.new.big{border-color:transparent}
+.tg-pdp .main.fl.pc{background:radial-gradient(circle at 50% 46%,#6d8a84 0,#3b5654 34%,var(--deep) 74%)}
+.tg-pdp .main.fl.pc img{filter:drop-shadow(0 34px 26px rgba(0,0,0,.45))}
+.tg-pdp .main.fl.pc .tg-chip.new.big{border-color:transparent}
 .tg-pdp .blurb{font-size:18px;margin:0 0 12px}
 .tg-pdp .sp{font-size:14.5px;color:var(--muted);margin:0}
 .tg-pdp .price b{font-size:52px}

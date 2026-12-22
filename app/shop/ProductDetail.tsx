@@ -30,7 +30,7 @@ function specTiles(p: ShopItem): { label: string; value: string; note: string }[
     s.cpu && { label: "Processor", value: chip ? chip[1] : s.cpu, note: chip ? chip[2] : "" },
     s.ram && { label: "Memory", value: `${s.ram} GB`, note: s.ram >= 64 ? "Room for huge projects" : s.ram >= 32 ? "Quick with lots open" : s.ram >= 16 ? "Plenty for daily work" : "Fine for everyday tasks" },
     s.storage && { label: "Storage", value: `${sizeLabel(s.storage)} SSD`, note: s.storage >= 1024 ? "Lots of room for files" : "Starts up fast" },
-    s.graphics && { label: "Graphics", value: s.graphics, note: s.gpu || s.graphics === "NVIDIA" ? "Its own graphics chip" : "" },
+    s.graphics && { label: "Graphics", value: s.graphics === "Built into the chip" ? "Built in" : s.graphics, note: s.gpu || s.graphics === "NVIDIA" ? "Its own graphics chip" : "Part of the processor" },
     s.screen && { label: "Screen", value: `${s.screen}″`, note: s.touch ? "Touch screen" : s.screen <= 14.5 ? "Easy to carry" : "Room to work" },
   ].filter((t): t is { label: string; value: string; note: string } => !!t);
 }
@@ -56,7 +56,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link><span>/</span><span>{catLabel(p.category)}</span></nav>
       <section className="tg-pdp">
         <div className="gal rise">
-          <div className={`main ${imgClass}`}>
+          <div className={`main ${imgClass}${computer ? " pc" : ""}`}>
             {img.src.startsWith("/") ? (
               <Image src={img.src} width={1200} height={1000} alt={p.name} priority sizes="(max-width:860px) 100vw, 55vw" />
             ) : (
