@@ -14,6 +14,9 @@ const repairsSrc = await readFile("app/data/repair-pages.ts", "utf8");
 const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", art: "[^"]+", title: "([^"]+)"[^\n]*\n\s*intro: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], intro: m[3] }));
 if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/data/repair-pages.ts");
 
+const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");
+const models = [...modelsSrc.matchAll(/slug: "([^"]+)", name: "([^"]+)"[\s\S]*?ram: "([^"]+)"[\s\S]*?ssd: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], ram: m[3], ssd: m[4] }));
+
 const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
 const inStock = items.filter((i) => i.stock !== 0);
 const byCat = new Map();
@@ -42,6 +45,11 @@ const lines = [
   "## Repairs and upgrades in Toronto and the GTA",
   "Send a picture from any repair page, call or text (437) 237-6895 to get a quote. You get a price before any work starts. Pickup is in East York; we serve all of Toronto and the GTA (North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Pickering, Ajax, Oakville and more), and ship products across Canada. Independent shop, not authorized by Apple or other brands.",
   ...repairs.map((r) => `- [${r.title} in Toronto](${SITE}/repairs/${r.slug}): ${r.intro}`),
+  "",
+  `- [Repair or replace? free checker](${SITE}/repair-or-replace): three questions, then an honest answer on whether a laptop, Mac, desktop, phone or tablet is worth repairing`,
+  "",
+  "## Model guides (max RAM, SSD slots, charger, battery; checked against the makers' spec sheets)",
+  ...models.map((m) => `- [${m.name}](${SITE}/models/${m.slug}): RAM ${m.ram}, SSD ${m.ssd}`),
   "",
   "## IT for businesses",
   "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",

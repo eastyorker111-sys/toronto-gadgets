@@ -1,0 +1,19 @@
+/* Model owner guides (/models): quick-answer tiles in the champagne magazine look. */
+.mg .gd-head{grid-template-columns:1fr}
+.mg .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.mg .acts .mbtn+.mbtn{margin-left:0}
+.mg-facts{padding-top:34px}
+.mg-facts .kick a{text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.mg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-20px}
+.mg-grid div{background:var(--champ2);border:var(--line);border-radius:18px;padding:18px 20px}
+.mg-grid b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.mg-grid span{display:block;font-family:var(--font-display),Georgia,serif;font-size:26px;font-weight:600;color:var(--teal);line-height:1.2;margin:4px 0 6px}
+.mg-grid p{margin:0;font-size:14px;line-height:1.5}
+.mg-help{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--teal);color:var(--champ);border-radius:24px;padding:28px 32px;margin-top:30px;margin-bottom:20px}
+.mg-help h2{font-family:var(--font-display),Georgia,serif;font-size:30px;margin:0 0 8px;color:var(--champ)}
+.mg-help p{margin:0;line-height:1.55}
+.mg-help-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.mg-help .mbtn.o{color:var(--champ)!important;border-color:var(--champ)}
+.mg-index-grid span{font-weight:700;font-size:14px}
+@media (max-width:900px){.mg-grid{grid-template-columns:1fr 1fr}.mg-help{grid-template-columns:1fr}.mg-help-acts{justify-content:flex-start}}
+@media (max-width:600px){.mg-grid{grid-template-columns:1fr}}
