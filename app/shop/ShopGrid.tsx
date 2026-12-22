@@ -139,7 +139,7 @@ export default function ShopGrid() {
           <h2 className="sr-only">Products</h2>
           <section className="tg-grid" aria-label="Products">
             {groups.map((g, i) => <ProductCard key={g.key} p={g.items[0]} options={g.items} priority={i < 3} />)}
-            {!groups.length && <p className="shop-empty">Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button> or <a href="/contact?mode=custom">tell us what you need</a> and we’ll find it.</p>}
+            {!groups.length && <p className="shop-empty">Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button> or <a href="/contact#message">tell us what you need</a> and we’ll find it.</p>}
           </section>
         </div>
       </div>

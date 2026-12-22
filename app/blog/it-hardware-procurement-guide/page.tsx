@@ -266,7 +266,7 @@ export default function ProcurementGuidePage() {
                 networks after reviewing your requirements.
               </p>
               <Link
-                href="/contact"
+                href="/contact#business"
                 className="inline-block px-6 py-3 bg-gradient-to-r from-[#3d6666] to-[#3d6666] text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-[#3d6666]/30 transition-all"
               >
                 Request a Quote →

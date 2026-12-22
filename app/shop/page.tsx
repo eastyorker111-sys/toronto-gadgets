@@ -20,7 +20,7 @@ export default function Shop() {
       <div className="shell">
         <div className="tg-b2b reveal">
           <div><p className="eb">For businesses</p><h2>Buying for a team, or need 5+ units?</h2><p>Get volume pricing and sourcing for any model.</p></div>
-          <Link className="tg-btn light" href="/contact">Get a business quote →</Link>
+          <Link className="tg-btn light" href="/contact#business">Get a business quote →</Link>
         </div>
         <p className="reseller-note shop-disclaimer">Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by any brand we sell. All brand names, product names and trademarks belong to their owners and are used only to describe the products. Some product photos are stock images; condition, model and what’s included are always as written in the listing.</p>
       </div>

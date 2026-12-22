@@ -164,7 +164,7 @@ export default function ServicesPage() {
             and availability are confirmed in your quote.
           </p>
         </div>
-        <Link href="/contact?mode=custom" className="button">
+        <Link href="/contact?mode=custom#business" className="button">
           Build your request →
         </Link>
       </section>

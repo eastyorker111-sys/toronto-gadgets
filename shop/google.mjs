@@ -59,6 +59,20 @@ export function productKind(item) {
 }
 export const nameWithKind = (item) => [item.name, productKind(item)].filter(Boolean).join(" ");
 
+/** Page title details: processor, then memory and storage, e.g. "i7-12800H, 32 GB RAM, 512 GB SSD".
+ * Two listings that would still share a title get the first spec only they have (e.g. "4K screen"). */
+const titleSpecs = (item) => {
+  const memory = item.specs.filter((s) => /\b\d+ ?[GT]B (RAM|SSD)\b/i.test(s));
+  const first = item.specs.find((s) => /core|\bi[3579]\b|\bi[3579]-|ryzen|\bM\d\b|xeon/i.test(s)) || item.specs.find((s) => !memory.includes(s));
+  return [first, ...memory].filter(Boolean);
+};
+export function pageTitle(item, items) {
+  const base = (i) => `${nameWithKind(i)}|${titleSpecs(i).join(", ")}|${i.price}`;
+  const twins = items.filter((i) => i.id !== item.id && base(i) === base(item));
+  const own = twins.length ? item.specs.find((s) => !titleSpecs(item).includes(s) && !twins.some((t) => t.specs.includes(s))) || conditionWords(item.condition) : "";
+  return [nameWithKind(item), ...titleSpecs(item), own].filter(Boolean).join(", ");
+}
+
 export function productTitle(item) {
   const specs = item.specs.filter((s) => !/^we confirm/i.test(s)).slice(0, 3).join(", ");
   const cond = conditionWords(item.condition);

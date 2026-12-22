@@ -96,7 +96,7 @@ export default function CartView() {
           <div className="cart-line" key={r.variationId}>
             <Link href={`/shop/${r.slug}`} className={fl ? "th fl" : "th bl"}>{src.startsWith("/") ? <Image src={src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" />}</Link>
             <div>
-              <h3><Link href={`/shop/${r.slug}`}>{r.name}</Link></h3>
+              <h2 className="nm"><Link href={`/shop/${r.slug}`}>{r.name}</Link></h2>
               <p>{conditionBadge(r.condition)}</p>
               <div className="cart-qty">
                 <div className="qty small" role="group" aria-label={`Quantity of ${r.name}`}>
@@ -177,7 +177,7 @@ export default function CartView() {
           <li><Icon name="shield" size={16} /><span>15-day Toronto Gadgets warranty (our own, not the manufacturer’s). <Link href="/returns">Details</Link></span></li>
           <li><Icon name="bench" size={16} /><span>Every device tested by hand</span></li>
           <li><Icon name="chat" size={16} /><span>Questions? WhatsApp or info@torontogadgets.com</span></li>
-          <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact">Get a quote instead</Link></span></li>
+          <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>
         </ul>
       </aside>
       </div>

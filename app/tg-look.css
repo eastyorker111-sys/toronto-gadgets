@@ -1,6 +1,6 @@
 /* "One look" design (Dec 2026): champagne page, deep teal, Fraunces headlines, floating products.
    Loaded last in app/layout.tsx, so it sets the colours for every page. Spec: docs/brand-master.md. */
-:root{--paper:#ecd8a8;--surface:#f3e6c4;--cream:#f8efd9;--ink:#293b3b;--muted:#4f605c;--line:rgba(41,59,59,.2);--champagne:#ecd8a8;--dark:#293b3b;--deep:#1c2929;--teal:#3d6666;--ok:#2f6b48;--good:#2b5f8f;--fair:#a0611c;--open:#5b3fa0;--soft:rgba(41,59,59,.14)}
+:root{--paper:#ecd8a8;--surface:#f3e6c4;--cream:#f8efd9;--ink:#293b3b;--muted:#4f605c;--line:rgba(41,59,59,.2);--champagne:#ecd8a8;--dark:#293b3b;--deep:#1c2929;--teal:#3d6666;--ok:#2f6b48;--good:#2b5f8f;--fair:#8a5012;--open:#5b3fa0;--soft:rgba(41,59,59,.14)}
 body{background:var(--paper);color:var(--ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 h1,h2,.tg-h{font-family:var(--font-display),Georgia,serif;font-weight:600;letter-spacing:-.02em}
@@ -52,7 +52,7 @@ h1,h2,.tg-h{font-family:var(--font-display),Georgia,serif;font-weight:600;letter
 /* ---------- footer ---------- */
 .tg-foot{background:var(--deep);color:#cfd6d1;padding:64px 0 30px;margin-top:0}
 .tg-foot .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px;font-size:14px}
-.tg-foot h3{font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);margin:0 0 12px;font-weight:600}
+.tg-foot h2{font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);margin:0 0 12px;font-weight:600}
 .tg-foot .cols a{display:block;margin:7px 0;color:#cfd6d1}
 .tg-foot .cols a:hover{color:var(--champagne)}
 .tg-foot .sym img{width:54px;height:auto;filter:brightness(2.3) sepia(.5)}

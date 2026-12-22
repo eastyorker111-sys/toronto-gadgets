@@ -3,7 +3,7 @@ import "../shop.css";
 import ProductDetail from "../ProductDetail";
 import { catLabel, grade, money, shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts
-import { productJsonLd, nameWithKind } from "../../../shop/google.mjs";
+import { productJsonLd, nameWithKind, pageTitle } from "../../../shop/google.mjs";
 export function generateStaticParams() { return shopItems.map((p) => ({ slug: p.slug })); }
 export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cond = p.condition.startsWith("Tested") ? `Tested & used, ${grade(p.condition).label}` : p.condition;
   const kind = nameWithKind(p);
   return {
-    title: `${nameWithKind(p)}${p.specs[0] ? `, ${p.specs[0]}` : ""} – ${money(p.price)} | Toronto Gadgets`,
+    title: `${pageTitle(p, shopItems)} – ${money(p.price)} | Toronto Gadgets`,
     description: `${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""}. ${cond}. ${money(p.price)} plus HST. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
     alternates: { canonical: `/shop/${p.slug}` },
   };

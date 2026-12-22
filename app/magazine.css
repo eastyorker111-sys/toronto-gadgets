@@ -72,7 +72,7 @@
 .mag-story .kick{border-color:var(--champ)}
 .mag-story .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:60px;align-items:start}
 .mag-story .words{font-size:clamp(24px,2.9vw,42px);font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;color:var(--champ)}
-.mag.gs .mag-story .words .w{color:rgba(236,216,168,.16);transition:color .4s}
+.mag.gs .mag-story .words .w{color:rgba(236,216,168,.42);transition:color .4s}
 .mag.gs .mag-story .words .w.lit{color:var(--champ)}
 .mag-story .tests{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .mag-story .tests li{display:flex;gap:14px;align-items:center;border:1px solid rgba(236,216,168,.25);padding:16px 18px;color:var(--onteal);transition:.4s}
@@ -186,7 +186,7 @@
 .home-guides .gimg{display:grid;place-items:center;aspect-ratio:16/10;background:var(--champ2);border-radius:24px;margin-bottom:14px}
 .home-guides .gimg img{max-height:70%;max-width:75%;width:auto;height:auto;filter:drop-shadow(0 18px 16px rgba(28,41,41,.25));transition:transform .4s}
 .home-guides .guide:hover .gimg img{transform:translateY(-6px)}
-.home-guides .eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.7}
+.home-guides .eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;}
 .home-guides b{display:block;font-family:var(--font-display),Georgia,serif;font-size:21px;line-height:1.2;margin-top:4px}
 .mag .tg-card h3{color:var(--teal)}
 @media (max-width:1100px){.tg-depts{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -190,7 +190,7 @@ export default function AboutPage() {
             started.
           </p>
         </div>
-        <Link href="/contact" className="button">
+        <Link href="/contact#business" className="button">
           Request a quote →
         </Link>
       </section>

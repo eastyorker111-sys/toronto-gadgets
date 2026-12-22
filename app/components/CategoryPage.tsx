@@ -33,7 +33,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
           <h1>{c.title}</h1>
           <p className="intro">{c.description}</p>
           <p className="category-brands">{c.brands}</p>
-          <Link className="button" href={quote}>
+          <Link className="button" href={`${quote}#business`}>
             Request a quote →
           </Link>
         </div>
@@ -88,7 +88,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
                 destination.
               </p>
               <Link
-                href={`${quote}&item=${encodeURIComponent(name)}`}
+                href={`${quote}&item=${encodeURIComponent(name)}#business`}
                 aria-label={`Request a quote for ${name}`}
               >
                 Quote this model <span aria-hidden="true">→</span>
@@ -106,7 +106,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
             here.
           </p>
         </div>
-        <Link className="button" href={`${quote}&mode=custom`}>
+        <Link className="button" href={`${quote}&mode=custom#business`}>
           Request your own item →
         </Link>
       </section>

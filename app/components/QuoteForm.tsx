@@ -3,6 +3,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import catalog from "../data/catalog.json";
 import { prepareQuote } from "../lib/quote-draft";
 import { measure } from "../lib/measurement";
+import { sendMessage } from "../lib/send-message";
 
 type Item = {
   id: number;
@@ -48,6 +49,9 @@ export default function QuoteForm({
   useEffect(() => setReady(true), []);
   const [draft, setDraft] = useState<ReturnType<typeof prepareQuote> | null>(null);
   const [copyMessage, setCopyMessage] = useState("");
+  const [sender, setSender] = useState({ name: "", contact: "" });
+  const [sending, setSending] = useState<"idle" | "sending" | "sent">("idle");
+  const [sendError, setSendError] = useState("");
   const started = useRef(false);
   const draftRef = useRef<HTMLElement>(null);
   // The form hides once the request is prepared, so bring the prepared request into view.
@@ -70,8 +74,18 @@ export default function QuoteForm({
     const data = new FormData(event.currentTarget);
     const fields = Object.fromEntries(Array.from(data.entries()).map(([key, value]) => [key, String(value)]));
     setDraft(prepareQuote(requestId.current, itemSummary, fields));
+    setSender({ name: fields.name || "", contact: fields.email?.trim() || fields.phone?.trim() || "" });
+    setSending("idle");
+    setSendError("");
     setCopyMessage("");
     measure("quote_request_prepared");
+  }
+  async function emailDraft() {
+    if (!draft) return;
+    setSending("sending");
+    const problem = await sendMessage({ topic: "Business quote", ...sender, message: draft.text });
+    setSendError(problem);
+    setSending(problem ? "idle" : "sent");
   }
   async function copyDraft() {
     if (!draft) return;
@@ -80,16 +94,23 @@ export default function QuoteForm({
   }
   return (
     <div>
-    {draft && <section ref={draftRef} className="quote-success quote-form" aria-label="Review your WhatsApp request">
-      <p className="eyebrow">REQUEST PREPARED — NOT SENT</p>
-      <h2>Review, then send in WhatsApp.</h2>
-      <p>We receive your request only after you press Send in WhatsApp. The number is shared across our businesses; keep “Toronto Gadgets” and the reference in your message.</p>
+    {draft && <section ref={draftRef} className="quote-success quote-form" aria-label="Review your request">
+      {sending === "sent" ? <div role="status">
+        <h2>Sent. Thank you!</h2>
+        <p>We have your list and will answer you at {sender.contact}. Your reference is {draft.reference}.</p>
+      </div> : <>
+        <p className="eyebrow">Ready, not sent yet</p>
+        <h2>Check it, then send.</h2>
+        <p>{sender.contact ? "Send it to us from here, or open it in WhatsApp." : "Open it in WhatsApp to send it. To send it from this page, go back and add your email or phone."}</p>
+      </>}
       <label htmlFor="prepared-request">Your complete request</label>
       <textarea id="prepared-request" rows={14} readOnly value={draft.text} onFocus={(event) => event.currentTarget.select()} />
       {draft.needsPaste && <p>Your list is too long for a WhatsApp link. Copy the complete request, open WhatsApp, then paste it into the chat and press Send. The link includes only your reference.</p>}
+      {sender.contact && sending !== "sent" && <button type="button" className="button" disabled={sending === "sending"} onClick={emailDraft}>{sending === "sending" ? "Sending…" : "Send my request →"}</button>}
+      {sendError && <p role="alert">{sendError}</p>}
       <button type="button" className="secondary-button" onClick={copyDraft}>Copy complete request</button>
       <p role="status">{copyMessage}</p>
-      <a className="button" href={draft.url} target="_blank" rel="noopener noreferrer" data-quote-handoff="true" onClick={() => measure("whatsapp_handoff")}>Open WhatsApp to send ↗</a>
+      <a className="secondary-button" href={draft.url} target="_blank" rel="noopener noreferrer" data-quote-handoff="true" onClick={() => measure("whatsapp_handoff")}>Open in WhatsApp ↗</a>
       <button type="button" className="secondary-button" onClick={() => setDraft(null)}>Edit request</button>
       <p>This is an enquiry, not an order or payment. If WhatsApp is unavailable, copy the request into an email to <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>.</p>
     </section>}
@@ -291,12 +312,11 @@ export default function QuoteForm({
             />
           </div>
           <div>
-            <label htmlFor="company">Company *</label>
+            <label htmlFor="company">Company (optional)</label>
             <input
               id="company"
               name="company"
               autoComplete="organization"
-              required
               maxLength={200}
             />
           </div>
@@ -317,17 +337,16 @@ export default function QuoteForm({
         <pre>{itemSummary}</pre>
       </details>
       <p className="field-help">
-        Your draft stays on this page until you choose to open WhatsApp or copy it. WhatsApp receives the prepared text when you open the link; press Send there to deliver it to us.
-        This does not subscribe you to marketing. Please do not include passwords or payment card details.
+        Nothing is sent until you press Send on the next step. This does not subscribe you to marketing. Please do not include passwords or payment card details.
         {" "}<a href="/privacy">Read our privacy information</a>.
       </p>
       <p className="field-help">
-        Sending your request in WhatsApp asks us to prepare a quote. It does not place an order. Final
+        Sending your request asks us to prepare a quote. It does not place an order. Final
         specifications, pricing, delivery and manufacturer warranty where
         applicable are confirmed before you proceed.
       </p>
       <button type="submit" className="button submit-quote" disabled={!ready}>
-        Review WhatsApp request ↗
+        Review my request →
       </button>
     </form>
     </div>

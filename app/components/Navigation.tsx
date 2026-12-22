@@ -13,8 +13,8 @@ import { DEPARTMENTS } from "../lib/shop";
 const SHOP_LINKS: [string, string][] = [["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string])];
 const QUICK: [string, string][] = [["computers", "Computers"], ["audio", "Audio"], ["accessories", "Accessories"]];
 const BUSINESS: [string, string][] = [
-  ["/contact", "Get a business quote"],
-  ["/contact?mode=custom", "Request your own item"],
+  ["/contact#business", "Get a business quote"],
+  ["/contact?mode=custom#business", "Request your own item"],
   ["/services", "Sourcing services"],
   ["/repairs#business", "Repairs & IT setup"],
   ...catalog.map((c) => [`/${c.slug}`, c.title] as [string, string]),
@@ -106,6 +106,7 @@ export default function Navigation() {
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
           <Link href="/used" onClick={close}>Shop by model</Link>
           <Link href="/blog" onClick={close}>Buying guides</Link>
+          <Link href="/contact" onClick={close}>Contact us</Link>
           <Link href="/cart" onClick={close}>Cart ({count})</Link>
           <p className="h">For business</p>
           {BUSINESS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}

@@ -32,7 +32,7 @@ const INDEX: { key: string; title: string; text: string; cut: string; href: stri
   { key: "audio", title: "Audio", text: "Headphones, earbuds and speakers", cut: "head2", href: "/shop?dept=audio" },
   { key: "phones", title: "Phones & wearables", text: "Smartwatches, cases and mounts", cut: "fitbit", href: "/shop?dept=phones" },
   { key: "accessories", title: "Accessories", text: "Keyboards, chargers, cables and hubs", cut: "kb", href: "/shop?dept=accessories" },
-  { key: "business", title: "IT & business", text: "Servers, networking and appliances by quote", cut: "hub", href: "/contact?mode=custom" },
+  { key: "business", title: "IT & business", text: "Servers, networking and appliances by quote", cut: "hub", href: "/contact?mode=custom#business" },
 ];
 const PICKS: [string, string][] = [
   ["apple-macbook-pro-14-2021", "mbp"], ["google-pixel-buds-pro", "buds"], ["lenovo-thinkpad-p53", "p53"], ["sony-srs-xb100-bluetooth-speaker-light-grey", "sony"],
@@ -103,7 +103,7 @@ export default function Home() {
           <p className="lead">Save on laptops, headphones, smartwatches and IT gear. Every item is tested by hand, graded honestly and backed by our 15-day warranty. Pay securely online, or pick up free in Toronto.</p>
           <div className="acts">
             <Link className="mbtn" href="/shop">Shop now →</Link>
-            <Link className="mbtn o" href="/contact">Business quote</Link>
+            <Link className="mbtn o" href="/contact#business">Business quote</Link>
           </div>
         </div>
         <div className="collage" aria-label="Products from the shop">
@@ -167,7 +167,7 @@ export default function Home() {
           <div><p className="eb">For you</p><h3>Shop our inventory</h3><p>Pay online with Square. Pick up free in Toronto or ship with tracking.</p><span className="tg-btn">Start shopping →</span></div>
           <Image src="/tg-cut/hp.webp" alt="" width={603} height={720} sizes="200px" />
         </Link>
-        <Link href="/contact" className="door biz">
+        <Link href="/contact#business" className="door biz">
           <div><p className="eb">For business</p><h3>Get a quote</h3><p>Laptops in bulk, workstations and IT gear, sourced and tested for your team.</p><span className="tg-btn light">Request a quote →</span></div>
           <Image src="/tg-cut/p53.webp" alt="" width={592} height={458} sizes="240px" />
         </Link>
@@ -219,7 +219,7 @@ export default function Home() {
             </Link>
           ))}
           <Link
-            href="/contact?mode=custom"
+            href="/contact?mode=custom#business"
             className="category-card custom-category"
           >
             <h3>Not on the list?</h3>

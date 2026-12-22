@@ -68,7 +68,7 @@ export default function GuidesHub() {
       </section>
 
       <section className="shell gd-more">
-        <div className="kick"><span>For business buyers</span><Link href="/contact">Get a quote →</Link></div>
+        <div className="kick"><span>For business buyers</span><Link href="/contact#business">Get a quote →</Link></div>
         <div className="mag-index">
           {business.map((g) => (
             <Link key={g.href} href={g.href}><h3>{g.title}</h3><small>{g.kicker}</small><span className="pr">{g.readTime}</span></Link>

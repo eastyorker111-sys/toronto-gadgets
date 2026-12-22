@@ -42,7 +42,7 @@ export default function ProductCard({ p, priority, options }: { p: ShopItem; pri
               <Icon name={added ? "check" : "plus"} size={20} />
             </button>
           ) : (
-            <Link className="ask" href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}`}>Ask us to find one</Link>
+            <Link className="ask" href={`/contact?find=${encodeURIComponent(p.name)}#message`}>Ask us to find one</Link>
           )}
         </div>
       </div>

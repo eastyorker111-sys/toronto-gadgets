@@ -90,7 +90,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           ) : (
             <>
               <p className="stk out">Sold out</p>
-              <Link className="tg-btn ghost full" href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}`}>Ask us to find one →</Link>
+              <Link className="tg-btn ghost full" href={`/contact?find=${encodeURIComponent(p.name)}#message`}>Ask us to find one →</Link>
             </>
           )}
           <div className="perks">
@@ -99,7 +99,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
             <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
           </div>
-          <p className="biz"><Icon name="briefcase" size={16} />Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}`}>Get a business quote →</Link></p>
+          <p className="biz"><Icon name="briefcase" size={16} />Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}#business`}>Get a business quote →</Link></p>
         </div>
       </section>
       <section className="tg-more">

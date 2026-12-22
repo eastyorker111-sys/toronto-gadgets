@@ -20,14 +20,15 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <h3>Shop</h3>
+            <h2>Shop</h2>
             <Link href="/shop">Everything</Link>
             {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}>{d.label}</Link>)}
             <Link href="/used">Shop by model</Link>
             <Link href="/cart">Cart</Link>
           </div>
           <div>
-            <h3>Help</h3>
+            <h2>Help</h2>
+            <Link href="/contact">Contact us</Link>
             <Link href="/repairs">Repairs &amp; upgrades</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <Link href="/terms#shipping">Shipping</Link>
@@ -38,9 +39,9 @@ export default function Footer() {
             <CookieLink />
           </div>
           <div>
-            <h3>Business</h3>
-            <Link href="/contact">Get a quote</Link>
-            <Link href="/contact?mode=custom">Request your own item</Link>
+            <h2>Business</h2>
+            <Link href="/contact#business">Get a quote</Link>
+            <Link href="/contact?mode=custom#business">Request your own item</Link>
             <Link href="/services">Sourcing services</Link>
             <Link href="/repairs#business">IT setup &amp; storage</Link>
             <Link href="/laptops">Business catalogue</Link>

@@ -80,7 +80,7 @@ export default function RepairsPage() {
             <p>{r.text}</p>
             <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
             {r.key === "business"
-              ? <Link href="/contact?mode=custom&item=IT%20setup">Get a business quote →</Link>
+              ? <Link href="/contact?mode=custom&item=IT%20setup#business">Get a business quote →</Link>
               : <a href={repairWhatsApp(r.ask)} target="_blank" rel="noopener noreferrer" aria-label={`Get a price for ${r.name} on WhatsApp`}>Get a price →</a>}
           </article>
         ))}

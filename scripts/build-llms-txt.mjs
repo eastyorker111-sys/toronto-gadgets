@@ -31,8 +31,8 @@ const lines = [
   `- [Grades explained](${SITE}/blog/tested-and-used-grades-explained): what Grade A, B and C mean`,
   `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac, home and business desktop repairs, data recovery, RAM and SSD upgrades, quotes by picture, IT setup for businesses`,
   `- [Warranty](${SITE}/returns): 15-day warranty`,
-  `- [Business quotes](${SITE}/contact): bulk laptops, workstations and servers for companies`,
-  `- [Contact](${SITE}/contact): phone and text (437) 237-6895`,
+  `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
+  `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",
   "## Shop by model",
   ...FAMILIES.map((f) => {

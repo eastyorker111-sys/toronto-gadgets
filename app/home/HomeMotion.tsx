@@ -48,7 +48,7 @@ export default function HomeMotion() {
         /* How we test: section pins while the sentence lights up word by word and the checklist ticks */
         const wordsEl = document.querySelector<HTMLElement>(".mag-story .words");
         if (wordsEl) {
-          const ws = new SplitText(wordsEl, { type: "words", wordsClass: "w" }).words as HTMLElement[];
+          const ws = new SplitText(wordsEl, { type: "words", wordsClass: "w", aria: "none" }).words as HTMLElement[];
           const ts = gsap.utils.toArray<HTMLElement>(".mag-story .tests li");
           ts.forEach((t) => t.classList.remove("ok"));
           const wide = matchMedia("(min-width: 961px)").matches;
