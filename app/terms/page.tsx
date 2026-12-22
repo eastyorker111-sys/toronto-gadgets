@@ -16,9 +16,9 @@ export default function Terms() {
       <h1>Terms of sale</h1>
       <p>These terms apply to purchases from the Toronto Gadgets online shop. Toronto Gadgets is a trade name of East Yorker Corp, based in Toronto, Ontario, Canada. Business quotes are confirmed separately in each quote.</p>
       <h2>Prices and payment</h2>
-      <p>Prices are in Canadian dollars. HST is added at checkout. Payment is taken by Square on its own secure checkout page; we never see your card details. Your order is confirmed once payment is complete. If an item sells out or a price is listed in error, we will contact you and refund any payment in full.</p>
+      <p>Prices are in Canadian dollars. Tax is added at checkout at the rate of the province we deliver to: 13% HST in Ontario and for Toronto pickup, 14% HST in Nova Scotia, 15% HST in New Brunswick, Newfoundland and Labrador, and PEI, and 5% GST everywhere else. Payment is taken by Square on its own secure checkout page; we never see your card details. Your order is confirmed once payment is complete. If an item sells out or a price is listed in error, we will contact you and refund any payment in full.</p>
       <h2 id="shipping">Pickup and shipping</h2>
-      <p>Free pickup in Toronto by appointment. Everything else ships with Canada Post, always with tracking: we email your tracking number when your order ships, usually within 1 business day. Laptops, tablets, phones and desktops ship with signature on delivery. Shipping prices, plus HST:</p>
+      <p>Free pickup in Toronto by appointment. Everything else ships with Canada Post, always with tracking: we email your tracking number when your order ships, usually within 1 business day. Laptops, tablets, phones and desktops ship with signature on delivery. Shipping prices, plus tax:</p>
       <table className="ship-rates">
         <thead><tr><th></th>{Object.values(ZONES).map((z) => <th key={z.label}>{z.label}</th>)}</tr></thead>
         <tbody>{Object.values(CLASSES).map((c) => <tr key={c.label}><th>{c.label}</th>{Object.keys(ZONES).map((z) => <td key={z}>{money(c.rates[z as keyof typeof c.rates])}</td>)}</tr>)}</tbody>

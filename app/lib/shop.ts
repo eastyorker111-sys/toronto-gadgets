@@ -61,7 +61,6 @@ export const FULFILMENT = [
   { key: "ship", label: "Canada Post, tracked", note: "Anywhere in Canada. We email your tracking number when it ships." },
 ] as const;
 export type FulfilmentKey = (typeof FULFILMENT)[number]["key"];
-export const HST = 0.13;
 
 const LETTER: Record<string, string> = { Excellent: "A", Good: "B", Fair: "C" };
 export type Tone = "ok" | "good" | "fair" | "open" | "new";

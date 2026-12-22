@@ -113,7 +113,7 @@ export default function Compare() {
       ) : (
         <p className="cmp-empty">Tap <b>Compare</b> on any computer in <Link href="/shop?dept=computers">the shop</Link>, or choose one above. Not sure where to start? <Link href="/find">Find your laptop</Link> <Icon name="arrow" size={16} /></p>
       )}
-      <p className="cmp-note">Prices are plus HST. “Good for” is our guide from the specs. “Ask us” means the listing doesn’t say, and we’ll check the unit for you.</p>
+      <p className="cmp-note">Prices are plus tax. “Good for” is our guide from the specs. “Ask us” means the listing doesn’t say, and we’ll check the unit for you.</p>
     </div>
   );
 }

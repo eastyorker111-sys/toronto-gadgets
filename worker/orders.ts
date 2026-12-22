@@ -105,6 +105,9 @@ export function details(order:any,payment:any){
   };
 }
 
+/** "$8.00 GST (5%)" from the tax Square charged. */
+export const taxText=(order:any)=>`${money(order.total_tax_money)} ${(order.taxes||[]).map((t:any)=>`${t.name} (${Number(t.percentage)}%)`).join(' + ')||'tax'}`;
+
 /** Discount codes work once: a paid order that used one marks it used (by Square discount id). */
 const USED_TABLE='CREATE TABLE IF NOT EXISTS shop_used_codes (discount_id TEXT PRIMARY KEY, code TEXT NOT NULL, order_id TEXT NOT NULL, used_at TEXT NOT NULL)';
 async function markCodeUsed(env:OrderEnv,order:any){
@@ -142,7 +145,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ...(d.squareEmail&&d.squareEmail!==d.email?[['Email used at Square',d.squareEmail] as [string,string]]:[]),
       ...(needsAddress&&d.squareAddr&&d.address&&squash(d.squareAddr)!==squash(d.address)?[['Address changed at Square checkout to',d.squareAddr] as [string,string]]:[]),
       ...(order.metadata?.tg_code?[['Discount code',`${order.metadata.tg_code}: ${money(order.total_discount_money)} off (now used up)`] as [string,string]]:[]),
-      ['Total paid',`${total} (incl. HST)`],
+      ['Total paid',`${total} (incl. ${taxText(order)})`],
     ];
     const dash=`https://app.squareup.com/dashboard/sales/transactions/${pid}`;
     const next=needsAddress?'Next: ship with Canada Post (tracked; signature for laptops, tablets, phones and desktops), then reply to this email with the tracking number.':'Next: text or WhatsApp the customer to set a pickup time.';

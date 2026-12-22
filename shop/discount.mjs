@@ -3,7 +3,7 @@
 // Every code works ONCE: after a paid order uses it, the Worker marks it used (D1) and refuses it.
 // Shared by the cart page and the Worker, so the cart shows exactly what Square will charge.
 
-/** A code must be on an order of at least this much (items only, before shipping and HST), in cents. */
+/** A code must be on an order of at least this much (items only, before shipping and tax), in cents. */
 export const MIN_ORDER = 10000;
 
 /** "sam 25", "Sam-25" and "SAM25" are the same code. */

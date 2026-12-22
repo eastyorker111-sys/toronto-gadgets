@@ -7,6 +7,8 @@ import {validateCustomer,addressLine} from '../shop/customer.mjs';
 // @ts-ignore plain JS module shared with the cart page
 import {shippingFee} from '../shop/shipping.mjs';
 // @ts-ignore plain JS module shared with the cart page
+import {taxFor} from '../shop/tax.mjs';
+// @ts-ignore plain JS module shared with the cart page
 import {normCode,discountCents,codeLabel,MIN_ORDER} from '../shop/discount.mjs';
 import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
 
@@ -14,7 +16,6 @@ export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&Order
 type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
 
 export const API='https://connect.squareup.com/v2';
-const HST_TAX_ID='IYWOWTG5RMCAZULSQFAKBQCM'; // "Sales Tax" 13% HST at the Toronto Gadgets location
 export const FULFILMENT={
   pickup:{label:'Pickup in Toronto'},
   ship:{label:'Canada Post shipping, tracked'},
@@ -123,13 +124,16 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     code=r;
     const sub=lineItems.reduce((s,l)=>s+(byVariation.get(l.catalog_object_id)?.price||0)*Number(l.quantity),0);
     off=discountCents(code,sub);
-    if(!off) return json({error:`Discount codes work on orders of $${MIN_ORDER/100} or more (before shipping and HST).`,codeError:true},400);
+    if(!off) return json({error:`Discount codes work on orders of $${MIN_ORDER/100} or more (before shipping and tax).`,codeError:true},400);
   }
   // Sent as the exact dollars the cart showed (worked out on the items only); Square spreads it over the order.
   const discounts=code?[{uid:'code',name:`Code ${code.code}`,metadata:{tg_discount_id:code.id},scope:'ORDER',type:'FIXED_AMOUNT',amount_money:{amount:off,currency:'CAD'}}]:[];
   const f=FULFILMENT[method];
   const fee=method==='ship'?shippingFee(shipLines,cust.province):0;
-  if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'},applied_taxes:[{tax_uid:'hst'}]});
+  if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'}});
+  // Tax follows the delivery province. ORDER scope taxes the items and the delivery charge together;
+  // auto-apply stays off, or Square adds its own 13% Ontario tax to every order.
+  const tax=taxFor(method,cust.province);
   const site=url.origin;
   const name=`${cust.firstName} ${cust.lastName}`;const addr=addressLine(cust);
   // Kept on the Square order so the order email (worker/orders.ts) and the dashboard have them.
@@ -140,7 +144,7 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
     idempotency_key:crypto.randomUUID(),
-    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'hst',catalog_object_id:HST_TAX_ID,scope:'LINE_ITEM'}],line_items:lineItems,...(discounts.length?{discounts}:{}),pricing_options:{auto_apply_taxes:true},...(extra?{metadata}:{})},
+    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'tax',name:tax.name,percentage:String(tax.rate),scope:'ORDER'}],line_items:lineItems,...(discounts.length?{discounts}:{}),pricing_options:{auto_apply_taxes:false},...(extra?{metadata}:{})},
     checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
     ...(extra?{pre_populated_data:prefill}:{}),
     // The details also ride on the payment note, which Square shows on the payment in the dashboard.

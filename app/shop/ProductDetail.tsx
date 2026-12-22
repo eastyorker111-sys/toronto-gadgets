@@ -72,7 +72,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           <h1>{p.name}</h1>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
           {computer ? <p className="sp">{p.specs.join(" · ")}</p> : p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
-          <div className="price"><b>{money(p.price)}</b><span>plus HST</span></div>
+          <div className="price"><b>{money(p.price)}</b><span>plus tax</span></div>
           {options.length > 1 && (
             <div className="cfg" role="group" aria-label="Choose a configuration">
               <p className="lbl">{options.length} configurations</p>
@@ -131,7 +131,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         ) : null}
         <div className="perks">
           <div><Icon name="pin" size={22} /><span><b>Free pickup in Toronto</b>By appointment, usually next business day</span></div>
-          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {money(rates.north)} territories, plus HST{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}</span></div>
+          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {rates.north === rates.nunavut ? `${money(rates.north)} territories` : `${money(rates.north)} Yukon & NWT · ${money(rates.nunavut)} Nunavut`}, plus tax{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}</span></div>
           <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
           <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
         </div>

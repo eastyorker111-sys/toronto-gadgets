@@ -8,10 +8,10 @@ export const SITE = "https://torontogadgets.com";
 
 // Google Merchant Center does not accept Canadian provinces in <g:region> (every product was
 // disapproved: "Invalid region"). For Canada it takes postal codes, and a first-letter prefix with
-// a wildcard ("M*") covers a whole province. X covers NT and NU, so it is listed once.
+// a wildcard ("M*") covers a whole province. X is shared by NT and NU, so those use three characters.
 const POSTAL_PREFIX = {
   NL: ["A"], NS: ["B"], PE: ["C"], NB: ["E"], QC: ["G", "H", "J"], ON: ["K", "L", "M", "N", "P"],
-  MB: ["R"], SK: ["S"], AB: ["T"], BC: ["V"], NT: ["X"], NU: [], YT: ["Y"],
+  MB: ["R"], SK: ["S"], AB: ["T"], BC: ["V"], NT: ["X0E", "X0G", "X1A"], NU: ["X0A", "X0B", "X0C"], YT: ["Y"],
 };
 
 // Brand names as they start a product name. Longest first so "Best Buy Essentials" wins over "Best".

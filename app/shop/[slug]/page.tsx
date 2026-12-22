@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const kind = nameWithKind(p);
   return {
     title: `${pageTitle(p, shopItems)} – ${money(p.price)} | Toronto Gadgets`,
-    description: `${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""}. ${cond}. ${money(p.price)} plus HST. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
+    description: `${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""}. ${cond}. ${money(p.price)} plus tax. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
     alternates: { canonical: `/shop/${p.slug}` },
   };
 }

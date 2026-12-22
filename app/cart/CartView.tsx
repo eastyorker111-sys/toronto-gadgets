@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
-import { FULFILMENT, HST, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
+import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
 import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
+// @ts-ignore plain JS module shared with the Worker (the tax Square adds)
+import { taxFor, taxCents } from "../../shop/tax.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square takes off)
 import { discountCents, normCode, MIN_ORDER } from "../../shop/discount.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
@@ -37,7 +39,8 @@ export default function CartView() {
   const fee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
   const zoneLabel: string = ZONES[zoneOf(cust.province) as keyof typeof ZONES].label;
   const off: number = discountCents(code, sub);
-  const tax = Math.round((sub + fee - off) * HST);
+  const taxRate: { name: string; rate: number; label: string } = taxFor(method, cust.province);
+  const tax: number = taxCents(sub + fee - off, taxRate.rate);
   const blocked = rows.some((r) => r.stock < r.quantity);
   async function applyCode() {
     const c = normCode(codeText);
@@ -159,7 +162,7 @@ export default function CartView() {
         ) : (
           <p className="code-note">Code <b>{code.code}</b> works on orders of {money(MIN_ORDER)} or more. <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></p>
         ))}
-        <div className="row"><span>HST (13%)</span><span>{money(tax)}</span></div>
+        <div className="row"><span>{taxRate.label}</span><span>{money(tax)}</span></div>
         <div className="row total"><span>Total</span><span>{money(sub + fee - off + tax)}</span></div>
         {!code && (codeOpen ? (
           <div className="code-box">
@@ -182,7 +185,7 @@ export default function CartView() {
       </aside>
       </div>
       <div className="tg-sticky cart-sticky">
-        <div><b>{money(sub + fee - off + tax)}</b><span>incl. HST</span></div>
+        <div><b>{money(sub + fee - off + tax)}</b><span>incl. {taxRate.name}</span></div>
         <a className="tg-btn" href="#details">Checkout</a>
       </div>
     </div>
