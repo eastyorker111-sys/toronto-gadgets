@@ -146,7 +146,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             <ul className="checks">{["Checked by us before it ships", "15-day Toronto Gadgets warranty", "Free pickup or tracked shipping"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
           </>)}
           <h3>Warranty &amp; returns</h3>
-          <p>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. Manufacturer warranty is not included or guaranteed. <Link href="/returns">Details →</Link></p>
+          <p>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. Manufacturer warranty is not included or guaranteed. <Link href="/returns#warranty">See what’s covered →</Link></p>
         </div>
         {guides.length > 0 && (
           <div className="guides">

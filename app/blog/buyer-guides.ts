@@ -239,7 +239,7 @@ export const buyerGuides: BuyerGuide[] = [
     faq: [
       ["Is a Fair grade laptop worth it?", "Yes, if looks matter less than price. Fair devices pass the same tests as Excellent ones and have the same 15-day warranty."],
       ["What does tested & used mean?", "Every used device is fully tested and given a grade: A Excellent, B Good or C Fair. Each listing states its real condition and exact specs."],
-      ["What does the warranty cover?", "Major issues found within 15 days. It does not cover damage after purchase, such as a broken screen or water damage."],
+      ["What does the warranty cover?", "Major defects reported within 15 days, like a device that won't turn on or charge, or a screen, keyboard or port that stops working. It does not cover damage after purchase, such as a broken screen or water damage, cosmetic wear shown in the grade, normal battery aging, software problems or a change of mind."],
     ],
   },
   {

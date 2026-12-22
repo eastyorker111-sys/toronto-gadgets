@@ -177,7 +177,7 @@ export default function CartView() {
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
         <ul className="mini">
-          <li><Icon name="shield" size={16} /><span>15-day Toronto Gadgets warranty (our own, not the manufacturer’s). <Link href="/returns">Details</Link></span></li>
+          <li><Icon name="shield" size={16} /><span>15-day Toronto Gadgets warranty (our own, not the manufacturer’s). <Link href="/returns#warranty">See what’s covered</Link></span></li>
           <li><Icon name="bench" size={16} /><span>Every device tested by hand</span></li>
           <li><Icon name="chat" size={16} /><span>Questions? WhatsApp or info@torontogadgets.com</span></li>
           <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>

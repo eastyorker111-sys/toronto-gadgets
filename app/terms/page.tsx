@@ -29,7 +29,7 @@ export default function Terms() {
       <h2>Photos</h2>
       <p>Some product photos are stock images and may show a similar model or colour. The item you receive is the exact model and condition described in the listing. Real photos are available by email on request.</p>
       <h2>Warranty and returns</h2>
-      <p>Every item is covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days of pickup or delivery for a repair, replacement or refund. Damage after purchase, such as a broken screen or water damage, is not covered. This is our own warranty, not a manufacturer warranty, and manufacturer warranty is not included or guaranteed. See <Link href="/returns">Warranty &amp; returns</Link>. Nothing in these terms limits your rights under the Ontario Consumer Protection Act.</p>
+      <p>Every item is covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days of pickup or delivery for a repair, replacement or refund. Damage after purchase, such as a broken screen or water damage, is not covered. This is our own warranty, not a manufacturer warranty, and manufacturer warranty is not included or guaranteed. What counts as a major defect, and what isn’t covered, is listed under <Link href="/returns#warranty">Warranty &amp; returns</Link>. Nothing in these terms limits your rights under the Ontario Consumer Protection Act.</p>
       <h2>Brands</h2>
       <p>Toronto Gadgets is an independent reseller. We are not affiliated with, authorized by, sponsored by or endorsed by any brand we sell. Brand and product names belong to their owners and are used only to describe the products.</p>
       <h2>Contact</h2>
