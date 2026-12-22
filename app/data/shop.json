@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T18:07:11.740Z",
+ "updatedAt": "2026-12-22T18:35:11.973Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -46,7 +46,7 @@
    "float": "/tg-float/TG-002.webp",
    "photoNote": "",
    "blurb": "A quiet tower workstation for heavy multitasking, rendering and VMs.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-002"
   },
   {
@@ -131,7 +131,8 @@
    "condition": "Tested & used (Excellent)",
    "specs": [
     "Core i7-12850HX",
-    "64 GB RAM",
+    "32 GB RAM",
+    "512 GB SSD",
     "RTX A2000",
     "16″ FHD+"
    ],
@@ -150,9 +151,9 @@
    "slug": "lenovo-thinkpad-p15s-gen-2",
    "name": "Lenovo ThinkPad P15s Gen 2",
    "category": "Workstations",
-   "price": 92900,
+   "price": 119900,
    "currency": "CAD",
-   "condition": "Open box",
+   "condition": "New",
    "specs": [
     "i7-1165G7",
     "16 GB RAM",
@@ -221,9 +222,9 @@
    "slug": "dell-pro-max-16",
    "name": "Dell Pro Max 16",
    "category": "Workstations",
-   "price": 234900,
+   "price": 249900,
    "currency": "CAD",
-   "condition": "Open box",
+   "condition": "New",
    "specs": [
     "Core Ultra 7 255H",
     "16 GB RAM",
@@ -272,7 +273,7 @@
    "slug": "lenovo-thinkpad-t14-gen-7-tg-012",
    "name": "Lenovo ThinkPad T14 Gen 7",
    "category": "Business laptops",
-   "price": 294900,
+   "price": 299900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -402,7 +403,7 @@
     "16 GB RAM",
     "512 GB SSD",
     "NVIDIA T600",
-    "15.6″"
+    "15.6″ 4K UHD"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/c00f9b2eaa3d5fce470841dc329b428a63f4760d/original.jpeg",
    "imageId": "CBJH2LGLKE67IJWQISTVF3EM",
@@ -419,9 +420,9 @@
    "slug": "lenovo-thinkpad-p16-gen-2",
    "name": "Lenovo ThinkPad P16 Gen 2",
    "category": "Workstations",
-   "price": 245900,
+   "price": 289900,
    "currency": "CAD",
-   "condition": "Tested & used (Good)",
+   "condition": "New",
    "specs": [
     "i7-13700HX",
     "32 GB RAM",
@@ -467,12 +468,12 @@
    "slug": "dell-precision-5570",
    "name": "Dell Precision 5570",
    "category": "Workstations",
-   "price": 126900,
+   "price": 119900,
    "currency": "CAD",
-   "condition": "Tested & used (Excellent)",
+   "condition": "New",
    "specs": [
     "i7-12800H",
-    "32 GB RAM",
+    "16 GB RAM",
     "512 GB SSD",
     "RTX A1000",
     "15.6″ touch"
@@ -507,7 +508,7 @@
    "float": "/tg-float/TG-021.webp",
    "photoNote": "",
    "blurb": "A 13-inch ThinkPad 2-in-1 with a touch screen and Core Ultra chip.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-021"
   },
   {
@@ -516,7 +517,7 @@
    "slug": "dell-precision-5570-tg-022",
    "name": "Dell Precision 5570",
    "category": "Workstations",
-   "price": 109900,
+   "price": 119900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
@@ -540,14 +541,14 @@
    "slug": "dell-precision-5570-tg-023",
    "name": "Dell Precision 5570",
    "category": "Workstations",
-   "price": 126900,
+   "price": 139900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
     "i7-12800H",
     "32 GB RAM",
     "512 GB SSD",
-    "4K screen"
+    "non-4K screen"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/169f486cbfad630ae76a86dc546fc2be8a566b05/original.jpeg",
    "imageId": "IQS52UBNIQQ3NJSOPZZR7G2U",
@@ -570,6 +571,7 @@
    "specs": [
     "i7-11800H",
     "32 GB RAM",
+    "256 GB SSD",
     "NVIDIA T1200",
     "16″ QHD+"
    ],
@@ -660,7 +662,7 @@
    "slug": "lenovo-thinkpad-x1-yoga-gen-6",
    "name": "Lenovo ThinkPad X1 Yoga Gen 6",
    "category": "2-in-1 & tablets",
-   "price": 62900,
+   "price": 74900,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -707,7 +709,7 @@
    "slug": "lenovo-thinkpad-t14s-gen-3",
    "name": "Lenovo ThinkPad T14s Gen 3",
    "category": "Business laptops",
-   "price": 49900,
+   "price": 59900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -791,7 +793,7 @@
    "float": "/tg-float/TG-033.webp",
    "photoNote": "",
    "blurb": "A 15.6-inch Dell workstation with 64 GB of RAM.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-033"
   },
   {
@@ -894,7 +896,7 @@
    "slug": "lenovo-thinkpad-t14-gen-2-tg-038",
    "name": "Lenovo ThinkPad T14 Gen 2",
    "category": "Business laptops",
-   "price": 54900,
+   "price": 59900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -942,7 +944,7 @@
    "slug": "lenovo-thinkpad-x1-yoga-gen-6-tg-040",
    "name": "Lenovo ThinkPad X1 Yoga Gen 6",
    "category": "2-in-1 & tablets",
-   "price": 62900,
+   "price": 69900,
    "currency": "CAD",
    "condition": "Tested & used (Good)",
    "specs": [
@@ -981,7 +983,7 @@
    "float": "/tg-float/TG-041.webp",
    "photoNote": "",
    "blurb": "A budget-friendly 14-inch ThinkPad for everyday tasks.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-041"
   },
   {
@@ -1052,7 +1054,7 @@
    "float": "/tg-float/TG-044.webp",
    "photoNote": "Photo is for illustration only. It shows a similar Surface Pro, not this actual unit. Real photos of this unit are available on request by email.",
    "blurb": "A classic Surface Pro tablet with keyboard, at a low price.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-044"
   },
   {
@@ -1218,7 +1220,7 @@
    "float": "/tg-float/TG-051.webp",
    "photoNote": "",
    "blurb": "A 15.6-inch ThinkPad workstation with 32 GB RAM and 1 TB storage.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-051"
   },
   {
@@ -1241,7 +1243,7 @@
    "float": "/tg-float/TG-052.webp",
    "photoNote": "",
    "blurb": "A 16-inch Intel MacBook Pro with 32 GB RAM and 1 TB storage.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-052"
   },
   {
@@ -1265,7 +1267,7 @@
    "float": "/tg-float/TG-053.webp",
    "photoNote": "",
    "blurb": "A 14-inch MacBook Pro with Apple's M1 Pro chip.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-053"
   },
   {
@@ -1289,7 +1291,7 @@
    "float": "/tg-float/TG-054.webp",
    "photoNote": "",
    "blurb": "A 13-inch Dell tablet with a detachable keyboard.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-054"
   },
   {
@@ -1337,7 +1339,7 @@
    "float": "/tg-float/TG-056.webp",
    "photoNote": "Photo is for illustration only. It shows the Dell Precision 5560, which looks the same. Real photos of this unit are available by email on request.",
    "blurb": "A 15.6-inch Dell mobile workstation in a slim body.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-056"
   },
   {
@@ -2111,7 +2113,7 @@
    "float": "/tg-float/TG-092.webp",
    "photoNote": "",
    "blurb": "",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-092"
   },
   {
@@ -2460,7 +2462,7 @@
    "float": "/tg-float/TG-107.webp",
    "photoNote": "",
    "blurb": "Microsoft's 2-in-1 tablet laptop in platinum silver.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-107"
   },
   {
@@ -2517,7 +2519,7 @@
    "slug": "lenovo-thinkpad-t14-gen-5-amd",
    "name": "Lenovo ThinkPad T14 Gen 5 (AMD)",
    "category": "Business laptops",
-   "price": 64900,
+   "price": 119900,
    "currency": "CAD",
    "condition": "Tested & used (Excellent)",
    "specs": [
@@ -2630,7 +2632,7 @@
    "float": "/tg-float/TG-114.webp",
    "photoNote": "",
    "blurb": "HP's premium 2-in-1 business laptop that folds into a tablet.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-114"
   },
   {
