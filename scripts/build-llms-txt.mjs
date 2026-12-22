@@ -10,6 +10,10 @@ const { items, updatedAt } = JSON.parse(await readFile("app/data/shop.json", "ut
 const guidesSrc = await readFile("app/blog/buyer-guides.ts", "utf8");
 const guides = [...guidesSrc.matchAll(/\n    slug: "([^"]+)",\n    title: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2] }));
 
+const repairsSrc = await readFile("app/data/repair-pages.ts", "utf8");
+const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", art: "[^"]+", title: "([^"]+)"[^\n]*\n\s*intro: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], intro: m[3] }));
+if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/data/repair-pages.ts");
+
 const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
 const inStock = items.filter((i) => i.stock !== 0);
 const byCat = new Map();
@@ -35,6 +39,15 @@ const lines = [
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",
+  "## Repairs and upgrades in East York, Toronto",
+  "Send a picture from any repair page, call or text (437) 237-6895 to get a quote. You get a price before any work starts. Independent shop, not authorized by Apple or other brands.",
+  ...repairs.map((r) => `- [${r.title} in Toronto](${SITE}/repairs/${r.slug}): ${r.intro}`),
+  "",
+  "## IT for businesses",
+  "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",
+  `- [Business quote](${SITE}/contact#business)`,
+  `- [Services](${SITE}/services)`,
+  "",
   "## Shop by model",
   ...FAMILIES.map((f) => {
     const n = familyItems(f, items).length;
@@ -58,4 +71,4 @@ for (const [cat, list] of byCat) {
 lines.push("", "## Optional", `- [Google product feed](${SITE}/google-shopping-feed.xml)`, `- [Sitemap](${SITE}/sitemap.xml)`, "");
 
 await writeFile("public/llms.txt", lines.join("\n"));
-console.log(`llms.txt: ${inStock.length} products, ${guides.length} guides`);
+console.log(`llms.txt: ${inStock.length} products, ${repairs.length} repair pages, ${guides.length} guides`);

@@ -107,14 +107,19 @@ const organizationJsonLd = {
     contactLinks.googleMaps,
     contactLinks.linkedIn,
     contactLinks.instagram,
-    "https://www.facebook.com/profile.php?id=61594279006933",
+    contactLinks.facebook,
+    contactLinks.yelp,
+    contactLinks.pinterest,
   ],
 };
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["ComputerStore", "ElectronicsStore"],
   "@id": "https://torontogadgets.com/#localbusiness",
+  parentOrganization: { "@id": "https://torontogadgets.com/#organization" },
+  sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.linkedIn],
+  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
   hasMap: contactLinks.googleMaps,
   name: "Toronto Gadgets",
   url: "https://torontogadgets.com",
@@ -140,6 +145,8 @@ const localBusinessJsonLd = {
     addressCountry: "CA",
   },
   areaServed: [
+    { "@type": "Place", name: "East York, Toronto, ON" },
+    { "@type": "City", name: "Toronto" },
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "United States" },
     { "@type": "AdministrativeArea", name: "GCC" },

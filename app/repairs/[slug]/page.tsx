@@ -37,7 +37,7 @@ export default async function RepairDevicePage({ params }: Props) {
   ];
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Service", name: `${p.title} in Toronto`, serviceType: p.title, url, description: p.intro,
-      provider: { "@id": `${SITE}/#localbusiness` }, areaServed: { "@type": "City", name: "Toronto" } },
+      provider: { "@id": `${SITE}/#localbusiness` }, areaServed: [{ "@type": "Place", name: "East York, Toronto, ON" }, { "@type": "City", name: "Toronto" }, { "@type": "Country", name: "Canada" }] },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
