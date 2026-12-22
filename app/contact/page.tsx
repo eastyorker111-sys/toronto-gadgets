@@ -46,7 +46,7 @@ export default function ContactPage() {
           </div>
         </div>
         <div className="ct-art" aria-hidden="true">
-          <span className="o lap"><Image src="/tg-cut/lat.webp" width={700} height={520} alt="" priority sizes="(max-width:600px) 240px, 340px" /></span>
+          <span className="o lap"><Image src="/repairs/laptop.webp" width={720} height={466} alt="" priority sizes="(max-width:600px) 240px, 340px" /></span>
           <span className="o hd"><Image src="/tg-cut/head2.webp" width={400} height={460} alt="" sizes="160px" /></span>
           <span className="say q">Is this one good for school?</span>
           <span className="say a">Yes. Here are two that fit.</span>
