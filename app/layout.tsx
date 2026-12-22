@@ -78,6 +78,8 @@ export const viewport: Viewport = {
 };
 
 /* ─── STRUCTURED DATA ─── */
+// Pickup is in East York; repairs, setup and delivery cover the whole GTA, and products ship across Canada.
+const GTA_AREAS = ["Toronto", "East York", "North York", "Scarborough", "Etobicoke", "York", "Mississauga", "Brampton", "Vaughan", "Markham", "Richmond Hill", "Pickering", "Ajax", "Whitby", "Oshawa", "Oakville", "Burlington", "Milton", "Newmarket", "Aurora"];
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -145,8 +147,7 @@ const localBusinessJsonLd = {
     addressCountry: "CA",
   },
   areaServed: [
-    { "@type": "Place", name: "East York, Toronto, ON" },
-    { "@type": "City", name: "Toronto" },
+    ...GTA_AREAS.map((name) => ({ "@type": "City", name: `${name}, ON` })),
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "United States" },
     { "@type": "AdministrativeArea", name: "GCC" },
