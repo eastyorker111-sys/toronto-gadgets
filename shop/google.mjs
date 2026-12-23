@@ -9,6 +9,7 @@ export const SITE = "https://torontogadgets.com";
 // Google Merchant Center does not accept Canadian provinces in <g:region> (every product was
 // disapproved: "Invalid region"). For Canada it takes postal codes, and a first-letter prefix with
 // a wildcard ("M*") covers a whole province. X is shared by NT and NU, so those use three characters.
+// A full three-character code goes in without a wildcard: "X0E*" got every product disapproved ("Invalid ZIP code").
 const POSTAL_PREFIX = {
   NL: ["A"], NS: ["B"], PE: ["C"], NB: ["E"], QC: ["G", "H", "J"], ON: ["K", "L", "M", "N", "P"],
   MB: ["R"], SK: ["S"], AB: ["T"], BC: ["V"], NT: ["X0E", "X0G", "X1A"], NU: ["X0A", "X0B", "X0C"], YT: ["Y"],
@@ -159,7 +160,7 @@ export function merchantFeed(items, catLabel = (c) => c) {
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
 ${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}    <g:identifier_exists>no</g:identifier_exists>
     <g:product_type>${esc(catLabel(i.category))}</g:product_type>
-${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc}*</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
+${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
   </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>
