@@ -60,10 +60,10 @@ export default function Guess() {
               </div>
               <p className="say" role="status">{told
                 ? <><b>{told.title}</b> You said {dollars(value)}. Our price is {money(p.price)}{Math.abs(told.off) > scale.step ? `, ${dollars(Math.abs(told.off))} ${told.off > 0 ? "less" : "more"}` : ""}.</>
-                : "Slide to your guess."}</p>
+                : "What do you think it costs? Move the slider."}</p>
               <div className="acts">{told
                 ? <><button type="button" className="tg-btn light" onClick={next}>{at + 1 < round.length ? "Next one" : "See my score"}</button><Link className="tg-btn line" href={productHref(p)}>See this one</Link></>
-                : <button type="button" className="tg-btn light" onClick={answer}>That’s my guess</button>}</div>
+                : <button type="button" className="tg-btn light" onClick={answer}>Show me the price</button>}</div>
             </div>
           </div>
         )}

@@ -1,39 +1,12 @@
-// The home page's "I need…" sentence and its two small games. Everything shown comes from the live
+// The home page's "Guess the price" game. Everything shown comes from the live
 // catalogue: only items in stock, with their real prices and specs.
-import { fitScores, isComputer, isLaptop, readSpecs } from "./specs.mjs";
+import { isComputer } from "./specs.mjs";
 
 const onShelf = (i) => i.stock > 0 && i.price > 0 && (i.float || i.localImage || i.image);
 /** Items whose cut-out photo isn't good enough to be the star of the page. */
 const POOR_CUTOUT = new Set(["TG-060", "TG-079", "TG-088", "TG-089"]);
 /** One of each model, keeping the order given. */
 const oneEach = (items) => { const seen = new Set(); return items.filter((i) => !seen.has(i.name) && seen.add(i.name)); };
-
-/* ---------- "I need…" ---------- */
-export const NEEDS = {
-  laptop: { label: "a laptop", is: isLaptop, dept: "computers" },
-  tablet: { label: "a 2-in-1", is: (i) => i.category === "2-in-1 & tablets", dept: "computers" },
-  audio: { label: "headphones", is: (i) => i.category === "Audio", dept: "audio" },
-  speaker: { label: "a speaker", is: (i) => i.category === "Speakers", dept: "audio" },
-  watch: { label: "a smartwatch", is: (i) => i.category === "Wearables", dept: "phones" },
-  keys: { label: "a keyboard or mouse", is: (i) => i.category === "Keyboards & mice", dept: "accessories" },
-  charger: { label: "a charger", is: (i) => i.category === "Charging & power", dept: "accessories" },
-  repair: { label: "a repair" },
-  team: { label: "tech for my team" },
-  other: { label: "something else" },
-};
-export const USES = { school: "school", office: "the office", design: "design and 3D", travel: "travel" };
-export const budgetsFor = (need) => (["laptop", "tablet"].includes(need) ? [700, 1000, 1500, 5000] : NEEDS[need].is ? [50, 80, 100, 150] : []);
-const useScore = (use, f) => (use === "design" ? f.design : use === "office" ? f.office : use === "travel" ? (f.carry ?? 0) * 0.7 + f.office * 0.3 : f.school * 0.6 + f.office * 0.4);
-
-/** Up to `n` different models in stock under the budget (in dollars), best for the job first. */
-export function answerNeed(items, { need, use, under }, n = 4) {
-  const { is } = NEEDS[need];
-  if (!is) return [];
-  const fits = items.filter((i) => onShelf(i) && is(i) && i.price < under * 100);
-  const laptops = ["laptop", "tablet"].includes(need);
-  fits.sort((a, b) => (laptops ? useScore(use, fitScores(b)) - useScore(use, fitScores(a)) || a.price - b.price : b.price - a.price));
-  return oneEach(fits).slice(0, n);
-}
 
 /* ---------- Guess the price ---------- */
 export const ROUNDS = 5;
@@ -65,31 +38,4 @@ export function judge(item, guess) {
   if (Math.abs(off) <= step) return { close: true, title: "Spot on.", off };
   if (close) return { close, title: "So close.", off };
   return { close, title: off > 0 ? "It’s less than you think." : "A little more than that.", off };
-}
-
-/* ---------- This or that ---------- */
-const spec = (i) => ({ ...readSpecs(i), fit: fitScores(i) });
-export const DUELS = [
-  { key: "size", ask: "On the couch or on a desk?", a: { v: "light", label: "Light to carry", is: (i, s) => s.screen && s.screen <= 14.2 && i.category !== "Workstations" }, b: { v: "big", label: "Big screen", is: (i, s) => s.screen >= 15 } },
-  { key: "style", ask: "How do you like to use it?", a: { v: "touch", label: "Touch and fold", is: (i) => i.category === "2-in-1 & tablets" }, b: { v: "classic", label: "Classic laptop", is: (i) => i.category !== "2-in-1 & tablets" } },
-  { key: "job", ask: "What’s a normal day?", a: { v: "daily", label: "Work, school, videos", is: (i) => i.category !== "Workstations" }, b: { v: "heavy", label: "Design, 3D, big projects", is: (i, s) => s.fit.design >= 60 } },
-  { key: "money", ask: "And your wallet says?", a: { v: "low", label: "Under $800", is: (i) => i.price < 80000 }, b: { v: "high", label: "The newer, the better", is: (i, s) => (s.speed ?? 0) >= 17 || /ultra/i.test(s.cpu) } },
-];
-/** Two pictures for each question, never the same model twice in the game. */
-export function duelPictures(items) {
-  const used = new Set();
-  const pool = oneEach(items.filter((i) => onShelf(i) && i.float && isLaptop(i))).map((item) => ({ item, s: spec(item) }));
-  const take = (side) => { const x = pool.find((p) => !used.has(p.item.name) && side.is(p.item, p.s)) || pool.find((p) => side.is(p.item, p.s)); if (x) used.add(x.item.name); return x?.item || null; };
-  return DUELS.map((d) => [take(d.a), take(d.b)]);
-}
-/** The three laptops that agree with most of the picks. Each says which picks it agrees with. */
-export function matchTaste(items, taste) {
-  const weight = { money: 1.5, size: 1.2, job: 1.1, style: 1 };
-  const scored = items.filter((i) => onShelf(i) && isLaptop(i)).map((item) => {
-    const s = spec(item);
-    const agrees = DUELS.map((d) => ({ d, side: [d.a, d.b].find((x) => x.v === taste[d.key]) })).filter(({ side }) => side?.is(item, s));
-    return { item, why: agrees.map(({ side }) => side.label), score: agrees.reduce((n, { d }) => n + weight[d.key], 0) + useScore(taste.job === "heavy" ? "design" : "office", s.fit) / 200 };
-  }).sort((a, b) => b.score - a.score || a.item.price - b.item.price);
-  const seen = new Set();
-  return scored.filter((x) => !seen.has(x.item.name) && seen.add(x.item.name)).slice(0, 3);
 }

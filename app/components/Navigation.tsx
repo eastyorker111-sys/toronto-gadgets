@@ -1,5 +1,5 @@
 "use client";
-// Site header: "For you / For business" strip, one short menu row that stays on screen with search and
+// Site header: "Shop online / Business quotes" strip, one short menu row that stays on screen with search and
 // the cart, and a For business menu that keeps every B2B page. On phones a search row sits under the
 // menu row; once it scrolls away, a search field takes the place of the shop name (same height, no jump).
 import Link from "next/link";
@@ -12,7 +12,6 @@ import { useCart } from "../lib/cart";
 import { DEPARTMENTS } from "../lib/shop";
 
 const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
-const QUICK: [string, string][] = [["computers", "Computers"], ["audio", "Audio"], ["accessories", "Accessories"]];
 const BUSINESS: [string, string][] = [
   ["/contact#business", "Get a business quote"],
   ["/contact?mode=custom#business", "Request your own item"],
@@ -67,8 +66,8 @@ export default function Navigation() {
   return (
     <>
     <nav className="tg-two" aria-label="Who are you shopping for?">
-      <Link href="/shop" className={forBusiness ? undefined : "on"} onClick={close}>For you <span>shop and buy online</span></Link>
-      <Link href="/contact#business" className={forBusiness ? "on" : undefined} onClick={close}>For business <span>get a quote</span></Link>
+      <Link href="/shop" className={forBusiness ? undefined : "on"} onClick={close}>Shop online</Link>
+      <Link href="/contact#business" className={forBusiness ? "on" : undefined} onClick={close}>Business quotes</Link>
     </nav>
     <header
       className={`tg-hdr${portal ? " portal-header" : ""}${scrolled ? " scrolled" : ""}`}
@@ -86,7 +85,6 @@ export default function Navigation() {
             <summary aria-current={pathname.startsWith("/shop") ? "page" : undefined}>Shop <span aria-hidden="true">▾</span></summary>
             <div>{SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}</div>
           </details>
-          {QUICK.map(([key, label]) => <Link key={key} href={`/shop?dept=${key}`} onClick={close}>{label}</Link>)}
           <Link href="/repairs" aria-current={pathname.startsWith("/repairs") ? "page" : undefined} onClick={close}>Repairs</Link>
           <Link href="/blog" aria-current={pathname.startsWith("/blog") ? "page" : undefined} onClick={close}>Guides</Link>
         </nav>
