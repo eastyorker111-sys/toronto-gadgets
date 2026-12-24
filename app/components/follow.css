@@ -1,0 +1,5 @@
+.follow{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
+.follow a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* On the dark request form */
+.rq .follow{margin-top:14px;font-size:14.5px;color:#cfcab8}
+.rq .follow a{color:var(--champagne);text-decoration:underline}

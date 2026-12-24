@@ -6,6 +6,7 @@ import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
+import FollowUs from "../components/FollowUs";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
@@ -132,6 +133,7 @@ export default function CartView() {
           {field("firstName", "First name", "given-name")}
           {field("lastName", "Last name", "family-name")}
           {field("email", "Email", "email", "email", true)}
+          <div className="f wide"><FollowUs /></div>
           {field("phone", "Phone", "tel", "tel", true)}
           {method !== "pickup" && (<>
             {field("address", "Street address", "address-line1", "text", true)}
