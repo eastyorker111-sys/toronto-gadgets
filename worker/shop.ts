@@ -140,8 +140,6 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   const metadata:Record<string,string>={tg_method:f.label,tg_name:name,tg_email:cust.email,tg_phone:cust.phone};
   if(addr) metadata.tg_address=addr.slice(0,255);
   if(code) metadata.tg_code=code.code;
-  // Lets the cart reminder (worker/cart-reminders.ts) see that this cart was paid.
-  if(/^[a-f0-9]{32}$/.test(String(body?.reminder))) metadata.tg_cart=String(body.reminder);
   const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{

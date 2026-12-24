@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { reminderToken, useCartReminder, useSavedCart } from "../lib/cart-reminder";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
@@ -15,8 +14,6 @@ import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
 import { taxFor, taxCents } from "../../shop/tax.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square takes off)
 import { discountCents, normCode, MIN_ORDER } from "../../shop/discount.mjs";
-// @ts-ignore plain JS module shared with the Worker (the wording people agree to)
-import { CONSENT_LABEL, CONSENT_TEXT } from "../../shop/cart-email.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
@@ -36,8 +33,6 @@ export default function CartView() {
   const [codeBusy, setCodeBusy] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   useEffect(() => setReady(true), []);
-  const reminder = useCartReminder(lines, cust.email);
-  const restoring = useSavedCart(items, live);
   // Keep the cart in step with live Square prices and stock.
   const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, category: it?.category ?? shopItems.find((s) => s.variationId === l.variationId)?.category ?? "", price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
@@ -64,7 +59,7 @@ export default function CartView() {
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "", reminder: reminderToken() }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "" }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       if (d.fields) setFieldErrors(d.fields);
@@ -80,7 +75,7 @@ export default function CartView() {
       {fieldErrors[k] && <span className="ferr">{fieldErrors[k]}</span>}
     </div>
   );
-  if (!ready || (restoring && !rows.length)) return <div className="shell cart-empty" />;
+  if (!ready) return <div className="shell cart-empty" />;
   if (!rows.length) return (
     <div className="shell cart-empty rise"><Icon name="bag" size={40} /><h1>Your cart is empty</h1><p>Browse tested laptops, workstations and tablets in stock in Toronto.</p><Link className="button" href="/shop">Shop our inventory →</Link></div>
   );
@@ -134,14 +129,9 @@ export default function CartView() {
         <h2 className="h3" id="details">Your details</h2>
         <p className="paynote left">All fields are required. We email your receipt and order number, and use your phone to arrange {method === "pickup" ? "pickup" : "delivery"}.</p>
         <div className="details">
-          {field("email", "Email", "email", "email", true)}
-          <div className="f wide">
-            <label className="nounit remind"><input type="checkbox" checked={reminder.on} onChange={(e) => reminder.setOn(e.target.checked)} aria-describedby="c-remind-note" /> {CONSENT_LABEL}</label>
-            <span className="remind-note" id="c-remind-note">{CONSENT_TEXT}</span>
-            {reminder.failed && <span className="ferr" role="status">We couldn’t set the reminder. Your cart still works as usual.</span>}
-          </div>
           {field("firstName", "First name", "given-name")}
           {field("lastName", "Last name", "family-name")}
+          {field("email", "Email", "email", "email", true)}
           {field("phone", "Phone", "tel", "tel", true)}
           {method !== "pickup" && (<>
             {field("address", "Street address", "address-line1", "text", true)}
