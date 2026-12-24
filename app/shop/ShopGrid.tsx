@@ -6,6 +6,7 @@ import ProductCard from "./ProductCard";
 import { useLiveShop } from "../lib/useLiveShop";
 import { DEPARTMENTS, catLabel, departmentOf, grade, groupByModel, money, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
+import RequestForm from "../request/RequestForm";
 // @ts-ignore plain JS module shared with the build scripts
 import { brandOf } from "../../shop/google.mjs";
 
@@ -139,7 +140,12 @@ export default function ShopGrid() {
           <h2 className="sr-only">Products</h2>
           <section className="tg-grid" aria-label="Products">
             {groups.map((g, i) => <ProductCard key={g.key} p={g.items[0]} options={g.items} priority={i < 3} />)}
-            {!groups.length && <p className="shop-empty">Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button> or <a href="/contact#message">tell us what you need</a> and we’ll find it.</p>}
+            {!groups.length && (
+              <div className="rq-none">
+                <p>Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button></p>
+                <RequestForm device={q.trim().slice(0, 150)} title="Not here today? We’ll look for it." />
+              </div>
+            )}
           </section>
         </div>
       </div>

@@ -4,6 +4,7 @@ import "./shop.css";
 import "./tools.css";
 import ShopGrid from "./ShopGrid";
 import FinderStrip from "../find/FinderStrip";
+import RequestStrip from "../request/RequestStrip";
 import CompareTray from "../compare/CompareTray";
 export const metadata = {
   title: "Shop laptops, audio & accessories in Toronto | Toronto Gadgets",
@@ -22,6 +23,7 @@ export default function Shop() {
         <ShopGrid />
       </Suspense>
       <div className="shell">
+        <RequestStrip />
         <div className="tg-b2b reveal">
           <div><p className="eb">For businesses</p><h2>Buying for a team, or need 5+ units?</h2><p>Get volume pricing and sourcing for any model.</p></div>
           <Link className="tg-btn light" href="/contact#business">Get a business quote →</Link>

@@ -8,6 +8,7 @@ import {sweepReviewAsks} from './reviews';
 import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
 import {handleContact} from './contact';
+import {handleWanted,sweepWanted} from './wanted';
 import {sweepFormLimits} from './form-guard';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
@@ -26,6 +27,7 @@ export default {
       :pathname.startsWith('/api/shop/')?await handleShop(request,env,ctx)
       :pathname==='/api/watch'?await handleWatch(request,env)
       :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
+      :pathname==='/api/request'?await handleWanted(request,env)
       :pathname==='/api/contact'?await handleContact(request,env)
       :new Response('Not found',{status:404});
     // API responses skip the static _headers file, so add the same security headers here.
@@ -34,11 +36,12 @@ export default {
     return out;
   },
   // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts), about orders due a review ask (worker/reviews.ts),
-  // and about price watches that now have a match (worker/watch.ts). Also clears day-old form limits (worker/form-guard.ts).
+  // and about price watches that now have a match (worker/watch.ts) or device requests that do (worker/wanted.ts). Also clears day-old form limits (worker/form-guard.ts).
   async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
     ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
     ctx.waitUntil(sweepReviewAsks(env).catch(e=>console.error('review sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
+    ctx.waitUntil(sweepWanted(env).catch(e=>console.error('request sweep failed',String(e))));
     ctx.waitUntil(sweepFormLimits(env).catch(e=>console.error('form limit sweep failed',String(e))));
   }
 };

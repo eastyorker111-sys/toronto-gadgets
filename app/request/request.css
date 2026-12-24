@@ -1,0 +1,42 @@
+/* "Find me a device": the form (on /request and in empty shop searches) and its strip in the shop. */
+.rq{background:var(--deep);color:#e8e2d0;border-radius:30px;padding:clamp(22px,3vw,40px);text-align:left}
+.rq h2,.mag .rq h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em;color:var(--champagne);margin:0 0 20px}
+.rq p{margin:0;font-size:17px}
+.rq .f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px;align-items:end}
+.rq .w{grid-column:span 2}
+.rq label{display:block;font-size:14.5px;font-weight:600}
+.rq label small{font-weight:400;font-size:13.5px}
+.rq input,.rq-strip input{font:inherit;font-weight:400;font-size:16px;min-height:54px;width:100%;padding:0 16px;border-radius:14px;border:0;background:var(--cream);color:var(--ink)}
+.rq label input{margin-top:6px}
+.rq input::placeholder,.rq-strip input::placeholder{color:#5f6f6a;opacity:1}
+.rq button,.rq-strip button{font:inherit;font-size:16px;font-weight:700;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--champagne);color:var(--deep);cursor:pointer;white-space:nowrap}
+.rq button:hover,.rq-strip button:hover{background:#fff}
+.rq button:disabled{opacity:.7;cursor:default}
+.rq :focus-visible,.rq-strip :focus-visible{outline:2.5px solid var(--champagne);outline-offset:3px}
+.rq .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0;opacity:0}
+.rq .err{margin-top:16px;font-weight:600;color:var(--champagne)}
+.rq .alt{margin-top:18px;font-size:14.5px}
+.rq-strip form{display:flex;gap:10px;flex:0 1 480px}
+.rq-strip label{flex:1;min-width:0}
+.tg-shop .rq-strip{margin-top:48px}
+.tg-grid>.rq-none{grid-column:1/-1}
+.rq-none>p{margin:0 0 18px}
+/* An empty search already shows the full form, so the strip would repeat it. */
+.tg-shop:has(.rq) .rq-strip{display:none}
+
+.rq-main{padding-top:44px}
+.rq-art{position:relative;width:min(100%,460px);aspect-ratio:1.2;justify-self:center}
+.rq-art .o{position:absolute;display:block;filter:drop-shadow(0 24px 20px rgba(41,59,59,.3))}
+.rq-art .o img{display:block;width:100%;height:auto}
+.rq-art .lap{left:4%;bottom:0;width:72%}
+.rq-art .wat{right:3%;bottom:4%;width:24%}
+.rq-art .bud{right:5%;top:36%;width:19%}
+.rq-art .say{position:absolute;font-weight:600;font-size:15px;line-height:1.3;padding:11px 17px;border-radius:20px;box-shadow:0 14px 24px -14px rgba(28,41,41,.55)}
+.rq-art .q{left:0;top:0;background:var(--cream);color:var(--deep);border-bottom-left-radius:5px}
+.rq-art .a{right:0;top:14%;background:var(--deep);color:var(--champagne);border-bottom-right-radius:5px}
+@media (max-width:900px){.rq .f{grid-template-columns:1fr 1fr}.rq-strip form{margin-top:18px}}
+@media (max-width:600px){
+  .rq .f{grid-template-columns:1fr}.rq .w{grid-column:auto}.rq button{width:100%}
+  .rq-strip form{flex-direction:column}
+  .rq-art{width:min(100%,320px)}.rq-art .say{font-size:13.5px;padding:9px 13px}
+}

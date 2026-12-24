@@ -42,6 +42,7 @@ const lines = [
   `- [Grades explained](${SITE}/blog/tested-and-used-grades-explained): what Grade A, B and C mean`,
   `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac, home and business desktop repairs, data recovery, RAM and SSD upgrades, quotes by picture, IT setup for businesses`,
   `- [Warranty](${SITE}/returns): 15-day warranty`,
+  `- [Find it for me](${SITE}/request): tell us a device we don't have, and we email you when we find one`,
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",

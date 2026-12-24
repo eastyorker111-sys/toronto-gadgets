@@ -45,7 +45,7 @@ export default function ProductCard({ p, priority, options }: { p: ShopItem; pri
               <Icon name={added ? "check" : "plus"} size={20} />
             </button>
           ) : (
-            <Link className="ask" href={`/contact?find=${encodeURIComponent(p.name)}#message`}>Ask us to find one</Link>
+            <Link className="ask" href={`/request?device=${encodeURIComponent(p.name)}`}>Ask us to find one</Link>
           )}
         </div>
         {isComputer(p) && p.stock > 0 && <CompareButton slug={p.slug} name={p.name} className="cmpb" />}

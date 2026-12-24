@@ -30,7 +30,7 @@ export default function Finder() {
   };
   const { picks, exact, lightDesign } = findLaptops(items, answers) as { picks: { label: string; item: ShopItem; why: string }[]; exact: boolean; lightDesign: boolean };
   const wanted = Q.want.options.find(([v]) => v === answers.want)![1].toLowerCase();
-  const ask = `/contact?find=${encodeURIComponent(`a laptop (${KEYS.map((k) => Q[k].options.find(([v]) => v === answers[k])![1]).join(", ")})`)}#message`;
+  const ask = `/request?device=${encodeURIComponent(`Laptop (${KEYS.map((k) => Q[k].options.find(([v]) => v === answers[k])![1]).join(", ")})`)}`;
   return (
     <div className="shell find-page">
       <section className="find-panel">
