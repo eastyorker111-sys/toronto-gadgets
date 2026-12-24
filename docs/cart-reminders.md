@@ -16,4 +16,6 @@ A shopper who ticks "Email me my cart if I don't finish" in the cart gets one em
 
 Off: run `stopCartReminders`, and delete the `cart-mailer` row so the box stops collecting.
 
+Try it live: tick the box with your own address, set that row's `updated_at` 4 hours back in D1, then run `testCartReminder` in the script.
+
 Tests: `node --test test/cart-reminders.test.mjs`.
