@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 };
 export default function Privacy() {
   return <article className="shell quote-page privacy-copy">
-    <h1>Privacy information</h1><p>Updated December 22, 2026.</p>
+    <h1>Privacy information</h1><p>Updated December 24, 2026.</p>
     <h2>TG Networking supplier accounts</h2>
     <p>We collect your business contact details, trade activity, supply terms and participation choices to review your supplier application. Account credentials are stored as salted password hashes; a necessary, secure session cookie keeps you signed in for up to 12 hours. Keep your recovery code private. Contact email ownership is checked during business review; registration does not verify your identity or approve membership.</p>
     <p>Cloudflare stores private account, inventory and enquiry records for the portal. Original inventory CSV files are filed in our private Google Drive, and application and enquiry records are transferred to our private CRM. Records awaiting transfer remain saved in the portal. These providers, along with Vercel, may process data outside Canada.</p>
