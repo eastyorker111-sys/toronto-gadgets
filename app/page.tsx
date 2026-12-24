@@ -13,7 +13,7 @@ import TrustBar from "./components/TrustBar";
 import RepairArt from "./repairs/RepairArt";
 import ReviewBand from "./components/ReviewBand";
 import { DEPARTMENTS } from "./lib/shop";
-const DEPT_CUT: Record<string, string> = { computers: "hp", audio: "head2", phones: "fitbit", accessories: "charge" };
+const DEPT_CUT: Record<string, string> = { computers: "spro", audio: "head2", phones: "fitbit", accessories: "charge" };
 const faqs = [
   [
     "Where does your shop stock come from?",
