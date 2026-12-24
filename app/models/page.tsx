@@ -31,7 +31,7 @@ export default function ModelsIndex() {
               return (
                 <Link key={g.slug} href={`/models/${g.slug}`}>
                   <h2>{g.name}</h2>
-                  <p>RAM {g.ram.toLowerCase()} · SSD {g.ssd} · {g.charger}</p>
+                  <p>RAM {g.ram.replace("Up to", "up to")} · SSD {g.ssd} · {g.charger}</p>
                   <span>{n ? `${n} in stock · ` : ""}Read the guide →</span>
                 </Link>
               );

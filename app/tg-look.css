@@ -162,3 +162,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .article-page a[class*="text-[#3d6666]"]{color:var(--dark)!important;text-decoration:underline;text-underline-offset:3px}
 /* eyebrows */
 :is(.content-page,.category-page,.quote-page) .eyebrow{font-size:12.5px;letter-spacing:.12em;font-weight:600;color:var(--muted)}
+
+/* Same look everywhere (Dec 24 2026) */
+.breadcrumbs{align-items:center}
+.network-brand{color:var(--dark)}
+.networking-page .network-note{background:var(--surface);border-left:0;border-radius:24px}
+.networking-page .secondary-button{border-radius:999px;border:2px solid var(--dark);background:transparent;color:var(--dark)}
+.networking-page .hero-actions{margin-top:18px;gap:12px}
+@media(max-width:600px){.ship-rates{display:block;overflow-x:auto}.ship-rates th,.ship-rates td{padding:8px 7px;font-size:13px}}
+.lost{text-align:center;padding-block:clamp(50px,9vw,110px)}
+.lost h1{font-size:clamp(38px,5vw,70px);line-height:1.05;letter-spacing:-.025em;margin:0}
+.lost p{font-size:18px;margin:16px 0 26px}
+.lost div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
