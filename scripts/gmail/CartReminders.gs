@@ -35,10 +35,19 @@ function stopCartReminders() {
 function sendCartReminders() {
   cartMailAccount_();
   var hour = Number(Utilities.formatDate(new Date(), 'America/Toronto', 'H'));
-  if (hour < 9 || hour >= 20) return;
+  if (hour >= 9 && hour < 20) sendDueCartReminders_(CART_MAIL.perRun);
+}
+
+// Sends the next due reminder now, at any hour. For testing with your own cart.
+function testCartReminder() {
+  cartMailAccount_();
+  sendDueCartReminders_(1);
+}
+
+function sendDueCartReminders_(max) {
   var key = PropertiesService.getScriptProperties().getProperty(CART_MAIL.keyName);
   if (!key) return;
-  for (var i = 0; i < CART_MAIL.perRun && MailApp.getRemainingDailyQuota() > CART_MAIL.keepForOrders; i++) {
+  for (var i = 0; i < max && MailApp.getRemainingDailyQuota() > CART_MAIL.keepForOrders; i++) {
     var res = UrlFetchApp.fetch(CART_MAIL.url, {method: 'post', headers: {Authorization: 'Bearer ' + key}, muteHttpExceptions: true});
     if (res.getResponseCode() !== 200) { console.error('Cart mail: website answered ' + res.getResponseCode()); return; }
     var mail = JSON.parse(res.getContentText()).mail;
