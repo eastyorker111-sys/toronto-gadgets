@@ -112,7 +112,7 @@ export default async function UsedModelPage({ params }: Props) {
         <div className="kick"><span>{list.length ? "In stock now" : "Nothing in stock right now"}</span><Link href="/shop">See the whole shop →</Link></div>
         {groups.length > 0
           ? <div className="product-grid">{groups.map(({ p, options }, i) => <ProductCard key={p.id} p={p} options={options} priority={i < 4} />)}</div>
-          : <p className="us-empty">They sell fast. Set a price watch above and we&apos;ll tell you when the next one comes in, or <Link href={`/request?device=${encodeURIComponent(f.name)}`}>ask us to find one</Link>.</p>}
+          : <p className="us-empty">They sell fast. Set a price watch above and we&apos;ll tell you when the next one comes in, or <Link href={`/request?model=${encodeURIComponent(f.name)}`}>ask us to find one</Link>.</p>}
       </section>
 
       {rows.length > 1 && (

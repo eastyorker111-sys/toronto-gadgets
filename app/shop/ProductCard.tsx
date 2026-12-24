@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+// @ts-ignore plain JS module shared with the Worker
+import { requestHref } from "../../shop/wanted.mjs";
 import { useState } from "react";
 import { addToCart } from "../lib/cart";
 import { catLabel, grade, money, photo, productHref, type ShopItem } from "../lib/shop";
@@ -45,7 +47,7 @@ export default function ProductCard({ p, priority, options }: { p: ShopItem; pri
               <Icon name={added ? "check" : "plus"} size={20} />
             </button>
           ) : (
-            <Link className="ask" href={`/request?device=${encodeURIComponent(p.name)}`}>Ask us to find one</Link>
+            <Link className="ask" href={requestHref(p)}>Ask us to find one</Link>
           )}
         </div>
         {isComputer(p) && p.stock > 0 && <CompareButton slug={p.slug} name={p.name} className="cmpb" />}

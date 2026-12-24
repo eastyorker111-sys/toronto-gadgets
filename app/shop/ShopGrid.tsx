@@ -143,7 +143,7 @@ export default function ShopGrid() {
             {!groups.length && (
               <div className="rq-none">
                 <p>Nothing matches yet. <button type="button" className="linkish" onClick={clear}>Clear filters</button></p>
-                <RequestForm device={q.trim().slice(0, 150)} title="Not here today? We’ll look for it." />
+                <RequestForm model={q.trim().slice(0, 150)} title="Not here today? We’ll look for it." />
               </div>
             )}
           </section>

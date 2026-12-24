@@ -10,7 +10,7 @@ const SITE = "https://torontogadgets.com";
 const url = `${SITE}/request`;
 export const metadata: Metadata = {
   title: { absolute: "Can’t find a device? We’ll look for it | Toronto Gadgets" },
-  description: "Tell us which laptop, phone, tablet or gadget you want and your budget. We look for it in Toronto and email you when we find one. Free to ask.",
+  description: "Pick the processor, RAM, SSD and year you want, for home or business. We look for it in Toronto and email you when we find one. Free to ask.",
   alternates: { canonical: url },
 };
 const jsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -26,7 +26,7 @@ export default function RequestPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">Find it for me</span></nav>
           <h1>Can’t find it? <em className="it">We’ll look for it.</em></h1>
-          <p className="gd-dek">Tell us the device you want and leave your email. We’ll look around and come back to you with what we find.</p>
+          <p className="gd-dek">Pick the specs, leave your email. We’ll look around and come back to you with what we find.</p>
         </div>
         <div className="rq-art" aria-hidden="true">
           <span className="o lap"><Image src="/tg-cut/mbp.webp" width={720} height={500} alt="" priority sizes="(max-width:600px) 240px, 340px" /></span>
@@ -40,7 +40,7 @@ export default function RequestPage() {
       <section className="shell rp-steps" aria-labelledby="rq-how">
         <h2 id="rq-how" className="sr-only">How it works</h2>
         <ol style={{ gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}>
-          <li><h3>You tell us</h3><p>The exact model, or just what it’s for.</p></li>
+          <li><h3>You tell us</h3><p>Pick the processor, RAM, SSD and year, or name the model.</p></li>
           <li><h3>We look for one</h3><p>We check what we have and what’s coming in.</p></li>
           <li><h3>We email you</h3><p>The details, the condition and the price. You decide.</p></li>
         </ol>

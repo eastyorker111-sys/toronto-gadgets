@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+// @ts-ignore plain JS module shared with the Worker
+import { requestHref } from "../../shop/wanted.mjs";
 import { useState } from "react";
 import ProductCard, { cartLineFor } from "./ProductCard";
 import { addToCart } from "../lib/cart";
@@ -102,7 +104,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           ) : (
             <>
               <p className="stk out">Sold out</p>
-              <Link className="tg-btn ghost full" href={`/request?device=${encodeURIComponent(p.name)}`}>Find me one like this →</Link>
+              <Link className="tg-btn ghost full" href={requestHref(p)}>Find me one like this →</Link>
             </>
           )}
           <p className="biz"><Icon name="briefcase" size={16} />Buying 5+? <Link href={`/contact?mode=custom&item=${encodeURIComponent(p.name)}#business`}>Get a business quote →</Link></p>

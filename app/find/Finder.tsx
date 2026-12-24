@@ -30,7 +30,9 @@ export default function Finder() {
   };
   const { picks, exact, lightDesign } = findLaptops(items, answers) as { picks: { label: string; item: ShopItem; why: string }[]; exact: boolean; lightDesign: boolean };
   const wanted = Q.want.options.find(([v]) => v === answers.want)![1].toLowerCase();
-  const ask = `/request?device=${encodeURIComponent(`Laptop (${KEYS.map((k) => Q[k].options.find(([v]) => v === answers[k])![1]).join(", ")})`)}`;
+  // The top of the chosen price range goes along as the budget; "over $1,200" has no top.
+  const cap = { low: 700, mid: 1200 }[answers.spend];
+  const ask = `/request?kind=laptop${cap ? `&max=${cap}` : ""}`;
   return (
     <div className="shell find-page">
       <section className="find-panel">

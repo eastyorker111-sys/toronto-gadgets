@@ -86,7 +86,7 @@ export default async function ModelGuidePage({ params }: Props) {
         <div className="kick"><span>{list.length ? `${g.name} in stock now` : `No ${g.name} in stock right now`}</span><Link href={g.family ? `/used/${g.family}` : "/shop"}>See similar laptops →</Link></div>
         {groups.length > 0
           ? <div className="product-grid">{groups.map(({ p, options }, i) => <ProductCard key={p.id} p={p} options={options} priority={i < 2} />)}</div>
-          : <p className="us-empty">We get them in often. <Link href={`/request?device=${encodeURIComponent(g.name)}`}>Ask us to find one</Link>, or <Link href="/find">see what fits you</Link>.</p>}
+          : <p className="us-empty">We get them in often. <Link href={`/request?model=${encodeURIComponent(g.name)}`}>Ask us to find one</Link>, or <Link href="/find">see what fits you</Link>.</p>}
       </section>
 
       <section className="shell mg-help">
