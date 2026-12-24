@@ -47,7 +47,7 @@ export default async function ModelGuidePage({ params }: Props) {
   const others = MODEL_GUIDES.filter((o) => o.slug !== g.slug && o.brand === g.brand);
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name}: upgrades, charger and specs`, url, inLanguage: "en-CA",
-      about: { "@type": "Product", name: g.name, brand: { "@type": "Brand", name: g.brand } },
+      about: { "@type": "Thing", name: g.name },
       author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, isBasedOn: g.source.url, dateModified: "2026-12-22" },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },

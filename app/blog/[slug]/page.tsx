@@ -44,7 +44,7 @@ export default async function GuidePage({ params }: Props) {
       image: [`${SITE}/tg-cut/${g.cut}.webp`, `${SITE}/brand/social-share.png`],
       author: { "@type": "Organization", name: "Toronto Gadgets", url: `${SITE}/about` },
       publisher: { "@type": "Organization", name: "Toronto Gadgets", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/brand/tg-symbol.png` } },
-      ...(products.length ? { mentions: products.map(({ p }) => ({ "@type": "Product", name: p.name, url: `${SITE}/shop/${p.slug}` })) } : {}),
+      ...(products.length ? { mentions: products.map(({ p }) => ({ "@type": "Thing", name: p.name, url: `${SITE}/shop/${p.slug}` })) } : {}),
     },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
