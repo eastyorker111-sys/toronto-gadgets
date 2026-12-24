@@ -98,9 +98,9 @@ export default function RequestForm({ model = "", title = "What do you need?" }:
           <input type="email" required maxLength={120} value={email} autoComplete="email" placeholder="you@email.com" onChange={(e) => setEmail(e.target.value)} />
         </label>
         <input ref={hp} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+        <DealsBox email={email} source="request" />
         <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Find it for me →"}</button>
       </div>
-      <DealsBox email={email} source="request" />
       {error && <p className="err" role="alert">{error}</p>}
       <p className="or">Rather write to us? <a href={requestMailto(readPicks(p))}>Email us the device you want</a></p>
       <p className="alt">Free to ask. We only use your email for this request, unless you tick a box to get more.</p>
