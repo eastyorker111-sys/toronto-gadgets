@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 // @ts-ignore plain JS module shared with the Worker
 import { requestHref } from "../../shop/wanted.mjs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard, { cartLineFor } from "./ProductCard";
 import { addToCart } from "../lib/cart";
+import { rememberSeen } from "../lib/seen";
 import { useLiveShop } from "../lib/useLiveShop";
 import { GRADE_TEXT, catLabel, conditionBadge, grade, isTested, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
@@ -41,6 +42,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const p = items.find((i) => i.id === initial.id) || initial;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  useEffect(() => rememberSeen(initial.slug), [initial.slug]);
   const img = photo(p);
   const max = Math.min(5, p.stock);
   const options = items.filter((x) => x.name.toLowerCase() === p.name.toLowerCase()).sort((a, b) => a.price - b.price);

@@ -63,7 +63,7 @@
 .cart-qty{display:flex;align-items:center;gap:14px;margin-top:8px}.linkish{border:0;background:none;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;display:inline-flex;gap:4px;align-items:center}.linkish:hover{color:var(--ink)}
 .warn{color:#8a3b30!important;font-size:13px}
 .continue{font-size:13px;margin-top:18px}.continue a{text-decoration:underline}
-.summary{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;align-self:start;position:sticky;top:20px}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;align-self:start;position:sticky;top:96px}
 .summary h2{font-size:20px;margin:0 0 14px;letter-spacing:-.3px}.summary .row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}.summary .row.first{margin-top:12px}
 .summary .total{font-size:18px;font-weight:600;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 .choice{border:1px solid var(--line);border-radius:5px;padding:11px 13px;margin:8px 0;font-size:13px;display:flex;gap:10px;cursor:pointer;transition:border-color .2s,background .2s}
@@ -230,7 +230,7 @@
 /* product page */
 .tg-pdp-wrap{padding-bottom:30px}
 .tg-pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;padding-top:18px;align-items:start}
-.tg-pdp .gal{position:sticky;top:18px}
+.tg-pdp .gal{position:sticky;top:94px}
 .tg-pdp .main{position:relative;display:grid;place-items:center;aspect-ratio:1.1/1;border-radius:34px;background:radial-gradient(circle at 50% 50%,#fbf3df 0,rgba(251,243,223,0) 66%),var(--surface);padding:8%;overflow:hidden}
 .tg-pdp .main img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .tg-pdp .main.bl img{mix-blend-mode:multiply}
@@ -324,7 +324,7 @@
 .tg-cartp .choice em{font-style:normal;font-weight:700;white-space:nowrap}
 .tg-cartp .details input:not([type=checkbox]),.tg-cartp .details select{background:var(--cream);border:1.5px solid var(--soft);border-radius:12px;padding:11px 12px;font-size:15px}
 .tg-cartp .paynote.left{text-align:left;font-size:13px}
-.tg-cartp .summary{background:var(--cream);border:1.5px solid var(--dark);border-radius:26px;padding:26px;position:sticky;top:20px}
+.tg-cartp .summary{background:var(--cream);border:1.5px solid var(--dark);border-radius:26px;padding:26px;position:sticky;top:96px}
 .tg-cartp .summary h2{font-size:26px;margin:0 0 6px}
 .tg-cartp .summary .row{font-size:15px;padding:7px 0}
 .tg-cartp .summary .total{border-top:1.5px solid var(--dark);font-size:18px;align-items:baseline}

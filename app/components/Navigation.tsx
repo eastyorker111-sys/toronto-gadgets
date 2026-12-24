@@ -1,8 +1,9 @@
 "use client";
-// Site header (Dec 2026 "one look" design): warranty strip, one short menu row with search,
-// a For business menu that keeps every B2B page, and the cart.
+// Site header: "For you / For business" strip, one short menu row that stays on screen with search and
+// the cart, and a For business menu that keeps every B2B page. On phones a search row sits under the
+// menu row; once it scrolls away, a search field takes the place of the shop name (same height, no jump).
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Brand from "./Brand";
 import Icon from "./Icon";
@@ -30,6 +31,14 @@ export default function Navigation() {
   const bizMenu = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 150);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
+  const forBusiness = BUSINESS.some(([href]) => pathname === href.split(/[?#]/)[0] && pathname !== "/repairs" && pathname !== "/about");
   const count = useCart().reduce((n, l) => n + l.quantity, 0);
   const close = () => {
     setOpen(false);
@@ -51,25 +60,27 @@ export default function Navigation() {
     <form className="tg-search" role="search" onSubmit={search}>
       <Icon name="search" size={17} />
       <label htmlFor={id} className="sr-only">Search the shop</label>
-      <input id={id} type="search" placeholder="Search the shop" value={q} onChange={(e) => setQ(e.target.value)} />
+      <input id={id} type="search" placeholder={id === "tg-search-mini" ? "Search" : "Search the shop"} value={q} onChange={(e) => setQ(e.target.value)} />
     </form>
   );
+  const portal = pathname.startsWith("/tg-networking/account");
   return (
+    <>
+    <nav className="tg-two" aria-label="Who are you shopping for?">
+      <Link href="/shop" className={forBusiness ? undefined : "on"} onClick={close}>For you <span>shop and buy online</span></Link>
+      <Link href="/contact#business" className={forBusiness ? "on" : undefined} onClick={close}>For business <span>get a quote</span></Link>
+    </nav>
     <header
-      className={pathname.startsWith("/tg-networking/account") ? "tg-hdr portal-header" : "tg-hdr"}
+      className={`tg-hdr${portal ? " portal-header" : ""}${scrolled ? " scrolled" : ""}`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) { close(); menuButton.current?.focus(); }
       }}
     >
-      <p className="tg-ann">
-        <span>Tested by hand in Toronto</span><i aria-hidden="true">|</i>
-        <span><b>15-day warranty</b> on everything</span><i aria-hidden="true">|</i>
-        <span>Free pickup · Canada Post tracked shipping</span>
-      </p>
       <div className="shell tg-row">
         <Link href="/" aria-label="Toronto Gadgets home" onClick={close} className="tg-logo">
           <Brand />
         </Link>
+        {scrolled && <div className="tg-mini">{searchBox("tg-search-mini")}</div>}
         <nav className="tg-nav" aria-label="Main navigation">
           <details className="tg-dd" ref={shopMenu} onKeyDown={escMenu(shopMenu)} onToggle={onlyOne(shopMenu)}>
             <summary aria-current={pathname.startsWith("/shop") ? "page" : undefined}>Shop <span aria-hidden="true">▾</span></summary>
@@ -100,7 +111,6 @@ export default function Navigation() {
       </div>
       {open && (
         <nav className="tg-mnav shell" id="mobile-nav" aria-label="Mobile navigation">
-          {searchBox("tg-search-mobile")}
           <Link href="/repairs" onClick={close}><b>Repairs &amp; upgrades</b></Link>
           <p className="h">Shop</p>
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
@@ -113,5 +123,7 @@ export default function Navigation() {
         </nav>
       )}
     </header>
+    {!portal && <div className="shell tg-find-row">{searchBox("tg-search-row")}</div>}
+    </>
   );
 }

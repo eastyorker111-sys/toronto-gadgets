@@ -1,49 +1,33 @@
 import Link from "next/link";
+import Image from "next/image";
 import catalog from "./data/catalog.json";
 import "./shop/shop.css";
 import "./shop/tools.css";
+import "./repairs/repairs.css";
 import "./magazine.css";
-import Image from "next/image";
-import HomeMotion from "./home/HomeMotion";
-import FinderStrip from "./find/FinderStrip";
+import "./home/home.css";
+import Need from "./home/Need";
+import Guess from "./home/Guess";
+import ThisOrThat from "./home/ThisOrThat";
+import Seen from "./home/Seen";
+import Tile from "./home/Tile";
 import CompareTray from "./compare/CompareTray";
 import TrustBar from "./components/TrustBar";
-import ProductCard from "./shop/ProductCard";
-import RepairsCard from "./repairs/RepairsCard";
-import Icon from "./components/Icon";
+import RepairArt from "./repairs/RepairArt";
 import ReviewBand from "./components/ReviewBand";
-import { buyerGuides } from "./blog/buyer-guides";
-import { DEPARTMENTS, departmentOf, money, shopItems } from "./lib/shop";
-const homepageCategories = ["servers", "laptops", "workstations", "network", "storage", "mobile", "peripherals"]
-  .flatMap((slug) => catalog.filter((category) => category.slug === slug));
-const inStock = shopItems.filter((p) => p.stock > 0);
-const fromPrice = (key: string) => {
-  const list = inStock.filter((p) => departmentOf(p) === key).map((p) => p.price);
-  return list.length ? money(Math.min(...list)) : null;
-};
-const bySlug = (slug: string) => shopItems.find((p) => p.slug === slug);
-/** Cut-out product photos (public/tg-cut) that float in the hero. */
-const HERO: { cut: string; slug: string; label: string; x: number; y: number; w: number }[] = [
-  { cut: "mbp", slug: "apple-macbook-pro-14-2021", label: "MacBook Pro 14″", x: 10, y: 24, w: 64 },
-  { cut: "hp", slug: "sudio-k2-over-ear-headphones-white", label: "Sudio K2", x: 64, y: 0, w: 30 },
-  { cut: "watch", slug: "choetech-smartwatch", label: "Smartwatch", x: 72, y: 50, w: 25 },
-  { cut: "sony", slug: "sony-srs-xb100-bluetooth-speaker-light-grey", label: "Sony XB100", x: 2, y: 56, w: 18 },
-  { cut: "buds", slug: "google-pixel-buds-pro", label: "Pixel Buds Pro", x: 50, y: 72, w: 15 },
-  { cut: "spk", slug: "blueseed-portable-bluetooth-speaker", label: "Blueseed", x: 2, y: 6, w: 24 },
-];
-const INDEX: { key: string; title: string; text: string; cut: string; href: string }[] = [
-  { key: "computers", title: "Computers", text: "Laptops, workstations, 2-in-1s and desktops", cut: "mbp16", href: "/shop?dept=computers" },
-  { key: "audio", title: "Audio", text: "Headphones, earbuds and speakers", cut: "head2", href: "/shop?dept=audio" },
-  { key: "phones", title: "Phones & wearables", text: "Smartwatches, cases and mounts", cut: "fitbit", href: "/shop?dept=phones" },
-  { key: "accessories", title: "Accessories", text: "Keyboards, chargers, cables and hubs", cut: "kb", href: "/shop?dept=accessories" },
-  { key: "business", title: "IT & business", text: "Servers, networking and appliances by quote", cut: "hub", href: "/contact?mode=custom#business" },
-];
-const PICKS: [string, string][] = [
-  ["apple-macbook-pro-14-2021", "mbp"], ["google-pixel-buds-pro", "buds"], ["lenovo-thinkpad-p53", "p53"], ["sony-srs-xb100-bluetooth-speaker-light-grey", "sony"],
-  ["microsoft-surface-pro-9", "spro"], ["belkin-boostcharge-power-bank", "pbank"], ["choetech-smartwatch", "watch"], ["mophie-wireless-charging-base", "charge"],
-];
-const GUIDES: [string, string][] = [["buy-used-business-laptop-toronto", "lat"], ["tested-and-used-grades-explained", "mbp16"], ["used-surface-pro-buying-guide", "spro"]];
+import Icon from "./components/Icon";
+import { DEPARTMENTS, shopItems } from "./lib/shop";
+const DEPT_CUT: Record<string, string> = { computers: "lat", audio: "head2", phones: "fitbit", accessories: "charge" };
+/** Shown under "I'm just looking": the first four of these still in stock. */
+const LOOKING = ["TG-064", "TG-105", "TG-070", "TG-087", "TG-063", "TG-028", "TG-076", "TG-039"];
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
+const HELP: [string, string, string][] = [
+  ["/find", "Find your laptop in three taps", "School, office, design or travel"],
+  ["/compare", "Compare two or three", "Side by side, in plain words"],
+  ["/blog/thinkpad-t14-vs-x13", "ThinkPad T14 or X13?", "Buying guide"],
+  ["/blog/buy-used-business-laptop-toronto", "How to buy a used business laptop", "Buying guide"],
+  ["/models", "Look up a model", "Model guides"],
+];
 const faqs = [
   [
     "Where does your shop stock come from?",
@@ -79,9 +63,9 @@ const faqs = [
   ],
 ];
 export default function Home() {
-  const picks = PICKS.map(([s, cut]) => ({ p: bySlug(s), cut })).filter((x) => x.p && x.p.stock > 0);
+  const looking = LOOKING.map((sku) => shopItems.find((p) => p.sku === sku && p.stock > 0)).filter((p) => !!p).slice(0, 4);
   return (
-    <div className="mag">
+    <div className="mag hm">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -96,149 +80,47 @@ export default function Home() {
           }),
         }}
       />
-      <section className="shell mag-hero">
-        <div className="mag-hero-copy">
-          <p className="hero-eb">Tested &amp; used · New · Open box</p>
-          <h1>
-            <span className="ln"><span>Premium tech,</span></span>
-            <span className="ln"><span className="it">for less.</span></span>
-            <span className="ln"><span>Tested in Toronto.</span></span>
-          </h1>
-          <p className="lead">Save on laptops, headphones, smartwatches and IT gear. Every item is tested by hand, graded honestly and backed by our 15-day warranty. Pay securely online, or pick up free in Toronto.</p>
-          <div className="acts">
-            <Link className="mbtn" href="/shop">Shop now →</Link>
-            <Link className="mbtn o" href="/contact#business">Business quote</Link>
-          </div>
-        </div>
-        <div className="collage" aria-label="Products from the shop">
-          {HERO.map((h, i) => {
-            const p = bySlug(h.slug);
-            return (
-              <Link key={h.cut} href={p ? `/shop/${p.slug}` : "/shop"} className="fl" data-depth={10 + i * 7} style={{ left: `${h.x}%`, top: `${h.y}%`, width: `${h.w}%` }}>
-                <span className="obj" style={{ animationDelay: `${-i * 1.3}s`, animationDuration: `${5 + (i % 3)}s` }}>
-                  <Image src={`/tg-cut/${h.cut}.webp`} alt={h.label} width={720} height={720} priority={i < 2} sizes="(max-width:960px) 50vw, 30vw" />
-                </span>
-                <span className="sh" style={{ animationDelay: `${-i * 1.3}s`, animationDuration: `${5 + (i % 3)}s` }} />
-                {p && <em><small>{h.label}</small>{money(p.price)}</em>}
-              </Link>
-            );
-          })}
-        </div>
+      <section className="shell hm-hero">
+        <h1>Tested laptops and tech in Toronto</h1>
+        <Need />
       </section>
-      <div className="shell home-trust"><TrustBar /></div>
-      <section className="shell mag-sec" id="departments">
-        <div className="tg-sh"><h2>Shop by department</h2><Link href="/shop">See everything <Icon name="arrow" size={18} /></Link></div>
-        <div className="tg-depts">
-          {INDEX.map((d) => {
-            const f = d.key === "business" ? null : fromPrice(d.key);
-            return (
-              <Link key={d.key} href={d.href} className={d.key === "business" ? "dept biz" : "dept"}>
-                <span className="dimg"><Image src={`/tg-cut/${d.cut}.webp`} alt="" width={720} height={720} sizes="(max-width:760px) 40vw, 220px" /></span>
-                <h3>{DEPARTMENTS.find((x) => x.key === d.key)?.label || d.title}</h3>
-                <small>{d.text}</small>
-                <span className="pr">{f ? `from ${f}` : "Get a quote"} →</span>
-              </Link>
-            );
-          })}
-        </div>
+      <div className="shell hm-trust"><TrustBar /></div>
+      <Seen />
+      <Guess />
+      <section className="shell home-sec" id="departments">
+        <div className="gtop"><h2>I’m just <em>looking.</em></h2><Link className="tlink" href="/shop">Shop everything</Link></div>
+        <nav className="hm-depts" aria-label="Shop departments">
+          {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}><Image src={`/tg-cut/${DEPT_CUT[d.key]}.webp`} alt="" width={240} height={240} sizes="110px" /><b>{d.label}</b></Link>)}
+        </nav>
+        <div className="need-row">{looking.map((p) => <Tile key={p!.id} p={p!} />)}</div>
       </section>
-      <section className="shell mag-sec"><FinderStrip /></section>
-      <section className="shell mag-sec" id="repairs"><RepairsCard /></section>
-      <section className="mag-story" id="how-we-test">
-        <div className="shell">
-          <div className="kick"><span>How we test</span><span>Checked by hand in Toronto</span></div>
-          <div className="grid">
-            <div className="l">
-            <p className="words">We power on and test every device before it&apos;s listed. Used items get an honest grade, Excellent, Good or Fair, so you know exactly what you&apos;re paying for. If it fails a test, it never reaches the shop.</p>
-            <div className="grades">
-              <div><span className="tg-chip">Excellent</span><span>Very light or no signs of use.</span></div>
-              <div><span className="tg-chip good">Good</span><span>Light marks up close. Nothing that affects use.</span></div>
-              <div><span className="tg-chip fair">Fair</span><span>Clear signs of use. Works fully, lowest price.</span></div>
-              <Link href="/blog/tested-and-used-grades-explained">How we grade →</Link>
-            </div>
-            </div>
-            <ul className="tests">{TESTS.map((t) => <li key={t} className="ok"><b aria-hidden="true">✓</b>{t}</li>)}</ul>
-          </div>
-        </div>
-      </section>
-      {picks.length > 0 && (
-        <section className="shell mag-sec" id="picks">
-          <div className="tg-sh"><h2>Fresh off the test bench</h2><Link href="/shop">Shop all <Icon name="arrow" size={18} /></Link></div>
-          <div className="tg-grid four">{picks.slice(0, 8).map(({ p }) => <ProductCard key={p!.id} p={p!} />)}</div>
-        </section>
-      )}
-      <section className="shell home-doors" id="business">
-        <Link href="/shop" className="door you">
-          <div><p className="eb">For you</p><h3>Shop our inventory</h3><p>Pay online with Square. Pick up free in Toronto or ship with tracking.</p><span className="tg-btn">Start shopping →</span></div>
-          <Image src="/tg-cut/hp.webp" alt="" width={603} height={720} sizes="200px" />
-        </Link>
-        <Link href="/contact#business" className="door biz">
-          <div><p className="eb">For business</p><h3>Get a quote</h3><p>Laptops in bulk, workstations and IT gear, sourced and tested for your team.</p><span className="tg-btn light">Request a quote →</span></div>
-          <Image src="/tg-cut/p53.webp" alt="" width={592} height={458} sizes="240px" />
-        </Link>
-      </section>
-      <section className="shell mag-sec">
-        <div className="src"><h2 className="big">Why our prices<br /><em className="it">are lower.</em></h2><p>We buy smart, from auctions, retailer overstock and liquidation lots, then test every piece ourselves. Those savings go straight into the price tag. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p></div>
-        <div className="nums">
-          <div><b>Graded</b><span>New to Fair, in plain words</span></div>
-          <div><b>Free</b><span>Toronto pickup</span></div>
-          <div><b data-n={15}>15</b><span>day warranty</span></div>
-          <div><b>Tracked</b><span>Canada Post shipping</span></div>
-        </div>
-      </section>
-      <section className="shell mag-sec home-guides">
-        <div className="tg-sh"><h2>Buying guides</h2><Link href="/blog">All guides <Icon name="arrow" size={18} /></Link></div>
-        <div className="gl">
-          {GUIDES.map(([slug, cut]) => { const g = buyerGuides.find((x) => x.slug === slug); return g ? (
-            <Link key={slug} href={`/blog/${slug}`} className="guide">
-              <span className="gimg"><Image src={`/tg-cut/${cut}.webp`} alt="" width={720} height={560} sizes="(max-width:760px) 80vw, 360px" /></span>
-              <span className="eb">Buying guide</span><b>{g.title}</b>
-            </Link>) : null; })}
-        </div>
+      <ThisOrThat />
+      <section className="needs dark" id="repairs"><div className="shell">
+        <div><h2>I need this <em>fixed.</em></h2><p>Phones, laptops, Macs and desktops, plus memory upgrades and data recovery. Send a picture and get a price before any work starts.</p>
+          <div className="acts"><Link className="tg-btn light" href="/repairs#quote">Send a picture</Link><Link className="tg-btn line" href="/repair-or-replace">Repair or replace?</Link></div></div>
+        <div className="rp-pair" aria-hidden="true"><span className="l"><RepairArt name="apple" /></span><span className="p"><RepairArt name="phones" /></span></div>
+      </div></section>
+      <section className="needs card" id="business"><div className="shell">
+        <div><h2>I need it <em>for my team.</em></h2><p>Laptops in bulk, workstations, servers and networking. Tell us the models or just the job, and we send a quote.</p>
+          <div className="acts"><Link className="tg-btn" href="/contact#business">Get a business quote</Link></div>
+          <ul className="cats">{catalog.map((c) => <li key={c.slug}><Link href={`/${c.slug}`}>{c.title}</Link></li>)}</ul></div>
+        <Image className="pic" src="/tg-float/TG-018.webp" alt="" width={640} height={520} sizes="(max-width:900px) 80vw, 480px" />
+      </div></section>
+      <section className="needs" id="find-it"><div className="shell">
+        <div><h2>I need something <em>you don’t have.</em></h2><p>Pick the processor, memory, year and budget. We look for it and write back to you.</p>
+          <div className="acts"><Link className="tg-btn" href="/request">Ask us to find it</Link></div></div>
+        <Image className="pic" src="/tg-float/TG-009.webp" alt="" width={640} height={520} sizes="(max-width:900px) 80vw, 480px" />
+      </div></section>
+      <section className="needs dark" id="how-we-test"><div className="shell">
+        <div><h2>I need to <em>trust it</em> first.</h2><p>We power on and test every device before it’s listed. Used items get an honest grade: Excellent, Good or Fair. If it fails a test, it never reaches the shop.</p>
+          <div className="acts"><Link className="tg-btn light" href="/blog/tested-and-used-grades-explained">How we grade</Link><Link className="tg-btn line" href="/returns">Warranty</Link></div></div>
+        <ul className="ticks">{TESTS.map((t) => <li key={t}><Icon name="check" size={18} />{t}</li>)}</ul>
+      </div></section>
+      <section className="shell home-sec">
+        <div className="gtop"><h2>I need help <em>choosing.</em></h2><Link className="tlink" href="/blog">All guides</Link></div>
+        <ul className="hm-help">{HELP.map(([href, t, n]) => <li key={href}><Link href={href}><b>{t}</b><span>{n}</span></Link></li>)}</ul>
       </section>
       <ReviewBand />
-      <section className="shell technology-section" id="technology">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">FOR BUSINESSES · SOURCING BY QUOTE</p>
-            <h2>What does your business need?</h2>
-          </div>
-          <p>
-            Explore sourcing categories.<br />Exact models are just the starting point.
-          </p>
-        </div>
-        <div className="category-grid">
-          {homepageCategories.map((c) => (
-            <Link className="category-card" href={`/${c.slug}`} key={c.slug}>
-              <Image
-                src={c.image}
-                width={600}
-                height={400}
-                sizes="(max-width:540px) 100vw, (max-width:1000px) 50vw, 280px"
-                alt={`${c.title} category illustration`}
-              />
-              <h3>{c.title}</h3>
-              <p>{c.description}</p>
-              <span className="category-link">
-                Explore options <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ))}
-          <Link
-            href="/contact?mode=custom#business"
-            className="category-card custom-category"
-          >
-            <h3>Not on the list?</h3>
-            <p>
-              Send models, links or specifications.
-            </p>
-            <span className="category-link">
-              Build your request <span aria-hidden="true">→</span>
-            </span>
-          </Link>
-        </div>
-        <p className="catalogue-disclaimer">Images illustrate sourcing categories, not live stock. Specifications, availability and pricing are confirmed in your quote.</p>
-      </section>
       <section className="shell faq-section">
         <h2>Common questions.</h2>
         {faqs.map(([q, a]) => (
@@ -249,7 +131,6 @@ export default function Home() {
         ))}
       </section>
       <CompareTray />
-      <HomeMotion />
     </div>
   );
 }
