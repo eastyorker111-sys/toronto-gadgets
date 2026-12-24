@@ -9,6 +9,7 @@ import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
 import {handleContact} from './contact';
 import {handleWanted,sweepWanted} from './wanted';
+import {handleDeals,sweepDeals} from './deals';
 import {sweepFormLimits} from './form-guard';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
@@ -28,6 +29,7 @@ export default {
       :pathname==='/api/watch'?await handleWatch(request,env)
       :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
       :pathname==='/api/request'?await handleWanted(request,env)
+      :pathname==='/api/deals'||pathname==='/api/deals/unsubscribe'?await handleDeals(request,env)
       :pathname==='/api/contact'?await handleContact(request,env)
       :new Response('Not found',{status:404});
     // API responses skip the static _headers file, so add the same security headers here.
@@ -42,6 +44,7 @@ export default {
     ctx.waitUntil(sweepReviewAsks(env).catch(e=>console.error('review sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
     ctx.waitUntil(sweepWanted(env).catch(e=>console.error('request sweep failed',String(e))));
+    ctx.waitUntil(sweepDeals(env).catch(e=>console.error('deals sweep failed',String(e))));
     ctx.waitUntil(sweepFormLimits(env).catch(e=>console.error('form limit sweep failed',String(e))));
   }
 };
