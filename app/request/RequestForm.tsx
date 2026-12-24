@@ -4,9 +4,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 // @ts-ignore plain JS module shared with the Worker
 import { PICKS, SPECS_FOR, guessKind, needsModel, pickLine, readPicks, requestMailto } from "../../shop/wanted.mjs";
-import DealsBox from "../components/DealsBox";
-// @ts-ignore plain JS module shared with the Worker
-import { MAILING_ADDRESS } from "../../shop/deals.mjs";
 import "./request.css";
 
 type Key = "kind" | "use" | "cpu" | "ram" | "ssd" | "year";
@@ -100,12 +97,11 @@ export default function RequestForm({ model = "", title = "What do you need?" }:
           <input type="email" required maxLength={120} value={email} autoComplete="email" placeholder="you@email.com" onChange={(e) => setEmail(e.target.value)} />
         </label>
         <input ref={hp} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
-        <DealsBox email={email} source="request" />
         <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Find it for me →"}</button>
       </div>
       {error && <p className="err" role="alert">{error}</p>}
       <p className="or">Rather write to us? <a href={requestMailto(readPicks(p))}>Email us the device you want</a></p>
-      <p className="alt">Free to ask. We only use your email for this request, {MAILING_ADDRESS ? "unless you tick the box for deals" : "no newsletters"}.</p>
+      <p className="alt">Free to ask. We only use your email for this request, no newsletters.</p>
     </form>
   );
 }
