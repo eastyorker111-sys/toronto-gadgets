@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { guessKind, matchWanted, pickLine, readPicks, requestHref, words } from "../shop/wanted.mjs";
+import { guessKind, matchWanted, pickLine, readPicks, requestHref, requestMailto, words } from "../shop/wanted.mjs";
 const item = (name, specs, price = 60000, category = "Business laptops", stock = 1) => ({ name, specs, price, category, stock });
 const t14g2 = item("Lenovo ThinkPad T14 Gen 2", ["i5-1135G7", "32 GB RAM", "256 GB SSD"], 59900);
 const x13 = item("Lenovo ThinkPad X13 2-in-1 Gen 5", ["Core Ultra 5 135U", "16 GB RAM", "256 GB SSD"], 109900, "2-in-1 & tablets");
@@ -33,3 +33,10 @@ test("guesses the kind of device", () => {
   assert.equal(requestHref(x13), "/request?kind=tablet&model=Lenovo%20ThinkPad%20X13%202-in-1%20Gen%205");
 });
 test("words", () => assert.deepEqual(words("ThinkPad T14 Gen 2, 16 GB"), ["thinkpad", "t14", "gen2", "16gb"]));
+test("the email link carries the picks and leaves the rest to fill in", () => {
+  const url = new URL(requestMailto(readPicks({ cpu: "i7", ram: "16", use: "business", model: "T14 & dock" })));
+  assert.equal(url.pathname, "info@torontogadgets.com");
+  assert.equal(url.searchParams.get("subject"), "Device I want: T14 & dock");
+  assert.deepEqual(url.searchParams.get("body").split("\r\n").slice(2, -2), ["Device: Laptop", "Model: T14 & dock", "Processor: Intel i7", "RAM: 16 GB+", "SSD: ", "Year / gen: ", "For: Business", "How many: ", "Budget: "]);
+  assert.match(new URL(requestMailto(readPicks({ kind: "other" }))).searchParams.get("body"), /Device: Something else\r\nModel: \r\nFor: Personal\r\nBudget: /);
+});

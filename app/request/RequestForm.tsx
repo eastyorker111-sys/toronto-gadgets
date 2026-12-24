@@ -3,7 +3,7 @@
 // Used on /request and inside the shop when a search finds nothing.
 import { useEffect, useId, useRef, useState } from "react";
 // @ts-ignore plain JS module shared with the Worker
-import { PICKS, SPECS_FOR, guessKind, needsModel, pickLine, readPicks } from "../../shop/wanted.mjs";
+import { PICKS, SPECS_FOR, guessKind, needsModel, pickLine, readPicks, requestMailto } from "../../shop/wanted.mjs";
 import "./request.css";
 
 type Key = "kind" | "use" | "cpu" | "ram" | "ssd" | "year";
@@ -100,6 +100,7 @@ export default function RequestForm({ model = "", title = "What do you need?" }:
         <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Find it for me →"}</button>
       </div>
       {error && <p className="err" role="alert">{error}</p>}
+      <p className="or">Rather write to us? <a href={requestMailto(readPicks(p))}>Email us the device you want</a></p>
       <p className="alt">Free to ask. We only use your email for this request, no newsletters.</p>
     </form>
   );

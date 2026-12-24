@@ -60,6 +60,14 @@ export const pickLine = (p) => [
   p.ssd && `${sizeLabel(Number(p.ssd))} ${p.kind === "phone" ? "storage" : "SSD"}`, p.year && `${p.year} or newer`,
 ].filter(Boolean).join(", ");
 
+/** "Email us instead" link: a ready-made email with the picks so far filled in and the rest left blank. */
+export function requestMailto(p) {
+  const got = Object.fromEntries(pickRows(p));
+  const asks = ["Device", "Model", ...SPECS_FOR[p.kind].map((k) => ({ cpu: "Processor", ram: "RAM", ssd: p.kind === "phone" ? "Storage" : "SSD", year: "Year / gen" })[k]), "For", ...(p.use === "business" ? ["How many"] : []), "Budget"];
+  const body = ["Hi Toronto Gadgets, please find me this device:", "", ...asks.map((k) => `${k}: ${got[k] || ""}`), "", "Thank you!"].join("\r\n");
+  return `mailto:info@torontogadgets.com?subject=${encodeURIComponent(`Device I want${p.model ? `: ${p.model}` : ""}`)}&body=${encodeURIComponent(body)}`;
+}
+
 const FILLER = new Set("a an the i im me my we need want looking for find some any or and with in of to used new tested laptop laptops computer notebook desktop phone cell tablet something please good condition unlocked ram ssd".split(" "));
 /** "ThinkPad T14 Gen 2, 16 GB" -> ["thinkpad","t14","gen2","16gb"]. Sizes and generations stay in one piece. */
 export const words = (text) => String(text || "").toLowerCase()
