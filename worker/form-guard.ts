@@ -1,4 +1,4 @@
-// Shared by the public forms that email the shop (worker/repair-quote.ts, worker/contact.ts):
+// Shared by the public forms that email the shop (worker/repair-quote.ts, worker/contact.ts, worker/cart-reminders.ts):
 // JSON replies, safe text, contact checks and a small daily limit so a form can't be flooded.
 import type {ShopEnv} from './shop';
 
@@ -23,7 +23,7 @@ export function readContact(contact:string):{email:string;digits:string}|null{
   return {email,digits};
 }
 
-type Table='repair_quotes'|'contact_messages';
+type Table='repair_quotes'|'contact_messages'|'cart_saves';
 const create=(table:Table)=>`CREATE TABLE IF NOT EXISTS ${table} (id INTEGER PRIMARY KEY AUTOINCREMENT, contact_hash TEXT NOT NULL, created_at TEXT NOT NULL)`;
 
 /** Counts this send against the day's limits. False means the limit is reached. Only a hash of the contact is kept. */
@@ -41,7 +41,7 @@ export async function underDailyLimit(db:D1,table:Table,key:string,perContact:nu
 export async function sweepFormLimits(env:ShopEnv){
   const db=env.DB as D1|undefined;if(!db) return;
   const cutoff=new Date(Date.now()-86400_000).toISOString();
-  for(const table of ['repair_quotes','contact_messages'] as const){
+  for(const table of ['repair_quotes','contact_messages','cart_saves'] as const){
     await db.prepare(create(table)).run();
     await db.prepare(`DELETE FROM ${table} WHERE created_at < ?`).bind(cutoff).run();
   }

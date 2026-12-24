@@ -151,6 +151,8 @@
 .details input:disabled{background:#eef1ef;color:#7a8580}
 .details .nounit{display:flex;align-items:center;gap:6px;font-weight:400;font-size:12px;margin-top:2px;cursor:pointer}
 .details .nounit input{accent-color:var(--dark)}
+.details .remind{font-size:14px;font-weight:600;gap:8px}.details .remind input{width:18px;height:18px;flex:none;margin:0}
+.details .remind-note{font-size:12.5px;line-height:1.45;color:var(--muted);padding-left:26px;margin-bottom:6px}
 .details .ferr{color:#8a3b30;font-size:12px}
 .order-no{font-size:18px}.order-no strong{letter-spacing:.5px}
 .ship-rates{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}.ship-rates th,.ship-rates td{border:1px solid var(--line);padding:8px 10px;text-align:left}.ship-rates thead th{background:var(--surface)}

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clearCart } from "../../lib/cart";
+import { forgetReminder } from "../../lib/cart-reminder";
 import Icon from "../../components/Icon";
 
 // Google Customer Reviews (free, run by Merchant Center 5938153476): after a paid order, Google shows
@@ -32,6 +33,7 @@ export default function Thanks() {
   const [number, setNumber] = useState("");
   useEffect(() => {
     clearCart();
+    forgetReminder();
     // Square sends buyers back with ?orderId=…; ask the shop for the order number (this also emails the order to us).
     const id = new URLSearchParams(location.search).get("orderId");
     if (id) fetch(`/api/shop/order?orderId=${encodeURIComponent(id)}`, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (d?.number) setNumber(d.number); if (d?.paid && d?.survey) showReviewOptIn(d.survey); }).catch(() => {});

@@ -9,6 +9,7 @@ import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
 import {handleContact} from './contact';
 import {sweepFormLimits} from './form-guard';
+import {handleCartReminders,sweepCartReminders} from './cart-reminders';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options':'nosniff',
@@ -23,7 +24,7 @@ export default {
     const {pathname}=new URL(request.url);
     if(!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const res=pathname==='/api/suppliers'?await handleSuppliers(request)
-      :pathname.startsWith('/api/shop/')?await handleShop(request,env,ctx)
+      :pathname.startsWith('/api/shop/')?await handleCartReminders(request,env,new URL(request.url))??await handleShop(request,env,ctx)
       :pathname==='/api/watch'?await handleWatch(request,env)
       :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
       :pathname==='/api/contact'?await handleContact(request,env)
@@ -34,11 +35,12 @@ export default {
     return out;
   },
   // Every 10 minutes: email the owner about any paid website order not emailed yet (see worker/orders.ts), about orders due a review ask (worker/reviews.ts),
-  // and about price watches that now have a match (worker/watch.ts). Also clears day-old form limits (worker/form-guard.ts).
+  // and about price watches that now have a match (worker/watch.ts). Also clears day-old form limits (worker/form-guard.ts) and old saved carts (worker/cart-reminders.ts).
   async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
     ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
     ctx.waitUntil(sweepReviewAsks(env).catch(e=>console.error('review sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
+    ctx.waitUntil(sweepCartReminders(env).catch(e=>console.error('cart reminder sweep failed',String(e))));
     ctx.waitUntil(sweepFormLimits(env).catch(e=>console.error('form limit sweep failed',String(e))));
   }
 };
