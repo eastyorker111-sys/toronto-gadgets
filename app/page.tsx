@@ -13,7 +13,7 @@ import TrustBar from "./components/TrustBar";
 import RepairArt from "./repairs/RepairArt";
 import ReviewBand from "./components/ReviewBand";
 import { DEPARTMENTS } from "./lib/shop";
-const DEPT_CUT: Record<string, string> = { computers: "spro", audio: "head2", phones: "fitbit", accessories: "charge" };
+const DEPT_CUT: Record<string, string> = { computers: "/tg-float/TG-025.webp", audio: "/tg-cut/head2.webp", phones: "/tg-cut/fitbit.webp", accessories: "/tg-cut/charge.webp" };
 const faqs = [
   [
     "Where does your shop stock come from?",
@@ -74,7 +74,7 @@ export default function Home() {
         <Star />
       </section>
       <nav className="shell hm-depts" aria-label="Shop departments">
-        {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}><Image src={`/tg-cut/${DEPT_CUT[d.key]}.webp`} alt="" width={240} height={240} sizes="130px" /><b>{d.label}</b></Link>)}
+        {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}><Image src={DEPT_CUT[d.key]} alt="" width={240} height={240} sizes="130px" /><b>{d.label}</b></Link>)}
       </nav>
       <Seen />
       <section className="shell home-sec">
