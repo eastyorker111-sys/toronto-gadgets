@@ -3,6 +3,12 @@
 export const PROVINCES = ['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'];
 const s = (v, max = 120) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/** "+14165550123" from a 10-digit North American number typed any way, or ''. */
+export function cleanPhone(v) {
+  const d = s(v, 30).replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  return /^[2-9]\d{9}$/.test(d) ? `+1${d}` : '';
+}
+
 /** Returns { errors: {field: message}, clean } for the chosen method (pickup | ship). */
 export function validateCustomer(input, method) {
   const c = input || {};
@@ -17,10 +23,9 @@ export function validateCustomer(input, method) {
   if (!clean.firstName) errors.firstName = 'Enter your first name.';
   if (!clean.lastName) errors.lastName = 'Enter your last name.';
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(clean.email)) errors.email = 'Enter a valid email. Your receipt and order number go here.';
-  let digits = clean.phone.replace(/\D/g, '');
-  if (digits.length === 11 && digits.startsWith('1')) digits = digits.slice(1);
-  if (!/^[2-9]\d{9}$/.test(digits)) errors.phone = 'Enter a 10-digit phone number, e.g. 416 555 0123.';
-  else clean.phone = `+1${digits}`;
+  const phone = cleanPhone(clean.phone);
+  if (!phone) errors.phone = 'Enter a 10-digit phone number, e.g. 416 555 0123.';
+  else clean.phone = phone;
   if (method !== 'pickup') {
     if (clean.address.length < 5 || !/\d/.test(clean.address)) errors.address = 'Enter your street number and street name.';
     if (!clean.unit && !clean.noUnit) errors.unit = 'Enter your apartment, suite or unit number, or tick “No unit (house)”.';

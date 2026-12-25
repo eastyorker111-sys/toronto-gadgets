@@ -141,6 +141,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
     const rows:[string,string][]=[
       ['Order number',`#${number}`],['Placed',when],['How',d.method||'Not given'],
       ['Name',d.name||'Not given'],['Phone',d.phone?prettyPhone(d.phone):'Not given'],['Email',d.email||'Not given'],
+      ...(order.metadata?.tg_email_check?[['Email code',order.metadata.tg_email_check==='yes'?'Entered, so this email is theirs':'Not entered. Call them before you hand over or ship.'] as [string,string]]:[]),
       ...(needsAddress?[['Address',d.address||d.squareAddr||'Not given'] as [string,string]]:[]),
       ...(d.squareEmail&&d.squareEmail!==d.email?[['Email used at Square',d.squareEmail] as [string,string]]:[]),
       ...(needsAddress&&d.squareAddr&&d.address&&squash(d.squareAddr)!==squash(d.address)?[['Address changed at Square checkout to',d.squareAddr] as [string,string]]:[]),

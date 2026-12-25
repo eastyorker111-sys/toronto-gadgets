@@ -1,12 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
 import FollowUs from "../components/FollowUs";
+import CodeCheck, { codeCall } from "./CodeCheck";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
 import { validateCustomer, PROVINCES } from "../../shop/customer.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
@@ -33,6 +34,9 @@ export default function CartView() {
   const [codeMsg, setCodeMsg] = useState("");
   const [codeBusy, setCodeBusy] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
+  // Before payment we email a code. Paying never depends on that email arriving.
+  const [codeId, setCodeId] = useState("");
+  const passed = useRef({ email: "", id: "" });
   useEffect(() => setReady(true), []);
   // Keep the cart in step with live Square prices and stock.
   const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, category: it?.category ?? shopItems.find((s) => s.variationId === l.variationId)?.category ?? "", price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
@@ -59,8 +63,18 @@ export default function CartView() {
     setFieldErrors(errors);
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
+    const email = cust.email.trim().toLowerCase();
+    if (passed.current.email !== email) {
+      const sent = await codeCall("", { email, phone: cust.phone });
+      if (sent.ok) { setCodeId(sent.data.id); setBusy(false); return; }
+      // No code could be sent (switched off, daily limit, email trouble): carry on to payment.
+    }
+    await pay();
+  }
+  async function pay() {
+    setCodeId(""); setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "" }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "", emailCheck: passed.current.id }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       if (d.fields) setFieldErrors(d.fields);
@@ -186,6 +200,12 @@ export default function CartView() {
         </ul>
       </aside>
       </div>
+      {codeId && (
+        <CodeCheck email={cust.email.trim()} phone={cust.phone} firstId={codeId}
+          done={(id) => { passed.current = { email: cust.email.trim().toLowerCase(), id }; pay(); }}
+          skip={() => { passed.current = { email: cust.email.trim().toLowerCase(), id: "" }; pay(); }}
+          close={(toEmail) => { setCodeId(""); if (toEmail) setTimeout(() => document.getElementById("c-email")?.focus(), 0); }} />
+      )}
       <div className="tg-sticky cart-sticky">
         <div><b>{money(sub + fee - off + tax)}</b><span>incl. {taxRate.name}</span></div>
         <a className="tg-btn" href="#details">Checkout</a>
