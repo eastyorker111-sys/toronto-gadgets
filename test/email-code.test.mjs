@@ -9,7 +9,7 @@ let sql, env, mails, mailOk;
 test.beforeEach(() => {
   sql = new DatabaseSync(':memory:');
   const st = (q, a = []) => ({ bind: (...b) => st(q, b), run: async () => ({ meta: { changes: Number(sql.prepare(q).run(...a).changes) } }), first: async () => sql.prepare(q).get(...a) ?? null });
-  env = { DB: { prepare: (q) => st(q) }, SHOP_SITE_ORIGIN: SITE, CODE_MAIL_URL: MAIL, CODE_MAIL_KEY: 'k' };
+  env = { DB: { prepare: (q) => st(q) }, SHOP_SITE_ORIGIN: SITE, CODE_MAIL_URL: MAIL };
   mails = []; mailOk = true;
   globalThis.fetch = async (url, init) => { assert.equal(url, MAIL); if (mailOk) mails.push(JSON.parse(init.body)); return Response.json({ ok: mailOk }); };
 });
@@ -40,6 +40,17 @@ test('five wrong tries end a code, and codes expire', async () => {
   await mod.sweepEmailCodes(env);
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM email_codes').get().n, 0);
 });
+test('the mail script can confirm a real send once, and nobody can make one up', async () => {
+  const { id } = await send();
+  const m = mails[0], ask = (b) => call('/issued', b, { origin: '' });
+  assert.ok(!('ticket' in (await send('z@x.ca'))));
+  assert.equal((await ask({ ...m, email: 'victim@x.ca' })).ok, false);
+  assert.equal((await ask({ ...m, code: '999999x' })).ok, false);
+  assert.equal((await ask({ ...m, ticket: 'a'.repeat(64) })).ok, false);
+  assert.equal((await ask(m)).ok, true);
+  assert.equal((await ask(m)).ok, false);
+  assert.equal((await call('/check', { id, code: m.code })).status, 200);
+});
 test('limits per email, per connection and per day', async () => {
   for (let i = 0; i < 5; i++) assert.equal((await send('ann@x.ca', { ip: `2.2.2.${i}` })).status, 200);
   assert.equal((await send('ann@x.ca', { ip: '9.9.9.9' })).status, 429);
@@ -53,6 +64,6 @@ test('refuses other sites, bad details, a failed email, and being switched off',
   assert.equal((await send('nope')).status, 400);
   assert.equal((await call('', { email: 'ann@x.ca', phone: '12' })).status, 400);
   mailOk = false; assert.equal((await send()).status, 502);
-  delete env.CODE_MAIL_KEY; assert.equal((await send()).status, 503);
+  delete env.CODE_MAIL_URL; assert.equal((await send()).status, 503);
   assert.equal(await mod.emailChecked(env, 'a'.repeat(64), 'ann@x.ca'), false);
 });

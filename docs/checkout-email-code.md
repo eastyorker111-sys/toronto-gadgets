@@ -8,10 +8,8 @@ In the cart, "Checkout securely with Square" emails the buyer a 6-digit code. On
 - Code: `worker/email-code.ts`, `app/cart/CodeCheck.tsx`. Test: `node --test test/email-code.test.mjs`.
 - Limits: 10 minutes, 5 tries, 5 codes an hour per email, 10 per connection, 60 a day. The business Gmail allows 100 emails a day, shared with tracking emails; the script keeps 30 back.
 
-## Switching it on
+## How it is connected
 
-1. Add `CheckoutCode.gs` to the business Gmail's Apps Script project and run `setupCheckoutCode` once.
-2. Deploy > New deployment > Web app, run as the business account, access "Anyone".
-3. Add the Worker secrets `CODE_MAIL_URL` (the /exec address) and `CODE_MAIL_KEY` (the key from step 1).
+`CheckoutCode.gs` in the business Gmail's Apps Script project is deployed as a web app (run as the business account, access "Anyone"). Its address is `CODE_MAIL_URL` in `wrangler.jsonc`. There is no shared key: before it emails anyone, the script asks `/api/email-code/issued` whether the website really issued that email and code, and the website says yes only once.
 
-Off switch: remove either secret. Checkout then works as it did before.
+Off switch: set `CODE_MAIL_URL` to an empty string and publish. Checkout then works as it did before.

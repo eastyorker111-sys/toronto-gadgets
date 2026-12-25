@@ -26,7 +26,9 @@
     "UPGRADE_PASSWORD_HASHES": "false",
     "SHOP_SITE_ORIGIN": "https://torontogadgets.com,https://www.torontogadgets.com,https://toronto-gadgets.east-yorker111.workers.dev",
     "ORDER_NOTIFY_TO": "torontogadgets1001@gmail.com",
-    "ORDER_FROM": "orders@torontogadgets.com"
+    "ORDER_FROM": "orders@torontogadgets.com",
+    // Emails the checkout code. Empty = the code step is off (docs/checkout-email-code.md).
+    "CODE_MAIL_URL": ""
   },
   "observability": { "enabled": true },
   // Order emails to the business inbox (free: a verified Email Routing destination). See worker/orders.ts.
@@ -41,7 +43,8 @@
       "NETWORK_HUB_ENABLED": "true",
       "SUPPLIER_SITE_ORIGIN": "https://torontogadgets.com",
       "UPGRADE_PASSWORD_HASHES": "false",
-      "SHOP_SITE_ORIGIN": "https://torontogadgets.com"
+      "SHOP_SITE_ORIGIN": "https://torontogadgets.com",
+      "CODE_MAIL_URL": ""
     },
     "d1_databases": [
       {
