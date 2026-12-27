@@ -7,7 +7,7 @@ export const isComputer = (item) => COMPUTERS.includes(item.category);
 export const isLaptop = (item) => isComputer(item) && item.category !== "Desktops";
 
 const CPU = /core|\bi[3579]\b|\bi[3579]-|ryzen|\bM\d\b|xeon/i;
-const GPU = /quadro|nvidia|geforce|\brtx\b|\bT\d{3,4}\b|\bRTX? ?A\d{4}\b/i;
+const GPU = /quadro|nvidia|geforce|radeon|\brtx\b|\bT\d{3,4}\b|\bRTX? ?A\d{4}\b/i;
 const ORDINAL = { 1: "st", 2: "nd", 3: "rd" };
 const nth = (n) => `${n}${n > 10 && n < 14 ? "th" : ORDINAL[n % 10] || "th"}`;
 
@@ -65,8 +65,8 @@ export function readSpecs(item) {
     graphics: gpu || (/NVIDIA/i.test(item.blurb || "") ? "NVIDIA" : builtIn),
     // Some listings only name the maker in the description ("with NVIDIA Quadro graphics").
     proGraphics: !!gpu || /NVIDIA/i.test(item.blurb || ""),
-    screen: inches && item.category !== "Desktops" ? Number(inches[1]) : null,
-    sharp: /WQXGA|QHD|\b4K\b|2256/i.exec(specs.join(" | "))?.[0] || "",
+    screen: inches ? Number(inches[1]) : null, // towers list no size; all-in-ones do
+    sharp: /WQXGA|QHD|\b[45]K\b|2256/i.exec(specs.join(" | "))?.[0] || "",
     // 2-in-1s are all touch. Otherwise only say yes when the listing does.
     touch: isLaptop(item) && (/touch/i.test(all) || item.category === "2-in-1 & tablets") ? true : null,
   };
@@ -81,7 +81,7 @@ export function fitScores(item) {
   const s = readSpecs(item);
   const speed = speedOf(item, s), ram = s.ram ?? 8;
   const mem = Math.min(1, ram / 32);
-  const carry = s.screen === null ? null : s.screen <= 13.5 ? 98 : s.screen <= 14.5 ? 86 : s.screen <= 15.6 ? 58 : 40;
+  const carry = s.screen === null || item.category === "Desktops" ? null : s.screen <= 13.5 ? 98 : s.screen <= 14.5 ? 86 : s.screen <= 15.6 ? 58 : 40;
   const heavy = item.category === "Workstations" ? 12 : 0;
   return {
     school: clamp(58 + speed * 2 + (ram >= 16 ? 18 : 0)),
