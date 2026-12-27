@@ -79,7 +79,7 @@ export const viewport: Viewport = {
 
 /* ─── STRUCTURED DATA ─── */
 // Pickup is in East York; repairs, setup and delivery cover the whole GTA, and products ship across Canada.
-const GTA_AREAS = ["Toronto", "East York", "North York", "Scarborough", "Etobicoke", "York", "Mississauga", "Brampton", "Vaughan", "Markham", "Richmond Hill", "Pickering", "Ajax", "Whitby", "Oshawa", "Oakville", "Burlington", "Milton", "Newmarket", "Aurora"];
+const GTA_AREAS = ["Toronto", "East York", "North York", "Scarborough", "Etobicoke", "York", "Mississauga", "Brampton", "Vaughan", "Markham", "Thornhill", "Richmond Hill", "Pickering", "Ajax", "Whitby", "Oshawa", "Oakville", "Burlington", "Milton", "Newmarket", "Aurora"];
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -121,7 +121,7 @@ const localBusinessJsonLd = {
   "@id": "https://torontogadgets.com/#localbusiness",
   parentOrganization: { "@id": "https://torontogadgets.com/#organization" },
   sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.linkedIn],
-  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
+  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
   hasMap: contactLinks.googleMaps,
   name: "Toronto Gadgets",
   url: "https://torontogadgets.com",
@@ -129,7 +129,7 @@ const localBusinessJsonLd = {
   telephone: "+1-437-237-6895",
   email: "info@torontogadgets.com",
   description:
-    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, data recovery, upgrades, and IT setup for businesses.",
+    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, house calls, repair pick-up and drop-off, data recovery, upgrades, and IT setup for businesses.",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Repairs, upgrades and IT setup",

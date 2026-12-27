@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import RepairPicker from "./RepairPicker";
 import RepairArt from "./RepairArt";
+import { AreaList, RepairWays } from "./RepairAreas";
 import { REPAIR_PAGES } from "../data/repair-pages";
 import { REPAIRS, repairWhatsApp } from "../data/repairs";
+import { HOUSE_CALLS, areaServed } from "../data/service-areas";
 import "../magazine.css";
 import "../blog/guides.css";
 import "../used/used.css";
@@ -13,23 +15,24 @@ const SITE = "https://torontogadgets.com";
 const url = `${SITE}/repairs`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Phone, Laptop & Mac Repair in East York, Toronto | Toronto Gadgets" },
-  description: "Send a picture and get a repair quote. Cellphone, laptop, Mac and business desktop repair, data recovery and upgrades in East York, Toronto.",
+  title: { absolute: "Phone, Laptop & Mac Repair in Toronto & GTA | Toronto Gadgets" },
+  description: "Phone, laptop, Mac and desktop repair with house calls, pick-up and drop-off. Etobicoke to Scarborough, up to Vaughan and Markham. Send a picture for a quote.",
   alternates: { canonical: url },
-  openGraph: { type: "website", siteName: "Toronto Gadgets", url: url, title: "Broken? We fix it. Repairs at Toronto Gadgets", description: "Phone, laptop, Mac and desktop repairs in East York, Toronto. You get a price before any work starts.", images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
+  openGraph: { type: "website", siteName: "Toronto Gadgets", url: url, title: "Broken? We fix it. Repairs at Toronto Gadgets", description: "Phone, laptop, Mac and desktop repairs across Toronto and the GTA. You get a price before any work starts.", images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
 };
 
 const STEPS: [string, string][] = [
   ["Send a picture", "Show us the damage and tell us the model if you know it."],
   ["Get your price", "We tell you the cost and the timing before any work starts."],
-  ["Drop it off", "We arrange a time in East York that suits you."],
-  ["Pick it up, working", "We test it with you before you take it home."],
+  ["Drop-off, pick-up or house call", "Bring it to East York, or we come to you."],
+  ["Get it back, working", "We test it with you before we call it done."],
 ];
 
 const FAQ: [string, string][] = [
   ["What do you repair?", "Cellphones, laptops, MacBooks, iMacs, home and business desktops, and workstations. We also do upgrades and data recovery. If yours isn't on the list, ask us anyway. If we can't fix it, we'll tell you."],
   ["How much will it cost?", "It depends on the model and the part. Send a picture and the model, and we'll give you a price before any work starts. If we need to see the device first, we'll say so."],
   ["How long does it take?", "That depends on the repair and whether the part has to be ordered. We tell you the timing together with the price."],
+  ["Do you do house calls?", "Yes, from Etobicoke to Scarborough and up to Vaughan and Markham. We can also pick your device up and bring it back. Tell us your area and we'll give you a price first."],
   ["Can you add more memory or storage to my laptop?", "Often, yes. Some thin laptops and newer Macs have memory that can't be changed. Send us the model and we'll check it first."],
   ["Will my files be safe?", "Please back up your phone or computer first if you can. If it won't turn on, tell us and we'll talk through the options before we touch anything."],
   ["Is it worth fixing?", "Sometimes it isn't, and we'll say so. We also sell tested used laptops with a 15-day warranty, so you can compare both options."],
@@ -45,7 +48,7 @@ const jsonLd = [
     "@context": "https://schema.org", "@type": "Service", name: r.name, serviceType: r.name, url: `${url}#${r.key}`,
     description: `${r.text} ${r.points.join(", ")}.`,
     provider: { "@id": `${SITE}/#localbusiness` },
-    areaServed: [{ "@type": "City", name: "Toronto" }, { "@type": "Country", name: "Canada" }],
+    areaServed,
   })),
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
@@ -58,7 +61,7 @@ export default function RepairsPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Repairs</span></nav>
           <h1>Broken? <em className="it">We fix it.</em></h1>
-          <p className="gd-dek">Phone, laptop, Mac and desktop repairs, data recovery and upgrades in East York, Toronto. You get a price before any work starts.</p>
+          <p className="gd-dek">Phone, laptop, Mac and desktop repairs, data recovery and upgrades across Toronto and the GTA. We come to you, pick it up, or you drop it off. You get a price first.</p>
           <div className="acts">
             <a className="mbtn" href="#quote">Send a picture →</a>
             <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
@@ -69,6 +72,8 @@ export default function RepairsPage() {
           <span className="p"><RepairArt name="phones" /></span>
         </div>
       </header>
+
+      <RepairWays />
 
       <RepairPicker />
 
@@ -89,13 +94,15 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links">{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">
         <div className="kick"><span>How it works</span><span>Price first, then we start</span></div>
         <ol>{STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol>
       </section>
+
+      <AreaList />
 
       <section className="shell gd-faq" id="faq">
         <div className="kick"><span>Questions</span><Link href="/shop?dept=computers">Or shop tested laptops →</Link></div>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import RepairArt from "../RepairArt";
 import RepairPicker from "../RepairPicker";
 import { REPAIR_PAGES } from "../../data/repair-pages";
+import { HOUSE_CALLS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../../used/used.css";
@@ -21,8 +22,8 @@ const find = async (params: Props["params"]) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   return {
-    title: { absolute: `${p.title} in Toronto (East York) | Toronto Gadgets` },
-    description: `${p.intro} In East York, Toronto. You get a price before any work starts.`,
+    title: { absolute: `${p.title} in Toronto & GTA | Toronto Gadgets` },
+    description: `${p.intro} House calls, pick-up and drop-off across Toronto and the GTA.`,
     alternates: { canonical: `${SITE}/repairs/${p.slug}` },
     openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
   };
@@ -33,11 +34,12 @@ export default async function RepairDevicePage({ params }: Props) {
   const url = `${SITE}/repairs/${p.slug}`;
   const faq: [string, string][] = [
     ["How much will it cost?", "It depends on the model and the part. Send us both and we'll give you a price and the timing before any work starts."],
+    ["Can you come to me, or pick it up?", "Yes. We do house calls and pick-up from Etobicoke to Scarborough, and up to Vaughan and Markham. Tell us your area and we'll give you a price first."],
     ...p.faq,
   ];
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Service", name: `${p.title} in Toronto`, serviceType: p.title, url, description: p.intro,
-      provider: { "@id": `${SITE}/#localbusiness` }, areaServed: [{ "@type": "AdministrativeArea", name: "Greater Toronto Area, ON" }, { "@type": "City", name: "Toronto, ON" }, { "@type": "Country", name: "Canada" }] },
+      provider: { "@id": `${SITE}/#localbusiness` }, areaServed },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
@@ -62,7 +64,7 @@ export default async function RepairDevicePage({ params }: Props) {
       </header>
 
       <section className="shell rp-list">
-        <div className="kick"><span>What we fix</span><span>Drop-off in East York by arrangement</span></div>
+        <div className="kick"><span>What we fix</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>
         <ul>{p.problems.map(([t, d]) => <li key={t}><h2>{t}</h2><p>{d}</p></li>)}</ul>
         <p className="mag-note">{p.models}</p>
       </section>

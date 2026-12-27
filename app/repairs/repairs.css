@@ -88,3 +88,18 @@
 .rp-card .acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 .rp-card .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--champ);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:960px){.rp-grid .snap{grid-column:auto}}
+
+/* Ways to get a repair, and the areas covered. */
+.rp-ways{padding-top:44px}
+.rp-ways ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rp-ways li{background:var(--champ2);border-radius:26px;padding:24px 26px}
+.mag .rp-ways h2{font-size:var(--fs-h3);line-height:1.2;margin:0 0 6px;color:var(--teal)}
+.rp-ways p{margin:0;font-size:16px}
+.rp-ways>a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rp-areas{padding-top:44px}
+.rp-areas dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.rp-areas dt{font-size:var(--fs-h3);line-height:1.2;font-weight:600}
+.rp-areas dd{margin:6px 0 0;font-size:16px;line-height:1.6}
+.rp-pick .area{max-width:420px;padding-bottom:18px}
+@media (max-width:960px){.rp-areas dl{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rp-ways ul,.rp-areas dl{grid-template-columns:1fr}.rp-ways ul{gap:12px}}

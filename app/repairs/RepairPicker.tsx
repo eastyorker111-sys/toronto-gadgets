@@ -6,6 +6,7 @@ import { REPAIRS } from "../data/repairs";
 
 const PHONE = "14372376895";
 const MAX_PHOTOS = 4;
+const WAYS = ["I'll drop it off", "Pick it up from me", "Come to me (house call)"];
 type Photo = { blob: Blob; url: string };
 
 /** Shrinks a photo to a 1600px JPEG. Redrawing it also drops the location a phone saves in the file. */
@@ -29,10 +30,12 @@ async function shrink(file: File): Promise<Photo> {
 }
 
 /** With `device`, the page already names the device, so only its own problems are offered. */
-export default function RepairPicker({ device, problems }: { device?: string; problems?: string[] }) {
+export default function RepairPicker({ device, problems, way: firstWay = "" }: { device?: string; problems?: string[]; way?: string }) {
   const [key, setKey] = useState("phones");
   const [problem, setProblem] = useState("");
   const [model, setModel] = useState("");
+  const [way, setWay] = useState(firstWay);
+  const [area, setArea] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -48,7 +51,9 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
 
   const repair = REPAIRS.find((r) => r.key === key)!;
   const name = device ?? repair.name;
-  const message = `Hi Toronto Gadgets, I need a price. ${name}: ${problem || "not sure what's wrong"}. Model: ${model.trim() || "I'll send it"}. I'll send a picture too.`;
+  const goesOut = way !== "" && way !== WAYS[0];
+  const how = way && `${way}${goesOut && area.trim() ? `, ${area.trim()}` : ""}`;
+  const message = `Hi Toronto Gadgets, I need a price. ${name}: ${problem || "not sure what's wrong"}. Model: ${model.trim() || "I'll send it"}. ${how ? `${how}. ` : ""}I'll send a picture too.`;
   const chip = (label: string, on: boolean, pick: () => void) => (
     <button key={label} type="button" aria-pressed={on} onClick={pick}>{label}</button>
   );
@@ -75,7 +80,7 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
     setState("sending");
     try {
       const form = new FormData();
-      for (const [k, v] of Object.entries({ device: name, problem, model, email, phone, website: hp.current?.value ?? "" })) form.append(k, v);
+      for (const [k, v] of Object.entries({ device: name, problem, model, email, phone, note: how, website: hp.current?.value ?? "" })) form.append(k, v);
       photos.forEach((p, i) => form.append("photo", p.blob, `photo-${i + 1}.jpg`));
       const r = await fetch("/api/repair-quote", { method: "POST", body: form });
       const d = await r.json().catch(() => ({}));
@@ -106,6 +111,14 @@ export default function RepairPicker({ device, problems }: { device?: string; pr
       <div className="q" role="group" aria-label="Problem">
         {[...(problems ?? repair.points), "Something else"].map((p) => chip(p, p === problem, () => setProblem(p)))}
       </div>
+      <div className="q" role="group" aria-label="Drop-off, pick-up or house call">
+        {WAYS.map((w) => chip(w, w === way, () => setWay(w === way ? "" : w)))}
+      </div>
+      {goesOut && (
+        <label className="area">Your area or postal code
+          <input value={area} maxLength={60} required autoComplete="postal-code" placeholder="Etobicoke, Markham, M4E…" onChange={(e) => setArea(e.target.value)} />
+        </label>
+      )}
       <div className="pics">
         {photos.map((p, i) => (
           <span key={p.url} className="pic">
