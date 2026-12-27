@@ -87,9 +87,11 @@ export function sitemapWithGuides(sitemap, guides) {
   const mine = new Set([`${SITE}/videos`, ...guides.flatMap((g) => [`${SITE}/blog/${g.slug}`, `${SITE}/videos/${g.slug}`])]);
   const lines = sitemap.split("\n").filter((l) => !mine.has(l.match(/<loc>([^<]+)</)?.[1]));
   const end = lines.findIndex((l) => l.includes("</urlset>"));
-  const line = (loc, date) => `  <url><loc>${loc}</loc><lastmod>${date}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`;
+  const line = (loc, date, extra = "") => `  <url><loc>${loc}</loc><lastmod>${date}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>${extra}</url>`;
+  // Google's video sitemap tags: what the video is, where its picture and file are.
+  const videoTags = (g) => `<video:video><video:thumbnail_loc>${SITE}/videos/${g.slug}.jpg</video:thumbnail_loc><video:title>${xml(g.video.title)}</video:title><video:description>${xml(`${g.topic ? `${g.topic}: ` : ""}${g.video.steps.join(". ")}.`)}</video:description><video:content_loc>${SITE}/videos/${g.slug}.mp4</video:content_loc><video:publication_date>${g.date}</video:publication_date></video:video>`;
   const vids = guides.filter((g) => g.video);
   lines.splice(end, 0, ...guides.map((g) => line(`${SITE}/blog/${g.slug}`, g.updated || g.date)),
-    ...(vids.length ? [line(`${SITE}/videos`, vids.map((g) => g.date).sort().at(-1))] : []), ...vids.map((g) => line(`${SITE}/videos/${g.slug}`, g.date)));
-  return lines.join("\n");
+    ...(vids.length ? [line(`${SITE}/videos`, vids.map((g) => g.date).sort().at(-1))] : []), ...vids.map((g) => line(`${SITE}/videos/${g.slug}`, g.updated || g.date, videoTags(g))));
+  return lines.join("\n").replace(/<urlset(?![^>]*xmlns:video)/, '<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"');
 }

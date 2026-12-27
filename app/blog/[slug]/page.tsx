@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import GuideVideoPlayer from "../../videos/GuideVideoPlayer";
-import { allGuides, extraBusiness, guideImage, guideProducts } from "../all-guides";
+import seconds from "../../data/video-seconds.json";
+import { allGuides, extraBusiness, guideImage, guideProducts, videoAlt } from "../all-guides";
 import ProductCard from "../../shop/ProductCard";
 import CompareTray from "../../compare/CompareTray";
 import "../../shop/shop.css";
@@ -32,9 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await find(params);
   const url = `${SITE}${g.href}`;
   return {
-    title: { absolute: g.seoTitle }, description: g.description,
+    title: { absolute: g.seoTitle }, description: g.description, keywords: g.keywords,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.updated ?? g.date, siteName: "Toronto Gadgets", locale: "en_CA", images: [guideImage(g) ? { url: `${SITE}${guideImage(g)}`, width: 1080, height: 1080 } : { url: "/brand/social-share.png", width: 1200, height: 630 }] },
+    openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.updated ?? g.date, siteName: "Toronto Gadgets", locale: "en_CA", tags: g.keywords, images: [g.video ? { url: `${SITE}${guideImage(g)}`, width: 1080, height: 1080, alt: videoAlt({ ...g, video: g.video }) } : { url: "/brand/social-share.png", width: 1200, height: 630 }] },
   };
 }
 
@@ -47,6 +48,8 @@ export default async function GuidePage({ params }: Props) {
     {
       "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
       datePublished: g.date, dateModified: g.updated ?? g.date, mainEntityOfPage: url, inLanguage: "en-CA",
+      ...(g.keywords ? { keywords: g.keywords.join(", ") } : {}),
+      ...(g.video ? { video: { "@type": "VideoObject", "@id": `${SITE}/videos/${g.slug}#video`, name: g.video.title, description: videoAlt({ ...g, video: g.video }), url: `${SITE}/videos/${g.slug}`, thumbnailUrl: `${SITE}/videos/${g.slug}.jpg`, contentUrl: `${SITE}/videos/${g.slug}.mp4`, uploadDate: `${g.date}T12:00:00-05:00`, duration: `PT${(seconds as Record<string, number>)[g.slug]}S` } } : {}),
       image: [...(guideImage(g) ? [`${SITE}${guideImage(g)}`] : []), `${SITE}/tg-cut/${g.cut}.webp`, `${SITE}/brand/social-share.png`],
       author: { "@type": "Organization", name: "Toronto Gadgets", url: `${SITE}/about` },
       publisher: { "@type": "Organization", name: "Toronto Gadgets", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/brand/tg-symbol.png` } },
@@ -73,8 +76,8 @@ export default async function GuidePage({ params }: Props) {
           {products.length > 0 && <a className="mbtn" href="#shop">See {products.length} in stock ↓</a>}
           {g.cta && <Link className="mbtn" href={g.cta.href}>{g.cta.label} →</Link>}
         </div>
-        <div className="gd-art" aria-hidden="true">
-          <span className="obj"><Image src={`/tg-cut/${g.cut}.webp`} alt="" width={720} height={720} priority sizes="(max-width:960px) 60vw, 34vw" /></span>
+        <div className="gd-art">
+          <span className="obj"><Image src={`/tg-cut/${g.cut}.webp`} alt={g.cutAlt} width={720} height={720} priority sizes="(max-width:960px) 60vw, 34vw" /></span>
           <span className="sh" />
         </div>
       </header>
@@ -104,7 +107,7 @@ export default async function GuidePage({ params }: Props) {
                 return (
                   <div key={j} className={b.table.fit ? "gd-table fit" : "gd-table"} role="region" aria-label={`${s.title} table`} tabIndex={0}>
                     <table><thead><tr>{b.table.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr></thead>
-                      <tbody>{b.table.rows.map((r) => <tr key={r.join("|")}>{r.map((c, k) => k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{c}</td>)}</tr>)}</tbody></table>
+                      <tbody>{b.table.rows.map((r) => <tr key={r.join("|")}>{r.map((c, k) => k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{withLinks(c)}</td>)}</tr>)}</tbody></table>
                   </div>
                 );
               })}
