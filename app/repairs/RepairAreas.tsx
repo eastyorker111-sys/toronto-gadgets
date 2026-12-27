@@ -23,7 +23,7 @@ export function SeniorsBand() {
       <div>
         <div>
           <h2>House calls <em className="it">for seniors.</em></h2>
-          <p>Internet and Wi-Fi problems, a hardware check, or help with a computer or phone, at home.</p>
+          <p>Computer hardware checks, phone and tablet repair, and device setup, at home.</p>
         </div>
         <Link className="mbtn c" href={SENIORS}>See house calls for seniors →</Link>
       </div>

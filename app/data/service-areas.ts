@@ -19,6 +19,6 @@ export const SENIORS = "/repairs/house-calls-for-seniors-toronto";
 // Offered at the customer's home or office, on top of the repairs in repairs.ts.
 export const HOME_SERVICES = [
   { name: "House call computer and phone repair", text: "Computer, laptop, Mac and phone repair at your home or office.", path: HOUSE_CALLS },
-  { name: "Computer, internet and Wi-Fi help for seniors at home", text: "Internet and Wi-Fi problems, hardware checks, and everyday computer and phone help.", path: SENIORS },
+  { name: "Computer, phone and tablet repair and setup for seniors at home", text: "Computer hardware checks, phone and tablet repair, and new device setup.", path: SENIORS },
   { name: "Repair pick-up and drop-off", text: "We collect your device, fix it and bring it back.", path: HOUSE_CALLS },
 ];

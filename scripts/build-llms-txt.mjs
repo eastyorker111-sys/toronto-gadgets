@@ -36,7 +36,7 @@ for (const i of inStock) {
 const lines = [
   "# Toronto Gadgets",
   "",
-  "> Toronto Gadgets (torontogadgets.com) sells tested used business laptops, mobile workstations, 2-in-1s and desktops, plus new accessories, audio and phones, from East York, Toronto, Ontario, Canada. Every used device is checked by hand and graded (Grade A Excellent, Grade B Good, Grade C Fair). Fixed prices in Canadian dollars, a 15-day warranty, free pickup in Toronto, and Canada Post tracked shipping across Canada. It also repairs cellphones, laptops, Apple MacBooks and iMacs, and desktops, does RAM and SSD upgrades, makes house calls (including internet, Wi-Fi and computer help for seniors at home), picks up and returns devices for repair, and sets up IT for offices, clinics, hospitals and schools. Businesses can ask for a quote on larger orders.",
+  "> Toronto Gadgets (torontogadgets.com) sells tested used business laptops, mobile workstations, 2-in-1s and desktops, plus new accessories, audio and phones, from East York, Toronto, Ontario, Canada. Every used device is checked by hand and graded (Grade A Excellent, Grade B Good, Grade C Fair). Fixed prices in Canadian dollars, a 15-day warranty, free pickup in Toronto, and Canada Post tracked shipping across Canada. It also repairs cellphones, laptops, Apple MacBooks and iMacs, and desktops, does RAM and SSD upgrades, makes house calls (including computer hardware checks, phone and tablet repair and device setup for seniors at home), picks up and returns devices for repair, and sets up IT for offices, clinics, hospitals and schools. Businesses can ask for a quote on larger orders.",
   "",
   "Toronto Gadgets is a trade name of East Yorker Corp. It is an independent reseller, not affiliated with the brands it sells. Devices are sourced locally, checked and graded.",
   "",
@@ -53,7 +53,7 @@ const lines = [
   "## Repairs and upgrades in Toronto and the GTA",
   "Send a picture from any repair page, call or text (437) 237-6895 to get a quote. You get a price before any work starts. You can drop off in East York, or we do house calls and pick up and return devices from Etobicoke across Toronto to the Beaches and Scarborough, and up to Vaughan and Markham (quote first). We serve all of Toronto and the GTA (North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Pickering, Ajax, Oakville and more), and ship products across Canada. Independent shop, not authorized by Apple or other brands.",
   `- [House call repairs, pick-up and drop-off](${SITE}/repairs/house-call-repair-toronto): computer, laptop, Mac and phone repair at your home or office, or collected and returned`,
-  `- [House calls for seniors](${SITE}/repairs/house-calls-for-seniors-toronto): help at home with internet and Wi-Fi problems, computer hardware checks, slow computers, email, updates and new phones or tablets, explained in plain words; family can book for a parent; price before the visit`,
+  `- [House calls for seniors](${SITE}/repairs/house-calls-for-seniors-toronto): help at home with computer hardware checks, computers that won't turn on or run slowly, batteries and charging, phone and tablet repair, and setting up new devices, explained in plain words; family can book for a parent; price before the visit`,
   `- Areas for house calls and pick-up: ${areas.join("; ")}`,
   ...repairs.map((r) => `- [${r.title} in Toronto](${SITE}/repairs/${r.slug}): ${r.intro}`),
   "",
