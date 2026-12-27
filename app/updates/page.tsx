@@ -31,7 +31,7 @@ export default function UpdatesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="shell gd-hub-head">
         <h1>What&apos;s <span className="it">new.</span></h1>
-        <p className="gd-dek">News from our Toronto bench: repairs, house calls and stock.</p>
+        <p className="gd-dek">Here's what we can help you with now: repairs, house calls and tested tech.</p>
       </header>
       <section className="shell up-grid" aria-label="Updates">
         {updates.map((u) => (
