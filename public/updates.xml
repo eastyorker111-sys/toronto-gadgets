@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>Toronto Gadgets updates</title>
+  <link>https://torontogadgets.com/updates</link>
+  <description>News from TG Toronto Gadgets: repairs, house calls and stock in Toronto.</description>
+  <language>en-ca</language>
+  <atom:link href="https://torontogadgets.com/updates.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Phone, tablet and computer repair at home for seniors</title>
+    <link>https://torontogadgets.com/updates/senior-house-calls-computer-phone-tablet-repair</link>
+    <guid isPermaLink="true">https://torontogadgets.com/updates/senior-house-calls-computer-phone-tablet-repair</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>TG Toronto Gadgets now does house calls for seniors. We come to your home, from Etobicoke to the Beaches and Scarborough, and up to Vaughan and Markham. We do computer hardware checks, look at computers that are slow or won't turn on, repair phones and tablets, and set up new devices. We go at your pace and explain things in plain words. You can book for a parent or grandparent. If something needs a part or a workbench, we can pick it up, fix it and bring it back. You get a price before any work starts.</description>
+    <enclosure url="https://torontogadgets.com/updates/house-calls-for-seniors-toronto.jpg" length="134786" type="image/jpeg"/>
+  </item>
+</channel></rss>

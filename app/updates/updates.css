@@ -1,0 +1,13 @@
+.up-post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:44px;padding-bottom:56px}
+.up-post h1{font-size:clamp(34px,4vw,58px)}
+.up-post .text{font-size:18px;line-height:1.7;max-width:36em;margin:24px 0 30px}
+.up-post .text p{margin:0 0 16px}
+.up-pic{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 22px 40px rgba(41,59,59,.22)}
+.up-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 30px;padding-top:36px;padding-bottom:56px}
+.up-card{display:flex;flex-direction:column;gap:8px;max-width:420px}
+.up-card img{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:18px;box-shadow:0 18px 32px rgba(41,59,59,.2)}
+.up-card time{font-size:14px;font-weight:700}
+.up-card h2{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:24px;line-height:1.18;letter-spacing:-.01em;margin:0}
+.up-card p{margin:0;font-size:16px;line-height:1.5}
+.up-card:hover h2{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.up-post{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}}

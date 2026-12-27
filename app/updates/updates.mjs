@@ -1,0 +1,64 @@
+// The rules for app/data/updates.json, and everything that is made from it outside the pages.
+// Used by scripts/build-updates.mjs (every build) and test/updates.test.mjs.
+export const SITE = "https://torontogadgets.com";
+export const newestFirst = (list) => [...list].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+export function checkUpdates(list, hasFile = () => true) {
+  const bad = [];
+  const seen = new Set();
+  if (!Array.isArray(list) || !list.length) return ["updates.json needs at least one post"];
+  list.forEach((u, i) => {
+    const say = (m) => bad.push(`post ${i + 1} (${u.slug || "no slug"}): ${m}`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(u.slug || "")) say("slug must be lowercase words joined by hyphens");
+    if (seen.has(u.slug)) say("slug is used twice");
+    seen.add(u.slug);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(u.date || "") || Number.isNaN(Date.parse(u.date))) say("date must look like 2026-12-27");
+    if (u.updated && (Number.isNaN(Date.parse(u.updated)) || u.updated < u.date)) say("updated must be a date on or after date");
+    if (!u.title) say("title is missing");
+    if (!u.seoTitle || u.seoTitle.length > 60) say("seoTitle must be 1 to 60 characters");
+    if (!u.description || u.description.length < 50 || u.description.length > 160) say("description must be 50 to 160 characters");
+    if (!/^\/updates\/[a-z0-9-]+\.(jpg|png)$/.test(u.image || "")) say("image must be a jpg or png in /updates/");
+    else if (!hasFile(u.image)) say(`picture not found: public${u.image}`);
+    if (!u.alt || u.alt.length < 20) say("alt must say what the picture shows");
+    if (!Array.isArray(u.text) || !u.text.length || u.text.some((p) => typeof p !== "string" || !p.trim())) say("text needs at least one paragraph");
+    if (!u.link?.label || !/^\/[^/]/.test(u.link?.href || "")) say("link needs a label and a path on this site");
+  });
+  return bad;
+}
+
+const xml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const updateUrl = (u) => `${SITE}/updates/${u.slug}`;
+export const changed = (u) => u.updated || u.date;
+
+export function feedXml(list, sizes = {}) {
+  const items = newestFirst(list).map((u) => `  <item>
+    <title>${xml(u.title)}</title>
+    <link>${updateUrl(u)}</link>
+    <guid isPermaLink="true">${updateUrl(u)}</guid>
+    <pubDate>${new Date(`${u.date}T12:00:00Z`).toUTCString()}</pubDate>
+    <description>${xml(u.text.join(" "))}</description>
+    <enclosure url="${SITE}${u.image}" length="${sizes[u.image] || 0}" type="image/${u.image.endsWith("png") ? "png" : "jpeg"}"/>
+  </item>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+  <title>Toronto Gadgets updates</title>
+  <link>${SITE}/updates</link>
+  <description>News from TG Toronto Gadgets: repairs, house calls and stock in Toronto.</description>
+  <language>en-ca</language>
+  <atom:link href="${SITE}/updates.xml" rel="self" type="application/rss+xml"/>
+${items.join("\n")}
+</channel></rss>
+`;
+}
+
+// Replaces the /updates lines in the sitemap and leaves every other line alone.
+export function sitemapWithUpdates(sitemap, list) {
+  const lines = sitemap.split("\n").filter((l) => !l.includes(`${SITE}/updates`));
+  const end = lines.findIndex((l) => l.includes("</urlset>"));
+  if (end < 0) throw new Error("sitemap.xml has no </urlset> line");
+  const posts = newestFirst(list);
+  const last = posts.map(changed).sort().at(-1);
+  const line = (loc, date, freq, pri) => `  <url><loc>${loc}</loc><lastmod>${date}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`;
+  lines.splice(end, 0, line(`${SITE}/updates`, last, "weekly", "0.7"), ...posts.map((u) => line(updateUrl(u), changed(u), "monthly", "0.7")));
+  return lines.join("\n");
+}

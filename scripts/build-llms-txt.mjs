@@ -3,6 +3,7 @@
 // Perplexity, Gemini), so they can answer "where can I buy a used ThinkPad in Toronto" with real data.
 import { readFile, writeFile } from "node:fs/promises";
 import { SITE, productUrl, conditionWords, nameWithKind } from "../shop/google.mjs";
+import { newestFirst } from "../app/updates/updates.mjs";
 import { FAMILIES, familyHeading, familyItems } from "../shop/families.mjs";
 
 const LABELS = { "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds" };
@@ -16,6 +17,8 @@ if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/dat
 
 const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");
 const models = [...modelsSrc.matchAll(/slug: "([^"]+)", name: "([^"]+)"[\s\S]*?ram: "([^"]+)"[\s\S]*?ssd: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], ram: m[3], ssd: m[4] }));
+
+const updates = newestFirst(JSON.parse(await readFile("app/data/updates.json", "utf8")));
 
 const areasSrc = await readFile("app/data/service-areas.ts", "utf8");
 const areas = [...areasSrc.matchAll(/name: "([^"]+)", places: \[([^\]]+)\]/g)].map((m) => `${m[1]}: ${m[2].replaceAll('"', "")}`);
@@ -76,6 +79,9 @@ const lines = [
     const n = familyItems(f, items).length;
     return `- [${familyHeading(f)} in Toronto](${SITE}/used/${f.slug}): ${n ? `${n} in stock` : "none in stock right now, price watch available"}`;
   }),
+  "",
+  "## Updates",
+  ...updates.map((u) => `- [${u.title}](${SITE}/updates/${u.slug}) (${u.date}): ${u.description}`),
   "",
   "## Buying guides",
   ...guides.map((g) => `- [${g.title}](${SITE}/blog/${g.slug})`),
