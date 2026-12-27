@@ -25,6 +25,7 @@ function guidesFor(p: ShopItem) {
 // @ts-ignore plain JS module shared with the Worker
 import { CLASSES, shipClass } from "../../shop/shipping.mjs";
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
+const DESKTOP_TESTS = ["Powers on and boots", "Display output", "Ports and connections", "Wi-Fi and Bluetooth", "Sound", "Cleaned and reset"];
 /** The big spec tiles. A fact the listing doesn't give is left out, never guessed. */
 function specTiles(p: ShopItem): { label: string; value: string; note: string }[] {
   const s = readSpecs(p);
@@ -144,7 +145,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         <div>
           {isTested(p.condition) ? (<>
             <h2>What we tested</h2>
-            <ul className="checks">{TESTS.map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
+            <ul className="checks">{(p.category === "Desktops" ? DESKTOP_TESTS : TESTS).map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
           </>) : (<>
             <h2>What you get</h2>
             <ul className="checks">{["Checked by us before it ships", "15-day Toronto Gadgets warranty", "Free pickup or tracked shipping"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>

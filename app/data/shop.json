@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T19:09:01.305Z",
+ "updatedAt": "2026-12-27T21:34:49.782Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -2708,6 +2708,31 @@
    "blurb": "",
    "stock": 1,
    "sku": "TG-118"
+  },
+  {
+   "id": "VCPLDSWOPBQFAYCECPCJ7XJW",
+   "variationId": "HSWO35SPCAAHIATS42MB7WOW",
+   "slug": "apple-imac-27-inch-5k-2019",
+   "name": "Apple iMac 27-inch 5K (2019)",
+   "category": "Desktops",
+   "price": 120000,
+   "currency": "CAD",
+   "condition": "Tested & used (Good)",
+   "specs": [
+    "Core i5",
+    "16 GB RAM",
+    "1 TB SSD",
+    "Radeon 4 GB graphics",
+    "27″ 5K"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/ed3c9ceb6fd7a69fde8301e67fa4735f9b7bfcd4/original.jpeg",
+   "imageId": "UPLHCZHZ2JQLYDNNJNGK7CGV",
+   "cover": false,
+   "float": null,
+   "photoNote": "Photo is for illustration only. It is a drawing of this model, not this actual unit.",
+   "blurb": "All-in-one desktop with a fast 1 TB SSD and a big 5K screen. It is a large item, so delivery costs more and depends on your location. Pickup in Toronto is free. Windows 10 setup (licence not included), or a setup to use it as a 5K screen for another device, costs extra: ask us for a price first.",
+   "stock": 1,
+   "sku": "TG-119"
   }
  ]
 }
