@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T18:53:14.149Z",
+ "updatedAt": "2026-12-27T19:09:01.305Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -2692,11 +2692,12 @@
    "slug": "google-pixel-11",
    "name": "Google Pixel 11",
    "category": "Phones",
-   "price": 105000,
+   "price": 89900,
    "currency": "CAD",
    "condition": "New",
    "specs": [
-    "Factory sealed box",
+    "256 GB storage",
+    "factory sealed box",
     "never opened"
    ],
    "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/84c8e9be325489b6509e7d53d5ea0c14d54bea1a/original.jpeg",
