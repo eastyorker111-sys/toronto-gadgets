@@ -82,3 +82,8 @@
   .gd .mbtn+.mbtn{margin:10px 0 0}
   .gd-quick{padding:20px}
 }
+
+/* The worry a guide starts from, and the same guide in other languages */
+.gd-worry{font-family:var(--font-display),Georgia,serif;font-size:clamp(21px,2.1vw,26px);line-height:1.45;color:var(--teal);margin:0 0 28px}
+.gd-langs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.gd-langs a{border:1.5px solid var(--teal);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;text-decoration:none}

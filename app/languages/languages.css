@@ -20,3 +20,20 @@
 .lg-index a:hover{background:var(--teal);color:var(--champ)}.lg-index a:hover b{color:var(--champ)}
 @media (max-width:900px){.lg-points,.lg-index{grid-template-columns:1fr 1fr}.lg-services{grid-template-columns:1fr}}
 @media (max-width:600px){.lg-points,.lg-index{grid-template-columns:1fr}}
+/* Worry-first pages (/languages/<language>/repair and /used-laptop) */
+.lg-worry{padding-top:36px}
+.lg-worry.with-video{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.lg-worry h2,.lg-services h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(26px,3vw,38px);line-height:1.25;margin:0 0 14px}
+.lg-worry h2{color:var(--teal)}.lg-services h2{color:inherit}
+.lg-worry h3{font-size:20px;line-height:1.4;margin:0 0 6px;color:var(--teal)}
+.lg-worry div>div{border-top:var(--line);padding:18px 0}
+.lg-worry p{margin:0;font-size:17px;line-height:1.7;max-width:66ch}
+.lg-worry figure{margin:0}
+.lg-worry video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:18px;background:#1c2929}
+.lg-services ol{list-style:decimal;margin:0;padding-inline-start:24px;line-height:1.9;font-size:17px}
+.lg-next{padding-top:26px;font-size:19px;font-weight:600;margin:0 0 14px}.lg-next a{text-decoration:underline;text-underline-offset:4px}
+.lg-guides{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-top:26px}
+.lg-guides a{background:var(--champ2);border:var(--line);border-radius:18px;padding:18px 20px;font-size:19px;font-weight:600;line-height:1.45;color:var(--teal)}
+.lg-guides a:hover{background:var(--teal);color:var(--champ)}
+.lg[lang="ur"]{line-height:2}.lg[lang="ur"] h1,.lg[lang="ur"] h2,.lg[lang="ur"] h3{line-height:1.8}
+@media (max-width:760px){.lg-worry.with-video,.lg-guides{grid-template-columns:minmax(0,1fr)}.lg-worry.with-video{gap:24px}.lg-worry figure{max-width:260px;margin:0 auto}}

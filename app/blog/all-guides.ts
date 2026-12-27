@@ -16,6 +16,8 @@ export type GuideView = {
   topic?: string;
   /** Searched phrases for the structured data and tags. Each one should also be true of the text people read. */
   keywords?: string[];
+  /** Opening words: the worry that brought the reader here, and that we are here to help. */
+  worry?: string;
 };
 /** 20-second phone video, card and thumbnail made from the guide by scripts/guide-media.mjs. */
 export type GuideVideo = { title: string; hook: string; hook2: string; steps: string[] };
@@ -39,7 +41,15 @@ export const guideVideos = jsonGuides.filter((g): g is GuideView & { video: Guid
 export const videoAlt = (g: GuideView & { video: GuideVideo }) => `${g.topic ? `${g.topic}. ` : ""}${g.video.title}: ${g.video.steps.join(", ")}.`;
 export const guideImage = (g: GuideView) => (g.video ? `/guides/${g.slug}.jpg` : undefined);
 
-const fromBuyer = (g: BuyerGuide): GuideView => ({ ...g, href: `/blog/${g.slug}`, audience: "home" });
+const buyerWorries: Record<string, string> = {
+  "buy-used-business-laptop-toronto": "We know the worry: you hand over your money, and a week later something stops working. Here is what we check on every laptop, so you can check it too, wherever you buy.",
+  "thinkpad-t14-vs-x13": "We know it's hard to choose from a list of numbers. Think about your own day instead: do you carry it, or does it sit on a desk? We'll help you from there.",
+  "tested-and-used-grades-explained": "We know the worry with buying used: will it look the way they said? Here is exactly what each grade means. Want more pictures of a laptop? Just ask us.",
+  "used-surface-pro-buying-guide": "We know how easy it is to buy the right tablet with the wrong keyboard. Here's how to avoid that, and we're here if you'd like us to check a model with you.",
+  "will-a-used-laptop-run-windows-11": "We know the worry: you buy a laptop, and it can't be updated. Two minutes now saves you that. Not sure about a model? Send us its name and we'll check it with you.",
+  "used-mobile-workstation-guide": "We know a slow computer costs you hours when a deadline is close. Tell us the software you use, and we'll help you find the machine that fits it, not the biggest one.",
+};
+const fromBuyer = (g: BuyerGuide): GuideView => ({ ...g, worry: buyerWorries[g.slug], href: `/blog/${g.slug}`, audience: "home" });
 
 const businessCuts: Record<string, string> = { "/laptops": "mbp16", "/workstations": "p53", "/services": "hub" };
 const fromBusiness = (g: (typeof businessGuides)[number]): GuideView => ({

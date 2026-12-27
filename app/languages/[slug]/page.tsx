@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LANG_PAGES, langBySlug } from "../../data/languages";
+import { LANG_TOPICS, langGuideBySlug } from "../../data/language-guides";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../languages.css";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LanguagePage({ params }: Props) {
   const l = await find(params);
+  const guide = langGuideBySlug(l.slug);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "WebPage", name: l.title, url: `${SITE}/languages/${l.slug}`, inLanguage: l.code,
     description: l.description, about: { "@id": `${SITE}/#localbusiness` },
@@ -51,6 +53,7 @@ export default async function LanguagePage({ params }: Props) {
         </div>
         <div />
       </header>
+      {guide && <section className="shell lg-guides">{LANG_TOPICS.map((t) => <Link key={t.path} href={`/languages/${l.slug}/${t.path}`}>{guide[t.key].h1}</Link>)}</section>}
       <section className="shell lg-points">
         {l.points.map(([h, p]) => <div key={h}><h2>{h}</h2><p>{p}</p></div>)}
       </section>

@@ -28,6 +28,8 @@ if (!areas.length) throw new Error("llms.txt: no areas found in app/data/service
 const langSrc = await readFile("app/data/languages.ts", "utf8");
 const langs = [...langSrc.matchAll(/slug: "([^"]+)", code: "[^"]+", name: "([^"]+)", english: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], english: m[3] }));
 
+const langGuides = JSON.parse(await readFile("app/data/language-guides.json", "utf8"));
+
 const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
 const inStock = items.filter((i) => i.stock !== 0);
 const byCat = new Map();
@@ -67,8 +69,9 @@ const lines = [
   ...models.map((m) => `- [${m.name}](${SITE}/models/${m.slug}): RAM ${m.ram}, SSD ${m.ssd}`),
   "",
   "## In other languages",
-  "Pages about the repairs and shop in the languages most spoken in Toronto and the GTA. The team replies in English, Urdu and Arabic.",
+  "Pages about the repairs and shop in the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu and Arabic.",
   ...langs.map((l) => `- [${l.english} (${l.name})](${SITE}/languages/${l.slug})`),
+  ...langGuides.flatMap((l) => [`- [${l.repair.h1}](${SITE}/languages/${l.slug}/repair): ${l.repair.description}`, `- [${l.laptop.h1}](${SITE}/languages/${l.slug}/used-laptop): ${l.laptop.description}`]),
   "",
   "## IT for businesses",
   "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",

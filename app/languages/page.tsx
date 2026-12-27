@@ -7,7 +7,7 @@ import "./languages.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Toronto Gadgets in your language: repairs and tested laptops | Toronto Gadgets" },
-  description: "Phone, laptop, Mac and desktop repairs and tested laptops in Toronto, explained in Chinese, Punjabi, Urdu, Hindi, Tagalog, Spanish, Portuguese, Tamil, Persian and Arabic.",
+  description: "Phone, laptop, Mac and desktop repairs and tested laptops in Toronto, explained in Chinese, Punjabi, Urdu, Hindi, Tagalog, Spanish, Portuguese, Tamil, Persian, Russian and Arabic.",
   alternates: { canonical: "https://torontogadgets.com/languages" },
 };
 

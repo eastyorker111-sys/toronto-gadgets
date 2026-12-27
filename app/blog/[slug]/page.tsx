@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import GuideVideoPlayer from "../../videos/GuideVideoPlayer";
 import seconds from "../../data/video-seconds.json";
 import { allGuides, extraBusiness, guideImage, guideProducts, videoAlt } from "../all-guides";
+import { LANG_GUIDES, LANG_TOPICS, langOf, topicAlternates } from "../../data/language-guides";
 import ProductCard from "../../shop/ProductCard";
 import CompareTray from "../../compare/CompareTray";
 import "../../shop/shop.css";
@@ -32,9 +33,10 @@ const longDate = (d: string) => new Date(d).toLocaleDateString("en-CA", { year: 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await find(params);
   const url = `${SITE}${g.href}`;
+  const topic = LANG_TOPICS.find((t) => t.english === g.href);
   return {
     title: { absolute: g.seoTitle }, description: g.description, keywords: g.keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(topic ? { languages: topicAlternates(SITE, topic.path) } : {}) },
     openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.updated ?? g.date, siteName: "Toronto Gadgets", locale: "en_CA", tags: g.keywords, images: [g.video ? { url: `${SITE}${guideImage(g)}`, width: 1080, height: 1080, alt: videoAlt({ ...g, video: g.video }) } : { url: "/brand/social-share.png", width: 1200, height: 630 }] },
   };
 }
@@ -43,6 +45,7 @@ export default async function GuidePage({ params }: Props) {
   const g = await find(params);
   const url = `${SITE}${g.href}`;
   const products = guideProducts(g);
+  const topic = LANG_TOPICS.find((t) => t.english === g.href);
   const others = [...allGuides.filter((x) => x.slug !== g.slug && x.audience === g.audience), ...(g.audience === "business" ? extraBusiness : [])].slice(0, 4);
   const jsonLd = [
     {
@@ -93,6 +96,8 @@ export default async function GuidePage({ params }: Props) {
           </ol>
         </aside>
         <article className="gd-prose">
+          {g.worry && <p className="gd-worry">{withLinks(g.worry)}</p>}
+          {topic && <nav className="gd-langs" aria-label="Read this in your language">{LANG_GUIDES.map((l) => <Link key={l.slug} href={`/languages/${l.slug}/${topic.path}`} hrefLang={langOf(l).code} lang={langOf(l).code}>{langOf(l).name}</Link>)}</nav>}
           <section id="quick" className="gd-quick"><h2>Quick answer</h2><p>{g.quick}</p></section>
           {g.video && <GuideVideoPlayer slug={g.slug} video={g.video} link />}
           {g.sections.map((s, i) => (

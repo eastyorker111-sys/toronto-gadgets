@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { checkGuides, checkUpdates, feedXml, guideFeedItems, newestFirst, sitemapWithGuides, sitemapWithUpdates } from '../app/updates/updates.mjs';
+import { checkGuides, checkUpdates, feedXml, guideFeedItems, newestFirst, sitemapWithGuides, sitemapWithLanguages, sitemapWithUpdates } from '../app/updates/updates.mjs';
 
 const real = JSON.parse(readFileSync('app/data/updates.json', 'utf8'));
 const post = (over = {}) => ({ ...real[0], ...over });
@@ -39,4 +39,14 @@ test('guides join the feed with their own address, and the sitemap once', () => 
   assert.ok(feedXml(guideFeedItems(guides)).includes(`<link>https://torontogadgets.com/blog/${guides[0].slug}</link>`));
   const once = sitemapWithGuides('<urlset>\n</urlset>', guides);
   assert.equal(sitemapWithGuides(once, guides), once);
+});
+const langs = JSON.parse(readFileSync('app/data/language-guides.json', 'utf8'));
+test('every language has its pages, pictures and video, and joins the sitemap once', () => {
+  for (const l of langs) {
+    for (const t of [l.repair, l.laptop]) assert.ok(t.title && t.description && t.h1 && t.intro && t.how && t.worries.length === 5 && t.steps.length === 4 && t.keywords.length, l.slug);
+    for (const f of [`guides/repair-${l.slug}.jpg`, `videos/repair-${l.slug}.jpg`, `videos/repair-${l.slug}.mp4`]) assert.ok(existsSync(`public/${f}`), f);
+  }
+  const once = sitemapWithLanguages('<urlset>\n</urlset>', langs);
+  assert.equal(sitemapWithLanguages(once, langs), once);
+  assert.equal(once.split('<loc>').length - 1, langs.length * 3);
 });

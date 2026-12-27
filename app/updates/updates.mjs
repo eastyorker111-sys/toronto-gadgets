@@ -83,6 +83,15 @@ export function checkGuides(guides, hasFile = () => true) {
   }
   return bad;
 }
+// Language pages from app/data/language-guides.json: the language itself, its repair page (with the video) and its used laptop page.
+export function sitemapWithLanguages(sitemap, langs) {
+  const pages = langs.flatMap((l) => ["", "/repair", "/used-laptop"].map((p) => ({ l, p, loc: `${SITE}/languages/${l.slug}${p}` })));
+  const mine = new Set(pages.map((x) => x.loc));
+  const lines = sitemap.split("\n").filter((s) => !mine.has(s.match(/<loc>([^<]+)</)?.[1]));
+  const video = (l) => `<video:video><video:thumbnail_loc>${SITE}/videos/repair-${l.slug}.jpg</video:thumbnail_loc><video:title>${xml(l.video.title)}</video:title><video:description>${xml(l.video.steps.join(". "))}</video:description><video:content_loc>${SITE}/videos/repair-${l.slug}.mp4</video:content_loc><video:publication_date>${l.date}</video:publication_date></video:video>`;
+  lines.splice(lines.findIndex((s) => s.includes("</urlset>")), 0, ...pages.map(({ l, p, loc }) => `  <url><loc>${loc}</loc><lastmod>${l.updated || l.date}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>${p === "/repair" ? video(l) : ""}</url>`));
+  return lines.join("\n");
+}
 export function sitemapWithGuides(sitemap, guides) {
   const mine = new Set([`${SITE}/videos`, ...guides.flatMap((g) => [`${SITE}/blog/${g.slug}`, `${SITE}/videos/${g.slug}`])]);
   const lines = sitemap.split("\n").filter((l) => !mine.has(l.match(/<loc>([^<]+)</)?.[1]));
