@@ -102,7 +102,7 @@ export default function RepairPicker({ device, problems, way: firstWay = "" }: {
   }
   return (
     <section className="shell" id="quote" aria-labelledby="rp-pick-h"><form className="rp-pick" onSubmit={send}>
-      <h2 id="rp-pick-h">Send a picture, get a quote</h2>
+      <h2 id="rp-pick-h">Have a picture? Send it for your repair quote</h2>
       {!device && (
         <div className="q" role="group" aria-label="Service">
           {REPAIRS.map((r) => chip(r.name, r.key === key, () => { setKey(r.key); setProblem(""); }))}

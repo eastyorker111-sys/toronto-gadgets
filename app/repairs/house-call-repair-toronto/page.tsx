@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RepairArt from "../RepairArt";
+import QuoteWays from "../QuoteWays";
 import RepairPicker from "../RepairPicker";
 import { AreaList, RepairWays, SeniorsBand } from "../RepairAreas";
+import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import { HOUSE_CALLS, SENIORS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
@@ -12,7 +14,7 @@ import "../repairs.css";
 
 const SITE = "https://torontogadgets.com";
 const url = `${SITE}${HOUSE_CALLS}`;
-const description = "Computer, laptop and phone repair at your home or office, or we pick it up. Hardware checks and device setup for seniors. Etobicoke to Scarborough, Vaughan, Markham.";
+const description = "Computer, laptop and phone repair that comes to your house in Toronto, Scarborough, Etobicoke, Vaughan and Markham. Call or WhatsApp for a home visit quote.";
 
 export const metadata: Metadata = {
   title: { absolute: "House Call Computer & Phone Repair in Toronto | Toronto Gadgets" },
@@ -22,6 +24,8 @@ export const metadata: Metadata = {
 };
 
 const FAQ: [string, string][] = [
+  QUOTE_FAQ,
+  ["Do you do home visits for computer repair?", "Yes. We come to your home or office in Toronto, Etobicoke, North York, East York, Scarborough, Vaughan and Markham for computer, laptop, phone and tablet repair. You get a price before we come."],
   ["Do you help seniors at home?", "Yes. We do computer hardware checks, repair phones and tablets, and set up new devices. We go at your pace and explain things in plain words. You can also book for a parent or grandparent."],
   ["How much is a house call?", "It depends on where you are and what needs fixing. Send a picture and your area, and we'll give you a price before we come."],
   ["Can everything be fixed at my place?", "Not always. Some repairs need a part or a workbench. If that's the case, we'll tell you, and we can pick the device up instead."],
@@ -31,7 +35,7 @@ const FAQ: [string, string][] = [
 ];
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "Service", name: "House call computer and phone repair in Toronto", serviceType: "House call computer and phone repair, and hardware checks, phone and tablet repair and device setup for seniors, with pick-up and drop-off", url, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed },
+  { "@context": "https://schema.org", "@type": "Service", name: "House call computer and phone repair in Toronto", serviceType: "House call computer and phone repair, and hardware checks, phone and tablet repair and device setup for seniors, with pick-up and drop-off", url, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed, availableChannel: quoteChannels(url) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
     { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
@@ -48,9 +52,9 @@ export default function HouseCallsPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
           <h1>We come to you. <em className="it">Or pick it up.</em></h1>
-          <p className="gd-dek">House calls for seniors, homes and offices across Toronto, Vaughan and Markham. Computers, laptops, Macs and phones. You get a price first.</p>
+          <p className="gd-dek">Computer, laptop and phone repair that comes to your house or office, across Toronto, Vaughan and Markham. Tell us what happened and we&apos;ll give you a price first.</p>
           <div className="acts">
-            <a className="mbtn" href="#quote">Get a house call quote →</a>
+            <a className="mbtn" href="#ask">Get a house call quote →</a>
             <Link className="mbtn o" href={SENIORS}>House calls for seniors</Link>
           </div>
         </div>
@@ -59,6 +63,7 @@ export default function HouseCallsPage() {
           <span className="p"><RepairArt name="phones" /></span>
         </div>
       </header>
+      <QuoteWays what="a house call repair" />
       <SeniorsBand />
       <RepairWays link={false} />
       <AreaList />

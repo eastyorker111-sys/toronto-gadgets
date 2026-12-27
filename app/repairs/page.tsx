@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import QuoteWays from "./QuoteWays";
 import RepairPicker from "./RepairPicker";
 import RepairArt from "./RepairArt";
 import { AreaList, RepairWays, SeniorsBand } from "./RepairAreas";
 import { REPAIR_PAGES } from "../data/repair-pages";
-import { REPAIRS, repairWhatsApp } from "../data/repairs";
+import { QUOTE_FAQ, REPAIRS, quoteChannels, repairWhatsApp } from "../data/repairs";
 import { HOUSE_CALLS, SENIORS, areaServed } from "../data/service-areas";
 import "../magazine.css";
 import "../blog/guides.css";
@@ -16,7 +17,7 @@ const url = `${SITE}/repairs`;
 
 export const metadata: Metadata = {
   title: { absolute: "Phone, Laptop & Mac Repair in Toronto & GTA | Toronto Gadgets" },
-  description: "Phone, laptop, Mac and desktop repair with house calls, pick-up and drop-off. Etobicoke to Scarborough, up to Vaughan and Markham. Send a picture for a quote.",
+  description: "Phone, iPad, Samsung, laptop and MacBook repair in Toronto. Call, WhatsApp or send a picture for your repair quote. House calls, pick-up and drop-off.",
   alternates: { canonical: url },
   openGraph: { type: "website", siteName: "Toronto Gadgets", url: url, title: "Broken? We fix it. Repairs at Toronto Gadgets", description: "Phone, laptop, Mac and desktop repairs across Toronto and the GTA. You get a price before any work starts.", images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
 };
@@ -29,6 +30,7 @@ const STEPS: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
+  QUOTE_FAQ,
   ["What do you repair?", "Cellphones, laptops, MacBooks, iMacs, home and business desktops, and workstations. We also do upgrades and data recovery. If yours isn't on the list, ask us anyway. If we can't fix it, we'll tell you."],
   ["How much will it cost?", "It depends on the model and the part. Send a picture and the model, and we'll give you a price before any work starts. If we need to see the device first, we'll say so."],
   ["How long does it take?", "That depends on the repair and whether the part has to be ordered. We tell you the timing together with the price."],
@@ -49,6 +51,7 @@ const jsonLd = [
     description: `${r.text} ${r.points.join(", ")}.`,
     provider: { "@id": `${SITE}/#localbusiness` },
     areaServed,
+    availableChannel: quoteChannels(url),
   })),
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
@@ -60,10 +63,10 @@ export default function RepairsPage() {
       <header className="shell gd-head">
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span>Repairs</span></nav>
-          <h1>Broken? <em className="it">We fix it.</em></h1>
-          <p className="gd-dek">Phone, laptop, Mac and desktop repairs, data recovery and upgrades across Toronto and the GTA. We come to you, pick it up, or you drop it off. You get a price first.</p>
+          <h1>Phone &amp; computer repair <em className="it">in Toronto.</em></h1>
+          <p className="gd-dek">Broken? We fix it. iPhone, Samsung, iPad, laptop and MacBook repair across Toronto and the GTA. We can come to you, pick it up, or you drop it off. Tell us what happened and we&apos;ll give you a price first.</p>
           <div className="acts">
-            <a className="mbtn" href="#quote">Send a picture →</a>
+            <a className="mbtn" href="#ask">Get a repair quote →</a>
             <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
           </div>
         </div>
@@ -72,6 +75,8 @@ export default function RepairsPage() {
           <span className="p"><RepairArt name="phones" /></span>
         </div>
       </header>
+
+      <QuoteWays what="a repair" />
 
       <SeniorsBand />
 

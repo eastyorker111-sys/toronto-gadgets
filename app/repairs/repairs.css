@@ -120,3 +120,27 @@
 .rp-icons ul{gap:20px}
 .rp-icons svg{width:52px;height:52px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
 @media (max-width:600px){.rp-icons li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.rp-icons svg{width:44px;height:44px;grid-row:span 2;margin:0}.rp-icons ul{gap:12px}}
+
+/* Call, WhatsApp or a call back: big, easy choices near the top of every repair page. */
+.rp-ask{padding-top:44px;scroll-margin-top:16px}
+.mag .rp-ask h2{font-size:var(--fs-h2);line-height:1.1;margin:0 0 10px;color:var(--teal)}
+.rp-ask p{margin:0;font-size:18px;max-width:40em}
+.rp-ask .ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.rp-ask .ways>*{display:grid;grid-template-columns:52px 1fr;column-gap:18px;align-items:center;text-align:left;min-height:112px;padding:20px 24px;border:0;border-radius:26px;background:var(--teal);color:#f3ead2;font:inherit;cursor:pointer}
+.rp-ask .ways>:hover,.rp-ask .ways>[aria-expanded=true]{background:var(--deep)}
+.rp-ask .ways svg{grid-row:span 2;width:52px;height:52px;fill:none;stroke:var(--champ);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rp-ask .ways b{align-self:end;font-size:24px;line-height:1.2;color:var(--champ)}
+.rp-ask .ways span{align-self:start;font-size:18px;line-height:1.35}
+.rp-ask form{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding:clamp(20px,3vw,34px);border-radius:26px;background:var(--champ2)}
+.rp-ask label{display:grid;gap:6px;font-size:18px;font-weight:600}
+.rp-ask small{font-size:16px;font-weight:400}
+.rp-ask .w,.rp-ask .err{grid-column:1/-1}
+.rp-ask :is(input,textarea){font:inherit;font-weight:400;font-size:18px;width:100%;min-height:58px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(41,59,59,.45);background:var(--cream);color:var(--ink)}
+.rp-ask .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0;opacity:0}
+.rp-ask .mbtn{justify-self:start;min-height:60px;font-size:18px;border:0;cursor:pointer}
+.rp-ask .err{font-weight:600}
+.rp-ask .ok{margin-top:16px;max-width:none;padding:26px;border-radius:26px;background:var(--champ2)}
+.rp-ask .also{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px}
+.rp-ask .also a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:960px){.rp-ask .ways{grid-template-columns:1fr;gap:12px}.rp-ask .ways>*{min-height:96px}}
+@media (max-width:600px){.rp-ask form{grid-template-columns:1fr}.rp-ask .mbtn{justify-self:stretch;justify-content:center}}

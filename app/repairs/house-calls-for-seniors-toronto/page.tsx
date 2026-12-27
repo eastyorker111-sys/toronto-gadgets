@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RepairArt from "../RepairArt";
+import QuoteWays from "../QuoteWays";
 import RepairPicker from "../RepairPicker";
 import { AreaList } from "../RepairAreas";
-import { repairWhatsApp } from "../../data/repairs";
+import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
 import { HOUSE_CALLS, SENIORS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
@@ -12,8 +13,8 @@ import "../repairs.css";
 
 const SITE = "https://torontogadgets.com";
 const url = `${SITE}${SENIORS}`;
-const title = "House Calls for Seniors: Computer, Phone & Tablet Repair";
-const description = "Computer, phone and tablet repair, hardware checks and device setup for seniors at home in Toronto, Scarborough, Etobicoke, Vaughan and Markham.";
+const title = "Computer Help for Seniors in Toronto: Home Visits";
+const description = "Computer help for seniors at home in Toronto, Scarborough, Etobicoke, Vaughan and Markham. Phone and tablet repair too. Call, WhatsApp or ask us to call you.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | Toronto Gadgets` },
@@ -40,6 +41,7 @@ const VISIT: [string, string][] = [
 ];
 
 const FAQ: [string, string][] = [
+  QUOTE_FAQ,
   ["Can I book for my mom or dad?", "Yes. Call or message us with their area and what's going on. We can talk with you first, and you're welcome to be there."],
   ["How much is a visit?", "It depends on the area and the problem. We give you a price before we come, and nothing starts until you say yes."],
   ["Will you ask for my passwords?", "No. If a password is needed, you type it yourself. We never need your banking details or bank card PIN."],
@@ -49,7 +51,7 @@ const FAQ: [string, string][] = [
 ];
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: "House calls for seniors: computer, phone and tablet repair and setup at home", serviceType: "Computer hardware checks, phone and tablet repair and device setup for seniors at home", url, image: `${SITE}/repairs/seniors-hardware.jpg`, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed, audience: { "@type": "Audience", audienceType: "Seniors and their families" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Help at home", itemListElement: HELP.map(([name, text]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: text } })) } },
+  { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: "House calls for seniors: computer, phone and tablet repair and setup at home", serviceType: "Computer hardware checks, phone and tablet repair and device setup for seniors at home", url, image: `${SITE}/repairs/seniors-hardware.jpg`, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed, availableChannel: quoteChannels(url), audience: { "@type": "Audience", audienceType: "Seniors and their families" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Help at home", itemListElement: HELP.map(([name, text]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: text } })) } },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
     { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
@@ -65,11 +67,11 @@ export default function SeniorsPage() {
       <header className="shell gd-head">
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
-          <h1>House calls <em className="it">for seniors.</em></h1>
-          <p className="gd-dek">Computer, phone and tablet repair and setup at your home, at your pace. Across Toronto, Vaughan and Markham. You get a price first.</p>
+          <h1>Computer help <em className="it">for seniors, at home.</em></h1>
+          <p className="gd-dek">House calls for computer, phone and tablet repair and setup, across Toronto, Vaughan and Markham. We go at your pace, and you get a price first.</p>
           <div className="acts">
             <a className="mbtn" href="tel:+14372376895">Call (437) 237-6895</a>
-            <a className="mbtn o" href={repairWhatsApp("computer, phone or tablet at home")} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+            <a className="mbtn o" href="#ask">Ask us to call you</a>
           </div>
         </div>
         <div className="rp-home" aria-hidden="true">
@@ -80,6 +82,7 @@ export default function SeniorsPage() {
           <span><RepairArt name="apple" priority /></span>
         </div>
       </header>
+      <QuoteWays what="a house call for a senior" />
       <section className="shell rp-list rp-icons">
         <div className="kick"><span>What we help with</span></div>
         <ul>{HELP.map(([t, d, art]) => <li key={t}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={art} /></svg><h2>{t}</h2><p>{d}</p></li>)}</ul>

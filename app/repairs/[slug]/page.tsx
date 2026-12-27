@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import RepairArt from "../RepairArt";
+import QuoteWays from "../QuoteWays";
 import RepairPicker from "../RepairPicker";
 import { allGuides } from "../../blog/all-guides";
 import { REPAIR_PAGES } from "../../data/repair-pages";
+import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
 import { HOUSE_CALLS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
@@ -35,13 +37,14 @@ export default async function RepairDevicePage({ params }: Props) {
   const url = `${SITE}/repairs/${p.slug}`;
   const guide = allGuides.find((g) => g.cta?.href === `/repairs/${p.slug}`);
   const faq: [string, string][] = [
+    QUOTE_FAQ,
     ["How much will it cost?", "It depends on the model and the part. Send us both and we'll give you a price and the timing before any work starts."],
     ["Can you come to me, or pick it up?", "Yes. We do house calls and pick-up from Etobicoke to Scarborough, and up to Vaughan and Markham. Tell us your area and we'll give you a price first."],
     ...p.faq,
   ];
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Service", name: `${p.title} in Toronto`, serviceType: p.title, url, description: p.intro,
-      provider: { "@id": `${SITE}/#localbusiness` }, areaServed },
+      provider: { "@id": `${SITE}/#localbusiness` }, areaServed, availableChannel: quoteChannels(url) },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
@@ -58,12 +61,14 @@ export default async function RepairDevicePage({ params }: Props) {
           <h1>{p.title} in Toronto</h1>
           <p className="gd-dek">{p.intro}</p>
           <div className="acts">
-            <a className="mbtn" href="#quote">Send a picture, get a quote →</a>
+            <a className="mbtn" href="#ask">Get a repair quote →</a>
             <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
           </div>
         </div>
         <div className="rp-one" aria-hidden="true"><RepairArt name={p.art} priority /></div>
       </header>
+
+      <QuoteWays what={p.title} />
 
       <section className="shell rp-list">
         <div className="kick"><span>What we fix</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>

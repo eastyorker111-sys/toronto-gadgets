@@ -41,3 +41,15 @@ export const REPAIRS: Repair[] = [
 
 export const repairWhatsApp = (what: string) =>
   `https://api.whatsapp.com/send?phone=14372376895&text=${encodeURIComponent(`Hi Toronto Gadgets, I need help with my ${what}. Model: `)}`;
+
+export const REPAIR_PHONE = "+14372376895";
+
+/** Every way to ask for a price, shown as a question on the page and in its search data. */
+export const QUOTE_FAQ: [string, string] = ["How do I get a repair quote?", "Pick what's easiest for you. Call or text (437) 237-6895, message us on WhatsApp, or leave your number and we'll call you. You don't need a picture, but if you have one it helps us give you a price."];
+
+/** Tells search engines how to ask for a repair quote. */
+export const quoteChannels = (url: string) => [
+  { "@type": "ServiceChannel", name: "Repair quote by phone or text", servicePhone: { "@type": "ContactPoint", telephone: REPAIR_PHONE, contactType: "repair quotes", availableLanguage: ["en", "ur", "ar"] } },
+  { "@type": "ServiceChannel", name: "Repair quote on WhatsApp", serviceUrl: "https://wa.me/14372376895" },
+  { "@type": "ServiceChannel", name: "Ask for a call back or send a picture", serviceUrl: `${url}#ask` },
+];

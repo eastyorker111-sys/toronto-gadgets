@@ -7,7 +7,7 @@ export type RepairPage = {
 export const REPAIR_PAGES: RepairPage[] = [
   {
     slug: "iphone-repair-toronto", art: "phones", title: "iPhone repair", short: "iPhone repair",
-    intro: "Cracked screen, tired battery or a port that won't charge? Send us your iPhone model and get a price first.",
+    intro: "iPhone screen repair, battery replacement and charging port repair. Tell us your iPhone model and we'll give you a price first.",
     models: "iPhone SE, Plus, Pro and Pro Max models included. Not sure which one you have? Look in Settings, General, About.",
     problems: [
       ["Cracked or black screen", "Broken glass, lines, dead touch or no picture."],
@@ -25,7 +25,7 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "macbook-repair-toronto", art: "apple", title: "MacBook repair", short: "MacBook repair",
-    intro: "MacBook Air and MacBook Pro repairs: screens, batteries, keyboards, charging and macOS problems.",
+    intro: "MacBook Air and MacBook Pro screen repair, battery replacement, keyboards, charging and macOS problems.",
     models: "Intel and Apple silicon (M-series) MacBooks. The model and year are under the Apple menu, About This Mac.",
     problems: [
       ["Screen", "Cracked, dark, flickering or showing lines."],
@@ -61,7 +61,7 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "ipad-repair-toronto", art: "phones", title: "iPad and tablet repair", short: "iPad repair",
-    intro: "Broken glass, weak battery or a loose charging port. iPad, iPad Air, iPad mini, iPad Pro and other tablets.",
+    intro: "iPad screen repair, weak batteries and loose charging ports. iPad, iPad Air, iPad mini, iPad Pro, Samsung and other tablets.",
     models: "All iPad sizes, Samsung Galaxy Tab and Microsoft Surface. The model is in Settings, General, About.",
     problems: [
       ["Cracked glass", "Sharp edges or touch that doesn't respond."],
@@ -79,7 +79,7 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "samsung-phone-repair-toronto", art: "phones", title: "Samsung phone repair", short: "Samsung repair",
-    intro: "Galaxy S, Note, A and Z series: screens, batteries, charging ports and cameras.",
+    intro: "Samsung screen repair, batteries, charging ports and cameras for the Galaxy S, Note, A and Z series.",
     models: "The model number is in Settings, About phone. It starts with SM.",
     problems: [
       ["Cracked or black screen", "Green lines, dark spots or dead touch."],
@@ -97,7 +97,7 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "cell-phone-repair-toronto", art: "phones", title: "Cell phone repair", short: "Google Pixel & other phones",
-    intro: "Google Pixel, Motorola, OnePlus, Xiaomi, LG and more. If we can get the part, we can give you a price.",
+    intro: "Phone screen repair, batteries and charging ports for Google Pixel, Motorola, OnePlus, Xiaomi, LG and more.",
     models: "The model is in Settings, About phone. A photo of the damage helps too.",
     problems: [
       ["Cracked screen", "Glass, touch or picture problems."],
@@ -115,7 +115,7 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "laptop-repair-toronto", art: "laptops", title: "Laptop repair", short: "Laptop repair",
-    intro: "Dell, HP, Lenovo, Acer, ASUS, Microsoft Surface and more. We work with business laptops every day.",
+    intro: "Laptop screen repair, batteries, keyboards and slow laptops. Dell, HP, Lenovo, Acer, ASUS, Microsoft Surface and more.",
     models: "The model is usually on a sticker underneath. A photo of it is perfect.",
     problems: [
       ["Broken screen or hinge", "Cracked, dark, flickering or loose lid."],
