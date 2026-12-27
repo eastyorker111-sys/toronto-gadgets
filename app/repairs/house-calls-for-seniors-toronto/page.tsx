@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: `${title} | Toronto Gadgets` },
   description,
   alternates: { canonical: url },
-  openGraph: { type: "website", siteName: "Toronto Gadgets", url, title, description, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
+  openGraph: { type: "website", siteName: "Toronto Gadgets", url, title, description, images: [{ url: `${SITE}/repairs/seniors-square.jpg`, width: 1080, height: 1080, alt: "House calls for seniors by Toronto Gadgets: internet, Wi-Fi, computer and phone help at home" }] },
 };
 
 // Name, one line, and a 24 x 24 line drawing.
@@ -49,7 +49,7 @@ const FAQ: [string, string][] = [
 ];
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: "House calls for seniors: computer, phone and internet help at home", serviceType: "Computer, internet and Wi-Fi help for seniors at home", url, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed, audience: { "@type": "Audience", audienceType: "Seniors and their families" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Help at home", itemListElement: HELP.map(([name, text]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: text } })) } },
+  { "@context": "https://schema.org", "@type": "Service", "@id": `${url}#service`, name: "House calls for seniors: computer, phone and internet help at home", serviceType: "Computer, internet and Wi-Fi help for seniors at home", url, image: `${SITE}/repairs/seniors-square.jpg`, description, provider: { "@id": `${SITE}/#localbusiness` }, areaServed, audience: { "@type": "Audience", audienceType: "Seniors and their families" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Help at home", itemListElement: HELP.map(([name, text]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: text } })) } },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
     { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
