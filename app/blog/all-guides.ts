@@ -12,6 +12,10 @@ export type GuideView = {
   sections: { title: string; blocks: Block[] }[];
   shop?: BuyerGuide["shop"]; faq: [string, string][]; sources?: { label: string; url: string }[];
   cta?: { href: string; label: string }; video?: GuideVideo;
+  /** The main thing people search, shown on the video and card. */
+  topic?: string;
+  /** Searched phrases for the structured data and tags. Each one should also be true of the text people read. */
+  keywords?: string[];
 };
 /** 20-second phone video, card and thumbnail made from the guide by scripts/guide-media.mjs. */
 export type GuideVideo = { title: string; hook: string; hook2: string; steps: string[] };
@@ -31,6 +35,8 @@ const fromJson = ({ shop, ...g }: JsonGuide): GuideView => ({
 });
 const jsonGuides = (data as unknown as JsonGuide[]).map(fromJson);
 export const guideVideos = jsonGuides.filter((g): g is GuideView & { video: GuideVideo } => !!g.video);
+/** What the card, thumbnail and video show, for picture descriptions. */
+export const videoAlt = (g: GuideView & { video: GuideVideo }) => `${g.topic ? `${g.topic}. ` : ""}${g.video.title}: ${g.video.steps.join(", ")}.`;
 export const guideImage = (g: GuideView) => (g.video ? `/guides/${g.slug}.jpg` : undefined);
 
 const fromBuyer = (g: BuyerGuide): GuideView => ({ ...g, href: `/blog/${g.slug}`, audience: "home" });
