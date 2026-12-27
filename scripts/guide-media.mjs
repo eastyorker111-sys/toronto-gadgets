@@ -38,8 +38,8 @@ const jpg = (png, out) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-
 const steps = (list, now, size, pad) => list.map((s, i) => `<div class="step${i === now ? " on" : ""}" style="font-size:${size}px;padding:${pad}px 32px;line-height:1.2"><b style="width:${size * 1.45}px;height:${size * 1.45}px">${i + 1}</b><span>${esc(s)}</span></div>`).join("");
 const art = (cut) => `file://${root}/public/tg-cut/${cut}.webp`;
 
-function card(v, cut, out) {
-  jpg(shot("card", 1080, `<div style="padding:56px 60px"><div class="brand">TG Toronto Gadgets</div>
+function card(v, cut, out, topic = "") {
+  jpg(shot("card", 1080, `<div style="padding:56px 60px"><div class="brand" style="display:flex;justify-content:space-between;align-items:baseline">TG Toronto Gadgets<span style="font:600 27px P">${esc(topic)}</span></div>
     <div style="display:flex;gap:30px;align-items:center;height:290px"><h1 style="font-size:78px;flex:1">${esc(v.hook)}<i>${esc(v.hook2)}</i></h1><img class="art" src="${art(cut)}" style="width:300px;height:270px"></div>
     <div style="display:grid;gap:14px">${steps(v.steps, -1, 32, 13)}</div></div>
     <div class="foot" style="height:152px"><span style="font:600 58px F">(437) 237-6895</span><span style="font-size:29px;font-weight:600;text-align:right;line-height:1.45">torontogadgets.com<br>Toronto, Vaughan &amp; Markham</span></div>`), out);
@@ -47,7 +47,7 @@ function card(v, cut, out) {
 
 function video(g) {
   const v = g.video, H = 1920;
-  const head = `<div class="brand" style="padding:150px 70px 0">TG Toronto Gadgets</div>`;
+  const head = `<div class="brand" style="padding:150px 70px 0">TG Toronto Gadgets${g.topic ? `<div style="font:600 40px P;margin-top:14px">${esc(g.topic)}</div>` : ""}</div>`;
   const scenes = [
     [2.6, `${head}<h1 style="padding:60px 70px 0;font-size:124px">${esc(v.hook)}<i>${esc(v.hook2)}</i></h1><img class="art" src="${art(g.cut)}" style="width:820px;height:760px;margin:70px auto 0">`],
     ...v.steps.map((_, i) => [2.7, `${head}<div style="display:flex;align-items:center;gap:20px;padding:30px 70px 0;height:330px"><h1 style="font-size:80px;flex:1">${esc(v.hook)}<i>${esc(v.hook2)}</i></h1><img class="art" src="${art(g.cut)}" style="width:280px;height:280px"></div>
@@ -66,7 +66,7 @@ function video(g) {
     last = `x${i}`;
   }
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...scenes.flatMap(([d], i) => ["-loop", "1", "-framerate", "30", "-t", String(d), "-i", pngs[i]]),
-    "-filter_complex", `${chain}[${last}]format=yuv420p[v]`, "-map", "[v]", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-movflags", "+faststart", `public/videos/${g.slug}.mp4`]);
+    "-filter_complex", `${chain}[${last}]format=yuv420p[v]`, "-map", "[v]", "-c:v", "libx264", "-crf", "23", "-preset", "medium", "-metadata", `title=${v.title}`, "-metadata", "artist=Toronto Gadgets", "-metadata", `comment=${[g.topic, ...v.steps].filter(Boolean).join(". ")}. torontogadgets.com`, "-metadata", `keywords=${(g.keywords || []).join(", ")}`, "-movflags", "+faststart", `public/videos/${g.slug}.mp4`]);
   return Math.round(at + scenes.at(-1)[0]);
 }
 
@@ -77,7 +77,7 @@ const guides = JSON.parse(readFileSync("app/data/guides.json", "utf8")).filter((
 for (const d of ["public/guides", "public/videos"]) mkdirSync(d, { recursive: true });
 const seconds = existsSync(secondsFile) ? JSON.parse(readFileSync(secondsFile, "utf8")) : {};
 for (const g of guides) {
-  card(g.video, g.cut, `public/guides/${g.slug}.jpg`);
+  card(g.video, g.cut, `public/guides/${g.slug}.jpg`, g.topic);
   seconds[g.slug] = video(g);
   console.log(g.slug, `${seconds[g.slug]} s`);
 }

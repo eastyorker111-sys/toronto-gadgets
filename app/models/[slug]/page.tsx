@@ -23,8 +23,8 @@ const find = async (params: Props["params"]) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await find(params);
   return {
-    title: { absolute: `${g.name}: max RAM, SSD slots, charger and specs | Toronto Gadgets` },
-    description: `${g.name}: ${g.ram} RAM, ${g.ssd} SSD, ${g.charger} charger, ${g.battery} battery. Checked against the ${g.brand} spec sheet. Upgrades, repairs and tested ${g.name} laptops in Toronto.`,
+    title: { absolute: `${g.name} Specs: Max RAM, SSD Slots, Charger & Weight` },
+    description: `${g.name} specs: ${g.ram} RAM, ${g.ssd} SSD, ${g.charger} charger, ${g.battery} battery, ${g.weight.replace(/^From/, "from")}. Checked against the ${g.brand} spec sheet. Upgrades, repairs and used ones for sale in Toronto.`,
     alternates: { canonical: `${SITE}/models/${g.slug}` },
   };
 }
@@ -46,7 +46,7 @@ export default async function ModelGuidePage({ params }: Props) {
   ];
   const others = MODEL_GUIDES.filter((o) => o.slug !== g.slug && o.brand === g.brand);
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name}: upgrades, charger and specs`, url, inLanguage: "en-CA",
+    { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name} specs: max RAM, SSD and charger`, url, inLanguage: "en-CA",
       about: { "@type": "Thing", name: g.name },
       author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, isBasedOn: g.source.url, dateModified: "2026-12-22" },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -63,8 +63,8 @@ export default async function ModelGuidePage({ params }: Props) {
       <header className="shell gd-head">
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/models">Model guides</Link></nav>
-          <h1>{g.name}: upgrades, charger and specs</h1>
-          <p className="gd-dek">What owners ask about the {g.name}, a {g.kind}, checked against {g.brand}&apos;s own spec sheet. Toronto Gadgets upgrades and repairs it in East York and sells tested ones with a 15-day warranty, across Toronto, the GTA and Canada.</p>
+          <h1>{g.name} specs: max RAM, SSD and charger</h1>
+          <p className="gd-dek">What owners ask about the {g.name}, a {g.kind}, checked against {g.brand}&apos;s own spec sheet. Toronto Gadgets upgrades and repairs it in East York and sells used, tested ones with a 15-day warranty, across Toronto, the GTA and Canada.</p>
           <div className="acts">
             <Link className="mbtn" href={`/repairs/${g.repair}#quote`}>Send a picture, get a quote →</Link>
             {list.length > 0 && <a className="mbtn o" href="#stock">{list.length} in stock</a>}
@@ -91,7 +91,7 @@ export default async function ModelGuidePage({ params }: Props) {
 
       <section className="shell mg-help">
         <div>
-          <h2>Upgrade or repair yours</h2>
+          <h2>Upgrade or repair your {g.name}</h2>
           <p>{g.ramUpgradable === "no" ? "The memory is fixed, but the SSD, battery, screen, keyboard and charging port can be replaced." : "We add RAM, fit a bigger SSD and copy your files, or fix the screen, battery, keyboard and charging port."} Send a picture of the problem and the model label. You get a price before any work starts.</p>
         </div>
         <div className="mg-help-acts">

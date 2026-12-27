@@ -16,6 +16,10 @@ import { DEPARTMENTS } from "./lib/shop";
 const DEPT_CUT: Record<string, string> = { computers: "/tg-float/TG-025.webp", audio: "/tg-cut/head2.webp", phones: "/tg-cut/fitbit.webp", accessories: "/tg-cut/charge.webp" };
 const faqs = [
   [
+    "Where can I buy a used laptop in Toronto?",
+    "Right here. Pick one in our online shop, then collect it for free in East York by appointment, or we ship it anywhere in Canada. We test every used laptop by hand, tell you its real condition, and give you a 15-day warranty.",
+  ],
+  [
     "Where does your shop stock come from?",
     "From auctions, retailers and liquidation channels. We check and test every item ourselves before we sell it to you, and we tell you its real condition. We’re an independent reseller, not affiliated with the brands we sell.",
   ],
@@ -67,8 +71,8 @@ export default function Home() {
       />
       <section className="shell hm-hero">
         <div>
-          <h1>Tested laptops and tech in Toronto.</h1>
-          <p>Tell us what you need and we’ll help you find it. Pick it up in Toronto, or we’ll mail it to you.</p>
+          <h1>Used laptops and new tech in Toronto.</h1>
+          <p>We’re an online tech store in Toronto. Tell us what you need and we’ll help you find it. Pick it up here, or we’ll mail it to you.</p>
           <div className="acts"><Link className="tg-btn" href="/shop">Shop now</Link></div>
         </div>
         <Star />
@@ -78,13 +82,13 @@ export default function Home() {
       </nav>
       <Seen />
       <section className="shell home-sec">
-        <div className="gtop"><h2>In stock now</h2><Link className="tlink" href="/used">Used laptops</Link></div>
+        <div className="gtop"><h2>Laptops in stock now</h2><Link className="tlink" href="/used">See all used laptops</Link></div>
         <Picks />
       </section>
       <div className="shell hm-trust"><TrustBar /></div>
       <Guess />
       <section className="shell home-sec hm-two">
-        <Link href="/repairs#quote"><span className="art" aria-hidden="true"><RepairArt name="phones" /></span><h2>Need a repair?</h2><p>Send a picture. Get a price before any work starts.</p><b className="tg-btn">Get a repair price</b></Link>
+        <Link href="/repairs#quote"><span className="art" aria-hidden="true"><RepairArt name="phones" /></span><h2>Need a phone or laptop repair?</h2><p>Send a picture. Get a price before any work starts.</p><b className="tg-btn">Get a repair price</b></Link>
         <Link href="/contact#business"><span className="art"><Image src="/tg-float/TG-018.webp" alt="" width={640} height={520} sizes="320px" /></span><h2>Buying for a business?</h2><p>Tell us what you need. We send you a quote.</p><b className="tg-btn">Get a business quote</b></Link>
       </section>
       <ReviewBand />

@@ -1,19 +1,156 @@
 [
   {
+    "slug": "how-to-get-a-repair-quote-toronto",
+    "title": "How to get a repair quote in Toronto for your phone, laptop or tablet",
+    "seoTitle": "Repair Quote in Toronto: Phone, Laptop, iPad & Computer",
+    "description": "Get a phone, laptop, iPad or computer repair quote in Toronto by phone call, WhatsApp or our short form. What to send us, and help for seniors at home.",
+    "kicker": "Repair quotes",
+    "topic": "Phone, laptop & tablet repair in Toronto",
+    "keywords": [
+      "repair quote Toronto",
+      "phone repair quote",
+      "laptop repair Toronto",
+      "computer repair Toronto",
+      "iPad repair quote",
+      "computer help for seniors Toronto"
+    ],
+    "dek": "You don't need to know what's wrong. Tell us what you see, in your own words, and we'll take it from there.",
+    "quick": "Call or text (437) 237-6895, message us on WhatsApp, or fill in the form on our repairs page. Tell us the device, what happened, and the model if you know it. A picture of the damage helps a lot. You get a repair price before any work starts, and nothing happens until you say yes.",
+    "cut": "phone",
+    "cutAlt": "Phone with a cracked screen, ready for a repair quote in Toronto",
+    "date": "2026-12-27",
+    "readTime": "3 min read",
+    "sections": [
+      {
+        "title": "Call, WhatsApp or form: pick what feels easy",
+        "blocks": [
+          {
+            "list": [
+              "Phone call: call (437) 237-6895 if you'd rather talk to a person, or your screen is dead.",
+              "Text: send the device and the problem to the same number, and answer when it suits you.",
+              "WhatsApp: best for pictures or a short video. Message the same number, (437) 237-6895.",
+              "Form: best on a computer, or when you're asking for someone else. Fill in the [repair quote form](/repairs#quote) and add a picture."
+            ]
+          },
+          {
+            "p": "There's no wrong way to ask, and no question is too small. If you start on WhatsApp and would rather talk, just say so."
+          }
+        ]
+      },
+      {
+        "title": "What to tell us for a phone, laptop or computer repair quote",
+        "blocks": [
+          {
+            "ordered": true,
+            "list": [
+              "What it is: iPhone, Samsung, iPad, MacBook, Windows laptop or desktop.",
+              "What happened: it fell, it got wet, it's slow, or it just stopped one day.",
+              "What you see now: cracks, lines, a black screen, a message, or nothing at all.",
+              "A picture of the damage, and one of the whole device.",
+              "Your area, if you want a house call or pick-up."
+            ]
+          },
+          {
+            "tip": "Copy this if it helps: “Hi, my ____ has a problem. It started when ____. Now I see ____. I'm in ____. How much would the repair be?”"
+          }
+        ]
+      },
+      {
+        "title": "How to find your model, so the price is right",
+        "blocks": [
+          {
+            "list": [
+              "iPhone or iPad: Settings, General, About.",
+              "Samsung phone or tablet: Settings, About phone (or About tablet).",
+              "MacBook or iMac: the Apple menu in the corner, then About This Mac.",
+              "Windows laptop: Settings, System, About, or the label on the bottom."
+            ]
+          },
+          {
+            "p": "Won't turn on, or can't find it? Don't worry. Send a picture of the front and back and we'll work it out."
+          }
+        ]
+      },
+      {
+        "title": "Repair quotes for seniors, and for mom, dad or a neighbour",
+        "blocks": [
+          {
+            "p": "If you'd rather not type anything, call us. We'll ask a few simple questions and explain the answer in plain words. You don't need the model, an app or an email address to call."
+          },
+          {
+            "p": "Asking for a parent? You can call for them, and be there for the visit too. We do [house calls for seniors](/repairs/house-calls-for-seniors-toronto) for computer hardware checks, phone and tablet repair, and setting up new devices, from Etobicoke to Scarborough and up to Vaughan and Markham."
+          },
+          {
+            "tip": "We never need your banking details or bank card PIN for a repair. If a password is needed, you type it yourself."
+          }
+        ]
+      },
+      {
+        "title": "What happens after you get your repair price",
+        "blocks": [
+          {
+            "list": [
+              "You decide. Nothing starts until you say yes.",
+              "If the repair isn't worth your money, we'll tell you, and help you look at a tested used one instead.",
+              "You choose how: drop it off in East York by appointment, or ask about [pick-up or a house call](/repairs/house-call-repair-toronto)."
+            ]
+          },
+          {
+            "p": "Not sure if it's worth fixing? Try our [repair or replace check](/repair-or-replace), or read what to do first for a [broken Samsung screen](/blog/samsung-phone-screen-broken-toronto), a [cracked iPad](/blog/ipad-screen-repair-or-replace), a [MacBook that won't charge](/blog/macbook-not-charging-what-to-check) or a [hard drive that won't show up](/blog/hard-drive-not-showing-up-data-recovery)."
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "href": "/repairs#quote",
+      "label": "Get a repair quote"
+    },
+    "faq": [
+      [
+        "Can I get a phone repair quote without coming in?",
+        "Yes. Call, text, message us on WhatsApp or use the form. With a picture and the model we can give you a price before you leave home."
+      ],
+      [
+        "Can the price change after you open it?",
+        "If we find something else, we stop and tell you first. You decide again before anything more is done."
+      ],
+      [
+        "How can a senior get computer repair help in Toronto?",
+        "Call (437) 237-6895. We can talk it through on the phone, and come to your home for hardware checks, phone and tablet repair or new device setup."
+      ],
+      [
+        "Do you give repair quotes in Scarborough, Etobicoke, Vaughan and Markham?",
+        "Yes. We help people across Toronto, from Etobicoke to the Beaches and Scarborough, and north to Vaughan and Markham."
+      ]
+    ],
+    "video": {
+      "title": "How to get a repair quote in Toronto: call, WhatsApp or form",
+      "hook": "Need a repair",
+      "hook2": "quote?",
+      "steps": [
+        "Call or text (437) 237-6895",
+        "Or send a picture on WhatsApp",
+        "Or fill in the form on our website",
+        "Tell us what happened",
+        "Get a price before any work starts"
+      ]
+    }
+  },
+  {
     "slug": "samsung-phone-screen-broken-toronto",
     "title": "Samsung phone screen broken? Save your photos first",
-    "seoTitle": "Samsung Phone Screen Broken? What to Do First (Toronto)",
+    "seoTitle": "Samsung Screen Broken? Phone Repair Help in Toronto",
     "description": "Cracked, black or green-lined Galaxy screen? How to save your photos before a Samsung phone repair, and how to tell if the repair is worth it. Toronto and GTA.",
     "kicker": "Phone repair",
     "dek": "A broken screen rarely means your photos are gone. Do these things in this order and you keep your choices open.",
     "quick": "Back up before anything else, while the phone still responds. If the touch is dead, a USB mouse can often unlock it, and many Galaxy phones can show their picture on a TV through a USB-C to HDMI adapter. Then get a repair price for your exact model and compare it with what the phone is worth to you.",
     "cut": "phone",
-    "cutAlt": "Phone with a cracked screen",
+    "cutAlt": "Samsung-style phone with a cracked screen, ready for repair in Toronto",
     "date": "2026-12-27",
     "readTime": "4 min read",
     "sections": [
       {
-        "title": "What your broken screen is telling you",
+        "title": "Cracked, black or green lines: what your Samsung screen is telling you",
         "blocks": [
           {
             "table": {
@@ -54,7 +191,7 @@
         ]
       },
       {
-        "title": "How to save your photos with a broken screen",
+        "title": "How to save photos from a Samsung with a broken screen",
         "blocks": [
           {
             "ordered": true,
@@ -92,7 +229,7 @@
         ]
       },
       {
-        "title": "Before you hand your phone to anyone",
+        "title": "Before any Samsung phone repair, do these four things",
         "blocks": [
           {
             "list": [
@@ -147,23 +284,32 @@
         "Take out the SIM and memory card",
         "Get a price before any work starts"
       ]
-    }
+    },
+    "topic": "Samsung phone repair in Toronto",
+    "keywords": [
+      "Samsung phone repair Toronto",
+      "Samsung screen repair",
+      "broken Samsung screen",
+      "Galaxy screen repair",
+      "cell phone repair Toronto",
+      "recover photos from a broken phone"
+    ]
   },
   {
     "slug": "ipad-screen-repair-or-replace",
     "title": "Cracked iPad screen: repair it or replace the iPad?",
-    "seoTitle": "Cracked iPad Screen: Repair or Replace? (Toronto Guide)",
-    "description": "Cracked iPad glass, dead touch or lines on the screen? How to tell glass from display damage, when an iPad repair is worth it, and what to check first.",
+    "seoTitle": "Cracked iPad Screen Repair in Toronto: Fix or Replace?",
+    "description": "Cracked iPad glass, dead touch or lines on the screen? How to tell glass from display damage, and when an iPad screen repair in Toronto is worth it.",
     "kicker": "Tablet repair",
     "dek": "Some cracks are a simple glass job. Others mean the whole display. Here's how to tell before you spend anything.",
     "quick": "If the picture is perfect and only the glass is cracked, the repair is usually the smaller one. If you see lines, dark patches or a coloured stain, the display underneath is hurt too. Compare the repair price with the price of a used iPad, and stop using it right away if the screen is lifting or the body is bent.",
     "cut": "tablet",
-    "cutAlt": "Tablet with a cracked screen",
+    "cutAlt": "Tablet with a cracked screen before an iPad screen repair",
     "date": "2026-12-27",
     "readTime": "4 min read",
     "sections": [
       {
-        "title": "Glass or display? A one-minute check",
+        "title": "Cracked iPad glass or display? A one-minute check",
         "blocks": [
           {
             "ordered": true,
@@ -180,7 +326,7 @@
         ]
       },
       {
-        "title": "Stop using it if the screen is lifting",
+        "title": "iPad screen lifting? Stop using it",
         "blocks": [
           {
             "p": "A screen that lifts, or a back that bulges, can mean a swollen battery. Turn the iPad off, don't charge it, don't press it flat, and keep it away from heat. Tell us about it before you bring it in."
@@ -188,7 +334,7 @@
         ]
       },
       {
-        "title": "When a repair makes sense",
+        "title": "When an iPad screen repair makes sense",
         "blocks": [
           {
             "table": {
@@ -226,7 +372,7 @@
         ]
       },
       {
-        "title": "What to ask any repair shop",
+        "title": "What to ask any iPad repair shop",
         "blocks": [
           {
             "list": [
@@ -284,23 +430,31 @@
         "Lifting or bulging? Turn it off",
         "Then ask for a price for your model"
       ]
-    }
+    },
+    "topic": "iPad screen repair in Toronto",
+    "keywords": [
+      "iPad repair Toronto",
+      "iPad screen repair",
+      "cracked iPad screen",
+      "iPad repair near me",
+      "tablet repair Toronto"
+    ]
   },
   {
     "slug": "macbook-not-charging-what-to-check",
     "title": "MacBook not charging? 7 things to check before you pay for a repair",
-    "seoTitle": "MacBook Not Charging? 7 Checks Before a Repair",
+    "seoTitle": "MacBook Not Charging? 7 Checks Before a Repair (Toronto)",
     "description": "MacBook won't charge or turn on? Check the outlet, cable, port and battery in this order. Many need no repair at all. When to get help in Toronto.",
     "kicker": "Mac repair",
     "dek": "Start with the free checks. A bad cable or a bit of lint in the port looks exactly like a dead MacBook.",
     "quick": "Try another outlet, then another charging cable, then the other port, and look inside the port for lint. Restart the Mac and leave it plugged in for half an hour. If nothing changes with a charger you know works, the port, the battery or the board needs a look.",
     "cut": "mbp16",
-    "cutAlt": "MacBook Pro",
+    "cutAlt": "MacBook Pro, used in our MacBook not charging guide",
     "date": "2026-12-27",
     "readTime": "4 min read",
     "sections": [
       {
-        "title": "The 7 checks, in order",
+        "title": "MacBook won't charge? The 7 checks, in order",
         "blocks": [
           {
             "ordered": true,
@@ -320,7 +474,7 @@
         ]
       },
       {
-        "title": "It charges, but it doesn't last",
+        "title": "It charges, but the MacBook battery doesn't last",
         "blocks": [
           {
             "p": "Open System Settings, then Battery, and look at Battery Health. If it says Service Recommended, the battery holds less than it should. The Mac is still usable, but a new battery is what will bring your hours back."
@@ -331,7 +485,7 @@
         ]
       },
       {
-        "title": "Stop and unplug it if you notice this",
+        "title": "Stop and unplug your MacBook if you notice this",
         "blocks": [
           {
             "list": [
@@ -343,7 +497,7 @@
         ]
       },
       {
-        "title": "What the problem usually turns out to be",
+        "title": "What a MacBook charging problem usually turns out to be",
         "blocks": [
           {
             "table": {
@@ -420,23 +574,31 @@
         "Clear lint with air, never metal",
         "Leave it plugged in for 30 minutes"
       ]
-    }
+    },
+    "topic": "MacBook repair in Toronto",
+    "keywords": [
+      "MacBook repair Toronto",
+      "MacBook not charging",
+      "MacBook won't turn on",
+      "MacBook battery replacement",
+      "Mac repair Toronto"
+    ]
   },
   {
     "slug": "hard-drive-not-showing-up-data-recovery",
     "title": "Hard drive not showing up? What to do before data recovery",
-    "seoTitle": "Hard Drive Not Showing Up? Do This Before Data Recovery",
+    "seoTitle": "Hard Drive Not Showing Up? Data Recovery Help, Toronto",
     "description": "External drive not recognized, clicking, or asking to be formatted? What's safe to try, what can cost you files, and when to get data recovery in Toronto.",
     "kicker": "Data recovery",
     "dek": "The first hour matters most. A few safe checks can fix it, and a few common mistakes can make it worse.",
     "quick": "If the drive clicks, grinds or was dropped, unplug it and leave it off. If it's quiet, try another cable, another port and another computer. Whatever happens, don't click Format or Initialize, and don't save new files on it.",
     "cut": "drive",
-    "cutAlt": "Open hard drive",
+    "cutAlt": "Open hard drive, the kind we check for data recovery in Toronto",
     "date": "2026-12-27",
     "readTime": "4 min read",
     "sections": [
       {
-        "title": "Listen to it first",
+        "title": "Clicking hard drive? Listen to it first",
         "blocks": [
           {
             "table": {
@@ -477,7 +639,7 @@
         ]
       },
       {
-        "title": "Safe checks for a quiet drive",
+        "title": "Safe checks for a drive that isn't recognized",
         "blocks": [
           {
             "ordered": true,
@@ -491,7 +653,7 @@
         ]
       },
       {
-        "title": "Five things that can make it worse",
+        "title": "Five things that make data recovery harder",
         "blocks": [
           {
             "list": [
@@ -505,7 +667,7 @@
         ]
       },
       {
-        "title": "Deleted by accident? Stop using the device",
+        "title": "Deleted files by accident? Stop using the device",
         "blocks": [
           {
             "p": "On a regular hard drive or a memory card, deleted files can stay there until something new is written over them. Stop using it, and your chances stay better."
@@ -516,7 +678,7 @@
         ]
       },
       {
-        "title": "What we can do, honestly",
+        "title": "Data recovery in Toronto: what we can do, honestly",
         "blocks": [
           {
             "p": "We can often copy files from a computer that won't start, or from a drive that still reads. A drive that clicks or was dropped may need a specialist lab with a clean room, and if yours does, we'll say so instead of guessing."
@@ -562,7 +724,15 @@
         "Never click Format",
         "Don't save new files on it"
       ]
-    }
+    },
+    "topic": "Data recovery help in Toronto",
+    "keywords": [
+      "data recovery Toronto",
+      "hard drive not showing up",
+      "external hard drive not recognized",
+      "clicking hard drive",
+      "recover deleted files"
+    ]
   },
   {
     "slug": "best-used-laptops-under-700-toronto",
@@ -573,12 +743,12 @@
     "dek": "We'd rather you buy the right one than the most expensive one. Here's how we'd choose with your money.",
     "quick": "For most people, a ThinkPad T14 Gen 2 or a Surface Laptop 4 with 16 GB of memory is the best use of up to $700. Choose the ThinkPad for the keyboard, ports and easy repairs, and the Surface for a sharper, taller screen. Skip anything with 4 GB of memory or no Windows 11.",
     "cut": "lat",
-    "cutAlt": "Business laptop",
+    "cutAlt": "Used business laptop, tested in Toronto",
     "date": "2026-12-27",
     "readTime": "5 min read",
     "sections": [
       {
-        "title": "Tell us what you do, and here's what we'd pick",
+        "title": "Tell us what you do, and here's the used laptop we'd pick",
         "blocks": [
           {
             "table": {
@@ -639,7 +809,7 @@
         ]
       },
       {
-        "title": "When you shouldn't spend $700",
+        "title": "When you shouldn't spend $700 on a used laptop",
         "blocks": [
           {
             "list": [
@@ -651,7 +821,7 @@
         ]
       },
       {
-        "title": "Buying in person? Three quick checks",
+        "title": "Buying a used laptop in person? Three quick checks",
         "blocks": [
           {
             "list": [
@@ -709,7 +879,15 @@
         "Ask for the battery health",
         "Skip the i7, keep the savings"
       ]
-    }
+    },
+    "topic": "Used laptops in Toronto",
+    "keywords": [
+      "used laptops Toronto",
+      "best used laptop under $700",
+      "used ThinkPad",
+      "used Surface Laptop",
+      "laptop for students Toronto"
+    ]
   },
   {
     "slug": "dell-latitude-vs-thinkpad-vs-elitebook",
@@ -720,12 +898,12 @@
     "dek": "Three very good families. The right one depends on what you'll do with it, not on the logo.",
     "quick": "Choose a ThinkPad T14 for typing and ports, a Latitude 5000 for the easiest memory upgrades, and an EliteBook 800 for a lighter metal body. At the same age and price, buy the one with more memory and the healthier battery, whatever the brand.",
     "cut": "p53",
-    "cutAlt": "Lenovo ThinkPad",
+    "cutAlt": "Used Lenovo ThinkPad, compared with a Dell Latitude and an HP EliteBook",
     "date": "2026-12-27",
     "readTime": "5 min read",
     "sections": [
       {
-        "title": "The same year, side by side",
+        "title": "Latitude vs ThinkPad vs EliteBook: the same year, side by side",
         "blocks": [
           {
             "p": "These three came out in 2021 with the same family of Intel 11th gen processors, so it's a fair fight."
@@ -778,7 +956,7 @@
         ]
       },
       {
-        "title": "What the model numbers mean",
+        "title": "What Latitude, ThinkPad and EliteBook model numbers mean",
         "blocks": [
           {
             "list": [
@@ -826,7 +1004,7 @@
         ]
       },
       {
-        "title": "The part most people miss",
+        "title": "Buying any used business laptop: the part most people miss",
         "blocks": [
           {
             "p": "Thin models in every family have memory you can't change. The Latitude 7430 and ThinkPad T14s are two of them. That's fine, as long as you buy the memory you need on day one."
@@ -889,6 +1067,14 @@
         "More memory beats the logo",
         "Always ask for battery health"
       ]
-    }
+    },
+    "topic": "Used business laptops in Toronto",
+    "keywords": [
+      "Dell Latitude vs ThinkPad",
+      "used Dell Latitude",
+      "used ThinkPad Toronto",
+      "HP EliteBook used",
+      "business laptops Toronto"
+    ]
   }
 ]

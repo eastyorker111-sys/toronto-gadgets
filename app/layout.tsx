@@ -25,11 +25,11 @@ const fraunces = localFont({
 
 /* ─── METADATA ─── */
 export const metadata: Metadata = {
-  title: "Toronto Gadgets | Laptops & Tech for Home and Business in Toronto",
+  title: "Toronto Gadgets | Tech Store in Toronto: Laptops, Gadgets & Repairs",
   description:
-    "Shop tested laptops, workstations and tablets in Toronto with fixed prices, or get a business quote for servers, laptops, workstations and networking.",
+    "Your online tech store in Toronto. Used laptops tested by hand, new gadgets, and phone, laptop and Mac repairs. 15-day warranty, free pickup in East York.",
   keywords:
-    "B2B technology sourcing Toronto, IT hardware sourcing Toronto, business technology procurement, quote-based hardware sourcing, servers, workstations, laptops, Ontario, Canada",
+    "tech store Toronto, laptops for sale Toronto, used laptops Toronto, used ThinkPad, used Dell Latitude, used Surface Pro, laptop repair Toronto, business laptops Toronto, IT hardware Toronto",
   authors: [{ name: "Toronto Gadgets", url: "https://torontogadgets.com" }],
   creator: "Toronto Gadgets",
   publisher: "East Yorker Corp",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Toronto Gadgets | Enterprise Technology Sourcing",
+    title: "Toronto Gadgets | Laptops, Gadgets & Repairs in Toronto",
     description:
       "Shop tested laptops and tech in Toronto, or get a business quote for any model.",
     images: ["https://torontogadgets.com/opengraph-image?v=20261220-shop"],

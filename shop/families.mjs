@@ -47,6 +47,9 @@ export const FAMILIES = [
   { slug: "macbook-pro-toronto", name: "MacBook Pro", guide: "buy-used-business-laptop-toronto",
     intro: "Apple's pro laptops, in Intel and Apple silicon versions.",
     match: named(/MacBook Pro/i) },
+  { slug: "imac-toronto", name: "iMac", guide: "buy-used-business-laptop-toronto",
+    intro: "Apple's all-in-one desktop: the screen and the computer in one piece, ready for photos, music, school and home office.",
+    match: named(/iMac/i) },
   { slug: "workstation-laptops-toronto", name: "workstation laptop", plural: "workstation laptops", guide: "used-mobile-workstation-guide",
     intro: "Every mobile workstation we have: ThinkPad P, Dell Precision and HP ZBook, for CAD, 3D, video and data.",
     match: (i) => i.category === "Workstations" },
@@ -65,3 +68,6 @@ export function familyHeading(f) {
   return `Used ${f.name}`;
 }
 export const familyItems = (f, items) => items.filter((i) => i.stock > 0 && f.match(i));
+/** The most specific model page a shop item belongs to (the first match; groups like "under $700" come last). */
+const GROUPS = ["workstation-laptops-toronto", "2-in-1-laptops-toronto", "laptops-under-700-toronto"];
+export const familyOf = (item) => FAMILIES.find((f) => !GROUPS.includes(f.slug) && f.match(item));
