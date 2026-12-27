@@ -17,6 +17,10 @@ if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/dat
 const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");
 const models = [...modelsSrc.matchAll(/slug: "([^"]+)", name: "([^"]+)"[\s\S]*?ram: "([^"]+)"[\s\S]*?ssd: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], ram: m[3], ssd: m[4] }));
 
+const areasSrc = await readFile("app/data/service-areas.ts", "utf8");
+const areas = [...areasSrc.matchAll(/name: "([^"]+)", places: \[([^\]]+)\]/g)].map((m) => `${m[1]}: ${m[2].replaceAll('"', "")}`);
+if (!areas.length) throw new Error("llms.txt: no areas found in app/data/service-areas.ts");
+
 const langSrc = await readFile("app/data/languages.ts", "utf8");
 const langs = [...langSrc.matchAll(/slug: "([^"]+)", code: "[^"]+", name: "([^"]+)", english: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], english: m[3] }));
 
@@ -32,7 +36,7 @@ for (const i of inStock) {
 const lines = [
   "# Toronto Gadgets",
   "",
-  "> Toronto Gadgets (torontogadgets.com) sells tested used business laptops, mobile workstations, 2-in-1s and desktops, plus new accessories, audio and phones, from East York, Toronto, Ontario, Canada. Every used device is checked by hand and graded (Grade A Excellent, Grade B Good, Grade C Fair). Fixed prices in Canadian dollars, a 15-day warranty, free pickup in Toronto, and Canada Post tracked shipping across Canada. It also repairs cellphones, laptops, Apple MacBooks and iMacs, and desktops, does RAM and SSD upgrades, and sets up IT for offices, clinics, hospitals and schools. Businesses can ask for a quote on larger orders.",
+  "> Toronto Gadgets (torontogadgets.com) sells tested used business laptops, mobile workstations, 2-in-1s and desktops, plus new accessories, audio and phones, from East York, Toronto, Ontario, Canada. Every used device is checked by hand and graded (Grade A Excellent, Grade B Good, Grade C Fair). Fixed prices in Canadian dollars, a 15-day warranty, free pickup in Toronto, and Canada Post tracked shipping across Canada. It also repairs cellphones, laptops, Apple MacBooks and iMacs, and desktops, does RAM and SSD upgrades, makes house calls (including internet, Wi-Fi and computer help for seniors at home), picks up and returns devices for repair, and sets up IT for offices, clinics, hospitals and schools. Businesses can ask for a quote on larger orders.",
   "",
   "Toronto Gadgets is a trade name of East Yorker Corp. It is an independent reseller, not affiliated with the brands it sells. Devices are sourced locally, checked and graded.",
   "",
@@ -48,7 +52,8 @@ const lines = [
   "",
   "## Repairs and upgrades in Toronto and the GTA",
   "Send a picture from any repair page, call or text (437) 237-6895 to get a quote. You get a price before any work starts. You can drop off in East York, or we do house calls and pick up and return devices from Etobicoke across Toronto to the Beaches and Scarborough, and up to Vaughan and Markham (quote first). We serve all of Toronto and the GTA (North York, Scarborough, Etobicoke, Mississauga, Brampton, Vaughan, Markham, Richmond Hill, Pickering, Ajax, Oakville and more), and ship products across Canada. Independent shop, not authorized by Apple or other brands.",
-  `- [House call repairs, pick-up and drop-off](${SITE}/repairs/house-call-repair-toronto): computer, laptop, Mac and phone repair at your home or office, or collected and returned`,
+  `- [House call repairs, pick-up and drop-off](${SITE}/repairs/house-call-repair-toronto): computer, laptop, Mac and phone repair at your home or office, or collected and returned; also internet and Wi-Fi problems, hardware checks and computer and phone help for seniors at home`,
+  `- Areas for house calls and pick-up: ${areas.join("; ")}`,
   ...repairs.map((r) => `- [${r.title} in Toronto](${SITE}/repairs/${r.slug}): ${r.intro}`),
   "",
   `- [Repair or replace? free checker](${SITE}/repair-or-replace): three questions, then an honest answer on whether a laptop, Mac, desktop, phone or tablet is worth repairing`,

@@ -94,7 +94,7 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={`${HOUSE_CALLS}#seniors`}>Help for seniors at home</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">

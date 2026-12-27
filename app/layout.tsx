@@ -5,6 +5,7 @@ import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import { contactLinks } from "./data/contact";
 import { REPAIRS } from "./data/repairs";
+import { HOME_SERVICES, SERVICE_AREAS } from "./data/service-areas";
 import "./globals.css";
 import "./brand.css";
 import "./motion.css";
@@ -121,7 +122,7 @@ const localBusinessJsonLd = {
   "@id": "https://torontogadgets.com/#localbusiness",
   parentOrganization: { "@id": "https://torontogadgets.com/#organization" },
   sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.linkedIn],
-  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
+  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "Computer and Wi-Fi help for seniors at home", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
   hasMap: contactLinks.googleMaps,
   name: "Toronto Gadgets",
   url: "https://torontogadgets.com",
@@ -129,14 +130,17 @@ const localBusinessJsonLd = {
   telephone: "+1-437-237-6895",
   email: "info@torontogadgets.com",
   description:
-    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, house calls, repair pick-up and drop-off, data recovery, upgrades, and IT setup for businesses.",
+    "Toronto tech store for tested used laptops and new tech, with phone, laptop, Mac and desktop repairs, house calls, help for seniors at home, repair pick-up and drop-off, data recovery, upgrades, and IT setup for businesses.",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Repairs, upgrades and IT setup",
     url: "https://torontogadgets.com/repairs",
-    itemListElement: REPAIRS.map((r) => ({
+    itemListElement: [
+      ...REPAIRS.map((r) => ({ name: r.name, text: r.text, path: `/repairs#${r.key}` })),
+      ...HOME_SERVICES,
+    ].map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: r.name, url: `https://torontogadgets.com/repairs#${r.key}` },
+      itemOffered: { "@type": "Service", name: s.name, description: s.text, url: `https://torontogadgets.com${s.path}` },
     })),
   },
   address: {
@@ -148,6 +152,7 @@ const localBusinessJsonLd = {
   },
   areaServed: [
     ...GTA_AREAS.map((name) => ({ "@type": "City", name: `${name}, ON` })),
+    ...SERVICE_AREAS.flatMap((a) => a.places).filter((name) => !GTA_AREAS.includes(name)).map((name) => ({ "@type": "Place", name: `${name}, ON` })),
     { "@type": "Country", name: "Canada" },
     { "@type": "Country", name: "United States" },
     { "@type": "AdministrativeArea", name: "GCC" },
