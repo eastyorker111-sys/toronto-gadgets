@@ -8,9 +8,9 @@ import "./guides.css";
 
 const SITE = "https://torontogadgets.com";
 export const metadata: Metadata = {
-  title: { absolute: "Laptop & Tech Buying Guides for Toronto | Toronto Gadgets" },
+  title: { absolute: "Laptop Buying & Repair Guides for Toronto | Toronto Gadgets" },
   description:
-    "Plain-English guides to buying used laptops, Surface Pros and workstations in Toronto: what to check, which model to pick, and how our condition grades work.",
+    "Plain-English guides from Toronto: how to choose a used laptop or Surface Pro, and what to do first when a phone, iPad, MacBook or hard drive breaks.",
   alternates: { canonical: `${SITE}/blog` },
   openGraph: { type: "website", title: "Buying guides | Toronto Gadgets", description: "Pick the right laptop, check it like a pro, and save.", url: `${SITE}/blog`, images: [{ url: "/brand/social-share.png", width: 1200, height: 630 }] },
 };
@@ -34,7 +34,7 @@ export default function GuidesHub() {
       <header className="shell gd-hub-head">
         <p className="gd-kicker">Guides</p>
         <h1>Buy smarter. <span className="it">Notes from our Toronto bench.</span></h1>
-        <p className="gd-dek">Short, honest guides from the people who test every device we sell. What to check, which model to pick, and where the value is.</p>
+        <p className="gd-dek">Short, honest guides from the people who test every device we sell. What to check, which model to pick, and what to do first when something breaks. In a hurry? <Link href="/videos" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>Watch the 20-second videos</Link>.</p>
       </header>
 
       <section className="shell">

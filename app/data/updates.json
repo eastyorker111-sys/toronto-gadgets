@@ -1,5 +1,24 @@
 [
   {
+    "slug": "send-a-picture-get-a-repair-price",
+    "date": "2026-12-27",
+    "title": "Broken phone, tablet or laptop? Send a picture, get a price",
+    "seoTitle": "Send a Picture, Get a Repair Price in Toronto",
+    "description": "Cracked screen or a laptop that won't start? Send us a picture and the model, and get a repair price before you leave home. Toronto and the GTA.",
+    "image": "/updates/send-a-picture-get-a-price.jpg",
+    "alt": "Send a picture, get a repair price from TG Toronto Gadgets: take a photo of the damage, add the model, tell us what happened. Call (437) 237-6895.",
+    "text": [
+      "You shouldn't have to cross the city just to find out what a repair costs. Take a picture of the problem, tell us the model and what happened, and we'll get back to you with a price.",
+      "It works for phones, iPads and other tablets, laptops, MacBooks, iMacs and desktop computers. Not sure of the model? Send a picture of the About screen, or of the label on the bottom, and we'll work it out.",
+      "You get a price before any work starts. If a repair isn't worth your money, we'll tell you that too.",
+      "After that, you choose: drop it off in East York, or ask us about a house call or pick-up. We go from Etobicoke to the Beaches and Scarborough, and up to Vaughan and Markham."
+    ],
+    "link": {
+      "label": "Send a picture",
+      "href": "/repairs"
+    }
+  },
+  {
     "slug": "senior-house-calls-computer-phone-tablet-repair",
     "date": "2026-12-27",
     "title": "Phone, tablet and computer repair at home for seniors",

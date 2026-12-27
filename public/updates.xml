@@ -2,9 +2,65 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
   <title>Toronto Gadgets updates</title>
   <link>https://torontogadgets.com/updates</link>
-  <description>News from TG Toronto Gadgets: repairs, house calls and stock in Toronto.</description>
+  <description>News and how-to guides from TG Toronto Gadgets: repairs, house calls and tested laptops in Toronto.</description>
   <language>en-ca</language>
   <atom:link href="https://torontogadgets.com/updates.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Best used laptops under $700 in Toronto, from our own shelf</title>
+    <link>https://torontogadgets.com/blog/best-used-laptops-under-700-toronto</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/best-used-laptops-under-700-toronto</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Which used laptop should you buy for under $700? Honest picks for students, home and office, with the tested laptops we have in stock in Toronto right now.</description>
+    <enclosure url="https://torontogadgets.com/guides/best-used-laptops-under-700-toronto.jpg" length="148770" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Dell Latitude vs ThinkPad vs EliteBook: which used one should you buy?</title>
+    <link>https://torontogadgets.com/blog/dell-latitude-vs-thinkpad-vs-elitebook</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/dell-latitude-vs-thinkpad-vs-elitebook</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Used Dell Latitude, Lenovo ThinkPad or HP EliteBook? Compared on keyboard, ports, memory upgrades and weight, with the models worth looking for in Canada.</description>
+    <enclosure url="https://torontogadgets.com/guides/dell-latitude-vs-thinkpad-vs-elitebook.jpg" length="163465" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Hard drive not showing up? What to do before data recovery</title>
+    <link>https://torontogadgets.com/blog/hard-drive-not-showing-up-data-recovery</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/hard-drive-not-showing-up-data-recovery</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>External drive not recognized, clicking, or asking to be formatted? What's safe to try, what can cost you files, and when to get data recovery in Toronto.</description>
+    <enclosure url="https://torontogadgets.com/guides/hard-drive-not-showing-up-data-recovery.jpg" length="142790" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Cracked iPad screen: repair it or replace the iPad?</title>
+    <link>https://torontogadgets.com/blog/ipad-screen-repair-or-replace</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/ipad-screen-repair-or-replace</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Cracked iPad glass, dead touch or lines on the screen? How to tell glass from display damage, when an iPad repair is worth it, and what to check first.</description>
+    <enclosure url="https://torontogadgets.com/guides/ipad-screen-repair-or-replace.jpg" length="157855" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>MacBook not charging? 7 things to check before you pay for a repair</title>
+    <link>https://torontogadgets.com/blog/macbook-not-charging-what-to-check</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/macbook-not-charging-what-to-check</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>MacBook won't charge or turn on? Check the outlet, cable, port and battery in this order. Many need no repair at all. When to get help in Toronto.</description>
+    <enclosure url="https://torontogadgets.com/guides/macbook-not-charging-what-to-check.jpg" length="149383" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Samsung phone screen broken? Save your photos first</title>
+    <link>https://torontogadgets.com/blog/samsung-phone-screen-broken-toronto</link>
+    <guid isPermaLink="true">https://torontogadgets.com/blog/samsung-phone-screen-broken-toronto</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>Cracked, black or green-lined Galaxy screen? How to save your photos before a Samsung phone repair, and how to tell if the repair is worth it. Toronto and GTA.</description>
+    <enclosure url="https://torontogadgets.com/guides/samsung-phone-screen-broken-toronto.jpg" length="155755" type="image/jpeg"/>
+  </item>
+  <item>
+    <title>Broken phone, tablet or laptop? Send a picture, get a price</title>
+    <link>https://torontogadgets.com/updates/send-a-picture-get-a-repair-price</link>
+    <guid isPermaLink="true">https://torontogadgets.com/updates/send-a-picture-get-a-repair-price</guid>
+    <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+    <description>You shouldn't have to cross the city just to find out what a repair costs. Take a picture of the problem, tell us the model and what happened, and we'll get back to you with a price. It works for phones, iPads and other tablets, laptops, MacBooks, iMacs and desktop computers. Not sure of the model? Send a picture of the About screen, or of the label on the bottom, and we'll work it out. You get a price before any work starts. If a repair isn't worth your money, we'll tell you that too. After that, you choose: drop it off in East York, or ask us about a house call or pick-up. We go from Etobicoke to the Beaches and Scarborough, and up to Vaughan and Markham.</description>
+    <enclosure url="https://torontogadgets.com/updates/send-a-picture-get-a-price.jpg" length="148489" type="image/jpeg"/>
+  </item>
   <item>
     <title>Phone, tablet and computer repair at home for seniors</title>
     <link>https://torontogadgets.com/updates/senior-house-calls-computer-phone-tablet-repair</link>

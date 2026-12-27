@@ -39,3 +39,9 @@ Use `npm run build` for the production build and type check. The link checker is
 - WhatsApp: +14372376895
 
 Analytics loads only on the production domains and respects browser Do Not Track and Global Privacy Control. Clarity does not initialize on a direct quote-page load; the whole quote form is also masked for visitors who navigate from another page. IndexNow is configured in `.github/workflows/indexnow.yml` after successful production deployments.
+
+## Adding a guide (blog post + short video)
+
+1. Add one entry to `app/data/guides.json`. Links inside text: `[words](/path)`.
+2. Run `node scripts/guide-media.mjs <slug>` (needs Chrome and ffmpeg) and commit the card, video and thumbnail it makes.
+3. Push. The build makes the `/blog/<slug>` and `/videos/<slug>` pages, the sitemap and `llms.txt` lines and the `/updates.xml` feed item (Pinterest reads that feed), and IndexNow tells the other search engines. A bad entry stops the build.

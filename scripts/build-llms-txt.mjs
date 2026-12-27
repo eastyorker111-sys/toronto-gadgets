@@ -9,7 +9,8 @@ import { FAMILIES, familyHeading, familyItems } from "../shop/families.mjs";
 const LABELS = { "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds" };
 const { items, updatedAt } = JSON.parse(await readFile("app/data/shop.json", "utf8"));
 const guidesSrc = await readFile("app/blog/buyer-guides.ts", "utf8");
-const guides = [...guidesSrc.matchAll(/\n    slug: "([^"]+)",\n    title: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2] }));
+const guides = [...guidesSrc.matchAll(/\n    slug: "([^"]+)",\n    title: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2] }))
+  .concat(JSON.parse(await readFile("app/data/guides.json", "utf8")));
 
 const repairsSrc = await readFile("app/data/repair-pages.ts", "utf8");
 const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", art: "[^"]+", title: "([^"]+)"[^\n]*\n\s*intro: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], intro: m[3] }));
@@ -83,8 +84,8 @@ const lines = [
   "## Updates",
   ...updates.map((u) => `- [${u.title}](${SITE}/updates/${u.slug}) (${u.date}): ${u.description}`),
   "",
-  "## Buying guides",
-  ...guides.map((g) => `- [${g.title}](${SITE}/blog/${g.slug})`),
+  "## Buying and repair guides",
+  ...guides.map((g) => `- [${g.title}](${SITE}/blog/${g.slug})${g.description ? `: ${g.description}` : ""}`),
   "",
   `## Products in stock (updated ${updatedAt.slice(0, 10)})`,
   "Prices change; the product page always has the current price.",

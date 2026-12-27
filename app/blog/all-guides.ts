@@ -1,16 +1,36 @@
 // One list of every guide on /blog, in one shape, so the hub and the article page share a design.
 import { guides as businessGuides } from "./guides";
 import { buyerGuides, type Block, type BuyerGuide } from "./buyer-guides";
+import data from "../data/guides.json";
 import { groupByModel, shopItems, type ShopItem } from "../lib/shop";
 
 export type GuideView = {
   slug: string; href: string; title: string; seoTitle: string; description: string; kicker: string;
-  dek: string; quick: string; cut: string; cutAlt: string; date: string; readTime: string;
+  dek: string; quick: string; cut: string; cutAlt: string; date: string; updated?: string; readTime: string;
   audience: "home" | "business";
   sections: { title: string; blocks: Block[] }[];
   shop?: BuyerGuide["shop"]; faq: [string, string][]; sources?: { label: string; url: string }[];
-  cta?: { href: string; label: string };
+  cta?: { href: string; label: string }; video?: GuideVideo;
 };
+/** 20-second phone video, card and thumbnail made from the guide by scripts/guide-media.mjs. */
+export type GuideVideo = { title: string; hook: string; hook2: string; steps: string[] };
+
+// Guides from app/data/guides.json: one entry there becomes the page, card, video page, feed item,
+// sitemap line and llms.txt line. `shop` filters are plain data so the scripts can read the file too.
+type JsonGuide = Omit<GuideView, "href" | "audience" | "shop"> & {
+  shop?: { title: string; href: string; match?: string; maxPrice?: number; tested?: boolean; categories?: string };
+};
+const fromJson = ({ shop, ...g }: JsonGuide): GuideView => ({
+  ...g, href: `/blog/${g.slug}`, audience: "home",
+  shop: shop && {
+    title: shop.title, href: shop.href,
+    match: (p) => (!shop.match || new RegExp(shop.match).test(p.name)) && (!shop.maxPrice || p.price <= shop.maxPrice)
+      && (!shop.tested || p.condition.startsWith("Tested")) && (!shop.categories || new RegExp(shop.categories).test(p.category)),
+  },
+});
+const jsonGuides = (data as unknown as JsonGuide[]).map(fromJson);
+export const guideVideos = jsonGuides.filter((g): g is GuideView & { video: GuideVideo } => !!g.video);
+export const guideImage = (g: GuideView) => (g.video ? `/guides/${g.slug}.jpg` : undefined);
 
 const fromBuyer = (g: BuyerGuide): GuideView => ({ ...g, href: `/blog/${g.slug}`, audience: "home" });
 
@@ -23,7 +43,7 @@ const fromBusiness = (g: (typeof businessGuides)[number]): GuideView => ({
   faq: [], sources: g.sources, cta: { href: g.category, label: g.categoryLabel },
 });
 
-export const allGuides: GuideView[] = [...buyerGuides.map(fromBuyer), ...businessGuides.map(fromBusiness)];
+export const allGuides: GuideView[] = [buyerGuides.map(fromBuyer)[0], ...jsonGuides, ...buyerGuides.map(fromBuyer).slice(1), ...businessGuides.map(fromBusiness)];
 
 /** Older hand-written business articles that have their own pages. */
 export const extraBusiness = [

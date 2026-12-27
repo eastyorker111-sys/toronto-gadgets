@@ -21,6 +21,7 @@ export type BuyerGuide = {
   cut: string; // floating product cut-out in public/tg-cut
   cutAlt: string;
   date: string;
+  updated?: string;
   readTime: string;
   sections: { title: string; blocks: Block[] }[];
   shop: { title: string; href: string; match: (p: ShopItem) => boolean };
@@ -244,10 +245,10 @@ export const buyerGuides: BuyerGuide[] = [
   },
   {
     slug: "used-surface-pro-buying-guide",
-    title: "Used Surface Pro buying guide: 5th Gen, 6, 8 or 9?",
-    seoTitle: "Used Surface Pro Guide: Pro 5 vs 6 vs 8 vs 9 (Canada)",
+    title: "Surface Pro versions compared: which used one should you buy?",
+    seoTitle: "Surface Pro Versions Compared: Which Used One to Buy",
     description:
-      "Which used Microsoft Surface Pro should you buy? Pro 5, 6, 8 and 9 compared: screen, ports, Windows 11 support and which keyboard fits.",
+      "Every Surface Pro from the 5th Gen to the 11th Edition compared: year, screen, ports, Windows 11 and keyboards, and which used one to buy in Canada.",
     kicker: "Buying guide",
     dek: "A tablet and a laptop in one. The model you pick changes the ports, the keyboard and how long it stays up to date.",
     quick:
@@ -255,10 +256,11 @@ export const buyerGuides: BuyerGuide[] = [
     cut: "spro",
     cutAlt: "Microsoft Surface Pro",
     date: PUBLISHED,
+    updated: "2026-12-27",
     readTime: "4 min read",
     sections: [
       {
-        title: "The four models at a glance",
+        title: "Every Surface Pro version, side by side",
         blocks: [
           {
             table: {
@@ -266,18 +268,28 @@ export const buyerGuides: BuyerGuide[] = [
               rows: [
                 ["Surface Pro (5th Gen)", "2017", "Intel 7th gen", "12.3 inch", "USB-A, Mini DisplayPort", "Not on the supported list"],
                 ["Surface Pro 6", "2018", "Intel 8th gen (quad-core)", "12.3 inch", "USB-A, Mini DisplayPort", "Yes"],
+                ["Surface Pro 7", "2019", "Intel 10th gen", "12.3 inch", "USB-C, USB-A", "Yes"],
+                ["Surface Pro 7+", "2021", "Intel 11th gen", "12.3 inch", "USB-C, USB-A", "Yes"],
                 ["Surface Pro 8", "2021", "Intel 11th gen", "13 inch, up to 120 Hz", "2 × USB-C Thunderbolt 4", "Yes"],
                 ["Surface Pro 9", "2022", "Intel 12th gen", "13 inch, up to 120 Hz", "2 × USB-C Thunderbolt 4", "Yes"],
+                ["Surface Pro 11th Edition", "2024", "Snapdragon X, or Intel Core Ultra", "13 inch", "2 × USB-C (USB4)", "Yes"],
               ],
             },
           },
-          { p: "All four also have the Surface Connect charging port. The Pro 8 and Pro 9 can charge over USB-C as well, which makes chargers easier to find." },
+          { p: "All of them also have the Surface Connect charging port. The Pro 8 and Pro 9 can charge over USB-C as well, which makes chargers easier to find." },
+        ],
+      },
+      {
+        title: "How to tell which Surface Pro you're looking at",
+        blocks: [
+          { list: ["Open Settings, System, About. The model name is on the first line.", "No USB-C port at all? It's a 5th Gen, a Pro 6 or older.", "One USB-C and one regular USB port? It's a Pro 7 or 7+.", "Two USB-C ports and no regular USB? It's a Pro 8 or newer.", "The Pro 9 also came in a 5G version with a different (ARM) processor. Some older Windows programs don't run on it, so ask which one it is."] },
+          { p: "Buying from an ad? Ask for a photo of the About screen. It takes the seller ten seconds and saves you a trip." },
         ],
       },
       {
         title: "Keyboards and pens are not all the same",
         blocks: [
-          { list: ["Pro 5th Gen and Pro 6 use the classic Surface Pro Type Cover.", "Pro 8 and Pro 9 use the newer Signature Keyboard, which has a slot to store and charge the Slim Pen 2.", "A Pro 6 keyboard does not fit a Pro 8 or Pro 9, so check the listing says “with keyboard” if you need one."] },
+          { list: ["Pro 5th Gen, 6, 7 and 7+ use the classic Surface Pro Type Cover.", "Pro 8 and Pro 9 use the newer Signature Keyboard, which has a slot to store and charge the Slim Pen 2.", "A Pro 6 keyboard does not fit a Pro 8 or Pro 9, so check the listing says “with keyboard” if you need one."] },
         ],
       },
       {
@@ -295,6 +307,8 @@ export const buyerGuides: BuyerGuide[] = [
       ["Do Surface Pro 8 keyboards fit the Pro 9?", "Yes. The Pro 8 and Pro 9 use the same Signature Keyboard. Older Type Covers do not fit them."],
     ],
     sources: [
+      { label: "Microsoft: Surface Pro 7+ features and specs", url: "https://support.microsoft.com/en-us/surface/models/surface-pro-7-features-and-specs" },
+      { label: "Microsoft: Surface Pro (11th Edition) features", url: "https://support.microsoft.com/en-us/surface/models/surface-pro-11th-edition-features" },
       { label: "Microsoft: Surface Pro 8 features and specs", url: "https://support.microsoft.com/en-us/surface/models/surface-pro-8-features-and-specs" },
       { label: "Microsoft: Windows 11 supported Intel processors", url: "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors" },
     ],

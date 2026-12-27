@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import RepairArt from "../RepairArt";
 import RepairPicker from "../RepairPicker";
+import { allGuides } from "../../blog/all-guides";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import { HOUSE_CALLS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RepairDevicePage({ params }: Props) {
   const p = await find(params);
   const url = `${SITE}/repairs/${p.slug}`;
+  const guide = allGuides.find((g) => g.cta?.href === `/repairs/${p.slug}`);
   const faq: [string, string][] = [
     ["How much will it cost?", "It depends on the model and the part. Send us both and we'll give you a price and the timing before any work starts."],
     ["Can you come to me, or pick it up?", "Yes. We do house calls and pick-up from Etobicoke to Scarborough, and up to Vaughan and Markham. Tell us your area and we'll give you a price first."],
@@ -71,7 +73,7 @@ export default async function RepairDevicePage({ params }: Props) {
 
       <RepairPicker device={p.title} problems={p.problems.map(([t]) => t)} />
 
-      <section className="shell"><div className="rp-tip"><h2>{p.check[0]}</h2><p>{p.check[1]}</p></div></section>
+      <section className="shell"><div className="rp-tip"><h2>{p.check[0]}</h2><p>{p.check[1]}</p>{guide && <p><Link href={guide.href} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{guide.title} →</Link></p>}</div></section>
 
       <section className="shell gd-faq" id="faq">
         <div className="kick"><span>Questions</span></div>

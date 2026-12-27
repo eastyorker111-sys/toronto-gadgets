@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { allGuides, extraBusiness, guideProducts } from "../all-guides";
+import GuideVideoPlayer from "../../videos/GuideVideoPlayer";
+import { allGuides, extraBusiness, guideImage, guideProducts } from "../all-guides";
 import ProductCard from "../../shop/ProductCard";
 import CompareTray from "../../compare/CompareTray";
 import "../../shop/shop.css";
@@ -20,6 +21,11 @@ const find = async (params: Props["params"]) => {
   if (!g) notFound();
   return g;
 };
+/** Turns [words](/path) into a link; only pages on this site. */
+const withLinks = (t: string) => t.split(/(\[[^\]]+\]\(\/[^)]*\))/).map((x, i) => {
+  const m = x.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+  return m ? <Link key={i} href={m[2]}>{m[1]}</Link> : x;
+});
 const longDate = (d: string) => new Date(d).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: g.seoTitle }, description: g.description,
     alternates: { canonical: url },
-    openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.date, siteName: "Toronto Gadgets", locale: "en_CA", images: [{ url: "/brand/social-share.png", width: 1200, height: 630 }] },
+    openGraph: { type: "article", title: g.title, description: g.description, url, publishedTime: g.date, modifiedTime: g.updated ?? g.date, siteName: "Toronto Gadgets", locale: "en_CA", images: [guideImage(g) ? { url: `${SITE}${guideImage(g)}`, width: 1080, height: 1080 } : { url: "/brand/social-share.png", width: 1200, height: 630 }] },
   };
 }
 
@@ -40,8 +46,8 @@ export default async function GuidePage({ params }: Props) {
   const jsonLd = [
     {
       "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description,
-      datePublished: g.date, dateModified: g.date, mainEntityOfPage: url, inLanguage: "en-CA",
-      image: [`${SITE}/tg-cut/${g.cut}.webp`, `${SITE}/brand/social-share.png`],
+      datePublished: g.date, dateModified: g.updated ?? g.date, mainEntityOfPage: url, inLanguage: "en-CA",
+      image: [...(guideImage(g) ? [`${SITE}${guideImage(g)}`] : []), `${SITE}/tg-cut/${g.cut}.webp`, `${SITE}/brand/social-share.png`],
       author: { "@type": "Organization", name: "Toronto Gadgets", url: `${SITE}/about` },
       publisher: { "@type": "Organization", name: "Toronto Gadgets", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/brand/tg-symbol.png` } },
       ...(products.length ? { mentions: products.map(({ p }) => ({ "@type": "Thing", name: p.name, url: `${SITE}/shop/${p.slug}` })) } : {}),
@@ -63,7 +69,7 @@ export default async function GuidePage({ params }: Props) {
           <p className="gd-kicker">{g.kicker}</p>
           <h1>{g.title}</h1>
           <p className="gd-dek">{g.dek}</p>
-          <p className="gd-by">By <Link href="/about">Toronto Gadgets</Link> · <time dateTime={g.date}>{longDate(g.date)}</time> · {g.readTime}</p>
+          <p className="gd-by">By <Link href="/about">Toronto Gadgets</Link> · {g.updated ? "Updated " : ""}<time dateTime={g.updated ?? g.date}>{longDate(g.updated ?? g.date)}</time> · {g.readTime}</p>
           {products.length > 0 && <a className="mbtn" href="#shop">See {products.length} in stock ↓</a>}
           {g.cta && <Link className="mbtn" href={g.cta.href}>{g.cta.label} →</Link>}
         </div>
@@ -85,15 +91,16 @@ export default async function GuidePage({ params }: Props) {
         </aside>
         <article className="gd-prose">
           <section id="quick" className="gd-quick"><h2>Quick answer</h2><p>{g.quick}</p></section>
+          {g.video && <GuideVideoPlayer slug={g.slug} video={g.video} link />}
           {g.sections.map((s, i) => (
             <section key={s.title} id={`s${i + 1}`}>
               <h2>{s.title}</h2>
               {s.blocks.map((b, j) => {
-                if ("p" in b) return <p key={j}>{b.p}</p>;
-                if ("tip" in b) return <p key={j} className="gd-tip">{b.tip}</p>;
+                if ("p" in b) return <p key={j}>{withLinks(b.p)}</p>;
+                if ("tip" in b) return <p key={j} className="gd-tip">{withLinks(b.tip)}</p>;
                 if ("list" in b) return b.ordered
-                  ? <ol key={j} className="gd-steps">{b.list.map((x) => <li key={x}>{x}</li>)}</ol>
-                  : <ul key={j}>{b.list.map((x) => <li key={x}>{x}</li>)}</ul>;
+                  ? <ol key={j} className="gd-steps">{b.list.map((x) => <li key={x}>{withLinks(x)}</li>)}</ol>
+                  : <ul key={j}>{b.list.map((x) => <li key={x}>{withLinks(x)}</li>)}</ul>;
                 return (
                   <div key={j} className="gd-table" role="region" aria-label={`${s.title} table`} tabIndex={0}>
                     <table><thead><tr>{b.table.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr></thead>

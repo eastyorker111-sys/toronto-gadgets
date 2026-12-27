@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { checkUpdates, feedXml, newestFirst, sitemapWithUpdates } from '../app/updates/updates.mjs';
+import { checkGuides, checkUpdates, feedXml, guideFeedItems, newestFirst, sitemapWithGuides, sitemapWithUpdates } from '../app/updates/updates.mjs';
 
 const real = JSON.parse(readFileSync('app/data/updates.json', 'utf8'));
 const post = (over = {}) => ({ ...real[0], ...over });
@@ -29,4 +29,14 @@ test('the sitemap gets each post once, however often it runs', () => {
   const once = sitemapWithUpdates(map, [post()]);
   assert.equal(sitemapWithUpdates(once, [post()]), once);
   assert.equal(once.split('<loc>').length - 1, 3);
+});
+const guides = JSON.parse(readFileSync('app/data/guides.json', 'utf8'));
+test('the guides are valid and their card, video and thumbnail exist', () => {
+  assert.deepEqual(checkGuides(guides, (p) => existsSync(`public${p}`)), []);
+  assert.match(checkGuides([{ ...guides[0], seoTitle: 'x'.repeat(61) }])[0], /seoTitle/);
+});
+test('guides join the feed with their own address, and the sitemap once', () => {
+  assert.ok(feedXml(guideFeedItems(guides)).includes(`<link>https://torontogadgets.com/blog/${guides[0].slug}</link>`));
+  const once = sitemapWithGuides('<urlset>\n</urlset>', guides);
+  assert.equal(sitemapWithGuides(once, guides), once);
 });
