@@ -35,7 +35,7 @@ export default function PriceWatch({ family, name }: { family: string; name: str
     <form className="us-watch" onSubmit={submit}>
       <div>
         <h2>Price watch</h2>
-        <p>Want a {name} at a certain price? Leave your email and we&apos;ll tell you when one comes in. No newsletter, one email per match.</p>
+        <p>Want {/^[aeiou]/i.test(name) ? "an" : "a"} {name} at a certain price? Leave your email and we&apos;ll tell you when one comes in. No newsletter, one email per match.</p>
       </div>
       <div className="us-watch-fields">
         <label><span>Email</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" /></label>

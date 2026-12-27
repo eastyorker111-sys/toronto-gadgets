@@ -3,9 +3,9 @@ import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "Services | IT Hardware Sourcing & Procurement | Toronto Gadgets",
+  title: "IT Hardware Procurement in Toronto for Business | Toronto Gadgets",
   description:
-    "Enterprise IT hardware sourcing services: procurement consulting, bulk ordering, global logistics, vendor management, and lifecycle support for businesses across Canada, USA, and GCC.",
+    "Need IT hardware for your business? We find laptops, servers, networking and storage in Toronto and across Canada, and send you one clear quote.",
   alternates: { canonical: "https://torontogadgets.com/services" },
 };
 

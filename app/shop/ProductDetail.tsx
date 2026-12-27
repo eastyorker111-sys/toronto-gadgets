@@ -11,6 +11,11 @@ import { useLiveShop } from "../lib/useLiveShop";
 import { GRADE_TEXT, catLabel, conditionBadge, grade, isTested, money, photo, productHref, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
 import { buyerGuides } from "../blog/buyer-guides";
+import { MODEL_GUIDES } from "../data/model-guides";
+// @ts-ignore plain JS module shared with the build scripts
+import { familyHeading, familyOf } from "../../shop/families.mjs";
+// @ts-ignore plain JS module shared with the build scripts
+import { nameWithKind, usedPrefix } from "../../shop/google.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
 // @ts-ignore plain JS module shared with the tests
@@ -54,19 +59,23 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const guides = guidesFor(p);
   const add = () => { addToCart(cartLineFor(p), qty, p.stock); setAdded(true); };
   const computer = isComputer(p);
+  const family = familyOf(p);
+  const amd = /\bAMD\b|Ryzen/i.test([p.name, ...p.specs].join(" "));
+  const model = MODEL_GUIDES.find((m) => m.match.test(p.name) && !(amd && m.name.includes("Intel")));
+  const alt = [`${usedPrefix(p)}${nameWithKind(p)}`, ...p.specs.slice(0, 2)].join(", ");
   const tiles = computer ? specTiles(p) : [];
   const imgClass = img.float ? "fl" : img.placeholder ? "ph" : img.cover ? "cv" : "bl";
   return (
     <div className="shell tg-pdp-wrap">
-      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link><span>/</span><span>{catLabel(p.category)}</span></nav>
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link><span>/</span>{family ? <Link href={`/used/${family.slug}`}>{familyHeading(family)}</Link> : <span>{catLabel(p.category)}</span>}</nav>
       <section className="tg-pdp">
         <div className="gal rise">
           <div className={`main ${imgClass}${computer ? " pc" : ""}`}>
             {img.src.startsWith("/") ? (
-              <Image src={img.src} width={1200} height={1000} alt={p.name} priority sizes="(max-width:860px) 100vw, 55vw" />
+              <Image src={img.src} width={1200} height={1000} alt={alt} priority sizes="(max-width:860px) 100vw, 55vw" />
             ) : (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={img.src} alt={p.name} />
+              <img src={img.src} alt={alt} />
             )}
             {p.condition && <span className={`tg-chip ${g.tone} big`}>{g.label}</span>}
           </div>
@@ -74,7 +83,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         </div>
         <div className="info rise">
           <p className="eb">{[brand, catLabel(p.category), p.sku].filter(Boolean).join(" · ")}</p>
-          <h1>{p.name}</h1>
+          <h1>{usedPrefix(p)}{p.name}</h1>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
           {computer ? <p className="sp">{p.specs.join(" · ")}</p> : p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
           <div className="price"><b>{money(p.price)}</b><span>plus tax</span></div>
@@ -153,8 +162,15 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           <h3>Warranty &amp; returns</h3>
           <p>Covered by the Toronto Gadgets 15-day warranty: if it has a major defect, contact us within 15 days for a repair, replacement or refund. Damage after purchase (like a broken screen or water damage) isn’t covered. This is our own warranty, not the manufacturer’s. Manufacturer warranty is not included or guaranteed. <Link href="/returns#warranty">See what’s covered →</Link></p>
         </div>
-        {guides.length > 0 && (
+        {(guides.length > 0 || model) && (
           <div className="guides">
+            {model && (
+              <Link href={`/models/${model.slug}`} className="guidebox">
+                <span className="eb">Specs and upgrades</span>
+                <b>{model.name} specs: max RAM, SSD and charger</b>
+                <span className="lnk">See the specs <Icon name="arrow" size={16} /></span>
+              </Link>
+            )}
             {guides.map((gd) => (
               <Link key={gd.slug} href={`/blog/${gd.slug}`} className="guidebox">
                 <span className="eb">Buying guide</span>

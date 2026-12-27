@@ -5,7 +5,9 @@ import "../product.css";
 import ProductDetail from "../ProductDetail";
 import { catLabel, grade, money, shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts
-import { productJsonLd, nameWithKind, pageTitle } from "../../../shop/google.mjs";
+import { productJsonLd, breadcrumbJsonLd, nameWithKind, pageTitle, usedPrefix } from "../../../shop/google.mjs";
+// @ts-ignore plain JS module shared with the build scripts
+import { familyHeading, familyOf } from "../../../shop/families.mjs";
 export function generateStaticParams() { return shopItems.map((p) => ({ slug: p.slug })); }
 export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -15,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const cond = p.condition.startsWith("Tested") ? `Tested & used, ${grade(p.condition).label}` : p.condition;
   const kind = nameWithKind(p);
   return {
-    title: `${pageTitle(p, shopItems)} – ${money(p.price)} | Toronto Gadgets`,
-    description: `${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""}. ${cond}. ${money(p.price)} plus tax. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
+    title: `${usedPrefix(p)}${pageTitle(p, shopItems)} – ${money(p.price)} | Toronto`,
+    description: `${usedPrefix(p)}${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""} for sale in Toronto. ${cond}. ${money(p.price)} plus tax. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
     alternates: { canonical: `/shop/${p.slug}` },
   };
 }
@@ -24,7 +26,8 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const p = shopItems.find((x) => x.slug === slug);
   if (!p) notFound();
-  const ld = productJsonLd(p, catLabel(p.category));
+  const family = familyOf(p);
+  const ld = [productJsonLd(p, catLabel(p.category)), breadcrumbJsonLd(p, family && { slug: family.slug, heading: familyHeading(family) })];
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />

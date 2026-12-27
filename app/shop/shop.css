@@ -398,3 +398,7 @@ body:has(.tg-sticky) .whatsapp-link,body:has(.tg-fbar) .whatsapp-link{transition
 .tg-cartp .code-box>div{display:flex;gap:8px}
 .tg-cartp .code-box input{flex:1;min-width:0;background:var(--surface);border:1.5px solid var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .tg-cartp .code-box .tg-btn{flex:none;border-radius:999px;padding:0 16px;min-height:44px;font-size:15px}
+
+/* links to the model pages */
+.shop-pop{margin:44px 0}.shop-pop h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 14px}
+.shop-pop nav{display:flex;flex-wrap:wrap;gap:10px}.shop-pop a{border:1px solid rgba(41,59,59,.45);border-radius:99px;padding:10px 16px;font-size:15px}.shop-pop a:hover{background:rgba(41,59,59,.1)}

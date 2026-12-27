@@ -5,7 +5,7 @@ export const serverGuide: GuideView = {
   slug: "dell-vs-hpe-servers",
   href: "/blog/dell-vs-hpe-servers",
   title: "Dell or HPE server? How to pick the right one",
-  seoTitle: "Dell vs HPE Servers: PowerEdge R760 vs DL380 Compared",
+  seoTitle: "Dell PowerEdge vs HPE ProLiant Servers: R760 vs DL380",
   description: "Dell PowerEdge or HPE ProLiant? See the R760 and DL380 Gen11 side by side: memory, drives, remote control licences and warranty, plus what to ask before you buy.",
   kicker: "For business",
   dek: "On paper they're nearly twins. Here's what's really different, and what to ask before you spend the money.",

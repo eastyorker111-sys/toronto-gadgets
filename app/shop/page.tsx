@@ -5,18 +5,28 @@ import "./tools.css";
 import ShopGrid from "./ShopGrid";
 import FinderStrip from "../find/FinderStrip";
 import RequestStrip from "../request/RequestStrip";
+import { shopItems } from "../lib/shop";
+// @ts-ignore plain JS module shared with the build scripts
+import { FAMILIES, familyHeading, familyItems } from "../../shop/families.mjs";
 import CompareTray from "../compare/CompareTray";
 export const metadata = {
-  title: "Shop laptops, audio & accessories in Toronto | Toronto Gadgets",
-  description: "Tested & used laptops and workstations, plus new headphones, speakers, chargers, cables and keyboards. Free Toronto pickup or Canada Post tracked shipping across Canada.",
+  title: "Laptops for Sale in Toronto: Used Laptops & New Tech | Toronto Gadgets",
+  description: "Laptops for sale in Toronto: used ThinkPad, Dell, HP and Surface models we test by hand, plus new headphones, speakers and chargers. 15-day warranty, free pickup or Canada Post tracked shipping across Canada.",
   alternates: { canonical: "/shop" },
 };
+type Family = { slug: string };
+const popular = (FAMILIES as Family[]).filter((f) => familyItems(f, shopItems).length > 0);
+const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  { "@type": "ListItem", position: 1, name: "Home", item: "https://torontogadgets.com/" },
+  { "@type": "ListItem", position: 2, name: "Laptops and tech for sale", item: "https://torontogadgets.com/shop" },
+] };
 export default function Shop() {
   return (
     <div className="tg-shop">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <section className="shell tg-shead">
-        <h1>Shop</h1>
-        <p>Tested computers and new accessories. Every item is checked by us, comes with our 15-day warranty, and can be picked up free in Toronto or shipped with tracking.</p>
+        <h1>Laptops and tech for sale in Toronto</h1>
+        <p>Used laptops we test by hand, and new accessories. Everything comes with our 15-day warranty. Pick it up free in Toronto, or we’ll ship it to you with tracking.</p>
       </section>
       <div className="shell"><FinderStrip /></div>
       <Suspense fallback={<div className="shell tg-grid-wait" />}>
@@ -24,6 +34,7 @@ export default function Shop() {
       </Suspense>
       <div className="shell">
         <RequestStrip />
+        <section className="shop-pop"><h2>Used laptops by model</h2><nav aria-label="Used laptops by model">{popular.map((f) => <Link key={f.slug} href={`/used/${f.slug}`} prefetch={false}>{familyHeading(f)}</Link>)}</nav></section>
         <div className="tg-b2b reveal">
           <div><p className="eb">For businesses</p><h2>Buying for a team, or need 5+ units?</h2><p>Get volume pricing and sourcing for any model.</p></div>
           <Link className="tg-btn light" href="/contact#business">Get a business quote →</Link>

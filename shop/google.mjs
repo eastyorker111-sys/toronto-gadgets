@@ -55,9 +55,11 @@ export function productKind(item) {
   if (!k) return "";
   const n = item.name.toLowerCase();
   if (k === "2-in-1 Laptop" && /2-in-1|detachable/.test(n)) return "Laptop";
-  if (/laptop|macbook|workstation/.test(n)) return "";
+  if (/laptop|macbook|imac|workstation/.test(n)) return "";
   return k;
 }
+/** "Used " for tested items, because that is the word buyers type. Never "refurbished". */
+export const usedPrefix = (item) => (item.condition?.startsWith("Tested") ? "Used " : "");
 export const nameWithKind = (item) => [item.name, productKind(item)].filter(Boolean).join(" ");
 
 /** Page title details: processor, then memory and storage, e.g. "i7-12800H, 32 GB RAM, 512 GB SSD".
@@ -98,6 +100,12 @@ export function productDescription(item) {
 // Shipping (Canada Post, tracked) and returns, matching the cart (shop/shipping.mjs) and the /returns page.
 export const HANDLING_DAYS = [0, 1];
 export const RETURN_DAYS = 15;
+
+/** Path to the page, for Google's breadcrumb line. `family` is the matching /used page, if any. */
+export function breadcrumbJsonLd(item, family) {
+  const steps = [["Home", `${SITE}/`], family ? [`${family.heading} in Toronto`, `${SITE}/used/${family.slug}`] : ["Shop", `${SITE}/shop`], [item.name, productUrl(item)]];
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: steps.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: url })) };
+}
 
 /** schema.org Product for a product page. */
 export function productJsonLd(item, category) {
