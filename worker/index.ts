@@ -4,6 +4,7 @@
 import {handleSuppliers} from './suppliers';
 import {handleShop,type ShopEnv} from './shop';
 import {sweepOrders} from './orders';
+import {sweepRefused} from './declined';
 import {sweepReviewAsks} from './reviews';
 import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
@@ -39,6 +40,7 @@ export default {
   // about price watches (worker/watch.ts) and device requests (worker/wanted.ts) that now have a match. Also clears day-old form limits (worker/form-guard.ts).
   async scheduled(_event:unknown,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}){
     ctx.waitUntil(sweepOrders(env).catch(e=>console.error('order sweep failed',String(e))));
+    ctx.waitUntil(sweepRefused(env).catch(e=>console.error('refused card sweep failed',String(e))));
     ctx.waitUntil(sweepReviewAsks(env).catch(e=>console.error('review sweep failed',String(e))));
     ctx.waitUntil(sweepWatches(env).catch(e=>console.error('watch sweep failed',String(e))));
     ctx.waitUntil(sweepWanted(env).catch(e=>console.error('request sweep failed',String(e))));

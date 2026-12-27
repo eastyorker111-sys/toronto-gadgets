@@ -62,7 +62,7 @@ export default function Analytics() {
   return (
     <section className="cookie-bar" aria-label="Cookie choices">
       <p>
-        {blocked ? "Your browser asks sites not to track, so visit counting stays off." : <>OK to count visits with Google Analytics? No ads.{choice && ` It’s ${choice === "accepted" ? "on" : "off"} now.`}</>}
+        {blocked ? "Your browser asks sites not to track, so visit counting stays off." : <>OK to count visits<span className="long"> with Google Analytics</span>?<span className="long"> No ads.</span>{choice && ` It’s ${choice === "accepted" ? "on" : "off"} now.`}</>}
         {storageError && " Your browser can’t save this choice, so we may ask again."} <a href="/privacy">Details</a>
       </p>
       <div>

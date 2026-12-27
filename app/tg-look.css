@@ -112,7 +112,7 @@ body{font-size:var(--fs-body);line-height:1.55}
   .tg-sh a{padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
   .tg-card h3 a{display:inline-block;padding:4px 0}
   input,select,textarea{font-size:16px!important}
-  .tg-card .ch,.tg-card .cat{font-size:11.5px!important}
+  .tg-card .ch,.tg-card .cat{font-size:13px!important}
 }
 :where(a,button,summary,input,select,textarea):focus-visible{outline:2.5px solid var(--dark);outline-offset:3px;border-radius:6px}
 .tg-foot :focus-visible{outline-color:var(--champagne)}
@@ -125,8 +125,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cookie-bar div{display:flex;gap:8px;flex:none}
 .cookie-bar button{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--dark);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
 .cookie-bar button:hover{background:var(--dark);color:var(--champagne)}
-@media(max-width:600px){.cookie-bar{left:12px;right:12px;bottom:12px;gap:10px;font-size:13.5px;padding:8px 8px 8px 16px}.cookie-bar button{min-height:44px;padding:0 13px}}
-@media(max-width:900px){body:has(.tg-sticky) .cookie-bar,body:has(.tg-fbar) .cookie-bar{bottom:86px}}
+@media(max-width:600px){.cookie-bar{left:8px;right:8px;bottom:8px;gap:8px;font-size:14px;padding:4px 4px 4px 14px;border-radius:26px}.cookie-bar p{line-height:1.25}.cookie-bar .long{display:none}.cookie-bar div{gap:4px}.cookie-bar button{min-height:44px;padding:0 12px}}
+@media(max-width:900px){body:has(.tg-sticky) .cookie-bar,body:has(.tg-fbar) .cookie-bar{bottom:78px}}
 /* the WhatsApp bubble and compare bar wait until the question is answered */
 @media(max-width:900px){body:has(.cookie-bar) .whatsapp-link,body:has(.cookie-bar) .cmp-tray{visibility:hidden}}
 /* Footer cookie link */
@@ -174,3 +174,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lost h1{font-size:clamp(38px,5vw,70px);line-height:1.05;letter-spacing:-.025em;margin:0}
 .lost p{font-size:18px;margin:16px 0 26px}
 .lost div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+/* ---------- Easy reading on phones: nothing a shopper reads is under 14px ---------- */
+@media (max-width:760px){
+  .tg-trust span,.tg-card .sp,.tg-card .stk,.tg-card .row small,.tg-card .cmpb,.tg-foot .disclaimer,.tg-foot .bottom,.tg-foot h2,.tg-mnav .h,
+  .tile small,.us-stats small,.us-watch label,.us-guide small,.eyebrow,.reseller-note,.breadcrumbs,.tg-pdp .pn,.pdp-tiles span,.pdp-tiles dt,
+  .ship-rates th,.ship-rates td,.paynote,.cart-returns,.cart-line p,.warn,.continue,.choice{font-size:14px!important}
+  .tg-foot .disclaimer,.tg-foot .bottom{opacity:.8}
+}
+.gd a.tg-btn:not(.ghost){color:var(--champagne)}
+@media (max-width:760px){
+  .tg-card .ch,.tg-card .cat,.tg-card .illus,.tg-card .ask,.tile .tg-chip,.meter p,.guidebox .eb,.info .eb{font-size:14px!important}
+  .tg-card .ch{padding:4px 9px}
+  /* the product name shows on the first screen, above the cookie question and the buy bar */
+  .tg-pdp-wrap .breadcrumbs{padding-top:12px}
+  .tg-pdp .main{min-height:0!important;height:240px!important;aspect-ratio:auto!important}
+  .tg-pdp-wrap .tg-pdp{padding-top:12px!important;margin-top:0!important;gap:14px!important}
+}

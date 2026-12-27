@@ -62,7 +62,9 @@ export default function ShopGrid() {
     const deptOrder = (a: (typeof g)[0], b: (typeof g)[0]) => DEPARTMENTS.findIndex((d) => d.key === departmentOf(lead(a))) - DEPARTMENTS.findIndex((d) => d.key === departmentOf(lead(b)));
     if (sort === "low") return g.sort((a, b) => inStockFirst(a, b) || lead(a).price - lead(b).price);
     if (sort === "high") return g.sort((a, b) => inStockFirst(a, b) || lead(b).price - lead(a).price);
-    return g.sort((a, b) => inStockFirst(a, b) || deptOrder(a, b));
+    // Featured: computers open with the everyday prices, not the big workstations.
+    const cheapFirst = (a: (typeof g)[0], b: (typeof g)[0]) => (departmentOf(lead(a)) === "computers" && departmentOf(lead(b)) === "computers" ? lead(a).price - lead(b).price : 0);
+    return g.sort((a, b) => inStockFirst(a, b) || deptOrder(a, b) || cheapFirst(a, b));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, dept, cat, grades, brands, cap, sort, q]);
 

@@ -113,7 +113,7 @@ export default function Navigation() {
           <Link href="/repairs/house-calls-for-seniors-toronto" onClick={close}>House calls for seniors</Link>
           <p className="h">Shop</p>
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
-          <Link href="/used" onClick={close}>Shop by model</Link>
+          <Link href="/used" onClick={close}>Used laptops</Link>
           <Link href="/blog" onClick={close}>Buying guides</Link>
           <Link href="/contact" onClick={close}>Contact us</Link>
           <Link href="/cart" onClick={close}>Cart ({count})</Link>

@@ -3,9 +3,9 @@ import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 
 export const metadata: Metadata = {
-  title: "About Us | Toronto Gadgets, Toronto tech shop and business sourcing",
+  title: "About us | Toronto Gadgets, your Toronto tech shop",
   description:
-    "Toronto Gadgets is the trade name of East Yorker Corp, a federally incorporated Canadian company providing B2B enterprise technology sourcing across Canada, USA, and GCC.",
+    "We're a Toronto tech shop, here to help. Tested used laptops, new tech and repairs, with a 15-day warranty, free East York pickup and shipping across Canada.",
   alternates: { canonical: "https://torontogadgets.com/about" },
 };
 
@@ -37,86 +37,37 @@ export default function AboutPage() {
       />
       <PageHeader
         label="About us"
-        eyebrow="TORONTO ROOTS. YOUR BUSINESS IN MIND."
-        title="Business tech, sourced around you."
-        description="Toronto Gadgets helps businesses find technology for the way they work. We start with your requirements and bring the sourcing options together."
+        eyebrow="ABOUT TORONTO GADGETS"
+        title="We’re here to help."
+        description="We’re a Toronto tech shop. Tell us what you need, and we’ll help you find it, fix it or set it up."
       />
       <section className="story-grid">
-        <h2>
-          Technology is the product.
-          <br />
-          Understanding your needs comes first.
-        </h2>
+        <h2>Talk to us like you would across a counter.</h2>
         <div className="body-copy">
           <p>
-            Based in Toronto and operating under East Yorker Corp, we source
-            servers, workstations, laptops, mobile devices, networking, storage
-            and peripherals through reputable supplier and distributor networks.
+            Not sure which laptop is right for you? Tell us what you’ll use it
+            for and what you’d like to spend. We’ll show you what fits, and
+            we’ll tell you if you don’t need to spend more.
           </p>
           <p>
-            You can bring a specific model, a mixed equipment list or a project
-            that still needs defining. We review the specifications, quantities
-            and delivery requirements, then prepare a quote for you to consider.
+            Our stock comes from auctions, retailers and liquidation channels.
+            We check and test each item ourselves, and we tell you its real
+            condition. Want to see the exact one before you buy? Ask us and
+            we’ll send you photos.
           </p>
           <p>
-            Tell us your delivery destination in Canada, the United States or
-            the GCC. Availability, delivery options and manufacturer warranty
-            where applicable are confirmed for each request.
+            If your computer or phone has a problem, send us a picture. We’ll
+            give you a price before any work starts.
           </p>
         </div>
       </section>
       <section className="content-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">HOW WE WORK</p>
-            <h2>One request. A clear next step.</h2>
-          </div>
-        </div>
+        <div className="section-heading"><div><h2>How we look after you</h2></div></div>
         <div className="feature-grid">
           {[
-            [
-              "01",
-              "Your requirements lead",
-              "We work from your specifications, intended use and budget. The examples on our website are starting points; your own items are welcome.",
-            ],
-            [
-              "02",
-              "A quote you can review",
-              "Product details, quantities, availability and pricing are brought together before you decide how to proceed.",
-            ],
-            [
-              "03",
-              "A point of contact",
-              "Bring sourcing questions, supplier clarifications and delivery requirements into one conversation with our team.",
-            ],
-          ].map(([number, title, text]) => (
-            <article className="feature-card" key={number}>
-              <span className="feature-number">{number}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="content-section">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">FOR INDIVIDUALS</p>
-            <h2>Our online shop</h2>
-          </div>
-          <p>
-            Alongside business sourcing, we sell from our own stock in Toronto:
-            laptops and workstations that we check and test ourselves, plus new
-            headphones, speakers, chargers, cables, keyboards and networking gear.
-            Our stock comes from a range of auctions, retailers and liquidation
-            channels, and every item is checked and tested before it goes on sale.
-          </p>
-        </div>
-        <div className="feature-grid">
-          {[
-            ["Checked before sale", "Every computer is inspected and tested by our team before it is listed. Each listing states its true condition: New, Open box, or Tested & used (Excellent, Good or Fair)."],
-            ["Our own 15-day warranty", "If an item has a major defect, contact us within 15 days for a repair, replacement or refund. It is our own warranty, so we handle it directly."],
-            ["Independent reseller", "We are not affiliated with or endorsed by the brands we sell. Brand names are used only to describe the products. Real photos of any unit are available on request."],
+            ["We test it first", "Each used device is tested by hand and graded, so you know what you’re getting."],
+            ["We stand behind it", "You have our own 15-day warranty. If there’s a major defect, we’ll repair it, replace it or refund you."],
+            ["We’re easy to reach", "Call or text (437) 237-6895, or send us a message. Pick up free in East York, or we’ll ship to you anywhere in Canada."],
           ].map(([title, text]) => (
             <article className="feature-card" key={title}>
               <h3>{title}</h3>
@@ -124,39 +75,21 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        <p><Link href="/shop" className="text-link">Browse the shop →</Link></p>
+        <p>
+          <Link href="/used" className="text-link">See our used laptops →</Link>
+        </p>
+        <p>
+          <Link href="/repairs" className="text-link">Get something repaired →</Link>
+        </p>
       </section>
       <section className="content-section">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">BEHIND YOUR REQUEST</p>
-            <h2>Our team & responsibilities</h2>
-          </div>
-        </div>
-        <div className="responsibility-grid">
-          {[
-            [
-              "Sourcing & procurement",
-              "Reviewing requirements and finding suitable business-grade equipment through supplier and distributor networks.",
-            ],
-            [
-              "Vendor coordination",
-              "Clarifying supplier details and assisting with manufacturer warranty and support enquiries where applicable.",
-            ],
-            [
-              "Quote support",
-              "Preparing quotes and comparing available configurations, pricing and lead times.",
-            ],
-            [
-              "Delivery coordination",
-              "Reviewing destinations, shipment details and the delivery arrangements available for your request.",
-            ],
-          ].map(([title, text]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
+          <div><h2>Buying for your business?</h2></div>
+          <p>
+            We can help with that too. Send us your list, or just describe what
+            your team needs, and we’ll come back to you with a quote to look
+            over. <Link href="/contact#business" className="text-link">Ask for a business quote →</Link>
+          </p>
         </div>
       </section>
       <section className="company-details content-section">
@@ -184,14 +117,11 @@ export default function AboutPage() {
       </section>
       <section className="custom-request">
         <div>
-          <h2>Tell us about your next project.</h2>
-          <p>
-            A model number, equipment list or a conversation is enough to get
-            started.
-          </p>
+          <h2>What can we help you with?</h2>
+          <p>Send us a message. A few words are enough to get started.</p>
         </div>
-        <Link href="/contact#business" className="button">
-          Request a quote →
+        <Link href="/contact" className="button">
+          Talk to us →
         </Link>
       </section>
     </div>

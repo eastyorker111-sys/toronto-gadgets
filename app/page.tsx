@@ -17,15 +17,15 @@ const DEPT_CUT: Record<string, string> = { computers: "/tg-float/TG-025.webp", a
 const faqs = [
   [
     "Where does your shop stock come from?",
-    "Our stock comes from a range of auctions, retailers and liquidation channels. Every item is checked and tested by us before it goes on sale, and used items are labelled by condition. Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.",
+    "From auctions, retailers and liquidation channels. We check and test every item ourselves before we sell it to you, and we tell you its real condition. We’re an independent reseller, not affiliated with the brands we sell.",
   ],
   [
     "Do you repair phones, laptops and Macs?",
     "Yes. We repair cellphones, laptops, MacBooks, iMacs and home and business desktops, and we do memory (RAM) and storage (SSD) upgrades and data recovery. Send us a picture and the model, and we give you a price before any work starts.",
   ],
   [
-    "Can I request an item that is not listed?",
-    "Yes. Enter your own model, part number or product link in the quote form. You can also describe your requirements and ask us to suggest options.",
+    "I can’t find what I want. Can you help?",
+    "Yes, please ask us. Tell us the model, or just what you need it for, and we’ll look for it and suggest options.",
   ],
   [
     "Can I request several different items?",
@@ -68,7 +68,7 @@ export default function Home() {
       <section className="shell hm-hero">
         <div>
           <h1>Tested laptops and tech in Toronto.</h1>
-          <p>Buy online. Pick up in Toronto or get it by mail.</p>
+          <p>Tell us what you need and we’ll help you find it. Pick it up in Toronto, or we’ll mail it to you.</p>
           <div className="acts"><Link className="tg-btn" href="/shop">Shop now</Link></div>
         </div>
         <Star />
@@ -78,7 +78,7 @@ export default function Home() {
       </nav>
       <Seen />
       <section className="shell home-sec">
-        <div className="gtop"><h2>In stock now</h2><Link className="tlink" href="/shop">See all</Link></div>
+        <div className="gtop"><h2>In stock now</h2><Link className="tlink" href="/used">Used laptops</Link></div>
         <Picks />
       </section>
       <div className="shell hm-trust"><TrustBar /></div>
