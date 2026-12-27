@@ -122,7 +122,7 @@ const localBusinessJsonLd = {
   "@id": "https://torontogadgets.com/#localbusiness",
   parentOrganization: { "@id": "https://torontogadgets.com/#organization" },
   sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.linkedIn],
-  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "Computer and Wi-Fi help for seniors at home", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
+  knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "Computer, phone and tablet repair and setup for seniors at home", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
   hasMap: contactLinks.googleMaps,
   name: "Toronto Gadgets",
   url: "https://torontogadgets.com",
