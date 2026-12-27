@@ -33,6 +33,8 @@ export default function Footer() {
             <h2>Help</h2>
             <Link href="/contact">Contact us</Link>
             <Link href="/repairs">Repairs &amp; upgrades</Link>
+            <Link href="/repairs/house-call-repair-toronto">House calls &amp; pick-up</Link>
+            <Link href="/repairs/house-calls-for-seniors-toronto">House calls for seniors</Link>
             <Link href="/repair-or-replace">Repair or replace?</Link>
             <Link href="/models">Model guides</Link>
             <Link href="/languages">Other languages</Link>

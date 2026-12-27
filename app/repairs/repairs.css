@@ -103,3 +103,20 @@
 .rp-pick .area{max-width:420px;padding-bottom:18px}
 @media (max-width:960px){.rp-areas dl{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.rp-ways ul,.rp-areas dl{grid-template-columns:1fr}.rp-ways ul{gap:12px}}
+
+/* House calls for seniors: the band on /repairs and the house call page, and the page's own picture. */
+.rp-seniors{padding-top:44px}
+.rp-seniors>div{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;background:var(--deep);color:#d9dfd9;border-radius:30px;padding:clamp(26px,4vw,48px)}
+.rp-seniors>div>div{flex:1 1 300px}
+.mag .rp-seniors h2{font-size:var(--fs-h2);line-height:1.1;color:var(--champ);margin:0 0 10px}
+.rp-seniors p{margin:0;font-size:18px;max-width:34em}
+.rp-home{position:relative;width:min(100%,430px);justify-self:center;filter:drop-shadow(0 24px 20px rgba(41,59,59,.3))}
+.rp-home>svg{display:block;width:100%;height:auto}
+.rp-home>span{position:absolute;left:19%;bottom:7%;width:62%}
+.rp-home img{display:block;width:100%;height:auto}
+.rp-big{font-size:18px}
+.rp-big :is(.rp-list p,.rp-steps p,summary,.gd-faq p,dd){font-size:18px}
+.rp-icons li{background:var(--champ2);border-radius:26px;padding:24px 26px}
+.rp-icons ul{gap:20px}
+.rp-icons svg{width:52px;height:52px;fill:none;stroke:var(--teal);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+@media (max-width:600px){.rp-icons li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.rp-icons svg{width:44px;height:44px;grid-row:span 2;margin:0}.rp-icons ul{gap:12px}}

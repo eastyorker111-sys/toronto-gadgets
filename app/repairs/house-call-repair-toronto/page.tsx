@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import RepairArt from "../RepairArt";
 import RepairPicker from "../RepairPicker";
-import { AreaList, RepairWays } from "../RepairAreas";
+import { AreaList, RepairWays, SeniorsBand } from "../RepairAreas";
 import { REPAIR_PAGES } from "../../data/repair-pages";
-import { repairWhatsApp } from "../../data/repairs";
-import { HOUSE_CALLS, areaServed } from "../../data/service-areas";
+import { HOUSE_CALLS, SENIORS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../../used/used.css";
@@ -21,12 +20,6 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
   openGraph: { type: "website", siteName: "Toronto Gadgets", url, title: "House call repairs, pick-up and drop-off in Toronto", description, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
 };
-
-const HOME_HELP: [string, string][] = [
-  ["Internet and Wi-Fi", "No connection, slow Wi-Fi or a room it doesn't reach."],
-  ["Hardware check", "We look over your computer and tell you what's worn, what's fine and what's worth fixing."],
-  ["Computer and phone help", "Slow computer, updates, email, or a new device to set up."],
-];
 
 const FAQ: [string, string][] = [
   ["Do you help seniors at home?", "Yes. We help with internet and Wi-Fi problems, hardware checks, and everyday computer and phone questions. We go at your pace and explain things in plain words. You can also book for a parent or grandparent."],
@@ -55,10 +48,10 @@ export default function HouseCallsPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
           <h1>We come to you. <em className="it">Or pick it up.</em></h1>
-          <p className="gd-dek">House call repairs for computers, laptops, Macs and phones across Toronto, Vaughan and Markham. You get a price first.</p>
+          <p className="gd-dek">House calls for seniors, homes and offices across Toronto, Vaughan and Markham. Computers, laptops, Macs, phones and Wi-Fi. You get a price first.</p>
           <div className="acts">
             <a className="mbtn" href="#quote">Get a house call quote →</a>
-            <a className="mbtn o" href="tel:+14372376895">Call (437) 237-6895</a>
+            <Link className="mbtn o" href={SENIORS}>House calls for seniors</Link>
           </div>
         </div>
         <div className="rp-pair" aria-hidden="true">
@@ -66,16 +59,8 @@ export default function HouseCallsPage() {
           <span className="p"><RepairArt name="phones" /></span>
         </div>
       </header>
+      <SeniorsBand />
       <RepairWays link={false} />
-      <section className="shell rp-list" id="seniors">
-        <div className="kick"><span>Tech help at home for seniors, and anyone who wants it</span></div>
-        <ul>{HOME_HELP.map(([t, d]) => <li key={t}><h2>{t}</h2><p>{d}</p></li>)}</ul>
-        <p className="mag-note">We go at your pace and explain things in plain words. Booking for a parent or grandparent? That&apos;s fine too.</p>
-        <div className="acts">
-          <a className="mbtn" href="tel:+14372376895">Call (437) 237-6895</a>
-          <a className="mbtn o" href={repairWhatsApp("computer, phone or internet at home")} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
-        </div>
-      </section>
       <AreaList />
       <RepairPicker way="Come to me (house call)" />
       <section className="shell gd-faq" id="faq">

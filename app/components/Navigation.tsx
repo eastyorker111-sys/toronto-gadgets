@@ -110,6 +110,7 @@ export default function Navigation() {
       {open && (
         <nav className="tg-mnav shell" id="mobile-nav" aria-label="Mobile navigation">
           <Link href="/repairs" onClick={close}><b>Repairs &amp; upgrades</b></Link>
+          <Link href="/repairs/house-calls-for-seniors-toronto" onClick={close}>House calls for seniors</Link>
           <p className="h">Shop</p>
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
           <Link href="/used" onClick={close}>Shop by model</Link>

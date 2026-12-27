@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import RepairPicker from "./RepairPicker";
 import RepairArt from "./RepairArt";
-import { AreaList, RepairWays } from "./RepairAreas";
+import { AreaList, RepairWays, SeniorsBand } from "./RepairAreas";
 import { REPAIR_PAGES } from "../data/repair-pages";
 import { REPAIRS, repairWhatsApp } from "../data/repairs";
-import { HOUSE_CALLS, areaServed } from "../data/service-areas";
+import { HOUSE_CALLS, SENIORS, areaServed } from "../data/service-areas";
 import "../magazine.css";
 import "../blog/guides.css";
 import "../used/used.css";
@@ -73,6 +73,8 @@ export default function RepairsPage() {
         </div>
       </header>
 
+      <SeniorsBand />
+
       <RepairWays />
 
       <RepairPicker />
@@ -94,7 +96,7 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={`${HOUSE_CALLS}#seniors`}>Help for seniors at home</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">
