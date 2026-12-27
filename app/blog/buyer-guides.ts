@@ -7,7 +7,7 @@ import type { ShopItem } from "../lib/shop";
 export type Block =
   | { p: string }
   | { list: string[]; ordered?: boolean }
-  | { table: { head: string[]; rows: string[][] } }
+  | { table: { head: string[]; rows: string[][]; fit?: boolean } }
   | { tip: string };
 
 export type BuyerGuide = {

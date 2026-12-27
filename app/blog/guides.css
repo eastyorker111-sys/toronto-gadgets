@@ -77,6 +77,8 @@
 }
 @media (max-width:600px){
   .gd-prose{font-size:17px}
+  /* comparison tables: both columns stay on the screen */
+  .gd-table.fit table{min-width:0;table-layout:fixed}.gd-table.fit th,.gd-table.fit td{padding:10px 9px;overflow-wrap:break-word}.gd-table.fit th:first-child{width:27%}
   .gd .mbtn+.mbtn{margin:10px 0 0}
   .gd-quick{padding:20px}
 }

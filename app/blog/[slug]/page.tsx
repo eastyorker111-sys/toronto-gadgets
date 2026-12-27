@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: Props) {
                   ? <ol key={j} className="gd-steps">{b.list.map((x) => <li key={x}>{withLinks(x)}</li>)}</ol>
                   : <ul key={j}>{b.list.map((x) => <li key={x}>{withLinks(x)}</li>)}</ul>;
                 return (
-                  <div key={j} className="gd-table" role="region" aria-label={`${s.title} table`} tabIndex={0}>
+                  <div key={j} className={b.table.fit ? "gd-table fit" : "gd-table"} role="region" aria-label={`${s.title} table`} tabIndex={0}>
                     <table><thead><tr>{b.table.head.map((h, k) => <th key={k} scope="col">{h}</th>)}</tr></thead>
                       <tbody>{b.table.rows.map((r) => <tr key={r.join("|")}>{r.map((c, k) => k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{c}</td>)}</tr>)}</tbody></table>
                   </div>

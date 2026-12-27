@@ -1,6 +1,7 @@
 // One list of every guide on /blog, in one shape, so the hub and the article page share a design.
 import { guides as businessGuides } from "./guides";
 import { buyerGuides, type Block, type BuyerGuide } from "./buyer-guides";
+import { serverGuide } from "./server-guide";
 import data from "../data/guides.json";
 import { groupByModel, shopItems, type ShopItem } from "../lib/shop";
 
@@ -43,11 +44,10 @@ const fromBusiness = (g: (typeof businessGuides)[number]): GuideView => ({
   faq: [], sources: g.sources, cta: { href: g.category, label: g.categoryLabel },
 });
 
-export const allGuides: GuideView[] = [buyerGuides.map(fromBuyer)[0], ...jsonGuides, ...buyerGuides.map(fromBuyer).slice(1), ...businessGuides.map(fromBusiness)];
+export const allGuides: GuideView[] = [buyerGuides.map(fromBuyer)[0], ...jsonGuides, ...buyerGuides.map(fromBuyer).slice(1), serverGuide, ...businessGuides.map(fromBusiness)];
 
-/** Older hand-written business articles that have their own pages. */
+/** Older hand-written business article that has its own page. */
 export const extraBusiness = [
-  { href: "/blog/dell-vs-hpe-servers", title: "Dell PowerEdge vs HPE ProLiant: which server is right for your business?", kicker: "For business", readTime: "6 min read", cut: "hub" },
   { href: "/blog/it-hardware-procurement-guide", title: "The complete guide to IT hardware procurement for Canadian businesses", kicker: "For business", readTime: "8 min read", cut: "hub" },
 ];
 
