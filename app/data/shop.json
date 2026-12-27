@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T22:54:53.173Z",
+ "updatedAt": "2026-12-27T18:53:14.149Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -2685,6 +2685,28 @@
    "blurb": "Slim 13.5-inch Surface Laptop with a sharp touch screen.",
    "stock": 1,
    "sku": "TG-116"
+  },
+  {
+   "id": "IS3ZQ3QMLUJKP7GRNF4OBQIT",
+   "variationId": "ER7RQYXRVK5VS5XHZC25HED5",
+   "slug": "google-pixel-11",
+   "name": "Google Pixel 11",
+   "category": "Phones",
+   "price": 105000,
+   "currency": "CAD",
+   "condition": "New",
+   "specs": [
+    "Factory sealed box",
+    "never opened"
+   ],
+   "image": "https://items-images-production.s3.us-west-2.amazonaws.com/files/84c8e9be325489b6509e7d53d5ea0c14d54bea1a/original.jpeg",
+   "imageId": "B4J5HSMPEMANTWPGKBA2KY7N",
+   "cover": false,
+   "float": null,
+   "photoNote": "",
+   "blurb": "",
+   "stock": 1,
+   "sku": "TG-118"
   }
  ]
 }
