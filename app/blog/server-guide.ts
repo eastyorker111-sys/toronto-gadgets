@@ -17,7 +17,7 @@ export const serverGuide: GuideView = {
       { p: "These are the two you'll most often see on the same shortlist. The numbers are the most each one can take. Yours depends on how it's built." },
       { table: { fit: true, head: ["", "Dell PowerEdge R760", "HPE ProLiant DL380 Gen11"], rows: [
         ["Height in the rack", "2U", "2U"],
-        ["Processors", "Up to two Intel Xeon Scalable, 4th or 5th Gen", "Up to two Intel Xeon Scalable, 4th or 5th Gen"],
+        ["Processor", "Up to two Intel Xeon Scalable, 4th or 5th Gen", "Up to two Intel Xeon Scalable, 4th or 5th Gen"],
         ["Memory slots", "32 (DDR5)", "32 (DDR5), or 16 with the 24-drive front"],
         ["Most memory", "8 TB", "8 TB"],
         ["Front drives", "Up to 12 large (3.5\") or 24 small (2.5\")", "Up to 12 large (3.5\") or 24 small (2.5\")"],
@@ -38,7 +38,7 @@ export const serverGuide: GuideView = {
     { title: "Looking at an older one to save money?", blocks: [
       { p: "Match the same age with the same age, or the comparison isn't fair. These two are a pair:" },
       { table: { fit: true, head: ["", "Dell PowerEdge R740", "HPE ProLiant DL380 Gen10"], rows: [
-        ["Processors", "Intel Xeon Scalable, 2nd Gen", "Intel Xeon Scalable, 1st or 2nd Gen"],
+        ["Processor", "Intel Xeon Scalable, 2nd Gen", "Intel Xeon Scalable, 1st or 2nd Gen"],
         ["Memory slots", "24 (DDR4)", "24 (DDR4)"],
         ["Remote control", "iDRAC9", "iLO 5"],
       ] } },
