@@ -18,7 +18,7 @@ export default function LanguagesIndex() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
           <h1>Toronto Gadgets in your language</h1>
-          <p className="gd-dek">Repairs, upgrades and tested laptops, explained in the languages most spoken across Toronto and the GTA. We reply in English, Urdu and Arabic.</p>
+          <p className="gd-dek">Repairs, upgrades and tested laptops, explained in the languages most spoken across Toronto and the GTA. We reply in English, Urdu, Arabic, Hindi and Punjabi.</p>
         </div>
         <div />
       </header>

@@ -104,7 +104,7 @@ const organizationJsonLd = {
     telephone: "+1-437-237-6895",
     contactType: "sales",
     email: "info@torontogadgets.com",
-    availableLanguage: ["English", "Urdu", "Arabic"],
+    availableLanguage: ["English", "Urdu", "Arabic", "Hindi", "Punjabi"],
   },
   sameAs: [
     contactLinks.googleMaps,
