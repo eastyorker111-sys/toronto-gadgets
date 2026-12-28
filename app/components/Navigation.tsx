@@ -11,7 +11,7 @@ import catalog from "../data/catalog.json";
 import { useCart } from "../lib/cart";
 import { DEPARTMENTS } from "../lib/shop";
 
-const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/shop", "Everything"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
+const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/shop", "Everything"], ["/used", "Used laptops"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
 const BUSINESS: [string, string][] = [
   ["/contact#business", "Get a business quote"],
   ["/contact?mode=custom#business", "Request your own item"],
@@ -113,7 +113,6 @@ export default function Navigation() {
           <Link href="/repairs/house-calls-for-seniors-toronto" onClick={close}>House calls for seniors</Link>
           <p className="h">Shop</p>
           {SHOP_LINKS.map(([href, label]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
-          <Link href="/used" onClick={close}>Used laptops</Link>
           <Link href="/blog" onClick={close}>Buying guides</Link>
           <Link href="/contact" onClick={close}>Contact us</Link>
           <Link href="/cart" onClick={close}>Cart ({count})</Link>

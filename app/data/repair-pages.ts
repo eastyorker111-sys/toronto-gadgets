@@ -1,6 +1,8 @@
 // One page per device people search for, e.g. /repairs/iphone-repair-toronto.
 export type RepairPage = {
   slug: string; art: string; title: string; short: string; intro: string; models: string;
+  /** Page title in search results, and the name of each problem the way people search for it (same order as problems). */
+  seo: string; heads: string[];
   problems: [string, string][]; check: [string, string]; faq: [string, string][];
 };
 
@@ -9,6 +11,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "iphone-repair-toronto", art: "phones", title: "iPhone repair", short: "iPhone repair",
     intro: "iPhone screen repair, battery replacement and charging port repair. Tell us your iPhone model and we'll give you a price first.",
     models: "iPhone SE, Plus, Pro and Pro Max models included. Not sure which one you have? Look in Settings, General, About.",
+    seo: "iPhone Repair Toronto: Screen & Battery",
+    heads: ["iPhone screen repair", "iPhone battery replacement", "iPhone charging port repair", "iPhone camera and back glass repair", "iPhone speaker and mic repair", "iPhone water damage"],
     problems: [
       ["Cracked or black screen", "Broken glass, lines, dead touch or no picture."],
       ["Battery", "Drains fast, shuts off early or feels swollen."],
@@ -27,6 +31,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "macbook-repair-toronto", art: "apple", title: "MacBook repair", short: "MacBook repair",
     intro: "MacBook Air and MacBook Pro screen repair, battery replacement, keyboards, charging and macOS problems.",
     models: "Intel and Apple silicon (M-series) MacBooks. The model and year are under the Apple menu, About This Mac.",
+    seo: "MacBook Repair Toronto: Screen & Battery",
+    heads: ["MacBook screen repair", "MacBook battery replacement", "MacBook keyboard and trackpad repair", "MacBook won't turn on or charge", "MacBook liquid spill", "Slow or stuck MacBook"],
     problems: [
       ["Screen", "Cracked, dark, flickering or showing lines."],
       ["Battery", "Short battery life, or a Service Recommended message."],
@@ -45,6 +51,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "imac-repair-toronto", art: "desktops", title: "iMac and Mac desktop repair", short: "iMac & Mac mini repair",
     intro: "Slow iMac, no picture or won't start? We repair and upgrade iMac and Mac mini.",
     models: "21.5, 24 and 27-inch iMac, and Mac mini. The model and year are under the Apple menu, About This Mac.",
+    seo: "iMac & Mac Mini Repair Toronto",
+    heads: ["Slow iMac and SSD upgrade", "iMac won't start", "iMac screen repair", "Loud or hot iMac", "iMac memory (RAM) upgrade", "macOS problems"],
     problems: [
       ["Very slow", "Older iMacs with a hard drive speed up a lot with an SSD."],
       ["Won't start", "Stuck on the logo, a folder with a question mark, or no power."],
@@ -63,6 +71,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "ipad-repair-toronto", art: "phones", title: "iPad and tablet repair", short: "iPad repair",
     intro: "iPad screen repair, weak batteries and loose charging ports. iPad, iPad Air, iPad mini, iPad Pro, Samsung and other tablets.",
     models: "All iPad sizes, Samsung Galaxy Tab and Microsoft Surface. The model is in Settings, General, About.",
+    seo: "iPad Repair Toronto: Screen & Battery",
+    heads: ["iPad screen repair", "iPad display replacement", "iPad battery replacement", "iPad charging port repair", "iPad buttons and speakers", "School tablet repair"],
     problems: [
       ["Cracked glass", "Sharp edges or touch that doesn't respond."],
       ["Broken display", "Lines, dark patches or no picture."],
@@ -81,6 +91,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "samsung-phone-repair-toronto", art: "phones", title: "Samsung phone repair", short: "Samsung repair",
     intro: "Samsung screen repair, batteries, charging ports and cameras for the Galaxy S, Note, A and Z series.",
     models: "The model number is in Settings, About phone. It starts with SM.",
+    seo: "Samsung Phone Repair Toronto: Screen & Battery",
+    heads: ["Samsung screen repair", "Samsung battery replacement", "Samsung charging port repair", "Samsung back glass and camera repair", "Samsung speaker and mic repair", "Galaxy Z Fold and Flip repair"],
     problems: [
       ["Cracked or black screen", "Green lines, dark spots or dead touch."],
       ["Battery", "Drains fast, gets hot or feels swollen."],
@@ -99,6 +111,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "cell-phone-repair-toronto", art: "phones", title: "Cell phone repair", short: "Google Pixel & other phones",
     intro: "Phone screen repair, batteries and charging ports for Google Pixel, Motorola, OnePlus, Xiaomi, LG and more.",
     models: "The model is in Settings, About phone. A photo of the damage helps too.",
+    seo: "Cell Phone Repair Toronto: Screen & Battery",
+    heads: ["Phone screen repair", "Phone battery replacement", "Phone charging port repair", "Phone camera repair", "Phone speaker and mic repair", "Phone won't turn on"],
     problems: [
       ["Cracked screen", "Glass, touch or picture problems."],
       ["Battery", "Won't last the day or shuts off early."],
@@ -117,6 +131,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "laptop-repair-toronto", art: "laptops", title: "Laptop repair", short: "Laptop repair",
     intro: "Laptop screen repair, batteries, keyboards and slow laptops. Dell, HP, Lenovo, Acer, ASUS, Microsoft Surface and more.",
     models: "The model is usually on a sticker underneath. A photo of it is perfect.",
+    seo: "Laptop Repair Toronto: Screen, Battery, Keyboard",
+    heads: ["Laptop screen and hinge repair", "Laptop keyboard repair", "Laptop battery and charging repair", "Slow laptop repair", "Laptop won't turn on", "Laptop overheating and fan noise"],
     problems: [
       ["Broken screen or hinge", "Cracked, dark, flickering or loose lid."],
       ["Keyboard and trackpad", "Dead keys, spills or a jumping cursor."],
@@ -135,6 +151,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "computer-repair-toronto", art: "desktops", title: "Computer and desktop repair", short: "Computer repair",
     intro: "Home PCs, gaming PCs, office towers and workstations. Dell, HP, Lenovo and custom builds.",
     models: "Tell us the brand and model, or send a photo of the inside for a custom PC.",
+    seo: "Computer Repair Toronto: Desktop & Gaming PC",
+    heads: ["Computer won't turn on", "No picture on the screen", "Blue screens and crashes", "Slow computer repair", "PC overheating and fan noise", "Desktop PC upgrades"],
     problems: [
       ["Won't turn on", "Power supply, board or memory checks."],
       ["No picture", "Monitor, cable or graphics card."],
@@ -153,6 +171,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "business-desktop-repair-toronto", art: "desktops", title: "Business desktop repair", short: "Business desktops",
     intro: "Office towers, small form factor PCs and workstations. One machine or a whole office, with one quote.",
     models: "Dell OptiPlex and Precision, HP EliteDesk, ProDesk and Z workstations, Lenovo ThinkCentre and ThinkStation. The model is on a label on the case.",
+    seo: "Business Desktop & Workstation Repair Toronto",
+    heads: ["Office PC won't turn on", "Beep and light error codes", "Slow office computers", "Failing hard drive", "Repairs for a whole office", "Workstation parts and upgrades"],
     problems: [
       ["Won't turn on", "Power supply, board and memory checks."],
       ["Beeps or blinking lights", "Business PCs use these as error codes. Send us a short description."],
@@ -171,6 +191,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "data-recovery-toronto", art: "recovery", title: "Data recovery", short: "Data recovery",
     intro: "Lost photos or work files? Stop using the device, send us a picture of it, and we'll tell you what we can try.",
     models: "Hard drives, SSDs, laptops, desktops, Macs, USB sticks and memory cards. Phones depend on the model and the damage.",
+    seo: "Data Recovery Toronto: Hard Drive, SSD & USB",
+    heads: ["Files from a computer that won't start", "Hard drive and SSD recovery", "Deleted or formatted files", "USB stick and memory card recovery", "Photos from a broken phone", "Office file recovery"],
     problems: [
       ["Computer won't start", "The files are often fine, even when the computer isn't."],
       ["Drive not showing up", "External, laptop and desktop drives."],
@@ -190,6 +212,8 @@ export const REPAIR_PAGES: RepairPage[] = [
     slug: "ssd-ram-upgrade-toronto", art: "upgrades", title: "SSD and RAM upgrades", short: "SSD & RAM upgrades",
     intro: "Keep the computer you know and make it quicker, with more memory and a faster, bigger drive.",
     models: "Laptops, desktops, workstations and many Intel Macs. Send the model and we'll check what fits.",
+    seo: "RAM & SSD Upgrade Toronto: Laptop, PC, Mac",
+    heads: ["Hard drive to SSD upgrade", "Bigger SSD for your laptop or PC", "RAM (memory) upgrade", "Files moved to your new drive", "Fresh Windows setup", "Office computer upgrades"],
     problems: [
       ["Hard drive to SSD", "The biggest difference on an older computer."],
       ["Bigger SSD", "For when the disk is always full."],

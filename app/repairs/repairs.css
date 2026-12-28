@@ -58,6 +58,9 @@
 .rp-list{padding-top:44px}
 .rp-list ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
 .mag .rp-list h2{font-size:var(--fs-h3);line-height:1.2;margin:0 0 4px;color:var(--teal)}
+.rp-list h2 a{display:inline-flex;align-items:center;min-height:44px}
+.rp-list h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.rp-areas>p{margin:0;font-size:18px;line-height:1.6;max-width:48em}
 .rp-list p{margin:0;font-size:16px}
 .rp-list .mag-note{margin-top:28px}
 .rp-tip{background:var(--deep);color:#d9dfd9;border-radius:26px;padding:clamp(22px,3vw,38px);margin-top:44px}

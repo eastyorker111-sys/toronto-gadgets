@@ -1,34 +1,34 @@
 // Repair, upgrade and IT services. Used by /repairs, the home page card and the structured data.
-export type Repair = { key: string; name: string; text: string; points: string[]; ask: string };
+export type Repair = { key: string; name: string; text: string; points: string[]; ask: string; page?: string };
 
 export const REPAIRS: Repair[] = [
   {
-    key: "phones", name: "Cellphone repair", ask: "phone",
+    key: "phones", name: "Cellphone repair", ask: "phone", page: "/repairs/cell-phone-repair-toronto",
     text: "iPhone, Samsung, Google Pixel and more.",
     points: ["Cracked screens", "Batteries", "Charging ports", "Cameras & speakers"],
   },
   {
-    key: "laptops", name: "Laptop repair", ask: "laptop",
+    key: "laptops", name: "Laptop repair", ask: "laptop", page: "/repairs/laptop-repair-toronto",
     text: "Dell, HP, Lenovo, Microsoft Surface and other brands.",
     points: ["Screens & hinges", "Keyboards & trackpads", "Batteries & charging", "Slow or won't start"],
   },
   {
-    key: "apple", name: "Apple & Mac repair", ask: "Apple device",
+    key: "apple", name: "Apple & Mac repair", ask: "Apple device", page: "/repairs/macbook-repair-toronto",
     text: "MacBook, iMac, Mac mini, iPhone and iPad.",
     points: ["Screens", "Batteries", "Keyboards", "macOS problems"],
   },
   {
-    key: "desktops", name: "Desktop repair", ask: "desktop",
+    key: "desktops", name: "Desktop repair", ask: "desktop", page: "/repairs/computer-repair-toronto",
     text: "Business-grade Dell OptiPlex, HP EliteDesk and Lenovo ThinkCentre, workstations and home PCs.",
     points: ["No power or no picture", "Overheating & noise", "Part replacement", "Windows problems"],
   },
   {
-    key: "upgrades", name: "RAM & SSD upgrades", ask: "computer upgrade",
+    key: "upgrades", name: "RAM & SSD upgrades", ask: "computer upgrade", page: "/repairs/ssd-ram-upgrade-toronto",
     text: "Make the computer you already own faster.",
     points: ["More memory (RAM)", "Bigger, faster SSD", "Files moved to the new drive", "Fresh Windows setup"],
   },
   {
-    key: "recovery", name: "Data recovery", ask: "data recovery",
+    key: "recovery", name: "Data recovery", ask: "data recovery", page: "/repairs/data-recovery-toronto",
     text: "Photos and files from a drive, computer or phone that stopped working.",
     points: ["Hard drives & SSDs", "Dead laptops & desktops", "USB sticks & memory cards", "Deleted files"],
   },

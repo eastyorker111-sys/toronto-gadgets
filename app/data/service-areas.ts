@@ -14,6 +14,7 @@ export const areaServed = [
 ];
 
 export const HOUSE_CALLS = "/repairs/house-call-repair-toronto";
+export const EAST_YORK = "/repairs/laptop-phone-repair-east-york";
 export const SENIORS = "/repairs/house-calls-for-seniors-toronto";
 
 // Offered at the customer's home or office, on top of the repairs in repairs.ts.

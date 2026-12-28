@@ -6,7 +6,7 @@ import RepairArt from "./RepairArt";
 import { AreaList, RepairWays, SeniorsBand } from "./RepairAreas";
 import { REPAIR_PAGES } from "../data/repair-pages";
 import { QUOTE_FAQ, REPAIRS, quoteChannels, repairWhatsApp } from "../data/repairs";
-import { HOUSE_CALLS, SENIORS, areaServed } from "../data/service-areas";
+import { EAST_YORK, HOUSE_CALLS, SENIORS, areaServed } from "../data/service-areas";
 import "../magazine.css";
 import "../blog/guides.css";
 import "../used/used.css";
@@ -88,7 +88,7 @@ export default function RepairsPage() {
         {REPAIRS.map((r) => (
           <article key={r.key} id={r.key} className={r.key === "business" ? "biz" : undefined}>
             <span className="art"><RepairArt name={r.key} /></span>
-            <h2>{r.name}</h2>
+            <h2>{r.page ? <Link href={r.page}>{r.name}</Link> : r.name}</h2>
             <p>{r.text}</p>
             <ul>{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
             {r.key === "business"
@@ -101,7 +101,7 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link><Link href={EAST_YORK}>Repairs in East York</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">

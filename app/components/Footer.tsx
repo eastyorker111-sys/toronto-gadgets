@@ -30,12 +30,25 @@ export default function Footer() {
             <Link href="/cart">Cart</Link>
           </div>
           <div>
-            <h2>Help</h2>
-            <Link href="/contact">Contact us</Link>
-            <Link href="/repairs">Repairs &amp; upgrades</Link>
+            <h2>Repairs</h2>
+            <Link href="/repairs">All repairs &amp; upgrades</Link>
+            <Link href="/repairs/laptop-phone-repair-east-york">Repairs in East York</Link>
+            <Link href="/repairs/cell-phone-repair-toronto">Phone repair</Link>
+            <Link href="/repairs/iphone-repair-toronto">iPhone repair</Link>
+            <Link href="/repairs/samsung-phone-repair-toronto">Samsung repair</Link>
+            <Link href="/repairs/ipad-repair-toronto">iPad &amp; tablet repair</Link>
+            <Link href="/repairs/laptop-repair-toronto">Laptop repair</Link>
+            <Link href="/repairs/macbook-repair-toronto">MacBook repair</Link>
+            <Link href="/repairs/computer-repair-toronto">Computer &amp; desktop repair</Link>
+            <Link href="/repairs/ssd-ram-upgrade-toronto">RAM &amp; SSD upgrades</Link>
+            <Link href="/repairs/data-recovery-toronto">Data recovery</Link>
             <Link href="/repairs/house-call-repair-toronto">House calls &amp; pick-up</Link>
             <Link href="/repairs/house-calls-for-seniors-toronto">House calls for seniors</Link>
             <Link href="/repair-or-replace">Repair or replace?</Link>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <Link href="/contact">Contact us</Link>
             <Link href="/models">Model guides</Link>
             <Link href="/languages">Other languages</Link>
             <Link href="/returns">Warranty &amp; returns</Link>

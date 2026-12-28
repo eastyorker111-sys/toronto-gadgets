@@ -7,7 +7,7 @@ import RepairPicker from "../RepairPicker";
 import { allGuides } from "../../blog/all-guides";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
-import { HOUSE_CALLS, areaServed } from "../../data/service-areas";
+import { EAST_YORK, HOUSE_CALLS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../../used/used.css";
@@ -25,7 +25,7 @@ const find = async (params: Props["params"]) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   return {
-    title: { absolute: `${p.title} in Toronto & GTA | Toronto Gadgets` },
+    title: { absolute: `${p.seo} | Toronto Gadgets` },
     description: `${p.intro} House calls, pick-up and drop-off across Toronto and the GTA.`,
     alternates: { canonical: `${SITE}/repairs/${p.slug}` },
     openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
@@ -44,7 +44,8 @@ export default async function RepairDevicePage({ params }: Props) {
   ];
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "Service", name: `${p.title} in Toronto`, serviceType: p.title, url, description: p.intro,
-      provider: { "@id": `${SITE}/#localbusiness` }, areaServed, availableChannel: quoteChannels(url) },
+      provider: { "@id": `${SITE}/#localbusiness` }, areaServed, availableChannel: quoteChannels(url),
+      hasOfferCatalog: { "@type": "OfferCatalog", name: p.title, itemListElement: p.heads.map((name, i) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description: p.problems[i][1] } })) } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
@@ -72,7 +73,7 @@ export default async function RepairDevicePage({ params }: Props) {
 
       <section className="shell rp-list">
         <div className="kick"><span>What we fix</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>
-        <ul>{p.problems.map(([t, d]) => <li key={t}><h2>{t}</h2><p>{d}</p></li>)}</ul>
+        <ul>{p.problems.map(([t, d], i) => <li key={t}><h2>{p.heads[i]}</h2><p>{d}</p></li>)}</ul>
         <p className="mag-note">{p.models}</p>
       </section>
 
@@ -87,7 +88,7 @@ export default async function RepairDevicePage({ params }: Props) {
 
       <section className="shell us-more">
         <div className="kick"><span>Other repairs</span><Link href="/repairs">All repairs →</Link></div>
-        <div className="us-links">{REPAIR_PAGES.filter((o) => o.slug !== p.slug).map((o) => <Link key={o.slug} href={`/repairs/${o.slug}`}>{o.short}</Link>)}</div>
+        <div className="us-links"><Link href={EAST_YORK}>Repairs in East York</Link>{REPAIR_PAGES.filter((o) => o.slug !== p.slug).map((o) => <Link key={o.slug} href={`/repairs/${o.slug}`}>{o.short}</Link>)}</div>
         <p className="mag-note">Toronto Gadgets is an independent repair and resale business, not affiliated with or authorized by Apple, Samsung, Google or the other brands we repair.</p>
       </section>
     </div>

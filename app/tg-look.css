@@ -59,7 +59,7 @@ h1,h2,.tg-h{font-family:var(--font-display),Georgia,serif;font-weight:600;letter
 
 /* ---------- footer ---------- */
 .tg-foot{background:var(--deep);color:#cfd6d1;padding:64px 0 30px;margin-top:0}
-.tg-foot .cols{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:36px;font-size:14px}
+.tg-foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:36px;font-size:14px}
 .tg-foot h2{font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);margin:0 0 12px;font-weight:600}
 .tg-foot .cols a{display:block;margin:7px 0;color:#cfd6d1}
 .tg-foot .cols a:hover{color:var(--champagne)}

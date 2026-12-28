@@ -136,7 +136,7 @@ const localBusinessJsonLd = {
     name: "Repairs, upgrades and IT setup",
     url: "https://torontogadgets.com/repairs",
     itemListElement: [
-      ...REPAIRS.map((r) => ({ name: r.name, text: r.text, path: `/repairs#${r.key}` })),
+      ...REPAIRS.map((r) => ({ name: r.name, text: r.text, path: r.page ?? `/repairs#${r.key}` })),
       ...HOME_SERVICES,
     ].map((s) => ({
       "@type": "Offer",
