@@ -82,6 +82,7 @@ export default async function RepairDevicePage({ params }: Props) {
         <div className="kick"><span>{parent ? "What you see" : "What we fix"}</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>
         <ul>{p.problems.map(([t, d], i) => <li key={t}><h2>{p.heads[i]}</h2><p>{d}</p></li>)}</ul>
         <p className="mag-note">{p.models}</p>
+        {(p.slug === "ssd-ram-upgrade-toronto" || p.slug === "laptop-repair-toronto") && <p>Have a ThinkPad, Dell or Surface? <Link href="/models" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>See how much RAM your laptop can take →</Link></p>}
         {jobs.length > 0 && <div className="us-links rp-jobs">{jobs.map((j) => <Link key={j.slug} href={`/repairs/${j.slug}`}>{j.title} →</Link>)}</div>}
       </section>
 

@@ -17,3 +17,22 @@
 .mg-index-grid span{font-weight:700;font-size:14px}
 @media (max-width:900px){.mg-grid{grid-template-columns:1fr 1fr}.mg-help{grid-template-columns:1fr}.mg-help-acts{justify-content:flex-start}}
 @media (max-width:600px){.mg-grid{grid-template-columns:1fr}}
+
+/* /models: every model side by side. On phones each row becomes a small card, so nothing scrolls sideways. */
+.mg-specs{padding-top:34px}
+.mg-specs h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(24px,2.4vw,32px);color:var(--teal);margin:0 0 14px}
+.mg-specs tbody th a{text-decoration:underline;text-underline-offset:3px}
+.mg-specs tbody th{width:31%}
+.mg-specs td:last-child{white-space:nowrap}
+.mg-specs tbody th .mg-here{display:inline-block;margin-left:10px;padding:1px 9px;border-radius:99px;background:var(--teal);color:var(--champ);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media (max-width:700px){
+  .mg-specs .gd-table{border:0;overflow:visible}
+  .mg-specs .gd-table table{min-width:0}
+  .mg-specs table,.mg-specs tbody,.mg-specs tr,.mg-specs tbody th,.mg-specs td{display:block;width:auto}
+  .mg-specs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .mg-specs tr{border:var(--line);border-radius:16px;background:var(--champ2);padding:14px 16px;margin-bottom:12px}
+  .mg-specs .gd-table tbody th{padding:0 0 8px;border:0;font-size:18px}
+  .mg-specs .gd-table td{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:0;border-top:1px solid rgba(41,59,59,.18);text-align:right}
+  .mg-specs td::before{content:attr(data-l);font-weight:600;text-align:left;flex:none}
+}
+.mg-jump{margin-top:18px}.mg-specs{scroll-margin-top:80px}

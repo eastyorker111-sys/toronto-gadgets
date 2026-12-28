@@ -49,7 +49,7 @@ export default function Footer() {
           <div>
             <h2>Help</h2>
             <Link href="/contact">Contact us</Link>
-            <Link href="/models">Model guides</Link>
+            <Link href="/models">Laptop specs</Link>
             <Link href="/languages">Other languages</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Review us on Google ↗</a>

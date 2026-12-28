@@ -103,6 +103,7 @@ export default function UsedIndex() {
         <div className="kick"><span>Questions people ask us</span></div>
         {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         <p className="us-help">Already have a laptop that&apos;s slow or broken? <Link href="/repairs/laptop-repair-toronto" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>See laptop repair in Toronto →</Link></p>
+        <p className="us-help">Want to know what a model can take before you buy? <Link href="/models" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>Compare max RAM, SSD slots and weight →</Link></p>
         <p className="mag-note">Toronto Gadgets is an independent reseller, not affiliated with the brands we sell.</p>
       </section>
       <CompareTray />
