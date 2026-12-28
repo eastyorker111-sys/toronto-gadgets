@@ -28,7 +28,8 @@ function guidesFor(p: ShopItem) {
   return [main, grades].filter((g): g is (typeof buyerGuides)[number] => !!g);
 }
 // @ts-ignore plain JS module shared with the Worker
-import { CLASSES, shipClass } from "../../shop/shipping.mjs";
+import { CLASSES, TRANSIT, shipClass } from "../../shop/shipping.mjs";
+const days = (zone: string) => (TRANSIT as Record<string, number[]>)[zone].join("–");
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
 const DESKTOP_TESTS = ["Powers on and boots", "Display output", "Ports and connections", "Wi-Fi and Bluetooth", "Sound", "Cleaned and reset"];
 /** The big spec tiles. A fact the listing doesn't give is left out, never guessed. */
@@ -145,7 +146,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         ) : null}
         <div className="perks">
           <div><Icon name="pin" size={22} /><span><b>Free pickup in Toronto</b>By appointment, usually next business day</span></div>
-          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {rates.north === rates.nunavut ? `${money(rates.north)} territories` : `${money(rates.north)} Yukon & NWT · ${money(rates.nunavut)} Nunavut`}, plus tax{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}</span></div>
+          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {rates.north === rates.nunavut ? `${money(rates.north)} territories` : `${money(rates.north)} Yukon & NWT · ${money(rates.nunavut)} Nunavut`}, plus tax{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}. Ships from Toronto, usually within 1 business day. Then {days("near")} business days to ON &amp; QC, {days("far")} to other provinces, {days("north")} to the territories.</span></div>
           <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
           <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
         </div>

@@ -153,21 +153,21 @@ export function productJsonLd(item, category) {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Google Merchant Center RSS 2.0 feed. Products without a photo are left out (Google requires one). */
-export function merchantFeed(items, catLabel = (c) => c) {
-  const rows = items.filter((i) => imageUrl(i) && i.price > 0).map((i) => {
+/** Google Merchant Center RSS 2.0 feed. Products without a photo are left out (Google requires one).
+ * `image` picks another photo per product and `noCode` says which ones truly have no barcode number. */
+export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noCode = () => true } = {}) {
+  const rows = items.filter((i) => image(i) && i.price > 0).map((i) => {
     const brand = brandOf(i.name);
     return `  <item>
     <g:id>${esc(i.sku || i.id)}</g:id>
     <title>${esc(productTitle(i))}</title>
     <description>${esc(productDescription(i))}</description>
     <link>${esc(productUrl(i))}</link>
-    <g:image_link>${esc(imageUrl(i))}</g:image_link>
+    <g:image_link>${esc(image(i))}</g:image_link>
     <g:condition>${googleCondition(i.condition)}</g:condition>
     <g:availability>${i.stock ? "in_stock" : "out_of_stock"}</g:availability>
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
-${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}    <g:identifier_exists>no</g:identifier_exists>
-    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
+${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
 ${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
   </item>`;
   });
