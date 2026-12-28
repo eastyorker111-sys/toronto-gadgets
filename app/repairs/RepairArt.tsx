@@ -27,6 +27,42 @@ export function CrackedPhone() {
   );
 }
 
+// A phone with a picture on its screen: a plug and low battery, or water drops.
+function Phone({ children }: { children: React.ReactNode }) {
+  return (
+    <svg viewBox="0 0 150 290" aria-hidden="true" focusable="false">
+      <rect x="2" y="2" width="146" height="286" rx="26" fill="#1c2929" />
+      <rect x="9" y="9" width="132" height="272" rx="20" fill="#2f5250" />
+      <rect x="54" y="18" width="42" height="11" rx="5.5" fill="#1c2929" />
+      {children}
+    </svg>
+  );
+}
+
+function ChargingPhone() {
+  return (
+    <Phone>
+      <rect x="38" y="104" width="68" height="36" rx="7" fill="none" stroke="#f3e6c4" strokeWidth="4" />
+      <rect x="109" y="115" width="5" height="14" rx="2.5" fill="#f3e6c4" />
+      <rect x="44" y="110" width="12" height="24" rx="3" fill="#d9703a" />
+      <path d="M80 160 62 190h14l-6 26 20-32H76Z" fill="#d9a94a" />
+    </Phone>
+  );
+}
+
+function WetPhone() {
+  return (
+    <Phone>
+      {[[75, 92, 2.1], [42, 168, 1.2], [108, 186, 1.4], [66, 226, 0.9], [110, 74, 0.8]].map(([x, y, k]) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${k})`}>
+          <path d="M0-20C8-8 13 0 13 8A13 13 0 0 1-13 8C-13 0-8-8 0-20Z" fill="#a9cdd0" />
+          <path d="M-7 8A7 7 0 0 0 0 15" fill="none" stroke="#f8efd9" strokeWidth="2.4" strokeLinecap="round" />
+        </g>
+      ))}
+    </Phone>
+  );
+}
+
 function RamAndSsd() {
   return (
     <svg viewBox="0 0 260 190" aria-hidden="true" focusable="false">
@@ -65,6 +101,8 @@ function HardDrive() {
 
 export default function RepairArt({ name, priority }: { name: string; priority?: boolean }) {
   if (name === "phones") return <CrackedPhone />;
+  if (name === "charging") return <ChargingPhone />;
+  if (name === "water") return <WetPhone />;
   if (name === "upgrades") return <RamAndSsd />;
   if (name === "recovery") return <HardDrive />;
   const [src, width, height] = PHOTO[name];

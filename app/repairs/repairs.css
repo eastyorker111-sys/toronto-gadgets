@@ -54,6 +54,8 @@
 .rp-one{display:grid;place-items:center;filter:drop-shadow(0 26px 22px rgba(41,59,59,.32))}
 .rp-one img,.rp-one svg{width:auto;height:auto;max-width:100%;max-height:340px}
 .rp-one svg{height:340px}
+/* Fixed width: a cached picture with height:auto and width:auto could shrink to a thumbnail. */
+.rp-one img{width:min(100%,430px);object-fit:contain}
 .rp-grid+.us-more{padding-top:44px}
 .rp-list{padding-top:44px}
 .rp-list ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
