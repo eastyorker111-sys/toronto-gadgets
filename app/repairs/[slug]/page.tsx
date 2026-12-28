@@ -30,7 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: `${p.seo} | Toronto Gadgets` },
     description: `${p.intro} House calls, pick-up and drop-off across Toronto and the GTA.`,
     alternates: { canonical: `${SITE}/repairs/${p.slug}` },
-    openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [{ url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
+    openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [p.slug.includes("-screen-repair-")
+      ? { url: `${SITE}/repairs/screen-repair-card.jpg`, width: 1200, height: 900, alt: "Cracked screen? Toronto Gadgets repairs phone, tablet and laptop screens" }
+      : { url: `${SITE}/repairs/repairs-card.jpg`, width: 1200, height: 900, alt: "Toronto Gadgets repairs: phones, laptops, Macs and desktops" }] },
   };
 }
 
