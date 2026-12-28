@@ -5,6 +5,7 @@ import RepairPicker from "./RepairPicker";
 import RepairArt from "./RepairArt";
 import { AreaList, RepairWays, SeniorsBand } from "./RepairAreas";
 import { REPAIR_PAGES } from "../data/repair-pages";
+import { REPAIR_JOBS } from "../data/repair-jobs";
 import { QUOTE_FAQ, REPAIRS, quoteChannels, repairWhatsApp } from "../data/repairs";
 import { EAST_YORK, HOUSE_CALLS, SENIORS, areaServed } from "../data/service-areas";
 import "../magazine.css";
@@ -101,7 +102,7 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link><Link href={EAST_YORK}>Repairs in East York</Link>{REPAIR_PAGES.map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link><Link href={EAST_YORK}>Repairs in East York</Link>{[...REPAIR_PAGES, ...REPAIR_JOBS].map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">

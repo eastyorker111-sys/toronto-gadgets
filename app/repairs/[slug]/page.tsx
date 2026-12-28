@@ -6,6 +6,7 @@ import QuoteWays from "../QuoteWays";
 import RepairPicker from "../RepairPicker";
 import { allGuides } from "../../blog/all-guides";
 import { REPAIR_PAGES } from "../../data/repair-pages";
+import { REPAIR_JOBS, type RepairJob } from "../../data/repair-jobs";
 import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
 import { EAST_YORK, HOUSE_CALLS, areaServed } from "../../data/service-areas";
 import "../../magazine.css";
@@ -16,10 +17,11 @@ import "../repairs.css";
 const SITE = "https://torontogadgets.com";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export function generateStaticParams() { return REPAIR_PAGES.map(({ slug }) => ({ slug })); }
+const PAGES: (typeof REPAIR_PAGES[number] & Partial<RepairJob>)[] = [...REPAIR_PAGES, ...REPAIR_JOBS];
+export function generateStaticParams() { return PAGES.map(({ slug }) => ({ slug })); }
 const find = async (params: Props["params"]) => {
   const { slug } = await params;
-  return REPAIR_PAGES.find((p) => p.slug === slug) ?? notFound();
+  return PAGES.find((p) => p.slug === slug) ?? notFound();
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -35,7 +37,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RepairDevicePage({ params }: Props) {
   const p = await find(params);
   const url = `${SITE}/repairs/${p.slug}`;
-  const guide = allGuides.find((g) => g.cta?.href === `/repairs/${p.slug}`);
+  const parent = REPAIR_PAGES.find((o) => o.slug === p.parent);
+  const jobs = REPAIR_JOBS.filter((j) => j.slug !== p.slug && j.parent === (p.parent ?? p.slug));
+  const guide = allGuides.find((g) => g.cta?.href === `/repairs/${p.parent ?? p.slug}`);
   const faq: [string, string][] = [
     QUOTE_FAQ,
     ["How much will it cost?", "It depends on the model and the part. Send us both and we'll give you a price and the timing before any work starts."],
@@ -49,7 +53,8 @@ export default async function RepairDevicePage({ params }: Props) {
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
       { "@type": "ListItem", position: 2, name: "Repairs", item: `${SITE}/repairs` },
-      { "@type": "ListItem", position: 3, name: p.title, item: url },
+      ...(parent ? [{ "@type": "ListItem", position: 3, name: parent.title, item: `${SITE}/repairs/${parent.slug}` }] : []),
+      { "@type": "ListItem", position: parent ? 4 : 3, name: p.title, item: url },
     ] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
@@ -58,7 +63,7 @@ export default async function RepairDevicePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="shell gd-head">
         <div className="gd-head-copy">
-          <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
+          <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link>{parent && <><span>/</span><Link href={`/repairs/${parent.slug}`}>{parent.title}</Link></>}</nav>
           <h1>{p.title} in Toronto</h1>
           <p className="gd-dek">{p.intro}</p>
           <div className="acts">
@@ -72,10 +77,18 @@ export default async function RepairDevicePage({ params }: Props) {
       <QuoteWays what={p.title} />
 
       <section className="shell rp-list">
-        <div className="kick"><span>What we fix</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>
+        <div className="kick"><span>{parent ? "What you see" : "What we fix"}</span><Link href={HOUSE_CALLS}>House calls, pick-up or drop-off →</Link></div>
         <ul>{p.problems.map(([t, d], i) => <li key={t}><h2>{p.heads[i]}</h2><p>{d}</p></li>)}</ul>
         <p className="mag-note">{p.models}</p>
+        {jobs.length > 0 && <div className="us-links rp-jobs">{jobs.map((j) => <Link key={j.slug} href={`/repairs/${j.slug}`}>{j.title} →</Link>)}</div>}
       </section>
+
+      {p.first && (
+        <section className="shell rp-first">
+          <h2>{p.first.title}</h2>
+          <ol>{p.first.steps.map((t) => <li key={t}>{t}</li>)}</ol>
+        </section>
+      )}
 
       <RepairPicker device={p.title} problems={p.problems.map(([t]) => t)} />
 
@@ -88,7 +101,7 @@ export default async function RepairDevicePage({ params }: Props) {
 
       <section className="shell us-more">
         <div className="kick"><span>Other repairs</span><Link href="/repairs">All repairs →</Link></div>
-        <div className="us-links"><Link href={EAST_YORK}>Repairs in East York</Link>{REPAIR_PAGES.filter((o) => o.slug !== p.slug).map((o) => <Link key={o.slug} href={`/repairs/${o.slug}`}>{o.short}</Link>)}</div>
+        <div className="us-links"><Link href={EAST_YORK}>Repairs in East York</Link>{PAGES.filter((o) => o.slug !== p.slug).map((o) => <Link key={o.slug} href={`/repairs/${o.slug}`}>{o.short}</Link>)}</div>
         <p className="mag-note">Toronto Gadgets is an independent repair and resale business, not affiliated with or authorized by Apple, Samsung, Google or the other brands we repair.</p>
       </section>
     </div>

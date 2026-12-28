@@ -7,6 +7,7 @@ import RepairPicker from "../RepairPicker";
 import { RepairWays } from "../RepairAreas";
 import { QUOTE_FAQ, quoteChannels } from "../../data/repairs";
 import { REPAIR_PAGES } from "../../data/repair-pages";
+import { REPAIR_JOBS } from "../../data/repair-jobs";
 import { EAST_YORK, HOUSE_CALLS, SENIORS } from "../../data/service-areas";
 import "../../magazine.css";
 import "../../blog/guides.css";
@@ -106,7 +107,7 @@ export default function EastYorkPage() {
         <div className="kick"><span>More help nearby</span></div>
         <div className="us-links">
           <Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link>
-          {REPAIR_PAGES.filter((p) => !FIXES.some((f) => f[2] === p.slug)).map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}
+          {[...REPAIR_PAGES, ...REPAIR_JOBS].filter((p) => !FIXES.some((f) => f[2] === p.slug)).map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}
           <Link href="/used">Used laptops in Toronto</Link>
         </div>
         <p className="mag-note">Toronto Gadgets is an independent repair and resale business, not affiliated with or authorized by Apple, Samsung, Google or the other brands we repair.</p>

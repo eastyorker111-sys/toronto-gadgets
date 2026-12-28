@@ -12,8 +12,8 @@ const guidesSrc = await readFile("app/blog/buyer-guides.ts", "utf8");
 const guides = [...guidesSrc.matchAll(/\n    slug: "([^"]+)",\n    title: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2] }))
   .concat(JSON.parse(await readFile("app/data/guides.json", "utf8")));
 
-const repairsSrc = await readFile("app/data/repair-pages.ts", "utf8");
-const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", art: "[^"]+", title: "([^"]+)"[^\n]*\n\s*intro: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], intro: m[3] }));
+const repairsSrc = await readFile("app/data/repair-pages.ts", "utf8") + await readFile("app/data/repair-jobs.ts", "utf8");
+const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", (?:parent: "[^"]+", )?art: "[^"]+", title: "([^"]+)"[^\n]*\n\s*intro: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], intro: m[3] }));
 if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/data/repair-pages.ts");
 
 const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");

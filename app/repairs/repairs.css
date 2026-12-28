@@ -147,3 +147,11 @@
 .rp-ask .also a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:960px){.rp-ask .ways{grid-template-columns:1fr;gap:12px}.rp-ask .ways>*{min-height:96px}}
 @media (max-width:600px){.rp-ask form{grid-template-columns:1fr}.rp-ask .mbtn{justify-self:stretch;justify-content:center}}
+
+.rp-jobs{margin-top:18px}
+.rp-first{padding-top:44px}
+.mag .rp-first h2{font-size:var(--fs-h2);line-height:1.1;margin:0 0 20px;color:var(--teal)}
+.rp-first ol{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}
+.rp-first li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;align-items:start;font-size:17px;line-height:1.5}
+.rp-first li::before{content:counter(f);font-family:var(--font-display),Georgia,serif;font-size:36px;line-height:.9;font-weight:600}
+@media (max-width:600px){.rp-first ol{grid-template-columns:1fr}}
