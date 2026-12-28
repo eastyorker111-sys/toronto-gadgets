@@ -57,3 +57,9 @@
   .us-stats div{min-width:0;flex:1 1 40%}
 }
 .us-help{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+
+.us-pick{padding-top:24px;padding-bottom:36px}
+.us-pick ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+.used .us-pick h2{font-size:var(--fs-h3);line-height:1.2;margin:0 0 4px;color:var(--teal)}
+.us-pick p{margin:0;font-size:16px}
+@media (max-width:700px){.us-pick ul{grid-template-columns:1fr;gap:18px}}

@@ -3,6 +3,7 @@ import { useState } from "react";
 
 /** "Tell me when one comes in": saves the email and top price; the shop gets an email when a match lands. */
 export default function PriceWatch({ family, name }: { family: string; name: string }) {
+  const thing = `${/^([aeiou]|HP )/i.test(name) ? "an" : "a"} ${name}`;
   const [email, setEmail] = useState("");
   const [max, setMax] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -27,7 +28,7 @@ export default function PriceWatch({ family, name }: { family: string; name: str
     return (
       <div className="us-watch done" role="status">
         <h2>You&apos;re on the list</h2>
-        <p>We&apos;ll email you when a {name}{max ? ` at or under $${Number(max).toLocaleString("en-CA")}` : ""} comes in. One email per match, no newsletter.</p>
+        <p>We&apos;ll email you when {thing}{max ? ` at or under $${Number(max).toLocaleString("en-CA")}` : ""} comes in. One email per match, no newsletter.</p>
       </div>
     );
   }
@@ -35,7 +36,7 @@ export default function PriceWatch({ family, name }: { family: string; name: str
     <form className="us-watch" onSubmit={submit}>
       <div>
         <h2>Price watch</h2>
-        <p>Want {/^[aeiou]/i.test(name) ? "an" : "a"} {name} at a certain price? Leave your email and we&apos;ll tell you when one comes in. No newsletter, one email per match.</p>
+        <p>Want {thing} at a certain price? Leave your email and we&apos;ll tell you when one comes in. No newsletter, one email per match.</p>
       </div>
       <div className="us-watch-fields">
         <label><span>Email</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@email.com" autoComplete="email" /></label>

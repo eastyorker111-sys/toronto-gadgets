@@ -7,6 +7,8 @@ import CompareTray from "../../compare/CompareTray";
 import PriceWatch from "../PriceWatch";
 import { grade, groupByModel, money, photo, shopItems } from "../../lib/shop";
 import { allGuides } from "../../blog/all-guides";
+import { MODEL_GUIDES } from "../../data/model-guides";
+import { USED_HELP } from "../../data/used-help";
 // @ts-ignore plain JS module shared with the build scripts and the worker
 import { FAMILIES, familyBySlug, familyHeading, familyItems } from "../../../shop/families.mjs";
 import "../../shop/shop.css";
@@ -34,12 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const h = familyHeading(f);
   return {
     title: { absolute: `${h} in Toronto${low ? ` from ${money(low)}` : ""} | Toronto Gadgets` },
-    description: `${list.length ? `${list.length} in stock now${low ? ` from ${money(low)}` : ""}.` : "Set a price watch and we'll tell you when one comes in."} Tested by hand and graded, 15-day warranty, free pickup in East York or Canada Post tracked shipping.`,
+    description: `${list.length ? `In stock now${low ? ` from ${money(low)}` : ""}.` : "Set a price watch and we'll tell you when one comes in."} Tested by hand and graded, 15-day warranty, free pickup in East York or Canada Post tracked shipping.`,
     alternates: { canonical: `${SITE}/used/${f.slug}` },
   };
 }
 
 const FAQ = (f: Family): [string, string][] => [
+  ...(USED_HELP[f.slug]?.faq ?? []),
   ["What does tested and used mean?", "Each device is used, sourced locally, and checked by hand before we list it: screen, keyboard, battery, ports, Wi-Fi and camera. Then we give it a grade so you know its exact condition."],
   ["What do Grade A, B and C mean?", "Grade A (Excellent) is close to new with a battery at 80% or more. Grade B (Good) has light wear, battery 70% or more. Grade C (Fair) has visible wear, battery 60% or more. Open box and New are marked separately."],
   ["Can I see the exact unit before I buy?", "Yes. Text us at (437) 237-6895 and we'll send real photos of that unit, or pick it up in East York and check it in person."],
@@ -56,11 +59,14 @@ export default async function UsedModelPage({ params }: Props) {
   const hero = [...list].sort((a, b) => Number(!a.float) - Number(!b.float) || a.price - b.price)[0];
   const heroImg = hero ? photo(hero) : null;
   const rows = groupByModel(list).map(({ items }) => ({
-    name: items[0].name, count: items.length,
+    name: items[0].name,
     grades: [...new Set(items.map((i) => grade(i.condition).label))].join(", "),
     from: Math.min(...items.map((i) => i.price)), slug: items.sort((a, b) => a.price - b.price)[0].slug,
   })).sort((a, b) => a.from - b.from);
   const guide = allGuides.find((g) => g.slug === f.guide);
+  const pick = USED_HELP[f.slug]?.pick ?? [];
+  // Checked facts for the exact models on this page (app/data/model-guides.ts).
+  const specs = MODEL_GUIDES.filter((g) => g.family === f.slug || list.some((i) => g.match.test(i.name)));
   const others = (FAMILIES as Family[]).filter((o) => o.slug !== f.slug && familyItems(o, shopItems).length > 0);
   const heading = familyHeading(f);
   const faq = FAQ(f);
@@ -86,7 +92,7 @@ export default async function UsedModelPage({ params }: Props) {
           <h1>{heading} in Toronto</h1>
           <p className="gd-dek">{f.intro} Every one is tested by hand and graded, with free pickup in East York or tracked Canada Post shipping.</p>
           <div className="us-stats">
-            <div><b>{list.length ? `${list.length} in stock` : "None right now"}</b><small>updated with every shop refresh</small></div>
+            <div><b>{list.length ? "In stock now" : "None right now"}</b><small>updated with every shop refresh</small></div>
             {list.length > 0 && <div><b>{low === high ? money(low) : `${money(low)} – ${money(high)}`}</b><small>today&apos;s prices</small></div>}
             <div><b>15 days</b><small>warranty on each one</small></div>
           </div>
@@ -105,7 +111,7 @@ export default async function UsedModelPage({ params }: Props) {
       </header>
 
       <section className="shell us-watch-row">
-        <PriceWatch family={f.slug} name={f.plural || f.name} />
+        <PriceWatch family={f.slug} name={f.name} />
       </section>
 
       <section className="shell gd-shop" id="shop">
@@ -117,15 +123,37 @@ export default async function UsedModelPage({ params }: Props) {
 
       {rows.length > 1 && (
         <section className="shell us-compare">
-          <div className="kick"><span>Compare what we have</span><span>{rows.length} models</span></div>
+          <div className="kick"><span>Compare what we have</span></div>
           <div className="gd-table" role="region" aria-label="Compare models in stock" tabIndex={0}>
             <table>
-              <thead><tr><th>Model</th><th>In stock</th><th>Condition</th><th>From</th></tr></thead>
+              <thead><tr><th>Model</th><th>Condition</th><th>From</th></tr></thead>
               <tbody>{rows.map((r) => (
-                <tr key={r.name}><th><Link href={`/shop/${r.slug}`}>{r.name}</Link></th><td>{r.count}</td><td>{r.grades}</td><td>{money(r.from)}</td></tr>
+                <tr key={r.name}><th><Link href={`/shop/${r.slug}`}>{r.name}</Link></th><td>{r.grades}</td><td>{money(r.from)}</td></tr>
               ))}</tbody>
             </table>
           </div>
+        </section>
+      )}
+
+      {pick.length > 0 && (
+        <section className="shell us-pick">
+          <div className="kick"><span>Which one is right for you?</span><Link href="/find">Help me choose →</Link></div>
+          <ul>{pick.map(([t, d]) => <li key={t}><h2>{t}</h2><p>{d}</p></li>)}</ul>
+        </section>
+      )}
+
+      {specs.length > 0 && (
+        <section className="shell us-compare">
+          <div className="kick"><span>Memory, storage and weight</span><Link href="/models">All model guides →</Link></div>
+          <div className="gd-table" role="region" aria-label="Memory, storage and weight by model" tabIndex={0}>
+            <table>
+              <thead><tr><th>Model</th><th>Most memory</th><th>Drive slots</th><th>Weight</th></tr></thead>
+              <tbody>{specs.map((g) => (
+                <tr key={g.slug}><th><Link href={`/models/${g.slug}`}>{g.name}</Link></th><td>{g.ram}</td><td>{g.ssd}</td><td>{g.weight}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className="mag-note">From the makers&apos; own spec sheets. The exact laptop you pick may have less memory fitted, so check its page.</p>
         </section>
       )}
 

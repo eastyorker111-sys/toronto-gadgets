@@ -59,6 +59,15 @@ export const FAMILIES = [
   { slug: "laptops-under-700-toronto", name: "laptop under $700", plural: "laptops under $700", guide: "best-used-laptops-under-700-toronto",
     intro: "Every tested computer we have for $700 or less. Business models that still have years of use in them.",
     match: (i) => isComputer(i) && i.price <= 70000 },
+  { slug: "used-thinkpad-toronto", name: "ThinkPad", plural: "ThinkPad laptops", guide: "thinkpad-t14-vs-x13",
+    intro: "Every Lenovo ThinkPad we have in one place: T14, T14s, X13, X1 Yoga and the P series workstations.",
+    match: named(/ThinkPad/i) },
+  { slug: "used-dell-laptops-toronto", name: "Dell laptop", plural: "Dell laptops", guide: "dell-latitude-vs-thinkpad-vs-elitebook",
+    intro: "Dell Latitude for the office, school and home, and Dell Precision for design and engineering.",
+    match: (i) => /^Dell/i.test(i.name) && isComputer(i) && i.category !== "Desktops" },
+  { slug: "used-hp-laptops-toronto", name: "HP laptop", plural: "HP laptops", guide: "dell-latitude-vs-thinkpad-vs-elitebook",
+    intro: "HP EliteBook and Elite x360 for work and travel, and HP ZBook for heavy projects.",
+    match: (i) => /^HP/i.test(i.name) && isComputer(i) && i.category !== "Desktops" },
 ];
 
 export const familyBySlug = (slug) => FAMILIES.find((f) => f.slug === slug);
@@ -69,5 +78,5 @@ export function familyHeading(f) {
 }
 export const familyItems = (f, items) => items.filter((i) => i.stock > 0 && f.match(i));
 /** The most specific model page a shop item belongs to (the first match; groups like "under $700" come last). */
-const GROUPS = ["workstation-laptops-toronto", "2-in-1-laptops-toronto", "laptops-under-700-toronto"];
+const GROUPS = ["workstation-laptops-toronto", "2-in-1-laptops-toronto", "laptops-under-700-toronto", "used-thinkpad-toronto", "used-dell-laptops-toronto", "used-hp-laptops-toronto"];
 export const familyOf = (item) => FAMILIES.find((f) => !GROUPS.includes(f.slug) && f.match(item));
