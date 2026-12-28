@@ -39,8 +39,8 @@ const faq: [string, string][] = [
 const BUDGETS: [string, string, number, number][] = [
   ["Used laptops under $600", "For school, email, video calls and everyday work.", 0, 60000],
   ["$600 to $800", "Faster or newer, for a full work day with lots open.", 60000, 80000],
-  ["$800 to $1,200", "Newer business laptops and 2-in-1s with a touch screen.", 80000, 120000],
-  ["$1,200 and up", "Workstations for design, video and engineering.", 120000, Infinity],
+  ["$800 to $1,200", "Newer laptops and 2-in-1s with room to grow.", 80000, 120000],
+  ["$1,200 and up", "Our newest laptops, and workstations for design and video.", 120000, Infinity],
 ];
 const budgets = BUDGETS.map(([title, text, from, to]) => {
   const models = new Map<string, (typeof here)[number]>();
