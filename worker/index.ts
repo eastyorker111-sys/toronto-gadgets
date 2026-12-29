@@ -24,7 +24,7 @@ export default {
   async fetch(request:Request,env:Env,ctx:{waitUntil:(p:Promise<unknown>)=>void}):Promise<Response> {
     (globalThis as any).__TG_DB=env.DB;
     const {pathname}=new URL(request.url);
-    if(pathname==='/updates.xml') return dailyFeed(await env.ASSETS.fetch(request),request.method);
+    if(pathname==='/updates.xml') return dailyFeed(await env.ASSETS.fetch(new Request(request.url,{method:request.method})),request.method);
     if(!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     const res=pathname==='/api/suppliers'?await handleSuppliers(request)
       :pathname.startsWith('/api/shop/')?await handleShop(request,env,ctx)
