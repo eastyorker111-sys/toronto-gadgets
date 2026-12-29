@@ -30,7 +30,7 @@ export default function Shop() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <section className="shell tg-shead">
         <h1>Laptops and tech for sale in Toronto</h1>
-        <p>Used laptops we test by hand, and new accessories. Everything comes with our 15-day warranty. Pick it up free in Toronto, or we’ll ship it to you with tracking.</p>
+        <p>We do the hard part: we find good laptops, test them by hand and tell you their real condition. You just pick. Everything comes with our 15-day warranty. Pick it up free in Toronto, or we’ll ship it to you with tracking.</p>
       </section>
       <div className="shell"><FinderStrip /></div>
       <Suspense fallback={<div className="shell tg-grid-wait" />}>

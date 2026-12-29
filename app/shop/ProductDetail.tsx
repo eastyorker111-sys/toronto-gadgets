@@ -157,9 +157,11 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         <div>
           {isTested(p.condition) ? (<>
             <h2>What we tested</h2>
+            <p>We do the hard part, so you don’t have to guess. This one was checked by hand, and it comes with a 15-day warranty because we know our products.</p>
             <ul className="checks">{(p.category === "Desktops" ? DESKTOP_TESTS : p.category === "Phones" ? PHONE_TESTS : TESTS).map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
           </>) : (<>
             <h2>What you get</h2>
+            <p>We do the hard part: we find it, check it and tell you exactly what you get. 15-day warranty, because we know our products.</p>
             <ul className="checks">{["Checked by us before it ships", "15-day Toronto Gadgets warranty", "Free pickup or tracked shipping"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
           </>)}
           <h3>Warranty &amp; returns</h3>

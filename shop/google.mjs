@@ -98,6 +98,18 @@ export function computerFacts(item) {
   ].filter(([, v]) => v);
 }
 
+/** Short selling points Google can show under a product. True for every item with that condition. */
+export function highlights(item) {
+  const phoneOnly = /phone only/i.test(item.blurb || "");
+  return [
+    item.condition?.startsWith("Tested") ? "Tested by hand in Toronto before it was listed" : "Checked by us before it ships",
+    "15-day Toronto Gadgets warranty for a major defect",
+    "Free pickup in Toronto, or tracked Canada Post shipping",
+    item.specs.length ? item.specs.slice(0, 4).join(", ") : "",
+    phoneOnly ? "Phone only, no charger or box" : "",
+  ].filter(Boolean).map((h) => h.slice(0, 150));
+}
+
 export function productDescription(item) {
   const cond = item.condition.startsWith("Tested")
     ? `Tested and used, ${conditionBadge(item.condition)}. Fully tested. The price is based on the device's condition.`
@@ -185,7 +197,7 @@ export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noC
     <g:availability>${i.stock ? "in_stock" : "out_of_stock"}</g:availability>
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
 ${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
-${details ? computerFacts(i).map(([k, v]) => `    <g:product_detail><g:section_name>Specs</g:section_name><g:attribute_name>${k}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>\n`).join("") : ""}${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
+${details ? computerFacts(i).map(([k, v]) => `    <g:product_detail><g:section_name>Specs</g:section_name><g:attribute_name>${k}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>\n`).join("") : ""}${details ? highlights(i).map((h) => `    <g:product_highlight>${esc(h)}</g:product_highlight>\n`).join("") : ""}${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price>${details ? `<g:min_handling_time>${HANDLING_DAYS[0]}</g:min_handling_time><g:max_handling_time>${HANDLING_DAYS[1]}</g:max_handling_time><g:min_transit_time>${TRANSIT[zone][0]}</g:min_transit_time><g:max_transit_time>${TRANSIT[zone][1]}</g:max_transit_time>` : ""}</g:shipping>`))).join("\n")}
   </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>

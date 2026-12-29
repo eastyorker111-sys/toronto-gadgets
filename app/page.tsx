@@ -86,6 +86,15 @@ export default function Home() {
         <Picks />
       </section>
       <div className="shell hm-trust"><TrustBar /></div>
+      <section className="shell home-sec hm-hard" aria-labelledby="hard-h">
+        <div><h2 id="hard-h">We do <em>the hard part.</em></h2><p>Buying used is hard when you don’t know what to check. So we do the homework for you, and you just pick the one you like.</p></div>
+        <ol>
+          <li><h3>We go looking</h3><p>We search for good devices and bring in the best we can find.</p></li>
+          <li><h3>We check it ourselves</h3><p>Screen, keyboard, battery, ports and Wi-Fi, by hand.</p></li>
+          <li><h3>We tell you the truth</h3><p>Real condition, real specs, and any marks. Ask and we’ll send photos of the exact one.</p></li>
+          <li><h3>We stand behind it</h3><p>15-day warranty on everything we sell, because we know our products.</p></li>
+        </ol>
+      </section>
       <Guess />
       <section className="shell home-sec hm-two">
         <Link href="/repairs#quote"><span className="art" aria-hidden="true"><RepairArt name="phones" /></span><h2>Need a phone or laptop repair?</h2><p>Send a picture. Get a price before any work starts.</p><b className="tg-btn">Get a repair price</b></Link>

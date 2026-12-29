@@ -282,6 +282,7 @@
 .tg-more h2{font-size:30px;margin:0 0 16px}
 .tg-more h3{font-family:var(--font-display),Georgia,serif;font-size:21px;margin:26px 0 6px}
 .tg-more p{font-size:14.5px;margin:0}.tg-more p a{text-decoration:underline}
+.tg-more h2+p:has(+.checks){margin-bottom:16px}
 .tg-more .checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tg-more .checks li{display:flex;gap:10px;align-items:center;background:var(--cream);border:1.5px solid var(--soft);border-radius:14px;padding:10px 13px;font-size:14.5px}
 .tg-more .checks svg{background:var(--ok);color:#fff;border-radius:50%;padding:3px;width:22px;height:22px;flex:none}
