@@ -23,7 +23,7 @@ export default function CategoryPage({ category: c }: { category: Category }) {
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
-        <Link href="/#technology">Technology</Link>
+        <Link href="/services">For business</Link>
         <span>/</span>
         <span aria-current="page">{c.title}</span>
       </nav>

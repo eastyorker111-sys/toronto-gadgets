@@ -15,7 +15,7 @@ import { MODEL_GUIDES } from "../data/model-guides";
 // @ts-ignore plain JS module shared with the build scripts
 import { familyHeading, familyOf } from "../../shop/families.mjs";
 // @ts-ignore plain JS module shared with the build scripts
-import { nameWithKind, usedPrefix } from "../../shop/google.mjs";
+import { brandOf, nameWithKind, usedPrefix } from "../../shop/google.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
 // @ts-ignore plain JS module shared with the tests
@@ -31,6 +31,7 @@ function guidesFor(p: ShopItem) {
 import { CLASSES, TRANSIT, shipClass } from "../../shop/shipping.mjs";
 const days = (zone: string) => (TRANSIT as Record<string, number[]>)[zone].join("–");
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
+const PHONE_TESTS = ["Powers on and boots", "Screen and touch", "Charging port", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
 const DESKTOP_TESTS = ["Powers on and boots", "Display output", "Ports and connections", "Wi-Fi and Bluetooth", "Sound", "Cleaned and reset"];
 /** The big spec tiles. A fact the listing doesn't give is left out, never guessed. */
 function specTiles(p: ShopItem): { label: string; value: string; note: string }[] {
@@ -53,7 +54,8 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const img = photo(p);
   const max = Math.min(5, p.stock);
   const options = items.filter((x) => x.name.toLowerCase() === p.name.toLowerCase()).sort((a, b) => a.price - b.price);
-  const brand = p.name.startsWith("MacBook") ? "Apple" : p.name.split(" ")[0];
+  const brand: string = p.name.startsWith("MacBook") ? "Apple" : brandOf(p.name);
+  const phoneOnly = /\bphone only\b/i.test(p.blurb || "");
   const related = items.filter((x) => x.id !== p.id && x.stock && x.name !== p.name).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category) || Math.abs(a.price - p.price) - Math.abs(b.price - p.price)).slice(0, 4);
   const g = grade(p.condition);
   const rates = CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates;
@@ -141,12 +143,12 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           <div className="meter">
             <div className="mt"><span>Condition</span><b className={g.tone}>{g.label}</b></div>
             <div className="bars" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= g.level ? `on ${g.tone}` : ""} />)}</div>
-            <p>{GRADE_TEXT[g.word]}{isTested(p.condition) ? " Fully tested, works 100%. Price is based on condition." : ""}</p>
+            <p>{phoneOnly && g.word === "Open box" ? "Box opened, unused or barely used. Phone only, no charger or box." : p.category === "Phones" && g.word === "Good" ? "Used, light wear. Small marks on the body, screen clean." : GRADE_TEXT[g.word]}{isTested(p.condition) ? " Fully tested, works 100%. Price is based on condition." : ""}</p>
           </div>
         ) : null}
         <div className="perks">
           <div><Icon name="pin" size={22} /><span><b>Free pickup in Toronto</b>By appointment, usually next business day</span></div>
-          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {rates.north === rates.nunavut ? `${money(rates.north)} territories` : `${money(rates.north)} Yukon & NWT · ${money(rates.nunavut)} Nunavut`}, plus tax{shipClass(p.category) !== "small" ? ". Signature on delivery" : ""}. Ships from Toronto, usually within 1 business day. Then {days("near")} business days to ON &amp; QC, {days("far")} to other provinces, {days("north")} to the territories.</span></div>
+          <div><Icon name="truck" size={22} /><span><b>Canada Post, tracked</b>{money(rates.near)} ON &amp; QC · {money(rates.far)} other provinces · {rates.north === rates.nunavut ? `${money(rates.north)} territories` : `${money(rates.north)} Yukon & NWT · ${money(rates.nunavut)} Nunavut`}, plus tax{shipClass(p.category) !== "small" ? ". May need a signature" : ""}. Ships from Toronto, usually within 1 business day. Then {days("near")} business days to ON &amp; QC, {days("far")} to other provinces, {days("north")} to the territories.</span></div>
           <div><Icon name="shield" size={22} /><span><b>15-day warranty</b>Repair, replacement or refund for a major defect</span></div>
           <div><Icon name="card" size={22} /><span><b>Secure Square checkout</b>Card, Apple Pay or Google Pay</span></div>
         </div>
@@ -155,7 +157,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
         <div>
           {isTested(p.condition) ? (<>
             <h2>What we tested</h2>
-            <ul className="checks">{(p.category === "Desktops" ? DESKTOP_TESTS : TESTS).map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
+            <ul className="checks">{(p.category === "Desktops" ? DESKTOP_TESTS : p.category === "Phones" ? PHONE_TESTS : TESTS).map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
           </>) : (<>
             <h2>What you get</h2>
             <ul className="checks">{["Checked by us before it ships", "15-day Toronto Gadgets warranty", "Free pickup or tracked shipping"].map((t) => <li key={t}><Icon name="check" size={16} />{t}</li>)}</ul>
@@ -182,7 +184,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           </div>
         )}
       </section>
-      <p className="reseller-note">Sold by Toronto Gadgets, an independent reseller. Not affiliated with or endorsed by {brand}.</p>
+      <p className="reseller-note">Sold by Toronto Gadgets, an independent reseller. Not affiliated with or endorsed by {brand || "any brand"}.</p>
       {related.length > 0 && <><h2 className="related-title">You might also like</h2>
       <section className="tg-grid four">{related.map((x) => <ProductCard key={x.id} p={x} />)}</section></>}
       {p.stock > 0 && (

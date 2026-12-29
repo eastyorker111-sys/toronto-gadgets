@@ -158,6 +158,18 @@ export default function ServicesPage() {
       </section>
       <section className="custom-request">
         <div>
+          <h2>Replacing your office laptops?</h2>
+          <p>
+            We buy used business laptops from companies in Toronto and the GTA.
+            Send the models and how many, and we&apos;ll make you an offer.
+          </p>
+        </div>
+        <Link href="/sell-laptops-toronto" className="button">
+          Sell your old laptops →
+        </Link>
+      </section>
+      <section className="custom-request">
+        <div>
           <h2>Your project doesn’t need to fit a catalogue.</h2>
           <p>
             Request multiple items or describe what you need help finding. Scope

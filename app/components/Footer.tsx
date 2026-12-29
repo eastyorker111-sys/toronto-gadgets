@@ -67,6 +67,7 @@ export default function Footer() {
             <Link href="/contact#business">Get a quote</Link>
             <Link href="/contact?mode=custom#business">Request your own item</Link>
             <Link href="/services">Sourcing services</Link>
+            <Link href="/sell-laptops-toronto">Sell us your old laptops</Link>
             <Link href="/repairs#business">IT setup &amp; storage</Link>
             <Link href="/laptops">Business catalogue</Link>
             <Link href="/tg-networking">TG Networking</Link>

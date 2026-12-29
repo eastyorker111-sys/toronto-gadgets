@@ -110,4 +110,8 @@ export const SKU_FLOATS = new Set([
   "TG-113",
   "TG-114",
   "TG-115",
+  "TG-118",
+  "TG-120",
+  "TG-121",
+  "TG-122",
 ]);

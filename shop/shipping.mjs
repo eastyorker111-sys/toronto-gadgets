@@ -15,8 +15,8 @@ export const ZONES = {
 };
 export const CLASSES = {
   small: { label: 'Accessories, audio & small items', rates: { near: 2000, far: 3000, north: 3500, nunavut: 3500 } },
-  computer: { label: 'Laptops, tablets & phones (signature on delivery)', rates: { near: 2500, far: 3500, north: 4500, nunavut: 6000 } },
-  desktop: { label: 'Desktops & all-in-ones (signature on delivery)', rates: { near: 6000, far: 9000, north: 9000, nunavut: 18000 } },
+  computer: { label: 'Laptops, tablets & phones (may need a signature)', rates: { near: 2500, far: 3500, north: 4500, nunavut: 6000 } },
+  desktop: { label: 'Desktops & all-in-ones (may need a signature)', rates: { near: 6000, far: 9000, north: 9000, nunavut: 18000 } },
 };
 // Square category names (and the site's labels for them).
 const COMPUTER = ['Business laptops', 'Laptops', 'Workstations', 'Mobile workstations', '2-in-1 & tablets', 'Phones'];

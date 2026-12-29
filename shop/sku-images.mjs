@@ -45,4 +45,7 @@ export const SKU_IMAGES = {
  "TG-100": "/tg-photos/sku-TG-100.jpg",
  "TG-101": "/tg-photos/sku-TG-101.jpg",
  "TG-102": "/tg-photos/sku-TG-102.jpg",
+ "TG-120": "/tg-photos/sku-TG-120.jpg",
+ "TG-121": "/tg-photos/sku-TG-121.jpg",
+ "TG-122": "/tg-photos/sku-TG-122.jpg",
 };

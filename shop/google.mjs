@@ -17,7 +17,7 @@ const POSTAL_PREFIX = {
 
 // Brand names as they start a product name. Longest first so "Best Buy Essentials" wins over "Best".
 const BRANDS = [
-  "Best Buy Essentials", "Xtrike Me", "TP-Link", "PopSockets", "Microsoft", "Logitech", "Insignia", "Digipower",
+  "Best Buy Essentials", "Xtrike Me", "Motorola", "TP-Link", "PopSockets", "Microsoft", "Logitech", "Insignia", "Digipower",
   "Choetech", "Blueseed", "Groovies", "Samsung", "Corsair", "Lenovo", "Belkin", "Google", "Monster", "Moxell",
   "Mophie", "Fitbit", "Apple", "Sudio", "Emtec", "Mixie", "Dell", "Doro", "Sony", "Hoco", "T&G", "JBL", "HP", "LG",
 ];

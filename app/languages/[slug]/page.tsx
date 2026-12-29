@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: l.description,
     keywords: l.keywords,
     alternates: { canonical: `${SITE}/languages/${l.slug}`, languages: alternates },
-    openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/languages/${l.slug}`, title: l.title, description: l.description, locale: l.code },
+    openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/languages/${l.slug}`, title: l.title, description: l.description, locale: l.code, images: [{ url: `${SITE}/opengraph-image`, width: 1200, height: 630, alt: "Toronto Gadgets" }] },
   };
 }
 

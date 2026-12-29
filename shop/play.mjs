@@ -26,7 +26,7 @@ function shuffle(list, seed) {
 export function guessRound(items, seed) {
   const vague = (i) => [i.name, ...(i.specs || [])].some((s) => /vary|confirm|several models| or /i.test(s));
   const pool = oneEach(shuffle(items.filter((i) => onShelf(i) && i.float && !POOR_CUTOUT.has(i.sku) && !vague(i)).sort((a, b) => (a.id < b.id ? -1 : 1)), seed));
-  const computers = pool.filter((i) => isComputer(i) && i.price <= 300000), rest = pool.filter((i) => !isComputer(i));
+  const computers = pool.filter((i) => isComputer(i) && i.price <= 300000), rest = pool.filter((i) => !isComputer(i) && i.price <= 20000); // phones cost more than the small slider goes
   return [computers[0], rest[0], computers[1], rest[1], computers[2]].filter(Boolean);
 }
 /** Slider ends in dollars. The same for every computer and every small item, so they give nothing away. */
