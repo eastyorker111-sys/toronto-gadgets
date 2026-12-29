@@ -56,6 +56,7 @@ export default function Footer() {
             <Link href="/terms#shipping">Shipping</Link>
             <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>
             <Link href="/blog">Buying guides</Link>
+            <Link href="/laptop-of-the-day">Laptop of the day</Link>
             <Link href="/updates">Updates</Link>
             <Link href="/videos">Short videos</Link>
             <Link href="/terms">Terms of sale</Link>

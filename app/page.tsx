@@ -13,6 +13,8 @@ import TrustBar from "./components/TrustBar";
 import RepairArt from "./repairs/RepairArt";
 import ReviewBand from "./components/ReviewBand";
 import { DEPARTMENTS } from "./lib/shop";
+// @ts-ignore plain JS module shared with the scripts
+import { torontoDay } from "../shop/daily.mjs";
 const DEPT_CUT: Record<string, string> = { computers: "/tg-float/TG-025.webp", audio: "/tg-cut/head2.webp", phones: "/tg-cut/fitbit.webp", accessories: "/tg-cut/charge.webp" };
 const faqs = [
   [
@@ -75,7 +77,7 @@ export default function Home() {
           <p>We’re an online tech store in Toronto. Tell us what you need and we’ll help you find it. Pick it up here, or we’ll mail it to you.</p>
           <div className="acts"><Link className="tg-btn" href="/shop">Shop now</Link></div>
         </div>
-        <Star />
+        <Star builtOn={torontoDay()} />
       </section>
       <nav className="shell hm-depts" aria-label="Shop departments">
         {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}><Image src={DEPT_CUT[d.key]} alt="" width={240} height={240} sizes="130px" /><b>{d.label}</b></Link>)}
