@@ -18,7 +18,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,11 +27,15 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/refresh-shop-snapshot.mjs
+      # Laptop of the day: keep 8 weeks planned, and make the pictures and videos of new or changed laptops.
+      - run: node scripts/plan-daily.mjs
+      - run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: node scripts/laptop-media.mjs
       - name: Commit when products changed
         run: |
-          if git diff --quiet app/data/shop.json; then exit 0; fi
+          git add app/data/shop.json app/data/daily.json app/data/laptop-media.json public/share public/daily
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "toronto-gadgets-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/data/shop.json
           git commit -m "Shop: refresh products from Square"
           git push origin HEAD:cloudflare-hosting
