@@ -30,7 +30,8 @@ const STEPS: [string, string][] = [
 const FAQ: [string, string][] = [
   ["Which laptops do you buy?", "Business models like Lenovo ThinkPad, Dell Latitude and Precision, HP EliteBook and ZBook, Microsoft Surface and MacBook. Have something else, like desktops or monitors? Add it to your list and we'll tell you."],
   ["How many do we need to have?", "A few is fine, and so is a whole office. Tell us the number so we can plan for it."],
-  ["Do you take broken ones?", "Sometimes, for parts. Tell us what's wrong with each one and we'll say if we can use it."],
+  ["Do you take broken ones?", "Tell us what's wrong with each one and we'll say if we can use it."],
+  ["What do you do with them?", "We test them, upgrade what we can, like the SSD, the memory or the graphics card, and sell them in our shop. So your old laptops get used again."],
   ["What about the files on them?", "Copy what you need and erase the laptops before you hand them over. Please sign out of accounts and remove any company locks too, because a locked laptop can't be used again. If your company keeps its drives, take them out and tell us, and we'll price the laptops without them."],
   ["How much will we get?", "It depends on the model, the age and the condition, so we don't put a number here. Send your list and we'll give you one."],
   ["Can I sell or trade in my own laptop?", "This page is for companies and offices, and we don't do trade-ins. If your own laptop is slow or broken, we can look at a repair or an upgrade instead."],
