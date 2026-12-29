@@ -3,6 +3,7 @@
 
 import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
 import { conditionBadge } from "./normalize.mjs";
+import { isComputer, readSpecs } from "./specs.mjs";
 
 export const SITE = "https://torontogadgets.com";
 
@@ -82,6 +83,21 @@ export function productTitle(item) {
   return [nameWithKind(item) + (specs ? `, ${specs}` : ""), cond && cond !== "New" ? cond : ""].filter(Boolean).join(" – ").slice(0, 150);
 }
 
+/** Facts Google can filter on (processor, memory, screen...). Only what the listing says, never guessed. */
+export function computerFacts(item) {
+  if (!isComputer(item)) return [];
+  const s = readSpecs(item);
+  const size = (n) => (n >= 1024 ? `${n / 1024} TB` : `${n} GB`);
+  return [
+    ["Processor", s.cpuLabel],
+    ["Memory", s.ram ? `${s.ram} GB RAM` : ""],
+    ["Storage", s.storage ? `${size(s.storage)} SSD` : ""],
+    ["Graphics", s.graphics],
+    ["Screen size", s.screen ? `${s.screen} inches` : ""],
+    ["Touch screen", s.touch ? "Yes" : ""],
+  ].filter(([, v]) => v);
+}
+
 export function productDescription(item) {
   const cond = item.condition.startsWith("Tested")
     ? `Tested and used, ${conditionBadge(item.condition)}. Fully tested. The price is based on the device's condition.`
@@ -89,10 +105,11 @@ export function productDescription(item) {
   return [
     item.blurb,
     item.specs.length ? `Specs: ${item.specs.join(", ")}.` : "",
+    ...(isComputer(item) ? [`${nameWithKind(item)}: ${computerFacts(item).map(([k, v]) => `${k.toLowerCase()} ${v}`).join(", ")}.`] : []),
     cond,
     item.photoNote,
     `Sold by Toronto Gadgets, an independent reseller${brandOf(item.name) ? ` not affiliated with ${brandOf(item.name)}` : ""}. Every device is sourced locally, checked and graded before sale.`,
-    "Comes with the Toronto Gadgets warranty: 15 days to return for a major issue.",
+    "Comes with our 15-day Toronto Gadgets warranty: repair, replacement or refund for a major defect.",
     "Free pickup in Toronto or Canada Post tracked shipping across Canada.",
   ].filter(Boolean).join(" ").slice(0, 5000);
 }
@@ -155,7 +172,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /** Google Merchant Center RSS 2.0 feed. Products without a photo are left out (Google requires one).
  * `image` picks another photo per product and `noCode` says which ones truly have no barcode number. */
-export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noCode = () => true } = {}) {
+export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noCode = () => true, details = true } = {}) {
   const rows = items.filter((i) => image(i) && i.price > 0).map((i) => {
     const brand = brandOf(i.name);
     return `  <item>
@@ -168,7 +185,7 @@ export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noC
     <g:availability>${i.stock ? "in_stock" : "out_of_stock"}</g:availability>
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
 ${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
-${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
+${details ? computerFacts(i).map(([k, v]) => `    <g:product_detail><g:section_name>Specs</g:section_name><g:attribute_name>${k}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>\n`).join("") : ""}${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price></g:shipping>`))).join("\n")}
   </item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>

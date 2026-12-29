@@ -49,3 +49,12 @@
 .mg-pick>div{background:var(--champ2);border:var(--line);border-radius:18px;padding:20px 22px}
 .mg-pick h2{font-family:var(--font-display),Georgia,serif;font-size:22px;line-height:1.25;color:var(--teal);margin:0 0 10px}
 .mg-pick ul{list-style:disc;margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
+
+/* The one we have in stock, beside the page title, with its price. */
+.mg-hero{justify-self:center;display:grid;justify-items:center;gap:14px;width:min(100%,360px)}
+.mg-hero img{width:100%;height:auto;max-height:260px;object-fit:contain;filter:drop-shadow(0 24px 20px rgba(41,59,59,.3))}
+.mg-hero span{font-size:15.5px;font-weight:600}
+.mg-hero b{font-family:var(--font-display),Georgia,serif;font-size:26px;margin-right:6px}
+.mg-hero:hover span{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:600px){.mg-hero{width:min(100%,250px)}}
+@media (min-width:861px){.mg .gd-head:has(.mg-hero){grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}

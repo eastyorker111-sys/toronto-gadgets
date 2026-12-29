@@ -42,6 +42,7 @@ await Promise.all(items.filter(exact).map(async (i) => {
 }));
 const xml = merchantFeed(items.filter((i) => photos.has(i.id)), (c) => LABELS[c] || c, {
   image: (i) => photos.get(i.id),
+  details: false,
   noCode: (i) => i.condition !== "New", // new products do have a barcode number, we just don't have it on file
 });
 await writeFile("public/bing-shopping-feed.xml", xml);

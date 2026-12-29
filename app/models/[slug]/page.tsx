@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "../../shop/ProductCard";
-import { groupByModel, money, shopItems } from "../../lib/shop";
-import { MODEL_GUIDES, guideBySlug, guideFaq } from "../../data/model-guides";
+import { groupByModel, money, photo, productHref, shopItems } from "../../lib/shop";
+import { MODEL_GUIDES, guideBySlug, guideFaq, type ModelGuide } from "../../data/model-guides";
 import { comparesFor } from "../../data/model-compare";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import "../../shop/shop.css";
@@ -21,19 +22,26 @@ const find = async (params: Props["params"]) => {
   return guideBySlug(slug) ?? notFound();
 };
 
+const inStock = (g: ModelGuide) => shopItems.filter((i) => i.stock !== 0 && g.match.test(i.name));
+const lowestPrice = (g: ModelGuide) => { const l = inStock(g); return l.length ? money(Math.min(...l.map((i) => i.price))) : ""; };
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await find(params);
+  // People searching for specs are often about to buy, so Google shows them the price of ours too.
+  const low = lowestPrice(g);
   return {
-    title: { absolute: `${g.name} Specs: Max RAM, SSD Slots, Charger & Weight` },
-    description: `${g.name} specs: ${g.ram} RAM, ${g.ssd} SSD, ${g.charger} charger, ${g.battery} battery, ${g.weight.replace(/^From/, "from")}. Checked against the ${g.brand} spec sheet. Upgrades, repairs and used ones for sale in Toronto.`,
+    title: { absolute: low ? `${g.name} Specs & Max RAM | From ${low}, Toronto` : `${g.name} Specs: Max RAM, SSD Slots, Charger & Weight` },
+    description: `${low ? `In stock in Toronto from ${low}, 15-day warranty. ` : ""}${g.name} specs: ${g.ram} RAM, ${/SSD$/.test(g.ssd) ? g.ssd.toLowerCase().replace("ssd", "SSD") : `${g.ssd} SSD`}, ${g.charger} charger, ${g.battery} battery, ${g.weight.replace(/^From/, "from")}. Checked against the ${g.brand} spec sheet.${low ? "" : " Upgrades and repairs in Toronto."}`,
     alternates: { canonical: `${SITE}/models/${g.slug}` },
   };
 }
 
 export default async function ModelGuidePage({ params }: Props) {
   const g = await find(params);
-  const list = shopItems.filter((i) => i.stock !== 0 && g.match.test(i.name));
+  const list = inStock(g);
   const groups = groupByModel(list).map(({ items }) => ({ p: items[0], options: items })).sort((a, b) => a.p.price - b.p.price);
+  const hero = groups[0]?.p;
+  const heroImg = hero ? photo(hero) : null;
   const faq = guideFaq(g);
   const repair = REPAIR_PAGES.find((r) => r.slug === g.repair);
   const url = `${SITE}/models/${g.slug}`;
@@ -66,13 +74,18 @@ export default async function ModelGuidePage({ params }: Props) {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/models">Model guides</Link></nav>
           <h1>{g.name} specs: max RAM, SSD and charger</h1>
-          <p className="gd-dek">What owners ask about the {g.name}, a {g.kind}, checked against {g.brand}&apos;s own spec sheet. Toronto Gadgets upgrades and repairs it in East York and sells used, tested ones with a 15-day warranty, across Toronto, the GTA and Canada.</p>
+          <p className="gd-dek">A {g.kind}. Specs checked against {g.brand}&apos;s own sheet. We sell tested ones with a 15-day warranty, and upgrade or repair yours in East York.</p>
           <div className="acts">
-            <Link className="mbtn" href={`/repairs/${g.repair}#quote`}>Send a picture, get a quote →</Link>
-            {list.length > 0 && <a className="mbtn o" href="#stock">{list.length} in stock</a>}
+            {list.length > 0 && <a className="mbtn" href="#stock">{list.length === 1 ? "Buy ours" : `See our ${list.length}`}, from {lowestPrice(g)}</a>}
+            <Link className={list.length > 0 ? "mbtn o" : "mbtn"} href={`/repairs/${g.repair}#quote`}>Fix or upgrade yours →</Link>
           </div>
         </div>
-        <div />
+        {hero && heroImg ? (
+          <Link className="mg-hero" href={productHref(hero)}>
+            {heroImg.src.startsWith("/") ? <Image src={heroImg.src} width={720} height={560} alt={hero.name} priority sizes="(max-width:600px) 260px, 380px" /> : null}
+            <span><b>{money(hero.price)}</b> In stock in Toronto →</span>
+          </Link>
+        ) : <div />}
       </header>
 
       <section className="shell mg-facts" aria-label="Quick answers">

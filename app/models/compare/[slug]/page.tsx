@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductCard from "../../../shop/ProductCard";
-import { groupByModel, shopItems } from "../../../lib/shop";
+import { groupByModel, money, shopItems } from "../../../lib/shop";
 import type { ModelGuide } from "../../../data/model-guides";
 import { MODEL_COMPARES, compareBySlug, compareModels } from "../../../data/model-compare";
 import "../../../shop/shop.css";
@@ -22,7 +22,8 @@ const find = async (params: Props["params"]) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await find(params);
-  return { title: { absolute: c.seoTitle }, description: c.description, alternates: { canonical: `${SITE}/models/compare/${c.slug}` } };
+  const prices = shopItems.filter((i) => i.stock !== 0 && compareModels(c).some((g) => g.match.test(i.name))).map((i) => i.price);
+  return { title: { absolute: c.seoTitle }, description: `${c.description}${prices.length ? ` In stock in Toronto from ${money(Math.min(...prices))}.` : ""}`, alternates: { canonical: `${SITE}/models/compare/${c.slug}` } };
 }
 
 const MORE_RAM = { yes: "Yes", no: "No, it's built in", depends: "Depends on the version" } as const;
