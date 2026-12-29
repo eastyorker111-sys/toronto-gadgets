@@ -582,6 +582,14 @@
   "thumb": "/daily/TG-111-6502e8ef-v.jpg",
   "seconds": 11
  },
+ "TG-112": {
+  "share": "/share/TG-112-08d5eaea.jpg",
+  "card": "/daily/TG-112-cea2c0c6.jpg",
+  "cardBytes": 139117,
+  "video": "/daily/TG-112-cea2c0c6.mp4",
+  "thumb": "/daily/TG-112-cea2c0c6-v.jpg",
+  "seconds": 11
+ },
  "TG-113": {
   "share": "/share/TG-113-33414535.jpg",
   "card": "/daily/TG-113-d1c2a586.jpg",
@@ -601,8 +609,19 @@
   "thumb": "/daily/TG-115-1a349425-v.jpg",
   "seconds": 11
  },
+ "TG-116": {
+  "share": "/share/TG-116-9e8f4aad.jpg",
+  "card": "/daily/TG-116-4cbda998.jpg",
+  "cardBytes": 142292,
+  "video": "/daily/TG-116-4cbda998.mp4",
+  "thumb": "/daily/TG-116-4cbda998-v.jpg",
+  "seconds": 11
+ },
  "TG-118": {
   "share": "/share/TG-118-739d6930.jpg"
+ },
+ "TG-119": {
+  "share": "/share/TG-119-5a73ea9e.jpg"
  },
  "TG-120": {
   "share": "/share/TG-120-6a1accbb.jpg"

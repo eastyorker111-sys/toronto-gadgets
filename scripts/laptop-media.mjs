@@ -33,6 +33,7 @@ const css = `
 h1,h2,.f{font-family:F;font-weight:600;letter-spacing:-.02em;line-height:1.04}h1 i{display:block}
 .brand{display:flex;align-items:center;gap:.4em;font:600 1em F;white-space:nowrap}.brand img{height:1.5em}
 .art{display:block;object-fit:contain;filter:drop-shadow(0 30px 24px rgba(28,41,41,.34))}.box{border-radius:28px;object-fit:cover;filter:none}
+.white{mix-blend-mode:multiply;filter:none}
 .chip{display:inline-block;border-radius:99px;color:#fff;font-weight:600;white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap}.facts span{background:#293b3b;color:#f3e6c4;border-radius:99px;font-weight:600;white-space:nowrap}
 .foot{position:absolute;left:0;right:0;bottom:0;background:#1c2929;color:#ecd8a8;display:flex;justify-content:space-between;align-items:center;font-weight:600}`;
@@ -43,11 +44,18 @@ function shot(name, w, h, body) {
   return png;
 }
 const jpg = (png, out) => execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", png, "-q:v", "3", out]);
-const picture = (i) => {
-  const p = [i.float, i.localImage, i.image].find((x) => x?.startsWith("/") && existsSync(`public${x}`));
-  return p ? { src: `file://${root}/public${p}`, box: p !== i.float } : null;
+const picture = async (i) => {
+  const p = [i.float, i.image].find((x) => x?.startsWith("/") && existsSync(`public${x}`));
+  if (p) return { src: `file://${root}/public${p}`, box: p !== i.float };
+  if (!i.image?.startsWith("https://")) return null;
+  // The photo is only in Square: fetch it for the drawing.
+  const file = join(tmp, `${i.sku}.img`);
+  const r = await fetch(i.image, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+  if (!r?.ok) { console.warn(`${i.sku}: photo not available`); return null; }
+  writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+  return { src: `file://${file}`, white: true };
 };
-const art = (pic, style) => `<img class="art${pic.box ? " box" : ""}" src="${pic.src}" style="${style}">`;
+const art = (pic, style) => `<img class="art${pic.box ? " box" : pic.white ? " white" : ""}" src="${pic.src}" style="${style}">`;
 const brandRow = (size) => `<div class="brand" style="font-size:${size}px"><img src="file://${root}/public/brand/tg-symbol.png" style="filter:brightness(.32)">Toronto Gadgets</div>`;
 const facts = (list, size) => `<div class="facts" style="gap:${size * 0.45}px">${list.map((f) => `<span style="font-size:${size}px;padding:${size * 0.32}px ${size * 0.75}px">${esc(f)}</span>`).join("")}</div>`;
 const chip = (g, size) => `<span class="chip" style="background:${tone(g)};font-size:${size}px;padding:${size * 0.28}px ${size * 0.8}px">${esc(g)}</span>`;
@@ -94,11 +102,11 @@ for (const d of ["public/share", "public/daily"]) mkdirSync(d, { recursive: true
 const list = {};
 let made = 0;
 for (const i of items) {
-  const pic = i.sku && picture(i);
-  if (!pic) continue;
+  const pic = i.sku && (await picture(i));
+  if (!pic) { if (i.sku && old[i.sku]) list[i.sku] = old[i.sku]; continue; }
   const m = (list[i.sku] = { ...(old[i.sku] || {}) });
   if (want.length && !want.includes(i.sku)) { if (!m.share) delete list[i.sku]; continue; }
-  const pics = [i.float || i.localImage || i.image];
+  const pics = [i.float || i.image];
   const share = `/share/${i.sku}-${code("share", i.name, i.specs, i.condition, i.stock ? i.price : 0, pics)}.jpg`;
   if (!existsSync(`public${share}`)) { shareCard(i, pic, `public${share}`); made++; }
   m.share = share;
