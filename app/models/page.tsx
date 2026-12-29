@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { shopItems } from "../lib/shop";
 import { MODEL_GUIDES, type ModelGuide } from "../data/model-guides";
+import { MODEL_COMPARES } from "../data/model-compare";
 import "../magazine.css";
 import "../blog/guides.css";
 import "../used/used.css";
@@ -74,6 +75,14 @@ export default function ModelsIndex() {
           </div>
         </section>
       ))}
+      <section className="shell us-more" id="compare">
+        <div className="kick"><span>Can&apos;t decide between two?</span></div>
+        <div className="us-links">
+          {MODEL_COMPARES.map((c) => <Link key={c.slug} href={`/models/compare/${c.slug}`}>{c.short}</Link>)}
+          <Link href="/blog/thinkpad-t14-vs-x13">ThinkPad T14 vs X13</Link>
+          <Link href="/blog/used-surface-pro-buying-guide">Every Surface Pro compared</Link>
+        </div>
+      </section>
       <section className="shell gd-faq" id="faq">
         <div className="kick"><span>Questions people ask us</span></div>
         {FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}

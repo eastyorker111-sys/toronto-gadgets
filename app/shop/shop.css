@@ -402,3 +402,8 @@ body:has(.tg-sticky) .whatsapp-link,body:has(.tg-fbar) .whatsapp-link{transition
 /* links to the model pages */
 .shop-pop{margin:44px 0}.shop-pop h2{font-size:clamp(22px,2.2vw,30px);margin:0 0 14px}
 .shop-pop nav{display:flex;flex-wrap:wrap;gap:10px}.shop-pop a{border:1px solid rgba(41,59,59,.45);border-radius:99px;padding:10px 16px;font-size:15px}.shop-pop a:hover{background:rgba(41,59,59,.1)}
+
+/* Plain list of every product, so shoppers and search engines can reach each page in one step. */
+.shop-all{margin:0 0 44px}.shop-all summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:17px}
+.shop-all nav{columns:3;column-gap:28px;padding-top:8px}.shop-all a{display:block;break-inside:avoid;padding:7px 0;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.shop-all nav{columns:2}}@media (max-width:560px){.shop-all nav{columns:1}}

@@ -36,3 +36,16 @@
   .mg-specs td::before{content:attr(data-l);font-weight:600;text-align:left;flex:none}
 }
 .mg-jump{margin-top:18px}.mg-specs{scroll-margin-top:80px}
+
+/* /models/compare: two to five models side by side. On phones each fact becomes a small card. */
+.mg .us-index-head+section .gd-quick{max-width:60em;margin-top:28px}
+.mg-vs thead td{background:var(--teal)}
+.mg-vs thead a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.mg-vs tbody th{width:auto;white-space:nowrap}
+.mg-vs td:last-child{white-space:normal}
+.mg-src{font-size:14px;line-height:1.55;margin:0}
+.mg-src a{text-decoration:underline;text-underline-offset:3px}
+.mg-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding-top:26px}
+.mg-pick>div{background:var(--champ2);border:var(--line);border-radius:18px;padding:20px 22px}
+.mg-pick h2{font-family:var(--font-display),Georgia,serif;font-size:22px;line-height:1.25;color:var(--teal);margin:0 0 10px}
+.mg-pick ul{list-style:disc;margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.5}

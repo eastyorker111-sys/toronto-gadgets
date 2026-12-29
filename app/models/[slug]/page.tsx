@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ProductCard from "../../shop/ProductCard";
 import { groupByModel, money, shopItems } from "../../lib/shop";
 import { MODEL_GUIDES, guideBySlug, guideFaq } from "../../data/model-guides";
+import { comparesFor } from "../../data/model-compare";
 import { REPAIR_PAGES } from "../../data/repair-pages";
 import "../../shop/shop.css";
 import "../../magazine.css";
@@ -44,6 +45,7 @@ export default async function ModelGuidePage({ params }: Props) {
     ["Windows 11", g.win11, g.win11Note],
     ["Screen and weight", g.screen, g.weight],
   ];
+  const compares = comparesFor(g.slug);
   const others = MODEL_GUIDES.filter((o) => o.slug !== g.slug && o.brand === g.brand);
   const jsonLd = [
     { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name} specs: max RAM, SSD and charger`, url, inLanguage: "en-CA",
@@ -104,6 +106,13 @@ export default async function ModelGuidePage({ params }: Props) {
         <div className="kick"><span>Owners ask</span><span>{faq.length}</span></div>
         {faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </section>
+
+      {compares.length > 0 && (
+        <section className="shell us-more">
+          <div className="kick"><span>Not sure it&apos;s the right one?</span></div>
+          <div className="us-links">{compares.map((c) => <Link key={c.slug} href={`/models/compare/${c.slug}`}>Compare {c.short}</Link>)}</div>
+        </section>
+      )}
 
       <section className="shell us-more">
         <div className="kick"><span>More {g.brand} model guides</span><Link href="/models">All models →</Link></div>

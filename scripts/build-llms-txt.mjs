@@ -17,6 +17,7 @@ const repairs = [...repairsSrc.matchAll(/slug: "([^"]+)", (?:parent: "[^"]+", )?
 if (!repairs.length) throw new Error("llms.txt: no repair pages found in app/data/repair-pages.ts");
 
 const modelsSrc = await readFile("app/data/model-guides.ts", "utf8");
+const compares = [...(await readFile("app/data/model-compare.ts", "utf8")).matchAll(/slug: "([^"]+)",\n    title: "([^"]+)"[\s\S]*?quick: "([^"]+)"/g)].map((m) => ({ slug: m[1], title: m[2], quick: m[3] }));
 const models = [...modelsSrc.matchAll(/slug: "([^"]+)", name: "([^"]+)"[\s\S]*?ram: "([^"]+)"[\s\S]*?ssd: "([^"]+)"/g)].map((m) => ({ slug: m[1], name: m[2], ram: m[3], ssd: m[4] }));
 
 const updates = newestFirst(JSON.parse(await readFile("app/data/updates.json", "utf8")));
@@ -68,6 +69,7 @@ const lines = [
   "",
   "## Model guides (max RAM, SSD slots, charger, battery; checked against the makers' spec sheets)",
   ...models.map((m) => `- [${m.name}](${SITE}/models/${m.slug}): RAM ${m.ram}, SSD ${m.ssd}`),
+  ...compares.map((c) => `- [${c.title}](${SITE}/models/compare/${c.slug}): ${c.quick}`),
   "",
   "## In other languages",
   "Pages about the repairs and shop in the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu, Arabic, Hindi and Punjabi.",
