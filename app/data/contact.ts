@@ -1,5 +1,6 @@
 export const contactLinks = {
   googleMaps: "https://maps.app.goo.gl/nBbhQTYnBrhTutQc9",
+  youtube: "https://www.youtube.com/@TorontoGadgets",
   linkedIn: "https://www.linkedin.com/in/toronto-gadgets-8b9a27457",
   instagram: "https://www.instagram.com/torontogadgets1001/",
   facebook: "https://www.facebook.com/profile.php?id=61594279006933",
