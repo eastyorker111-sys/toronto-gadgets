@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Toronto Gadgets", url: "https://torontogadgets.com" }],
   creator: "Toronto Gadgets",
   publisher: "East Yorker Corp",
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   metadataBase: new URL("https://torontogadgets.com"),
   alternates: { canonical: "https://torontogadgets.com" },
   openGraph: {
