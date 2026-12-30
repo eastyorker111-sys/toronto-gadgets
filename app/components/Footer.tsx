@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CookieLink from "./CookieLink";
 import Image from "next/image";
+import Icon from "./Icon";
 import { contactLinks } from "../data/contact";
 // @ts-ignore plain JS module
 import { REVIEW_URL } from "../../shop/review.mjs";
@@ -52,7 +53,6 @@ export default function Footer() {
             <Link href="/models">Laptop specs</Link>
             <Link href="/languages">Other languages</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
-            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Review us on Google ↗</a>
             <Link href="/terms#shipping">Shipping</Link>
             <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>
             <Link href="/blog">Buying guides</Link>
@@ -74,6 +74,11 @@ export default function Footer() {
             <Link href="/tg-networking">TG Networking</Link>
             <Link href="/about">About us</Link>
           </div>
+        </div>
+        <div className="gmap">
+          <p>Bought from us, or had something fixed? Tell others how it went.</p>
+          <a className="tg-btn" href={REVIEW_URL} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={20} />Review us on Google</a>
+          <a className="see" href={contactLinks.googleMaps} target="_blank" rel="noopener noreferrer">See us on Google Maps ↗</a>
         </div>
         <p className="big" aria-hidden="true">Toronto Gadgets</p>
         <p className="disclaimer">
