@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clearCart } from "../../lib/cart";
 import Icon from "../../components/Icon";
+import { REVIEW_URL } from "../../../shop/review.mjs";
 
 // Google Customer Reviews (free, run by Merchant Center 5938153476): after a paid order, Google shows
 // the buyer an opt-in box and later emails them a short survey. Ratings feed the store's stars on Google.
@@ -43,6 +44,7 @@ export default function Thanks() {
       {number && <p className="order-no">Your order number is <strong>#{number}</strong></p>}
       <p>Square has emailed your receipt{number ? " with this order number" : ""}. We’ll text or WhatsApp you shortly to confirm pickup or delivery.</p>
       <p>Questions? Call or WhatsApp <a href="tel:+14372376895">+1 (437) 237-6895</a>.</p>
+      <p className="spread"><strong>Spread the love</strong>We check every device, tell you the truth about it and stand behind it. Once you’ve tried yours, tell others how it went: <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Review us on Google</a>.</p>
       <Link className="button" href="/shop">Back to the shop</Link>
     </div>
   );

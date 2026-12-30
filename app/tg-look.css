@@ -67,8 +67,10 @@ h1,h2,.tg-h{font-family:var(--font-display),Georgia,serif;font-weight:600;letter
 .tg-foot .about p{max-width:330px;margin:14px 0 0}
 .tg-foot .contact a{margin:4px 0}
 .tg-foot .gmap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:44px;padding-top:28px;border-top:1px solid #3d5554}
-.tg-foot .gmap p{flex:1 1 300px;margin:0;font-family:var(--font-display),Georgia,serif;font-size:23px;line-height:1.25;color:var(--champagne);text-wrap:balance}
-.tg-foot .gmap .tg-btn{background:var(--champagne);border-color:var(--champagne);color:var(--dark)}
+.tg-foot .gmap p{flex:1 1 300px;max-width:62ch;margin:0;font-size:15px;line-height:1.55}
+.tg-foot .gmap strong{display:block;margin-bottom:4px;font-family:var(--font-display),Georgia,serif;font-size:26px;font-weight:600;line-height:1.2;color:var(--champagne)}
+.tg-foot .gmap .tg-btn{margin-left:auto;background:var(--champagne);border-color:var(--champagne);color:var(--dark)}
+@media(max-width:760px){.tg-foot .gmap .tg-btn{margin-left:0}}
 .tg-foot .gmap .tg-btn:hover{background:var(--cream)}
 .tg-foot .gmap .see{display:inline-flex;align-items:center;min-height:44px;color:var(--champagne);text-decoration:underline;text-underline-offset:4px}
 .tg-foot .big{font-family:var(--font-display),Georgia,serif;font-weight:700;color:var(--champagne);font-size:clamp(54px,11vw,160px);letter-spacing:-.05em;line-height:.9;margin:56px 0 24px;white-space:nowrap}
