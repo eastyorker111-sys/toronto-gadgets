@@ -27,6 +27,7 @@ const COMPUTERS = ["Business laptops", "Workstations", "2-in-1 & tablets"];
 async function photoOf(i) {
   if (i.cover || (i.float && COMPUTERS.includes(i.category))) return readFile(`public${i.float || "/none"}`).catch(() => null);
   const url = imageUrl(i);
+  if (!url) return null; // no photo yet: leave it out of the feed
   if (url.startsWith(SITE)) return readFile(`public${url.slice(SITE.length)}`);
   const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
   return r.ok ? Buffer.from(await r.arrayBuffer()) : null;

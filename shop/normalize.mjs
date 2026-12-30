@@ -51,8 +51,8 @@ export function normalizeCatalog(objects, related, stock, locationId = SHOP_LOCA
     const cover = !!card || /^tgcard/i.test(byId.get(imageId)?.image_data?.name || "");
     const lines = (d.description_plaintext || d.description || "").split("\n").map((l) => l.trim()).filter(Boolean);
     // A line like "Photo is for illustration only..." becomes a note shown with the photo.
-    // Once we have photos of the exact model, the note no longer applies.
-    const photoNote = galleryOf(vd.sku).length ? "" : lines.find((l) => /^photo is for illustration/i.test(l)) || "";
+    // No photo, or photos of the exact model: the "for illustration" note does not apply.
+    const photoNote = !image || galleryOf(vd.sku).length ? "" : lines.find((l) => /^photo is for illustration/i.test(l)) || "";
     const specLine = lines[0] && !/^condition:/i.test(lines[0]) ? lines[0].replace(/\.$/, "") : "";
     // The first plain sentence after the spec line is the short "about this product" text.
     // Brand voice: never "like new" (say Excellent condition).

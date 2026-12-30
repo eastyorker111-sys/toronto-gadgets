@@ -21,7 +21,6 @@ export const SKU_IMAGES = {
  "TG-076": "/tg-photos/sku-TG-076.jpg",
  "TG-077": "/tg-photos/sku-TG-077.jpg",
  "TG-078": "/tg-photos/sku-TG-078.jpg",
- "TG-079": "/tg-photos/sku-TG-079.jpg",
  "TG-080": "/tg-photos/sku-TG-080.jpg",
  "TG-081": "/tg-photos/sku-TG-081.jpg",
  "TG-082": "/tg-photos/sku-TG-082.jpg",

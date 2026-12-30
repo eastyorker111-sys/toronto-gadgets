@@ -50,7 +50,7 @@ export function photo(item: ShopItem): { src: string; placeholder: boolean; cove
   const cover = !!item.cover;
   if (item.localImage) return { src: item.localImage, placeholder: false, cover };
   if (item.image) return { src: item.image, placeholder: false, cover };
-  return { src: categoryArt[item.category] || "/categories/laptops.png", placeholder: true, cover: false };
+  return { src: categoryArt[item.category] || "/categories/photo-soon.png", placeholder: true, cover: false };
 }
 export const productHref = (item: ShopItem) =>
   shopItems.some((s) => s.slug === item.slug) ? `/shop/${item.slug}` : `/shop/item?id=${item.id}`;
