@@ -4,6 +4,7 @@
 import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
 import { conditionBadge } from "./normalize.mjs";
 import { isComputer, readSpecs } from "./specs.mjs";
+import { googleGalleryOf } from "./sku-gallery.mjs";
 
 export const SITE = "https://torontogadgets.com";
 
@@ -44,6 +45,17 @@ export function imageUrl(item) {
   if (item.localImage) return SITE + item.localImage;
   if (item.image?.startsWith("/")) return SITE + item.image;
   return item.image || "";
+}
+
+/** Photo cards carry our label, which Google refuses, so those items use their cut-out on white. */
+export const needsPlainPhoto = (item) => !googleGalleryOf(item.sku).length && !!item.cover && !!item.float;
+
+/** Every photo Google gets for this item, main one first. */
+export function googleImages(item) {
+  const more = googleGalleryOf(item.sku).map((src) => SITE + src);
+  if (more.length) return more;
+  if (needsPlainPhoto(item)) return [`${SITE}/google-img/${item.sku}.jpg`];
+  return [imageUrl(item)].filter(Boolean);
 }
 
 export const productUrl = (item) => `${SITE}/shop/${item.slug}`;
@@ -138,7 +150,7 @@ export function breadcrumbJsonLd(item, family) {
 
 /** schema.org Product for a product page. */
 export function productJsonLd(item, category) {
-  const img = imageUrl(item);
+  const images = googleImages(item);
   const brand = brandOf(item.name);
   return {
     "@context": "https://schema.org",
@@ -149,7 +161,7 @@ export function productJsonLd(item, category) {
     url: productUrl(item),
     description: productDescription(item),
     ...(brand ? { brand: { "@type": "Brand", name: brand } } : {}),
-    ...(img ? { image: [img] } : {}),
+    ...(images.length ? { image: images } : {}),
     offers: {
       "@type": "Offer",
       url: productUrl(item),
@@ -184,7 +196,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /** Google Merchant Center RSS 2.0 feed. Products without a photo are left out (Google requires one).
  * `image` picks another photo per product and `noCode` says which ones truly have no barcode number. */
-export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noCode = () => true, details = true } = {}) {
+export function merchantFeed(items, catLabel = (c) => c, { image = (i) => googleImages(i)[0] || "", noCode = () => true, details = true } = {}) {
   const rows = items.filter((i) => image(i) && i.price > 0).map((i) => {
     const brand = brandOf(i.name);
     return `  <item>
@@ -193,7 +205,7 @@ export function merchantFeed(items, catLabel = (c) => c, { image = imageUrl, noC
     <description>${esc(productDescription(i))}</description>
     <link>${esc(productUrl(i))}</link>
     <g:image_link>${esc(image(i))}</g:image_link>
-    <g:condition>${googleCondition(i.condition)}</g:condition>
+${details ? googleImages(i).slice(1, 11).map((u) => `    <g:additional_image_link>${esc(u)}</g:additional_image_link>\n`).join("") : ""}    <g:condition>${googleCondition(i.condition)}</g:condition>
     <g:availability>${i.stock ? "in_stock" : "out_of_stock"}</g:availability>
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
 ${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>

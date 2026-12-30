@@ -15,6 +15,8 @@ import { MODEL_GUIDES } from "../data/model-guides";
 // @ts-ignore plain JS module shared with the build scripts
 import { familyHeading, familyOf } from "../../shop/families.mjs";
 // @ts-ignore plain JS module shared with the build scripts
+import { galleryOf } from "../../shop/sku-gallery.mjs";
+// @ts-ignore plain JS module shared with the build scripts
 import { brandOf, nameWithKind, usedPrefix } from "../../shop/google.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
@@ -51,7 +53,9 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   useEffect(() => rememberSeen(initial.slug), [initial.slug]);
-  const img = photo(p);
+  const [shot, setShot] = useState(0);
+  const gallery: string[] = galleryOf(p.sku);
+  const img = shot > 0 && gallery[shot] ? { ...photo(p), src: gallery[shot], float: true } : photo(p);
   const max = Math.min(5, p.stock);
   const options = items.filter((x) => x.name.toLowerCase() === p.name.toLowerCase()).sort((a, b) => a.price - b.price);
   const brand: string = p.name.startsWith("MacBook") ? "Apple" : brandOf(p.name);
@@ -82,7 +86,16 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             )}
             {p.condition && <span className={`tg-chip ${g.tone} big`}>{g.label}</span>}
           </div>
-          <p className="pn"><Icon name="check" size={15} />{img.placeholder ? "Photo coming soon." : p.photoNote || "Photo shows the model."} <a href={`mailto:info@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for real photos of this unit.</p>
+          {gallery.length > 1 && (
+            <div className="shots" role="group" aria-label="Photos">
+              {gallery.map((src, i) => (
+                <button key={src} type="button" className={i === shot ? "on" : ""} aria-pressed={i === shot} aria-label={`Photo ${i + 1} of ${gallery.length}`} onClick={() => setShot(i)}>
+                  <Image src={src} width={128} height={96} alt="" sizes="96px" />
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="pn"><Icon name="check" size={15} />{img.placeholder ? "Photo coming soon." : p.photoNote || (gallery.length > 1 ? "Photos show the model." : "Photo shows the model.")} <a href={`mailto:info@torontogadgets.com?subject=${encodeURIComponent(`Photos of ${p.name}`)}`}>Email us</a> for real photos of this unit.</p>
         </div>
         <div className="info rise">
           <p className="eb">{[brand, catLabel(p.category), p.sku].filter(Boolean).join(" · ")}</p>

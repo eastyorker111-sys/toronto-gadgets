@@ -33,3 +33,10 @@
   .pdp-fit li{grid-template-columns:1fr auto;gap:8px 12px}.pdp-fit .bar{grid-column:1/-1;grid-row:2}
   .pdp-know .perks{grid-template-columns:1fr}
 }
+
+/* More photos of the same model, under the big one. */
+.tg-pdp .shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.tg-pdp .shots button{min-height:44px;aspect-ratio:1.25/1;padding:8%;border-radius:16px;border:2px solid transparent;background:var(--surface);display:grid;place-items:center;cursor:pointer}
+.tg-pdp .shots button.on{border-color:var(--deep)}
+.tg-pdp .shots button:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.tg-pdp .shots img{width:100%;height:100%;object-fit:contain}
