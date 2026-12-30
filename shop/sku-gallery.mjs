@@ -7,7 +7,7 @@ const MODELS = {
   "thinkpad-p1-gen-2": [5, ["TG-109"]],
   "thinkpad-p1-gen-3": [5, ["TG-037"]],
   "thinkpad-p1-gen-4": [4, ["TG-003", "TG-024"]],
-  "thinkpad-p1-gen-5": [4, ["TG-011"]],
+  "thinkpad-p1-gen-5": [3, ["TG-011"]],
   "thinkpad-p15-gen-1": [5, ["TG-013"]],
   "thinkpad-p15s-gen-2": [5, ["TG-007"]],
   "thinkpad-p15v-gen-3": [5, ["TG-017"]],
