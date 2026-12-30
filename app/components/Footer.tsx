@@ -76,7 +76,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="gmap">
-          <p><strong>Spread the love.</strong> We take our time with every device, and every effort speaks for itself. Bought from us, or had something fixed? Tell others how it went.</p>
+          <p><strong>Spread the love.</strong> We put real effort into every device, and we’d like that effort to speak for itself. Bought from us, or had something fixed? Tell others how it went.</p>
           <a className="tg-btn" href={REVIEW_URL} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={20} />Review us on Google</a>
           <a className="see" href={contactLinks.googleMaps} target="_blank" rel="noopener noreferrer">See us on Google Maps ↗</a>
         </div>

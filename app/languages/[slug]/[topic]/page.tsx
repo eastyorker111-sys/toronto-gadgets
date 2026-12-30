@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Review from "../../Review";
 import { notFound } from "next/navigation";
 import { LANG_GUIDES, LANG_TOPICS, langGuideBySlug, langOf, topicAlternates } from "../../../data/language-guides";
 import seconds from "../../../data/video-seconds.json";
@@ -92,6 +93,7 @@ export default async function LanguageGuidePage({ params }: Props) {
           {LANG_GUIDES.map((o) => <Link key={o.slug} href={`/languages/${o.slug}/${t.path}`} hrefLang={langOf(o).code} lang={langOf(o).code} aria-current={o.slug === g.slug ? "page" : undefined}>{langOf(o).name}</Link>)}
         </nav>
       </section>
+      <Review l={l} />
     </div>
   );
 }

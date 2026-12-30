@@ -11,6 +11,8 @@ export type LangPage = {
   services: string[]; points: [string, string][];
   reply: string; ctaPhoto: string; ctaWhatsApp: string; ctaShop: string; independent: string;
   keywords: string;
+  /** Google review ask: heading, line, button. Same for every buyer, no rating suggested. */
+  review: [string, string, string];
 };
 
 export const LANG_PAGES: LangPage[] = [
@@ -25,6 +27,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "您可以用中文给我们写信。我们用英语、乌尔都语、阿拉伯语、印地语或旁遮普语回复。",
     ctaPhoto: "发照片获取报价", ctaWhatsApp: "WhatsApp 联系我们", ctaShop: "查看二手笔记本",
     independent: "Toronto Gadgets 是独立店铺，未获得 Apple 或其他品牌授权。",
+    review: ["把好意传下去", "我们用心对待每一台设备，也希望这份用心自己会说话。在我们这里买过东西或修过设备？告诉大家您的体验。", "在 Google 上评价我们"],
     keywords: "多伦多 电脑维修, 笔记本维修 多伦多, 手机维修 多伦多, MacBook 维修, 二手笔记本 多伦多, 内存升级, 数据恢复",
   },
   {
@@ -38,6 +41,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "您可以用中文寫信給我們。我們以英文、烏爾都文、阿拉伯文、印地文或旁遮普文回覆。",
     ctaPhoto: "傳相片取得報價", ctaWhatsApp: "WhatsApp 聯絡我們", ctaShop: "查看二手手提電腦",
     independent: "Toronto Gadgets 是獨立商店，並非 Apple 或其他品牌的授權商。",
+    review: ["把心意傳開去", "我們用心對待每一部裝置，也希望這份用心自己會說話。在我們這裡買過東西或修過裝置？告訴大家您的體驗。", "在 Google 上評價我們"],
     keywords: "多倫多 電腦維修, 手提電腦維修, 手機維修 多倫多, MacBook 維修, 二手手提電腦, 數據恢復",
   },
   {
@@ -51,6 +55,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "ਤੁਸੀਂ ਸਾਨੂੰ ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖ ਸਕਦੇ ਹੋ। ਅਸੀਂ ਅੰਗਰੇਜ਼ੀ, ਉਰਦੂ, ਅਰਬੀ, ਹਿੰਦੀ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ।",
     ctaPhoto: "ਫ਼ੋਟੋ ਭੇਜੋ, ਕੀਮਤ ਪਾਓ", ctaWhatsApp: "WhatsApp ਤੇ ਗੱਲ ਕਰੋ", ctaShop: "ਲੈਪਟਾਪ ਦੇਖੋ",
     independent: "Toronto Gadgets ਇੱਕ ਆਜ਼ਾਦ ਦੁਕਾਨ ਹੈ, Apple ਜਾਂ ਕਿਸੇ ਹੋਰ ਬ੍ਰਾਂਡ ਵੱਲੋਂ ਅਧਿਕਾਰਤ ਨਹੀਂ।",
+    review: ["ਪਿਆਰ ਵੰਡੋ", "ਅਸੀਂ ਹਰ ਡਿਵਾਈਸ ਤੇ ਦਿਲੋਂ ਮਿਹਨਤ ਕਰਦੇ ਹਾਂ, ਅਤੇ ਚਾਹੁੰਦੇ ਹਾਂ ਕਿ ਮਿਹਨਤ ਆਪ ਬੋਲੇ। ਸਾਡੇ ਤੋਂ ਕੁਝ ਖਰੀਦਿਆ ਜਾਂ ਠੀਕ ਕਰਵਾਇਆ ਹੈ? ਹੋਰਾਂ ਨੂੰ ਦੱਸੋ ਕਿ ਤੁਹਾਡਾ ਤਜਰਬਾ ਕਿਵੇਂ ਰਿਹਾ।", "Google ਤੇ ਰਿਵਿਊ ਲਿਖੋ"],
     keywords: "ਲੈਪਟਾਪ ਰਿਪੇਅਰ ਟੋਰਾਂਟੋ, ਫ਼ੋਨ ਰਿਪੇਅਰ ਬਰੈਂਪਟਨ, ਕੰਪਿਊਟਰ ਰਿਪੇਅਰ, laptop repair Brampton, used laptop Toronto",
   },
   {
@@ -64,6 +69,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "آپ ہم سے اردو میں بات کر سکتے ہیں۔ ہم انگریزی، اردو، عربی، ہندی اور پنجابی میں جواب دیتے ہیں۔",
     ctaPhoto: "تصویر بھیجیں، قیمت پائیں", ctaWhatsApp: "WhatsApp پر بات کریں", ctaShop: "لیپ ٹاپ دیکھیں",
     independent: "Toronto Gadgets ایک آزاد دکان ہے، Apple یا کسی اور برانڈ کی مجاز نہیں۔",
+    review: ["محبت بانٹیں", "ہم ہر ڈیوائس پر دل سے محنت کرتے ہیں، اور چاہتے ہیں کہ محنت خود بولے۔ ہم سے کچھ خریدا یا ٹھیک کروایا ہے؟ دوسروں کو بتائیں کہ آپ کا تجربہ کیسا رہا۔", "Google پر ریویو لکھیں"],
     keywords: "لیپ ٹاپ مرمت ٹورنٹو, موبائل مرمت مسی ساگا, کمپیوٹر مرمت, laptop repair Toronto, used laptop Mississauga",
   },
   {
@@ -77,6 +83,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "आप हमें हिन्दी में लिख सकते हैं। हम अंग्रेज़ी, उर्दू, अरबी, हिन्दी और पंजाबी में जवाब देते हैं।",
     ctaPhoto: "फ़ोटो भेजें, क़ीमत पाएँ", ctaWhatsApp: "WhatsApp पर बात करें", ctaShop: "लैपटॉप देखें",
     independent: "Toronto Gadgets एक स्वतंत्र दुकान है, Apple या किसी अन्य ब्रांड द्वारा अधिकृत नहीं।",
+    review: ["प्यार बाँटिए", "हम हर डिवाइस पर दिल से मेहनत करते हैं, और चाहते हैं कि मेहनत खुद बोले। हमसे कुछ खरीदा या ठीक करवाया है? दूसरों को बताइए कि आपका अनुभव कैसा रहा।", "Google पर रिव्यू लिखें"],
     keywords: "लैपटॉप रिपेयर टोरंटो, फ़ोन रिपेयर ब्रैम्पटन, कंप्यूटर रिपेयर, laptop repair Toronto, second hand laptop Toronto",
   },
   {
@@ -90,6 +97,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "Puwede kang sumulat sa amin sa Tagalog. Sumasagot kami sa English, Urdu, Arabic, Hindi o Punjabi.",
     ctaPhoto: "Magpadala ng litrato para sa presyo", ctaWhatsApp: "Mag-message sa WhatsApp", ctaShop: "Tingnan ang mga laptop",
     independent: "Ang Toronto Gadgets ay independent na tindahan, hindi authorized ng Apple o ng ibang brand.",
+    review: ["Ikalat ang pagmamahal", "Pinaghihirapan namin ang bawat device, at gusto naming ang gawa namin ang magsalita para sa sarili nito. May binili o ipinaayos sa amin? Ikuwento sa iba kung kumusta ang naging karanasan ninyo.", "Mag-review sa Google"],
     keywords: "laptop repair Toronto, cellphone repair Toronto, murang laptop Toronto, used laptop Toronto, iPhone repair Scarborough",
   },
   {
@@ -103,6 +111,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "Puede escribirnos en español. Respondemos en inglés, urdu, árabe, hindi o panyabí.",
     ctaPhoto: "Enviar una foto para el precio", ctaWhatsApp: "Escríbanos por WhatsApp", ctaShop: "Ver laptops",
     independent: "Toronto Gadgets es una tienda independiente, no autorizada por Apple ni por otras marcas.",
+    review: ["Comparta el cariño", "Ponemos verdadero esfuerzo en cada equipo y queremos que ese esfuerzo hable por sí solo. ¿Nos compró algo o le reparamos un equipo? Cuéntele a los demás cómo le fue.", "Escriba una reseña en Google"],
     keywords: "reparación de laptop Toronto, reparación de celulares Toronto, laptop usada Toronto, computadora usada Toronto, recuperación de datos Toronto",
   },
   {
@@ -116,6 +125,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "Pode nos escrever em português. Respondemos em inglês, urdu, árabe, hindi ou punjabi.",
     ctaPhoto: "Mandar foto para o preço", ctaWhatsApp: "Fale pelo WhatsApp", ctaShop: "Ver notebooks",
     independent: "A Toronto Gadgets é uma loja independente, não autorizada pela Apple nem por outras marcas.",
+    review: ["Espalhe o carinho", "Colocamos esforço de verdade em cada aparelho e queremos que esse esforço fale por si. Comprou ou consertou algo conosco? Conte aos outros como foi.", "Avalie-nos no Google"],
     keywords: "conserto de notebook Toronto, conserto de celular Toronto, notebook usado Toronto, assistência técnica Toronto",
   },
   {
@@ -129,6 +139,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "நீங்கள் தமிழில் எழுதலாம். நாங்கள் ஆங்கிலம், உருது, அரபு, இந்தி அல்லது பஞ்சாபியில் பதில் அளிக்கிறோம்.",
     ctaPhoto: "புகைப்படம் அனுப்பி விலை பெறுங்கள்", ctaWhatsApp: "WhatsApp இல் பேசுங்கள்", ctaShop: "லேப்டாப்களைப் பாருங்கள்",
     independent: "Toronto Gadgets ஒரு சுயாதீன கடை; Apple அல்லது பிற பிராண்டுகளால் அங்கீகரிக்கப்பட்டது அல்ல.",
+    review: ["அன்பைப் பகிருங்கள்", "ஒவ்வொரு சாதனத்திலும் நாங்கள் உண்மையாக உழைக்கிறோம்; அந்த உழைப்பே பேச வேண்டும் என்று விரும்புகிறோம். எங்களிடம் ஏதாவது வாங்கினீர்களா அல்லது பழுது பார்த்தீர்களா? உங்கள் அனுபவம் எப்படி இருந்தது என்று மற்றவர்களுக்குச் சொல்லுங்கள்.", "Google-இல் கருத்து எழுதுங்கள்"],
     keywords: "லேப்டாப் பழுதுபார்ப்பு டொராண்டோ, போன் ரிப்பேர் ஸ்கார்பரோ, laptop repair Scarborough, used laptop Toronto",
   },
   {
@@ -142,6 +153,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "می‌توانید به فارسی برای ما بنویسید. ما به انگلیسی، اردو، عربی، هندی یا پنجابی پاسخ می‌دهیم.",
     ctaPhoto: "عکس بفرستید، قیمت بگیرید", ctaWhatsApp: "پیام در WhatsApp", ctaShop: "دیدن لپ‌تاپ‌ها",
     independent: "Toronto Gadgets یک فروشگاه مستقل است و نماینده‌ی مجاز Apple یا برندهای دیگر نیست.",
+    review: ["محبت را پخش کنید", "ما برای هر دستگاه واقعاً زحمت می‌کشیم و دوست داریم این زحمت خودش حرف بزند. از ما چیزی خریده‌اید یا دستگاهی را برای تعمیر آورده‌اید؟ به دیگران بگویید تجربه‌تان چطور بود.", "ثبت نظر در Google"],
     keywords: "تعمیر لپ تاپ تورنتو, تعمیر موبایل تورنتو, لپ تاپ دست دوم تورنتو, تعمیرات کامپیوتر نورث یورک",
   },
   {
@@ -155,6 +167,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "يمكنك مراسلتنا بالعربية. نرد بالإنجليزية والأردية والعربية والهندية والبنجابية.",
     ctaPhoto: "أرسل صورة واحصل على السعر", ctaWhatsApp: "راسلنا على WhatsApp", ctaShop: "تصفح اللابتوبات",
     independent: "Toronto Gadgets متجر مستقل، وليس وكيلًا معتمدًا لـApple أو أي علامة تجارية أخرى.",
+    review: ["انشروا المحبة", "نبذل جهدًا حقيقيًا في كل جهاز، ونريد أن يتحدث هذا الجهد عن نفسه. هل اشتريتم منا أو أصلحتم جهازًا عندنا؟ أخبروا الآخرين كيف كانت تجربتكم.", "اكتبوا تقييمًا على Google"],
     keywords: "تصليح لابتوب تورنتو, تصليح موبايل مسيساغا, لابتوب مستعمل تورنتو, صيانة كمبيوتر تورنتو",
   },
   {
@@ -168,6 +181,7 @@ export const LANG_PAGES: LangPage[] = [
     reply: "Вы можете написать нам по-русски. Мы отвечаем на английском, урду, арабском, хинди или панджаби.",
     ctaPhoto: "Отправить фото и узнать цену", ctaWhatsApp: "Написать в WhatsApp", ctaShop: "Смотреть ноутбуки",
     independent: "Toronto Gadgets независимый магазин, не авторизованный Apple или другими брендами.",
+    review: ["Поделитесь добром", "Мы по-настоящему стараемся над каждым устройством и хотим, чтобы эта работа говорила сама за себя. Покупали у нас или ремонтировали технику? Расскажите другим, как всё прошло.", "Оставить отзыв в Google"],
     keywords: "ремонт ноутбуков Торонто, ремонт телефонов Торонто, ремонт компьютеров Вон, б/у ноутбук Торонто, восстановление данных",
   },
 ];

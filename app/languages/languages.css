@@ -37,3 +37,12 @@
 .lg-guides a:hover{background:var(--teal);color:var(--champ)}
 .lg[lang="ur"]{line-height:2}.lg[lang="ur"] h1,.lg[lang="ur"] h2,.lg[lang="ur"] h3{line-height:1.8}
 @media (max-width:760px){.lg-worry.with-video,.lg-guides{grid-template-columns:minmax(0,1fr)}.lg-worry.with-video{gap:24px}.lg-worry figure{max-width:260px;margin:0 auto}}
+/* Google review row in the page's own language, in place of the English one in the footer */
+.lg-review{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-block:10px 44px;padding-top:26px}
+.lg-review p{flex:1 1 300px;max-width:62ch;margin:0;font-size:17px;line-height:1.65}
+.lg-review strong{display:block;margin-bottom:4px;font-size:25px;line-height:1.4;color:var(--teal)}
+.lg[lang="ur"] .lg-review p{line-height:2.1}
+.lg-review .mbtn{display:inline-flex;align-items:center;gap:10px;margin-inline-start:auto}
+.lg-review .see{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.lg-review .mbtn{margin-inline-start:0}}
+body:has(.lg[lang]) .tg-foot .gmap{display:none}
