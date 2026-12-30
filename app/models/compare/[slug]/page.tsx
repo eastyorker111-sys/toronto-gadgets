@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const MORE_RAM = { yes: "Yes", no: "No, it's built in", depends: "Depends on the version" } as const;
 const ROWS: [string, (g: ModelGuide) => string][] = [
+  ["Chip", (g) => g.chip ?? "See maker"],
   ["Screen", (g) => g.screen],
   ["Weight", (g) => g.weight],
   ["Max RAM", (g) => g.ram],
@@ -35,7 +36,8 @@ const ROWS: [string, (g: ModelGuide) => string][] = [
   ["SSD", (g) => g.ssd],
   ["Battery", (g) => g.battery],
   ["Charger", (g) => g.charger],
-  ["Windows 11", (g) => g.win11],
+  ["Windows 11", (g) => (g.brand === "Apple" ? "See macOS" : g.win11)],
+  ["Newest macOS", (g) => (g.brand === "Apple" ? g.win11 : "See Windows")],
 ];
 
 export default async function ComparePage({ params }: Props) {
@@ -70,7 +72,7 @@ export default async function ComparePage({ params }: Props) {
         <div className="gd-table">
           <table>
             <thead><tr><td />{models.map((g, i) => <th key={g.slug} scope="col"><Link href={`/models/${g.slug}`}>{c.labels[i]}</Link></th>)}</tr></thead>
-            <tbody>{ROWS.filter(([, get]) => !models.some((g) => get(g).startsWith("See "))).map(([label, get]) => (
+            <tbody>{ROWS.filter(([, get]) => !models.some((g) => get(g).startsWith("See ")) && !models.every((g) => get(g) === "None")).map(([label, get]) => (
               <tr key={label}><th scope="row">{label}</th>{models.map((g, i) => <td key={g.slug} data-l={c.labels[i]}>{get(g)}</td>)}</tr>
             ))}</tbody>
           </table>
@@ -87,6 +89,7 @@ export default async function ComparePage({ params }: Props) {
         {groups.length > 0
           ? <div className="product-grid">{groups.slice(0, 8).map(({ p, options }, i) => <ProductCard key={p.id} p={p} options={options} priority={i < 2} />)}</div>
           : <p className="us-empty"><Link href={`/request?model=${encodeURIComponent(models[0].name)}`}>Tell us which one you want</Link> and we&apos;ll look for it.</p>}
+        {groups.length > 0 && <p className="mag-note">We checked each one by hand before we listed it. It comes with a 15-day warranty, because we know our products.</p>}
         <p className="us-help"><Link className="tg-btn" href="/find">Help me choose</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
       </section>
 

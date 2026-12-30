@@ -6,7 +6,7 @@
 export type ModelGuide = {
   slug: string;
   name: string; // "ThinkPad T14 Gen 2 (Intel)"
-  brand: "Lenovo" | "Dell" | "Microsoft";
+  brand: "Lenovo" | "Dell" | "Microsoft" | "HP" | "Apple";
   match: RegExp; // shop item names this page lists
   kind: string; // "14-inch business laptop"
   ram: string; // headline, e.g. "Up to 48 GB"
@@ -20,7 +20,8 @@ export type ModelGuide = {
   batteryNote: string;
   screen: string;
   weight: string;
-  win11: string;
+  chip?: string; // Macs: shown as its own row when every model on a compare page has it
+  win11: string; // on a Mac: the newest macOS on Apple's own compatibility lists
   win11Note: string;
   source: { label: string; url: string };
   repair: string; // matching /repairs/<slug>
@@ -301,6 +302,87 @@ export const MODEL_GUIDES: ModelGuide[] = [
     repair: "laptop-repair-toronto", family: "surface-pro-toronto",
     tips: [["Can the SSD be upgraded?", "Yes. Microsoft made the SSD removable."]],
   },
+  // HP and Apple: read from HP's and Apple's own documents on 2026-12-30.
+  {
+    slug: "hp-elitebook-830-g11", name: "HP EliteBook 830 G11", brand: "HP", match: /EliteBook 830 G11\b/i,
+    kind: "13-inch business laptop",
+    ram: "Up to 32 GB", ramNote: "Soldered to the board, so pick the size you need when you buy.", ramUpgradable: "no",
+    ssd: "M.2, up to 2 TB", ssdNote: "NVMe SSD, PCIe 4.0 x4.",
+    charger: "USB-C, 65 W", chargerNote: "HP lists a 65 W USB-C charger for this model.", battery: "56 Wh", batteryNote: "Built in.",
+    screen: "13.3″ WUXGA, touch on some", weight: "From 1.29 kg", win11: "Yes", win11Note: "HP shipped it with Windows 11.",
+    source: { label: "HP EliteBook 830 G11 QuickSpecs", url: "https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08880574" },
+    repair: "laptop-repair-toronto", family: "hp-elitebook-toronto", tips: [],
+  },
+  {
+    slug: "hp-elite-x360-830-g10", name: "HP Elite x360 830 G10", brand: "HP", match: /x360 830 G10\b/i,
+    kind: "13-inch laptop that folds into a tablet",
+    ram: "Up to 32 GB", ramNote: "Soldered to the board, so pick the size you need when you buy.", ramUpgradable: "no",
+    ssd: "M.2, up to 2 TB", ssdNote: "NVMe SSD, PCIe 4.0.",
+    charger: "USB-C, 45 or 65 W", chargerNote: "HP lists 45 W and 65 W USB-C chargers for this model.", battery: "38 or 51 Wh", batteryNote: "Built in. Two sizes were sold; we check which one yours has.",
+    screen: "13.3″ WUXGA touch, folds flat", weight: "From 1.3 kg", win11: "Yes", win11Note: "HP lists Windows 11 for this model.",
+    source: { label: "HP Elite x360 830 G10 datasheet", url: "https://h20195.www2.hp.com/v2/GetPDF.aspx/c08504819.pdf" },
+    repair: "laptop-repair-toronto", family: "hp-elitebook-toronto", tips: [],
+  },
+  {
+    slug: "hp-elitebook-860-g9", name: "HP EliteBook 860 G9", brand: "HP", match: /EliteBook 860 G9\b/i,
+    kind: "16-inch business laptop",
+    ram: "Up to 64 GB", ramNote: "Two DDR5-4800 slots, nothing soldered.", ramUpgradable: "yes",
+    ssd: "M.2, up to 2 TB", ssdNote: "NVMe SSD, PCIe 4.0 x4.",
+    charger: "USB-C, 45 to 100 W", chargerNote: "HP lists 45 W, 65 W and 100 W USB-C chargers for this model.", battery: "51 or 76 Wh", batteryNote: "Built in. Two sizes were sold; we check which one yours has.",
+    screen: "16″ WUXGA, touch on some", weight: "From 1.76 kg", win11: "Yes", win11Note: "HP lists Windows 11 for this model.",
+    source: { label: "HP EliteBook 860 G9 specifications", url: "https://support.hp.com/us-en/document/ish_6271532-6271576-16" },
+    repair: "laptop-repair-toronto", family: "hp-elitebook-toronto", tips: [],
+  },
+  {
+    slug: "apple-imac-27-5k-2019", name: "iMac 27-inch 5K (2019)", brand: "Apple", match: /iMac 27-inch 5K \(2019\)/i, chip: "Intel Core i5 or i9",
+    kind: "27-inch all-in-one computer",
+    ram: "Up to 64 GB", ramNote: "Four slots behind a small door at the back. Apple's page says up to 64 GB, four 16 GB sticks.", ramUpgradable: "yes",
+    ssd: "SSD or Fusion Drive", ssdNote: "Apple sold it with a Fusion Drive (1 to 3 TB) or an SSD (256 GB to 2 TB). Check which one you're buying.",
+    charger: "Plugs into the wall", chargerNote: "No charger. It uses a normal power cord.", battery: "None", batteryNote: "It's a desktop, so it stays plugged in.",
+    screen: "27″ 5K", weight: "9.42 kg", win11: "macOS Sequoia (15)", win11Note: "It isn't on Apple's list for macOS Tahoe (26) or macOS 27.",
+    source: { label: "Apple technical specifications", url: "https://support.apple.com/en-us/111998" },
+    repair: "imac-repair-toronto", family: "imac-toronto", tips: [],
+  },
+  {
+    slug: "apple-imac-27-5k-2020", name: "iMac 27-inch 5K (2020)", brand: "Apple", match: /iMac 27-inch 5K \(2020\)/i, chip: "Intel Core i5 or i7",
+    kind: "27-inch all-in-one computer",
+    ram: "Up to 128 GB", ramNote: "Four slots behind a small door at the back. Apple's page says up to 128 GB, four 32 GB sticks.", ramUpgradable: "yes",
+    ssd: "SSD, 256 GB to 8 TB", ssdNote: "Every 2020 model came with an SSD.",
+    charger: "Plugs into the wall", chargerNote: "No charger. It uses a normal power cord.", battery: "None", batteryNote: "It's a desktop, so it stays plugged in.",
+    screen: "27″ 5K with True Tone", weight: "8.92 kg", win11: "macOS Tahoe (26)", win11Note: "It isn't on Apple's list for macOS 27.",
+    source: { label: "Apple technical specifications", url: "https://support.apple.com/en-us/111913" },
+    repair: "imac-repair-toronto", family: "imac-toronto", tips: [],
+  },
+  {
+    slug: "apple-imac-24-m1", name: "iMac 24-inch (M1, 2021)", brand: "Apple", match: /iMac 24-inch.*M1/i, chip: "Apple M1",
+    kind: "24-inch all-in-one computer",
+    ram: "Up to 16 GB", ramNote: "Part of the Apple chip. It can't be changed later, so pick the size you need when you buy.", ramUpgradable: "no",
+    ssd: "SSD, 256 GB to 2 TB", ssdNote: "Apple sold it with 256 GB to 2 TB.",
+    charger: "143 W adapter", chargerNote: "Apple's own 143 W power adapter.", battery: "None", batteryNote: "It's a desktop, so it stays plugged in.",
+    screen: "24″ 4.5K", weight: "From 4.46 kg", win11: "macOS 27", win11Note: "It's on Apple's list for macOS 27.",
+    source: { label: "Apple technical specifications", url: "https://support.apple.com/en-us/111895" },
+    repair: "imac-repair-toronto", family: "imac-toronto", tips: [],
+  },
+  {
+    slug: "apple-macbook-pro-14-2021", name: "MacBook Pro 14-inch (2021)", brand: "Apple", match: /MacBook Pro 14″ \(2021\)/i, chip: "Apple M1 Pro or M1 Max",
+    kind: "14-inch laptop",
+    ram: "Up to 64 GB", ramNote: "Built in: up to 32 GB with the M1 Pro, up to 64 GB with the M1 Max. It can't be changed later.", ramUpgradable: "no",
+    ssd: "SSD, 512 GB to 8 TB", ssdNote: "Apple sold it with 512 GB to 8 TB.",
+    charger: "67 or 96 W", chargerNote: "Apple lists a 67 W or 96 W USB-C power adapter, depending on the chip. It also has a MagSafe port.", battery: "70 Wh", batteryNote: "Built in.",
+    screen: "14.2″ Liquid Retina XDR", weight: "1.6 kg", win11: "macOS 27", win11Note: "It's on Apple's list for macOS 27.",
+    source: { label: "Apple technical specifications", url: "https://support.apple.com/kb/SP854?locale=en_US" },
+    repair: "macbook-repair-toronto", family: "macbook-pro-toronto", tips: [],
+  },
+  {
+    slug: "apple-macbook-pro-16-2019", name: "MacBook Pro 16-inch (Intel, 2019)", brand: "Apple", match: /MacBook Pro 16″ \(Intel\)/i, chip: "Intel Core i7 or i9",
+    kind: "16-inch laptop",
+    ram: "Up to 64 GB", ramNote: "Built in. It can't be changed later, so pick the size you need when you buy.", ramUpgradable: "no",
+    ssd: "SSD, 512 GB to 8 TB", ssdNote: "Apple sold it with 512 GB to 8 TB.",
+    charger: "USB-C, 96 W", chargerNote: "Apple's 96 W USB-C power adapter.", battery: "100 Wh", batteryNote: "Built in.",
+    screen: "16″ Retina", weight: "2.0 kg", win11: "macOS Tahoe (26)", win11Note: "It isn't on Apple's list for macOS 27.",
+    source: { label: "Apple technical specifications", url: "https://support.apple.com/en-us/111932" },
+    repair: "macbook-repair-toronto", family: "macbook-pro-toronto", tips: [],
+  },
 ];
 
 export const guideBySlug = (slug: string) => MODEL_GUIDES.find((g) => g.slug === slug);
@@ -308,6 +390,14 @@ export const guideFor = (name: string) => MODEL_GUIDES.find((g) => g.match.test(
 
 export function guideFaq(g: ModelGuide): [string, string][] {
   const up = { yes: "Yes.", no: "No.", depends: "It depends on the version." }[g.ramUpgradable];
+  if (g.brand === "Apple") return [
+    [`What is the maximum memory on the ${g.name}?`, `${g.ram}. ${g.ramNote}`],
+    [`What storage does the ${g.name} have?`, g.ssdNote],
+    [`What is the newest macOS for the ${g.name}?`, `${g.win11}. ${g.win11Note}`],
+    ...(g.battery === "None" ? [] : [["How big is the battery?", `${g.battery}. ${g.batteryNote}`], ["Which charger does it use?", g.chargerNote]] as [string, string][]),
+    ...g.tips,
+    ["Can you repair mine?", "Yes. Send a picture of the problem and the model name. You get a price before any work starts. We serve Toronto and the GTA, and you can drop off in East York."],
+  ];
   return [
     [`What is the maximum RAM on the ${g.name}?`, `${g.ram}. ${g.ramNote}`],
     [`Can I upgrade the RAM on the ${g.name}?`, `${up} ${g.ramNote} We do RAM and SSD upgrades in East York: send a picture and you get a price before any work starts.`],

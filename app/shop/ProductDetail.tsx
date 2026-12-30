@@ -185,7 +185,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
             {model && (
               <Link href={`/models/${model.slug}`} className="guidebox">
                 <span className="eb">Specs and upgrades</span>
-                <b>{model.name} specs: max RAM, SSD and charger</b>
+                <b>{model.name} specs: {model.brand === "Apple" ? "max memory and newest macOS" : "max RAM, SSD and charger"}</b>
                 <span className="lnk">See the specs <Icon name="arrow" size={16} /></span>
               </Link>
             )}

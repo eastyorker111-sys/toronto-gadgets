@@ -29,6 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await find(params);
   // People searching for specs are often about to buy, so Google shows them the price of ours too.
   const low = lowestPrice(g);
+  if (g.brand === "Apple") return {
+    title: { absolute: `${g.name} Specs: Max Memory & Newest macOS${low ? ` | From ${low}` : ""}` },
+    description: `${low ? `In stock in Toronto from ${low}, 15-day warranty. ` : ""}${g.name}: ${g.ram.replace(/^Up/, "up")} of memory, ${g.screen} screen, ${g.weight.replace(/^From/, "from")}, runs up to ${g.win11}. Checked against Apple's own pages.`,
+    alternates: { canonical: `${SITE}/models/${g.slug}` },
+  };
   return {
     title: { absolute: low ? `${g.name} Specs & Max RAM | From ${low}, Toronto` : `${g.name} Specs: Max RAM, SSD Slots, Charger & Weight` },
     description: `${low ? `In stock in Toronto from ${low}, 15-day warranty. ` : ""}${g.name} specs: ${g.ram} RAM, ${/SSD$/.test(g.ssd) ? g.ssd.toLowerCase().replace("ssd", "SSD") : `${g.ssd} SSD`}, ${g.charger} charger, ${g.battery} battery, ${g.weight.replace(/^From/, "from")}. Checked against the ${g.brand} spec sheet.${low ? "" : " Upgrades and repairs in Toronto."}`,
@@ -45,18 +50,20 @@ export default async function ModelGuidePage({ params }: Props) {
   const faq = guideFaq(g);
   const repair = REPAIR_PAGES.find((r) => r.slug === g.repair);
   const url = `${SITE}/models/${g.slug}`;
-  const facts: [string, string, string][] = [
+  const mac = g.brand === "Apple";
+  const topic = mac ? "max memory and newest macOS" : "max RAM, SSD and charger";
+  const facts = ([
     ["Max RAM", g.ram, g.ramNote],
     ["SSD", g.ssd, g.ssdNote],
     ["Charger", g.charger, g.chargerNote],
     ["Battery", g.battery, g.batteryNote],
-    ["Windows 11", g.win11, g.win11Note],
+    [mac ? "Newest macOS" : "Windows 11", g.win11, g.win11Note],
     ["Screen and weight", g.screen, g.weight],
-  ];
+  ] as [string, string, string][]).filter(([, v]) => v !== "None");
   const compares = comparesFor(g.slug);
   const others = MODEL_GUIDES.filter((o) => o.slug !== g.slug && o.brand === g.brand);
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name} specs: max RAM, SSD and charger`, url, inLanguage: "en-CA",
+    { "@context": "https://schema.org", "@type": "TechArticle", headline: `${g.name} specs: ${topic}`, url, inLanguage: "en-CA",
       about: { "@type": "Thing", name: g.name },
       author: { "@id": `${SITE}/#organization` }, publisher: { "@id": `${SITE}/#organization` }, isBasedOn: g.source.url, dateModified: "2026-12-22" },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -73,11 +80,11 @@ export default async function ModelGuidePage({ params }: Props) {
       <header className="shell gd-head">
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/models">Model guides</Link></nav>
-          <h1>{g.name} specs: max RAM, SSD and charger</h1>
-          <p className="gd-dek">A {g.kind}. Specs checked against {g.brand}&apos;s own sheet. We sell tested ones with a 15-day warranty, and upgrade or repair yours in East York.</p>
+          <h1>{g.name} specs: {topic}</h1>
+          <p className="gd-dek">A {g.kind}. Specs checked against {g.brand}&apos;s own {mac ? "pages" : "sheet"}. We sell tested ones with a 15-day warranty, and {mac ? "" : "upgrade or "}repair yours in East York.</p>
           <div className="acts">
             {list.length > 0 && <a className="mbtn" href="#stock">{list.length === 1 ? "Buy ours" : `See our ${list.length}`}, from {lowestPrice(g)}</a>}
-            <Link className={list.length > 0 ? "mbtn o" : "mbtn"} href={`/repairs/${g.repair}#quote`}>Fix or upgrade yours →</Link>
+            <Link className={list.length > 0 ? "mbtn o" : "mbtn"} href={`/repairs/${g.repair}#quote`}>{mac ? "Fix yours" : "Fix or upgrade yours"} →</Link>
           </div>
         </div>
         {hero && heroImg ? (
@@ -98,7 +105,7 @@ export default async function ModelGuidePage({ params }: Props) {
       </section>
 
       <section className="shell gd-shop" id="stock">
-        <div className="kick"><span>{list.length ? `${g.name} in stock now` : `No ${g.name} in stock right now`}</span><Link href={g.family ? `/used/${g.family}` : "/shop"}>See similar laptops →</Link></div>
+        <div className="kick"><span>{list.length ? `${g.name} in stock now` : `No ${g.name} in stock right now`}</span><Link href={g.family ? `/used/${g.family}` : "/shop"}>See similar {g.battery === "None" ? "iMacs" : "laptops"} →</Link></div>
         {groups.length > 0
           ? <div className="product-grid">{groups.map(({ p, options }, i) => <ProductCard key={p.id} p={p} options={options} priority={i < 2} />)}</div>
           : <p className="us-empty">We get them in often. <Link href={`/request?model=${encodeURIComponent(g.name)}`}>Ask us to find one</Link>, or <Link href="/find">see what fits you</Link>.</p>}
@@ -106,8 +113,8 @@ export default async function ModelGuidePage({ params }: Props) {
 
       <section className="shell mg-help">
         <div>
-          <h2>Upgrade or repair your {g.name}</h2>
-          <p>{g.ramUpgradable === "no" ? "The memory is fixed, but the SSD, battery, screen, keyboard and charging port can be replaced." : "We add RAM, fit a bigger SSD and copy your files, or fix the screen, battery, keyboard and charging port."} Send a picture of the problem and the model label. You get a price before any work starts.</p>
+          <h2>{mac ? "Repair" : "Upgrade or repair"} your {g.name}</h2>
+          <p>{mac ? "Broken screen, slow, or won't turn on? We'll take a look." : g.ramUpgradable === "no" ? "The memory is fixed, but the SSD, battery, screen, keyboard and charging port can be replaced." : "We add RAM, fit a bigger SSD and copy your files, or fix the screen, battery, keyboard and charging port."} Send a picture of the problem and the model label. You get a price before any work starts.</p>
         </div>
         <div className="mg-help-acts">
           <Link className="mbtn c" href={`/repairs/${g.repair}#quote`}>{repair ? repair.title : "Get a quote"} →</Link>
@@ -130,7 +137,7 @@ export default async function ModelGuidePage({ params }: Props) {
       <section className="shell us-more">
         <div className="kick"><span>More {g.brand} model guides</span><Link href="/models">All models →</Link></div>
         <div className="us-links">{others.map((o) => <Link key={o.slug} href={`/models/${o.slug}`}>{o.name}</Link>)}</div>
-        <p className="mag-note">Toronto Gadgets is an independent shop in East York, Toronto, not affiliated with {g.brand}. Specs come from {g.brand}&apos;s published spec sheet; versions differ, so we check your unit before any upgrade.{list.length ? ` Prices from ${money(Math.min(...list.map((i) => i.price)))}.` : ""}</p>
+        <p className="mag-note">Toronto Gadgets is an independent shop in East York, Toronto, not affiliated with {g.brand}. Specs come from {g.brand}&apos;s published spec sheet; versions differ, so we check your unit before any {mac ? "repair" : "upgrade"}.{list.length ? ` Prices from ${money(Math.min(...list.map((i) => i.price)))}.` : ""}</p>
       </section>
     </div>
   );

@@ -9,19 +9,21 @@ import "../used/used.css";
 import "./models.css";
 
 const SITE = "https://torontogadgets.com";
-const TITLE = "ThinkPad, Dell & Surface Specs: Max RAM, SSD Slots, Weight";
+const TITLE = "ThinkPad, Dell, HP & Mac Specs: Max RAM, SSD, Weight";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
-  description: `Max RAM, SSD slots, charger and weight for ${MODEL_GUIDES.length} ThinkPad, Dell and Surface models, side by side. See if yours can take more memory. From the makers' own spec sheets.`,
+  description: `Max RAM, SSD slots, charger and weight for ${MODEL_GUIDES.length} ThinkPad, Dell, HP, Surface and Mac models, side by side. See if yours can take more memory. From the makers' own spec sheets.`,
   alternates: { canonical: `${SITE}/models` },
 };
 
-const BRANDS = [["Lenovo", "Lenovo ThinkPad"], ["Dell", "Dell Latitude, Precision and Pro Max"], ["Microsoft", "Microsoft Surface"]] as const;
+const BRANDS = [["Lenovo", "Lenovo ThinkPad"], ["Dell", "Dell Latitude, Precision and Pro Max"], ["HP", "HP EliteBook and Elite x360"], ["Microsoft", "Microsoft Surface"], ["Apple", "iMac and MacBook Pro"]] as const;
 const MORE_RAM = { yes: "Yes", no: "No, it's built in", depends: "Depends on the version" } as const;
 
+// The questions below are about laptops you can open up, so Macs are left out of the answers.
+const PCS = MODEL_GUIDES.filter((g) => g.brand !== "Apple");
 const names = (list: ModelGuide[]) => list.map((g) => g.name).join(", ");
-const where = (test: (g: ModelGuide) => boolean) => names(MODEL_GUIDES.filter(test));
+const where = (test: (g: ModelGuide) => boolean) => names(PCS.filter(test));
 
 // Every answer is worked out from the checked facts in model-guides.ts, so it stays right when a model is added.
 const FAQ: [string, string][] = [
@@ -48,9 +50,9 @@ export default function ModelsIndex() {
       <header className="shell us-index-head">
         <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/repairs">Repairs</Link></nav>
         <h1>How much RAM can your laptop take?</h1>
-        <p className="gd-dek">Find your ThinkPad, Dell or Surface below. You&apos;ll see the most memory it can take, its SSD slots, the charger it needs and what it weighs. We took these from each maker&apos;s own documents.</p>
+        <p className="gd-dek">Find your ThinkPad, Dell, HP, Surface or Mac below. You&apos;ll see the most memory it can take, its SSD slots, the charger it needs and what it weighs. We took these from each maker&apos;s own documents.</p>
         <p className="us-help"><Link className="tg-btn" href="/repairs/ssd-ram-upgrade-toronto#ask">Ask about an upgrade</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
-        <nav className="us-links mg-jump" aria-label="Jump to a brand"><a href="#lenovo">ThinkPad</a><a href="#dell">Dell</a><a href="#microsoft">Surface</a></nav>
+        <nav className="us-links mg-jump" aria-label="Jump to a brand"><a href="#lenovo">ThinkPad</a><a href="#dell">Dell</a><a href="#hp">HP</a><a href="#microsoft">Surface</a><a href="#apple">Mac</a></nav>
       </header>
       {BRANDS.map(([brand, label]) => (
         <section key={brand} className="shell mg-specs" id={brand.toLowerCase()}>
@@ -97,7 +99,7 @@ export default function ModelsIndex() {
           <Link href="/used/used-dell-laptops-toronto">Used Dell laptops</Link>
           <Link href="/used/surface-pro-toronto">Used Surface Pro</Link>
         </div>
-        <p className="mag-note">Versions of the same model can differ, so we check yours before any upgrade. Toronto Gadgets is an independent shop, not affiliated with Lenovo, Dell or Microsoft.</p>
+        <p className="mag-note">Versions of the same model can differ, so we check yours before any upgrade. Toronto Gadgets is an independent shop, not affiliated with Lenovo, Dell, HP, Microsoft or Apple.</p>
       </section>
     </div>
   );
