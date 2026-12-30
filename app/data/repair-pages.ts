@@ -3,6 +3,12 @@ export type RepairPage = {
   slug: string; art: string; title: string; short: string; intro: string; models: string;
   /** Page title in search results, and the name of each problem the way people search for it (same order as problems). */
   seo: string; heads: string[];
+  /** Search result text, when the intro plus our areas isn't the best summary. */
+  desc?: string;
+  /** Free checks to try before paying for a repair. */
+  first?: { title: string; steps: string[] };
+  /** "Which one do you have?" table: heading, line under it, column names, rows. */
+  find?: { title: string; note: string; cols: string[]; rows: string[][] };
   problems: [string, string][]; check: [string, string]; faq: [string, string][];
 };
 
@@ -69,9 +75,10 @@ export const REPAIR_PAGES: RepairPage[] = [
   },
   {
     slug: "ipad-repair-toronto", art: "phones", title: "iPad and tablet repair", short: "iPad repair",
-    intro: "iPad screen repair, weak batteries and loose charging ports. iPad, iPad Air, iPad mini, iPad Pro, Samsung and other tablets.",
+    intro: "Cracked iPad, weak battery or a port that won't charge? Tell us which iPad you have, and you'll know the price before any work starts.",
+    desc: "Cracked iPad screen, weak battery or won't charge? Tell us your model and get a price before any work starts. House calls and pick-up across Toronto, or drop off in East York.",
     models: "All iPad sizes, Samsung Galaxy Tab and Microsoft Surface. The model is in Settings, General, About.",
-    seo: "iPad Repair Toronto: Screen & Battery",
+    seo: "iPad Repair Toronto: Price First, We Come to You",
     heads: ["iPad screen repair", "iPad display replacement", "iPad battery replacement", "iPad charging port repair", "iPad buttons and speakers", "School tablet repair"],
     problems: [
       ["Cracked glass", "Sharp edges or touch that doesn't respond."],
@@ -81,17 +88,42 @@ export const REPAIR_PAGES: RepairPage[] = [
       ["Buttons and speakers", "Stuck power button or no sound."],
       ["School tablets", "Several to fix at once? Ask for one price."],
     ],
-    check: ["Glass or display?", "On some iPads the glass is a separate part, on others it's joined to the display. That changes the price, so the exact model helps."],
+    first: { title: "Try this first, it's free", steps: [
+      "Won't charge? Look in the port with a light. Lint packs in tight. Then try another cable and charger.",
+      "Frozen or black? Force a restart. With a Home button, hold Home and the top button. Without one, press volume up, press volume down, then hold the top button until the Apple logo shows.",
+      "Touch acting up? Take off the case and screen protector, wipe the screen dry and try again.",
+      "Screen lifting at the edge? Stop there. It may be a swollen battery. Turn it off, don't charge it, and call us.",
+    ] },
+    find: { title: "Which iPad do you have?", note: "Look for the A-number in small print on the back, or in Settings, General, About (tap Model Number). When glass and display are two parts, cracked glass is usually the smaller job. When they're joined, they're changed as one piece.", cols: ["iPad", "A-number", "Glass and display"], rows: [
+      ["iPad (A16), 2025", "A3354, A3355, A3356", "Two parts"],
+      ["iPad 10th gen, 2022", "A2696, A2757, A2777, A3162", "Two parts"],
+      ["iPad 9th gen, 2021", "A2602, A2603, A2604, A2605", "Two parts"],
+      ["iPad 8th gen, 2020", "A2270, A2428, A2429, A2430", "Two parts"],
+      ["iPad 7th gen, 2019", "A2197, A2198, A2200", "Two parts"],
+      ["iPad 6th gen, 2018", "A1893, A1954", "Two parts"],
+      ["iPad 5th gen, 2017", "A1822, A1823", "Two parts"],
+      ["iPad Air 4 and 5", "A2316, A2324, A2325, A2072, A2588, A2589, A2591", "Joined"],
+      ["iPad Air 3, 2019", "A2152, A2123, A2153, A2154", "Joined"],
+      ["iPad Air 11 and 13-inch", "All models", "Joined"],
+      ["iPad mini 5 and 6", "A2133, A2124, A2125, A2126, A2567, A2568, A2569", "Joined"],
+      ["iPad mini 2024 and 2026", "A2993, A2995, A2996, A3595, A3596, A3597", "Joined"],
+      ["iPad Pro, every size", "All models", "Joined"],
+      ["Older than these", "Send us the number", "We'll check it for you"],
+    ] },
+    check: ["Not sure what's broken?", "Take one photo of the front with the screen on and one of the small print on the back. Send us both on WhatsApp or by text, and we'll work it out with you."],
     faq: [
+      ["Are you an Apple Store?", "No. We're an independent shop, not authorized by Apple. If your iPad is still under Apple's warranty or AppleCare+, ask Apple first, because it may cost you less there. If not, get our price and compare."],
+      ["Do you fix Samsung tablets too?", "Yes. Send us the model of your Galaxy Tab (it starts with SM) and a picture, and we'll check the part before you travel."],
       ["Is it worth fixing an old iPad?", "Sometimes a newer used one makes more sense. We'll give you the repair price so you can compare."],
       ["Do you fix Surface tablets?", "Yes, ask us. Some Surface models are glued shut and harder to open, so we check the exact model first."],
     ],
   },
   {
     slug: "samsung-phone-repair-toronto", art: "phones", title: "Samsung phone repair", short: "Samsung repair",
-    intro: "Samsung screen repair, batteries, charging ports and cameras for the Galaxy S, Note, A and Z series.",
+    intro: "Cracked Galaxy, tired battery or a phone that won't charge? Tell us the model, and you'll know the price before any work starts.",
+    desc: "Cracked Samsung screen, weak battery or won't charge? Tell us your Galaxy model and get a price before any work starts. House calls and pick-up across Toronto, or drop off in East York.",
     models: "The model number is in Settings, About phone. It starts with SM.",
-    seo: "Samsung Phone Repair Toronto: Screen & Battery",
+    seo: "Samsung Phone Repair Toronto: Price First, We Come to You",
     heads: ["Samsung screen repair", "Samsung battery replacement", "Samsung charging port repair", "Samsung back glass and camera repair", "Samsung speaker and mic repair", "Galaxy Z Fold and Flip repair"],
     problems: [
       ["Cracked or black screen", "Green lines, dark spots or dead touch."],
@@ -101,8 +133,22 @@ export const REPAIR_PAGES: RepairPage[] = [
       ["No sound or mic", "People can't hear you, or you can't hear them."],
       ["Folding phones", "Ask us first. Parts depend on the model."],
     ],
-    check: ["Run a quick test", "Open the Samsung Members app and look for Diagnostics. It tests the battery, touch screen, speakers and cameras."],
+    first: { title: "Try this first, it's free", steps: [
+      "Water drop icon? The port is wet. Unplug the cable, gently shake the water out and leave it for an hour or two. Don't push anything into the port. A wireless charger still works once the phone is dry.",
+      "Touch not answering? Hold the side key and volume down together for more than 7 seconds to restart. Then take off the screen protector and try again.",
+      "Not sure what's wrong? Open the Samsung Members app, tap Support, then Get started. It tests the battery, touch screen, speakers and cameras.",
+      "Back swollen or lifting? Turn the phone off, don't charge it, and call us.",
+    ] },
+    find: { title: "Which Galaxy do you have?", note: "The model is in Settings, About phone. It starts with SM. Send us that number and we can check the right part.", cols: ["Galaxy", "Good to know before a repair", "What to send us"], rows: [
+      ["Galaxy S and Note", "Many have an OLED screen that's joined to the glass, so both are changed together.", "SM number and a photo of the screen turned on"],
+      ["Galaxy A", "Screens differ a lot from one A model to the next.", "SM number first, it matters most here"],
+      ["Galaxy Z Fold and Flip", "The inside and outside screens are different parts.", "Which screen is hurt, and a photo of it open"],
+      ["Galaxy Tab", "We look at Samsung tablets too, not only phones.", "SM number and a photo of the front"],
+    ] },
+    check: ["Save your photos first", "If the screen still works, open Settings, Accounts and backup, and back up before the repair. If you can't see or touch anything, tell us and we'll go through the options with you."],
     faq: [
+      ["Are you a Samsung service centre?", "No. We're an independent shop, not authorized by Samsung. If your phone is still under Samsung's warranty and it isn't damaged, ask Samsung first, because it may be covered. If not, get our price and compare."],
+      ["Do you fix Samsung tablets?", "Yes. Send us the model of your Galaxy Tab and a picture, and we'll check the part before you travel."],
       ["Why does a Samsung screen cost more than some others?", "Many Galaxy phones use an OLED screen that is replaced as one piece with the glass. We'll give you the exact price for your model."],
       ["Will I lose my photos?", "A screen or battery change doesn't normally touch your files, but please back up first if the phone still turns on."],
     ],

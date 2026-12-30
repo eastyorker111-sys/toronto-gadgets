@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
   return {
     title: { absolute: `${p.seo} | Toronto Gadgets` },
-    description: `${p.intro} House calls, pick-up and drop-off across Toronto and the GTA.`,
+    description: p.desc ?? `${p.intro} House calls, pick-up and drop-off across Toronto and the GTA.`,
     alternates: { canonical: `${SITE}/repairs/${p.slug}` },
     openGraph: { type: "website", siteName: "Toronto Gadgets", url: `${SITE}/repairs/${p.slug}`, title: `${p.title} in Toronto`, description: p.intro, images: [p.slug.includes("-screen-repair-")
       ? { url: `${SITE}/repairs/screen-repair-card.jpg`, width: 1200, height: 900, alt: "Cracked screen? Toronto Gadgets repairs phone, tablet and laptop screens" }
@@ -85,6 +85,17 @@ export default async function RepairDevicePage({ params }: Props) {
         {(p.slug === "ssd-ram-upgrade-toronto" || p.slug === "laptop-repair-toronto") && <p>Have a ThinkPad, Dell or Surface? <Link href="/models" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>See how much RAM your laptop can take →</Link></p>}
         {jobs.length > 0 && <div className="us-links rp-jobs">{jobs.map((j) => <Link key={j.slug} href={`/repairs/${j.slug}`}>{j.title} →</Link>)}</div>}
       </section>
+
+      {p.find && (
+        <section className={p.find.rows.length > 6 ? "shell rp-find long" : "shell rp-find"}>
+          <h2>{p.find.title}</h2>
+          <p>{p.find.note}</p>
+          <table>
+            <thead><tr>{p.find.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>{p.find.rows.map(([name, ...rest]) => <tr key={name}><th scope="row">{name}</th>{rest.map((c, i) => <td key={c} data-col={p.find!.cols[i + 1]}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </section>
+      )}
 
       {p.first && (
         <section className="shell rp-first">

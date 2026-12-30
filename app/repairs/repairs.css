@@ -157,3 +157,13 @@
 .rp-first li{counter-increment:f;display:grid;grid-template-columns:44px 1fr;align-items:start;font-size:17px;line-height:1.5}
 .rp-first li::before{content:counter(f);font-family:var(--font-display),Georgia,serif;font-size:36px;line-height:.9;font-weight:600}
 @media (max-width:600px){.rp-first ol{grid-template-columns:1fr}}
+/* "Which one do you have?" table */
+.rp-find{padding-top:44px}
+.rp-find h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(28px,3.4vw,42px);line-height:1.15;margin:0 0 10px;color:var(--teal)}
+.rp-find>p{max-width:68ch;margin:0 0 18px;font-size:17px;line-height:1.6}
+.rp-find table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+.rp-find th,.rp-find td{text-align:start;vertical-align:top;padding:12px 18px 12px 0;border-top:var(--line)}
+.rp-find thead th{border-top:0;font-size:14px;opacity:.8}
+.rp-find tbody th{font-weight:600;width:26%}
+@media(max-width:700px){.rp-find thead{display:none}.rp-find tr{display:block;border-top:var(--line);padding:12px 0}.rp-find tbody th,.rp-find td{display:block;width:auto;border:0;padding:2px 0}.rp-find td::before{content:attr(data-col) ": ";font-weight:600}}
+@media(max-width:700px){.rp-find.long tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:9px 0}.rp-find.long td:nth-child(2){grid-area:2/1/3/3;font-size:14px;opacity:.85}.rp-find.long td:nth-child(3){font-weight:600}.rp-find.long td::before{content:none}}
