@@ -636,5 +636,13 @@
   "video": "/daily/TG-123-033754f3.mp4",
   "thumb": "/daily/TG-123-033754f3-v.jpg",
   "seconds": 11
+ },
+ "TG-124": {
+  "share": "/share/TG-124-e60885a8.jpg",
+  "card": "/daily/TG-124-b56a1052.jpg",
+  "cardBytes": 141964,
+  "video": "/daily/TG-124-b56a1052.mp4",
+  "thumb": "/daily/TG-124-b56a1052-v.jpg",
+  "seconds": 11
  }
 }
