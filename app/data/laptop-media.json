@@ -6,11 +6,11 @@
   "share": "/share/TG-002-9cca8e06.jpg"
  },
  "TG-003": {
-  "share": "/share/TG-003-80dcae1d.jpg",
-  "card": "/daily/TG-003-a702c5c6.jpg",
-  "cardBytes": 143548,
-  "video": "/daily/TG-003-a702c5c6.mp4",
-  "thumb": "/daily/TG-003-a702c5c6-v.jpg",
+  "share": "/share/TG-003-da3032bf.jpg",
+  "card": "/daily/TG-003-0981d0c7.jpg",
+  "cardBytes": 152578,
+  "video": "/daily/TG-003-0981d0c7.mp4",
+  "thumb": "/daily/TG-003-0981d0c7-v.jpg",
   "seconds": 11
  },
  "TG-004": {
@@ -105,11 +105,11 @@
   "seconds": 11
  },
  "TG-016": {
-  "share": "/share/TG-016-61826572.jpg",
-  "card": "/daily/TG-016-1a521a90.jpg",
-  "cardBytes": 147014,
-  "video": "/daily/TG-016-1a521a90.mp4",
-  "thumb": "/daily/TG-016-1a521a90-v.jpg",
+  "share": "/share/TG-016-ad848425.jpg",
+  "card": "/daily/TG-016-3bec57c1.jpg",
+  "cardBytes": 156589,
+  "video": "/daily/TG-016-3bec57c1.mp4",
+  "thumb": "/daily/TG-016-3bec57c1-v.jpg",
   "seconds": 11
  },
  "TG-017": {
@@ -124,7 +124,7 @@
   "seconds": 11
  },
  "TG-019": {
-  "share": "/share/TG-019-39a58741.jpg",
+  "share": "/share/TG-019-0fd43346.jpg",
   "card": "/daily/TG-019-ec7b1937.jpg",
   "cardBytes": 157208,
   "video": "/daily/TG-019-ec7b1937.mp4",
@@ -159,11 +159,11 @@
   "seconds": 11
  },
  "TG-024": {
-  "share": "/share/TG-024-c29f9239.jpg",
-  "card": "/daily/TG-024-110da1a8.jpg",
-  "cardBytes": 145267,
-  "video": "/daily/TG-024-110da1a8.mp4",
-  "thumb": "/daily/TG-024-110da1a8-v.jpg",
+  "share": "/share/TG-024-dcc928da.jpg",
+  "card": "/daily/TG-024-5488fa4f.jpg",
+  "cardBytes": 154897,
+  "video": "/daily/TG-024-5488fa4f.mp4",
+  "thumb": "/daily/TG-024-5488fa4f-v.jpg",
   "seconds": 11
  },
  "TG-025": {
@@ -199,7 +199,7 @@
   "seconds": 11
  },
  "TG-029": {
-  "share": "/share/TG-029-459d8d62.jpg",
+  "share": "/share/TG-029-d09d470a.jpg",
   "card": "/daily/TG-029-3365560c.jpg",
   "cardBytes": 162180,
   "video": "/daily/TG-029-3365560c.mp4",
@@ -223,15 +223,15 @@
   "seconds": 11
  },
  "TG-032": {
-  "share": "/share/TG-032-96f0bdb7.jpg",
-  "card": "/daily/TG-032-6826548f.jpg",
-  "cardBytes": 138093,
-  "video": "/daily/TG-032-6826548f.mp4",
-  "thumb": "/daily/TG-032-6826548f-v.jpg",
+  "share": "/share/TG-032-023300a6.jpg",
+  "card": "/daily/TG-032-456dc69e.jpg",
+  "cardBytes": 159301,
+  "video": "/daily/TG-032-456dc69e.mp4",
+  "thumb": "/daily/TG-032-456dc69e-v.jpg",
   "seconds": 11
  },
  "TG-033": {
-  "share": "/share/TG-033-c1482af5.jpg"
+  "share": "/share/TG-033-1191cb73.jpg"
  },
  "TG-034": {
   "share": "/share/TG-034-93df1925.jpg",
@@ -258,11 +258,11 @@
   "seconds": 11
  },
  "TG-037": {
-  "share": "/share/TG-037-dcb6c42d.jpg",
-  "card": "/daily/TG-037-c44a8175.jpg",
-  "cardBytes": 129281,
-  "video": "/daily/TG-037-c44a8175.mp4",
-  "thumb": "/daily/TG-037-c44a8175-v.jpg",
+  "share": "/share/TG-037-927ead86.jpg",
+  "card": "/daily/TG-037-8d9903fb.jpg",
+  "cardBytes": 147403,
+  "video": "/daily/TG-037-8d9903fb.mp4",
+  "thumb": "/daily/TG-037-8d9903fb-v.jpg",
   "seconds": 11
  },
  "TG-038": {
@@ -301,11 +301,11 @@
   "seconds": 11
  },
  "TG-043": {
-  "share": "/share/TG-043-c78a6272.jpg",
-  "card": "/daily/TG-043-b43c16be.jpg",
-  "cardBytes": 154624,
-  "video": "/daily/TG-043-b43c16be.mp4",
-  "thumb": "/daily/TG-043-b43c16be-v.jpg",
+  "share": "/share/TG-043-3101f0ef.jpg",
+  "card": "/daily/TG-043-6c898d16.jpg",
+  "cardBytes": 154295,
+  "video": "/daily/TG-043-6c898d16.mp4",
+  "thumb": "/daily/TG-043-6c898d16-v.jpg",
   "seconds": 11
  },
  "TG-044": {
@@ -628,5 +628,13 @@
  },
  "TG-122": {
   "share": "/share/TG-122-7ec2af48.jpg"
+ },
+ "TG-123": {
+  "share": "/share/TG-123-24b6d33e.jpg",
+  "card": "/daily/TG-123-033754f3.jpg",
+  "cardBytes": 132413,
+  "video": "/daily/TG-123-033754f3.mp4",
+  "thumb": "/daily/TG-123-033754f3-v.jpg",
+  "seconds": 11
  }
 }
