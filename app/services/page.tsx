@@ -158,14 +158,14 @@ export default function ServicesPage() {
       </section>
       <section className="custom-request">
         <div>
-          <h2>Replacing your office laptops?</h2>
+          <h2>Replacing your office computers?</h2>
           <p>
-            We buy used business laptops from companies in Toronto and the GTA.
-            Send the models and how many, and we&apos;ll make you an offer.
+            We buy them, pick them up in Toronto and the GTA, wipe every drive and
+            give you a certificate. Send your list for a written offer.
           </p>
         </div>
         <Link href="/sell-laptops-toronto" className="button">
-          Sell your old laptops →
+          Sell your old office computers →
         </Link>
       </section>
       <section className="custom-request">

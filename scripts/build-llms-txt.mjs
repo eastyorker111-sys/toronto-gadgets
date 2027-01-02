@@ -102,7 +102,7 @@ const lines = [
   "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",
   `- [Business quote](${SITE}/contact#business)`,
   `- [Services](${SITE}/services)`,
-  `- [Sell office laptops](${SITE}/sell-laptops-toronto): we buy used business laptops from companies in Toronto and the GTA; send the models and quantity for an offer`,
+  `- [Sell office computers](${SITE}/sell-laptops-toronto): we buy used business laptops and desktops from companies in Toronto and the GTA, with pickup at the office, every drive wiped and a wipe certificate that lists each drive; send the models and quantity for a written offer`,
   "",
   "## Shop by model",
   ...FAMILIES.map((f) => {
