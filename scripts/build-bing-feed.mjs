@@ -41,10 +41,13 @@ await Promise.all(items.filter(exact).map(async (i) => {
     .composite([{ input: product }]).jpeg({ quality: 88 }).toFile(`public/bing-img/${i.sku}.jpg`);
   photos.set(i.id, `${SITE}/bing-img/${i.sku}.jpg`);
 }));
-const xml = merchantFeed(items.filter((i) => photos.has(i.id)), (c) => LABELS[c] || c, {
+const feed = merchantFeed(items.filter((i) => photos.has(i.id)), (c) => LABELS[c] || c, {
   image: (i) => photos.get(i.id),
   details: false,
   noCode: (i) => i.condition !== "New", // new products do have a barcode number, we just don't have it on file
 });
+// Microsoft refused titles like "Surface Laptop 4, 13.5″" for "Disallowed Special Characters",
+// so this feed writes screen sizes in words: "13.5-inch".
+const xml = feed.replace(/(\d)\s*(?:[″”“]|&quot;)/g, "$1-inch");
 await writeFile("public/bing-shopping-feed.xml", xml);
 console.log(`bing-feed: ${photos.size} of ${items.length} products in the Microsoft feed`);
