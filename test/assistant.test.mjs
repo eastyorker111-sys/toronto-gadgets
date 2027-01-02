@@ -73,6 +73,8 @@ test("the Worker answers ChatGPT", async () => {
   }
   const page = (await rpc("resources/read", { uri: WIDGET_URI })).result.contents[0];
   assert.equal(page.mimeType, "text/html;profile=mcp-app");
+  assert.ok((await rpc("resources/read", { uri: "ui://toronto-gadgets/products-v1.html" })).result, "older addresses still work");
+  assert.equal((await rpc("resources/read", { uri: "ui://x" })).error.code, -32002);
   const found = (await rpc("tools/call", { name: "search_products", arguments: { query: "T14" } })).result.structuredContent;
   assert.equal(found.products[0].price, 600);
 });

@@ -104,8 +104,9 @@ async function answer(m:any,request:Request,env:ShopEnv,ctx?:{waitUntil:(p:Promi
     case 'resources/list': return {resources:[{...RESOURCE,_meta:UI_META}]};
     case 'resources/templates/list': return {resourceTemplates:[]};
     case 'resources/read':
-      if(m.params?.uri!==WIDGET_URI) throw new RpcError(-32002,'Resource not found');
-      return {contents:[{uri:WIDGET_URI,mimeType:MIME,text:WIDGET_HTML,_meta:UI_META}]};
+      // ChatGPT can keep asking for the address it saw first, so older versions get the current page.
+      if(!/^ui:\/\/toronto-gadgets\/products-v\d+\.html$/.test(String(m.params?.uri))) throw new RpcError(-32002,'Resource not found');
+      return {contents:[{uri:m.params.uri,mimeType:MIME,text:WIDGET_HTML,_meta:UI_META}]};
     default: throw new RpcError(-32601,'Method not found');
   }
 }
