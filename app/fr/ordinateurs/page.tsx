@@ -1,3 +1,4 @@
+import { shopLangs } from "../../lib/alternates";
 import type { Metadata } from "next";
 import { shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts
@@ -6,7 +7,7 @@ import FrList from "./FrList";
 export const metadata: Metadata = {
   title: { absolute: "Ordinateurs portables usagés et neufs, livrés partout au Canada | Toronto Gadgets" },
   description: "ThinkPad, Dell, HP et Surface testés à Toronto, garantie de 15 jours. Livraison au Québec et partout au Canada par Postes Canada, avec suivi.",
-  alternates: { canonical: "/fr/ordinateurs", languages: { "en-CA": "/shop", "fr-CA": "/fr/ordinateurs", "x-default": "/shop" } },
+  alternates: { canonical: "/fr/ordinateurs", languages: shopLangs },
 };
 export default function Ordinateurs() {
   return (

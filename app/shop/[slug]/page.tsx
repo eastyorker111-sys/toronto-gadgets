@@ -1,3 +1,4 @@
+import { laptopLangs } from "../../lib/alternates";
 import { notFound } from "next/navigation";
 import "../shop.css";
 import "../tools.css";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${usedPrefix(p)}${pageTitle(p, shopItems)} – ${money(p.price)} | Toronto`,
     description: `${usedPrefix(p)}${kind}${p.specs.length ? ` (${p.specs.join(", ")})` : ""} for sale in Toronto. ${cond}. ${money(p.price)} plus tax. Free Toronto pickup or Canada Post tracked shipping. 15-day warranty.`,
-    alternates: { canonical: `/shop/${p.slug}`, ...(isLaptop(p) ? { languages: { "en-CA": `/shop/${p.slug}`, "fr-CA": `/fr/ordinateurs/${p.slug}`, "x-default": `/shop/${p.slug}` } } : {}) },
+    alternates: { canonical: `/shop/${p.slug}`, ...(isLaptop(p) ? { languages: laptopLangs(p.slug) } : {}) },
     ...(share ? {
       openGraph: { type: "website", siteName: "Toronto Gadgets", locale: "en_CA", url: `/shop/${p.slug}`, title, description: text, images: [{ url: share, width: 1200, height: 630, alt: `${p.name}, ${p.condition}, at Toronto Gadgets` }] },
       twitter: { card: "summary_large_image" as const, title, description: text, images: [share] },

@@ -1,3 +1,4 @@
+import { shopLangs } from "../lib/alternates";
 import Link from "next/link";
 import { Suspense } from "react";
 import "./shop.css";
@@ -12,7 +13,7 @@ import CompareTray from "../compare/CompareTray";
 export const metadata = {
   title: "Laptops for Sale in Toronto: Used Laptops & New Tech | Toronto Gadgets",
   description: "Laptops for sale in Toronto: used ThinkPad, Dell, HP and Surface models we test by hand, plus new headphones, speakers and chargers. 15-day warranty, free pickup or Canada Post tracked shipping across Canada.",
-  alternates: { canonical: "/shop" },
+  alternates: { canonical: "/shop", languages: shopLangs },
 };
 type Family = { slug: string };
 const popular = (FAMILIES as Family[]).filter((f) => familyItems(f, shopItems).length > 0);

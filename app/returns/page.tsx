@@ -1,3 +1,4 @@
+import { warrantyLangs } from "../lib/alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../shop/shop.css";
@@ -5,7 +6,7 @@ import Icon from "../components/Icon";
 export const metadata: Metadata = {
   title: "Warranty & returns | Toronto Gadgets",
   description: "Every item is checked before sale and covered by the Toronto Gadgets 15-day warranty. Email us to arrange a return.",
-  alternates: { canonical: "https://torontogadgets.com/returns" },
+  alternates: { canonical: "https://torontogadgets.com/returns", languages: warrantyLangs },
 };
 const COVERED = [
   <><b>Any device:</b> it won’t turn on or charge.</>,

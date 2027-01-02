@@ -1,10 +1,11 @@
+import { warrantyLangs } from "../../lib/alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "../../components/Icon";
 export const metadata: Metadata = {
   title: { absolute: "Garantie et retours | Toronto Gadgets" },
   description: "Chaque article est vérifié avant la vente et couvert par la garantie Toronto Gadgets de 15 jours. Écrivez-nous pour organiser un retour.",
-  alternates: { canonical: "/fr/garantie", languages: { "en-CA": "/returns", "fr-CA": "/fr/garantie", "x-default": "/returns" } },
+  alternates: { canonical: "/fr/garantie", languages: warrantyLangs },
 };
 const YES = ["Tout appareil : il ne s’allume pas ou ne se recharge pas.", "Ordinateurs portables, tablettes, téléphones et ordinateurs de bureau : l’écran, le clavier, le pavé tactile, le Wi-Fi, les ports, les haut-parleurs ou le stockage cessent de fonctionner.", "Écouteurs, chargeurs, câbles et autres accessoires : l’article ne fait plus son travail, par exemple aucun son, aucune recharge ou aucune connexion."];
 const NO = ["Chutes, liquides ou autres dommages après l’achat, comme un écran brisé ou un dégât d’eau.", "L’usure visible qui correspond à la catégorie d’état de l’article.", "Le vieillissement normal de la batterie.", "Les problèmes de logiciels ou les virus.", "Un changement d’avis."];

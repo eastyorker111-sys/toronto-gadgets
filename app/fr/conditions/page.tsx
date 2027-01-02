@@ -1,3 +1,4 @@
+import { termsLangs } from "../../lib/alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { frMoney } from "../money";
@@ -6,7 +7,7 @@ import { CLASSES } from "../../../shop/shipping.mjs";
 export const metadata: Metadata = {
   title: { absolute: "Conditions de vente | Toronto Gadgets" },
   description: "Conditions d’achat dans la boutique en ligne Toronto Gadgets : prix, paiement, ramassage, livraison par Postes Canada, état, garantie et retours.",
-  alternates: { canonical: "/fr/conditions", languages: { "en-CA": "/terms", "fr-CA": "/fr/conditions", "x-default": "/terms" } },
+  alternates: { canonical: "/fr/conditions", languages: termsLangs },
 };
 const ROWS: [string, "small" | "computer" | "desktop"][] = [["Accessoires", "small"], ["Ordinateurs portables, tablettes, téléphones", "computer"], ["Ordinateurs de bureau", "desktop"]];
 const COLS: [string, "near" | "far" | "north" | "nunavut"][] = [["Ontario et Québec", "near"], ["Autres provinces", "far"], ["Yukon et T.N.-O.", "north"], ["Nunavut", "nunavut"]];

@@ -6,7 +6,7 @@ import { clearUpgrades, removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { dropRef, freshRef, REF_EVENT, type Ref } from "../lib/ref";
 import { FULFILMENT, photo, shopItems, type FulfilmentKey, type ShopItem } from "../lib/shop";
-import { cartText, frUpgrade, type CartLang } from "./fr";
+import { cartText, type CartLang } from "./fr";
 import Icon from "../components/Icon";
 import FollowUs from "../components/FollowUs";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
@@ -29,7 +29,7 @@ type Code = { code: string; kind: "amount" | "percent"; value: number; label: st
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
 export default function CartView({ lang }: { lang?: CartLang }) {
-  const { fr, t, err, money, name, badge, tax: taxName, shop, warranty } = cartText(lang);
+  const { t, err, money, name, badge, tax: taxName, shop, warranty, page, upgrades, quantityOf, left, subtotal, minOrder, incl } = cartText(lang);
   const lines = useCart();
   const { items, live } = useLiveShop();
   const [method, setMethod] = useState<FulfilmentKey>(lang === "fr" ? "ship" : "pickup");
@@ -83,7 +83,7 @@ export default function CartView({ lang }: { lang?: CartLang }) {
     try {
       const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "", benefit: ref?.benefit || "", gift: !!gift }) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d.url) { try { if (fr) sessionStorage.setItem("tg-lang", "fr"); else sessionStorage.removeItem("tg-lang"); } catch {} location.href = d.url; return; }
+      if (r.ok && d.url) { try { if (lang) sessionStorage.setItem("tg-lang", lang); else sessionStorage.removeItem("tg-lang"); } catch {} location.href = d.url; return; }
       if (d.giftGone) setGiftGone(true);
       if (d.fields) setFieldErrors(d.fields);
       if (d.benefit) setRef((old) => old && { ...old, benefit: d.benefit });
@@ -121,21 +121,21 @@ export default function CartView({ lang }: { lang?: CartLang }) {
           const fl = !!live?.float;
           return (
           <div className="cart-line" key={r.variationId}>
-            <Link href={`/shop/${r.slug}`} className={fl ? "th fl" : "th bl"}>{src.startsWith("/") ? <Image src={src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" />}</Link>
+            <Link href={page(r.slug)} className={fl ? "th fl" : "th bl"}>{src.startsWith("/") ? <Image src={src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" />}</Link>
             <div>
-              <h2 className="nm"><Link href={`/shop/${r.slug}`}>{name(r.name)}</Link></h2>
+              <h2 className="nm"><Link href={page(r.slug)}>{name(r.name)}</Link></h2>
               <p>{badge(r.condition)}</p>
-              {r.ups.list.length > 0 && <p className="upg-line"><span>{fr ? "Avec " : "With "}{r.ups.list.map((u) => `${fr ? frUpgrade(u.label) : u.label} (+${money(u.price)})`).join(fr ? " et " : " and ")}</span><button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>{t("Remove upgrade")}</button></p>}
+              {r.ups.list.length > 0 && <p className="upg-line"><span>{upgrades(r.ups.list)}</span><button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>{t("Remove upgrade")}</button></p>}
               {r.ups.missing && <p className="warn">{t("The upgrade you picked isn’t offered any more.")} <button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>{t("Continue without it")}</button></p>}
               <div className="cart-qty">
-                <div className="qty small" role="group" aria-label={fr ? `Quantité de ${name(r.name)}` : `Quantity of ${r.name}`}>
+                <div className="qty small" role="group" aria-label={quantityOf(r.name)}>
                   <button type="button" onClick={() => setQuantity(r.variationId, r.quantity - 1)} aria-label={t("One fewer")}><Icon name="minus" size={14} /></button>
                   <output>{r.quantity}</output>
                   <button type="button" onClick={() => setQuantity(r.variationId, Math.min(5, r.quantity + 1))} disabled={r.quantity >= Math.min(5, r.stock)} aria-label={t("One more")}><Icon name="plus" size={14} /></button>
                 </div>
                 <button type="button" className="linkish" onClick={() => removeLine(r.variationId)}><Icon name="trash" size={14} /> {t("Remove")}</button>
               </div>
-              {r.stock < r.quantity && <p className="warn">{r.stock ? (fr ? `Il en reste ${r.stock}. Veuillez réduire la quantité.` : `Only ${r.stock} left. Please lower the quantity.`) : t("This item just sold out. Please remove it.")}</p>}
+              {r.stock < r.quantity && <p className="warn">{r.stock ? left(r.stock) : t("This item just sold out. Please remove it.")}</p>}
             </div>
             <strong>{money(r.price * r.quantity)}</strong>
           </div>
@@ -165,7 +165,7 @@ export default function CartView({ lang }: { lang?: CartLang }) {
           {field("firstName", "First name", "given-name")}
           {field("lastName", "Last name", "family-name")}
           {field("email", "Email", "email", "email", true)}
-          {!fr && <div className="f wide"><FollowUs /></div>}
+          {!lang && <div className="f wide"><FollowUs /></div>}
           {field("phone", "Phone", "tel", "tel", true)}
           {method !== "pickup" && (<>
             {field("address", "Street address", "address-line1", "text", true)}
@@ -189,13 +189,13 @@ export default function CartView({ lang }: { lang?: CartLang }) {
       </div>
       <aside className="summary">
         <h2>{t("Order summary")}</h2>
-        <div className="row first"><span>{fr ? "Sous-total" : "Subtotal"} ({rows.reduce((n, r) => n + r.quantity, 0)} {fr ? "art." : rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
+        <div className="row first"><span>{subtotal(rows.reduce((n, r) => n + r.quantity, 0))}</span><span>{money(sub)}</span></div>
         <div className="row"><span>{method === "ship" ? `${t("Canada Post, tracked")} (${cust.province}, ${t(zoneLabel)})` : t("Pickup in Toronto")}</span><span>{fee ? money(fee) : t("Free")}</span></div>
         {gift && <div className="row"><span>{t("Free gift:")} {name(gift.name)}</span><span>{t("Free")}</span></div>}
         {code && (off ? (
-          <div className="row code-on"><span>Code <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></span><span>−{money(off)}</span></div>
+          <div className="row code-on"><span>{t("Code")} <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></span><span>−{money(off)}</span></div>
         ) : (
-          <p className="code-note">Code <b>{code.code}</b> {fr ? `sert pour les commandes de ${money(MIN_ORDER)} ou plus.` : `works on orders of ${money(MIN_ORDER)} or more.`} <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></p>
+          <p className="code-note">{t("Code")} <b>{code.code}</b> {minOrder(money(MIN_ORDER))} <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></p>
         ))}
         <div className="row"><span>{taxName(taxRate.label)}</span><span>{money(tax)}</span></div>
         <div className="row total"><span>{t("Total")}</span><span>{money(sub + fee - off + tax)}</span></div>
@@ -218,12 +218,12 @@ export default function CartView({ lang }: { lang?: CartLang }) {
           <li><Icon name="shield" size={16} /><span>{t("15-day Toronto Gadgets warranty (our own, not the manufacturer’s).")} <Link href={warranty}>{t("See what’s covered")}</Link></span></li>
           <li><Icon name="bench" size={16} /><span>{t("Every device tested by hand")}</span></li>
           <li><Icon name="chat" size={16} /><span>{t("Questions? WhatsApp or info@torontogadgets.com")}</span></li>
-          {!fr && <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>}
+          {!lang && <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>}
         </ul>
       </aside>
       </div>
       <div className="tg-sticky cart-sticky">
-        <div><b>{money(sub + fee - off + tax)}</b><span>incl. {taxName(taxRate.name)}</span></div>
+        <div><b>{money(sub + fee - off + tax)}</b><span>{incl(taxName(taxRate.name))}</span></div>
         <a className="tg-btn" href="#details">{t("Checkout")}</a>
       </div>
     </div>

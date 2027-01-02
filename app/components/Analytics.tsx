@@ -65,6 +65,16 @@ export default function Analytics() {
       <div><button type="button" onClick={() => choose("rejected")}>Non merci</button><button type="button" onClick={() => choose("accepted")}>Accepter</button></div>
     </section>
   );
+  const zh = /^\/zh\/(hans|hant)\//.exec(pathname)?.[1];
+  if (zh && !blocked && !storageError) {
+    const t = (a: string, b: string) => (zh === "hant" ? b : a);
+    return (
+      <section className="cookie-bar" aria-label={t("Cookie 选择", "Cookie 選擇")}>
+        <p>{t("可以统计访问次数吗？", "可以統計瀏覽次數嗎？")}<span className="long">{t("使用 Google Analytics，没有广告。", "使用 Google Analytics，沒有廣告。")}</span> <a href="/privacy">{t("详情（英文）", "詳情（英文）")}</a></p>
+        <div><button type="button" onClick={() => choose("rejected")}>{t("不用了", "不用了")}</button><button type="button" onClick={() => choose("accepted")}>{t("可以", "可以")}</button></div>
+      </section>
+    );
+  }
   return (
     <section className="cookie-bar" aria-label="Cookie choices">
       <p>

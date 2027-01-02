@@ -1,3 +1,4 @@
+import { termsLangs } from "../lib/alternates";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "../shop/shop.css";
@@ -7,7 +8,7 @@ import { CLASSES, ZONES } from "../../shop/shipping.mjs";
 export const metadata: Metadata = {
   title: "Terms of sale | Toronto Gadgets",
   description: "Terms for buying from the Toronto Gadgets online shop: prices, payment, pickup and Canada Post shipping, condition, warranty and returns.",
-  alternates: { canonical: "https://torontogadgets.com/terms" },
+  alternates: { canonical: "https://torontogadgets.com/terms", languages: termsLangs },
 };
 export default function Terms() {
   return (

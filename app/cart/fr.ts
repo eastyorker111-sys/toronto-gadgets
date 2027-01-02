@@ -1,9 +1,12 @@
 // French words for the cart (/fr/panier). The English text is the key, so a line that isn't here yet
 // simply stays in English. `cartText(undefined)` gives the English cart.
-import { conditionBadge, money } from "../lib/shop";
+import { conditionBadge, money, shopItems } from "../lib/shop";
+import { zhCart, type Zh } from "./zh";
 import { frMoney } from "../fr/money";
 // @ts-ignore plain JS module shared with the build scripts
-import { frCondition, frName } from "../../shop/french.mjs";
+import { frCondition, frName, frPath } from "../../shop/french.mjs";
+// @ts-ignore plain JS module shared with the build scripts
+import { isLaptop } from "../../shop/specs.mjs";
 /** "32 GB memory" -> "32 Go de mémoire", "1 TB SSD" -> "SSD de 1 To" */
 export const frUpgrade = (label: string) => label.replace(/^(.+) SSD$/, "SSD de $1").replace(/ memory$/, " de mémoire").replace(/\bGB\b/g, "Go").replace(/\bTB\b/g, "To");
 const FR: Record<string, string> = {
@@ -51,11 +54,14 @@ const FR: Record<string, string> = {
   "That code has already been used. Each code works once.": "Ce code a déjà été utilisé. Chaque code sert une seule fois.", "Codes can’t be checked right now. Please try again.": "Impossible de vérifier les codes pour le moment. Veuillez réessayer.",
   "Couldn’t check the code. Check your connection and try again.": "Impossible de vérifier le code. Vérifiez votre connexion et réessayez.",
 };
-export type CartLang = "fr" | undefined;
+export type CartLang = "fr" | Zh | undefined;
+/** The product page in the shopper's language; only laptops have one. */
+const pageOf = (path: (i: { slug: string }) => string) => (slug: string): string => (shopItems.some((i) => i.slug === slug && isLaptop(i)) ? path({ slug }) : `/shop/${slug}`);
+/** Every word of the cart. Chinese lives in ./zh.ts with the same fields. */
 export function cartText(lang: CartLang) {
+  if (lang && lang !== "fr") return zhCart(lang, pageOf);
   const fr = lang === "fr";
   return {
-    fr,
     t: (s: string) => (fr && FR[s]) || s,
     /** A message from the server: one we can't say in French becomes a general French one. */
     err: (s: string) => (!fr ? s : FR[s] || (s ? "Vérifiez les articles et les quantités de votre panier, puis réessayez ou écrivez-nous." : "")),
@@ -63,6 +69,13 @@ export function cartText(lang: CartLang) {
     name: (s: string): string => (fr ? frName(s) : s),
     badge: (s: string): string => (fr ? frCondition(s).label : conditionBadge(s)),
     tax: (s: string) => (fr ? s.replace("GST", "TPS").replace("HST", "TVH").replace(/\((\d+)%\)/, "($1 %)") : s),
+    upgrades: (list: { label: string; price: number }[]) => `${fr ? "Avec " : "With "}${list.map((u) => `${fr ? frUpgrade(u.label) : u.label} (+${(fr ? frMoney : money)(u.price)})`).join(fr ? " et " : " and ")}`,
+    quantityOf: (n: string) => (fr ? `Quantité de ${frName(n)}` : `Quantity of ${n}`),
+    left: (n: number) => (fr ? `Il en reste ${n}. Veuillez réduire la quantité.` : `Only ${n} left. Please lower the quantity.`),
+    subtotal: (n: number) => (fr ? `Sous-total (${n} art.)` : `Subtotal (${n} ${n === 1 ? "item" : "items"})`),
+    minOrder: (m: string) => (fr ? `sert pour les commandes de ${m} ou plus.` : `works on orders of ${m} or more.`),
+    incl: (s: string) => `incl. ${s}`,
+    page: fr ? pageOf(frPath) : (slug: string) => `/shop/${slug}`,
     shop: fr ? "/fr/ordinateurs" : "/shop",
     warranty: fr ? "/fr/garantie" : "/returns#warranty",
   };

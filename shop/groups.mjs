@@ -6,9 +6,9 @@ import { zoneOf } from './shipping.mjs';
 import { counts } from './refs.mjs';
 
 export const BENEFITS = {
-  none: { label: 'No benefit', line: '', fr: '' },
-  'free-near': { label: 'Free delivery in Ontario and Quebec', line: 'Free Canada Post delivery in Ontario and Quebec.', fr: 'Livraison gratuite par Postes Canada en Ontario et au Québec.' },
-  'free-ship': { label: 'Free delivery across Canada', line: 'Free Canada Post delivery across Canada.', fr: 'Livraison gratuite par Postes Canada partout au Canada.' },
+  none: { label: 'No benefit', line: '', fr: '', zh: ['', ''] },
+  'free-near': { label: 'Free delivery in Ontario and Quebec', line: 'Free Canada Post delivery in Ontario and Quebec.', fr: 'Livraison gratuite par Postes Canada en Ontario et au Québec.', zh: ['安大略省和魁北克省免费送货（加拿大邮政）。', '安大略省及魁北克省免費送貨（加拿大郵政）。'] },
+  'free-ship': { label: 'Free delivery across Canada', line: 'Free Canada Post delivery across Canada.', fr: 'Livraison gratuite par Postes Canada partout au Canada.', zh: ['全加拿大免费送货（加拿大邮政）。', '全加拿大免費送貨（加拿大郵政）。'] },
 };
 export const GROUP_START = 'free-near';
 export const readBenefit = (v) => (typeof v === 'string' && Object.hasOwn(BENEFITS, v) ? v : 'none');

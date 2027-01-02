@@ -1,3 +1,4 @@
+import { laptopLangs } from "../../../lib/alternates";
 import { notFound } from "next/navigation";
 import { shopItems, type ShopItem } from "../../../lib/shop";
 import { frMoney } from "../../money";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     title: { absolute: `${frTitle(p)} | Toronto Gadgets` },
     description: `${frKind(p)} ${frName(p.name)} (${frSpecs(p).join(", ")}). ${frCondition(p.condition).label}. ${frMoney(p.price)} plus taxes. Garantie de 15 jours. Livraison partout au Canada par Postes Canada.`,
-    alternates: { canonical: frPath(p), languages: { "en-CA": `/shop/${p.slug}`, "fr-CA": frPath(p), "x-default": `/shop/${p.slug}` } },
+    alternates: { canonical: frPath(p), languages: laptopLangs(p.slug) },
   };
 }
 export default async function Page({ params }: Props) {

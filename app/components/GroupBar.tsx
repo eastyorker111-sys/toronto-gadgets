@@ -15,13 +15,14 @@ export default function GroupBar() {
     addEventListener(REF_EVENT, show);
     return () => removeEventListener(REF_EVENT, show);
   }, []);
-  const fr = usePathname().startsWith("/fr/");
+  const path = usePathname(), fr = path.startsWith("/fr/"), zh = /^\/zh\/(hans|hant)\//.exec(path)?.[1];
+  const say = (en: string, french: string, hans: string, hant: string) => (fr ? french : zh ? (zh === "hant" ? hant : hans) : en);
   if (!group) return null;
   const extra = BENEFITS[readBenefit(group.benefit) as keyof typeof BENEFITS];
   return (
     <aside className="tg-group" aria-label="Your group">
-      <p><b>{fr ? "Bienvenue" : "Welcome"}, {group.name}.</b> {fr ? extra.fr : extra.line}</p>
-      <button type="button" onClick={dropRef}>{fr ? "Pas votre groupe?" : "Not your group?"}</button>
+      <p><b>{say("Welcome, ", "Bienvenue, ", "欢迎，", "歡迎，")}{group.name}{zh ? "。" : "."}</b> {say(extra.line, extra.fr, extra.zh[0], extra.zh[1])}</p>
+      <button type="button" onClick={dropRef}>{say("Not your group?", "Pas votre groupe?", "不是您的团体？", "不是您的團體？")}</button>
     </aside>
   );
 }

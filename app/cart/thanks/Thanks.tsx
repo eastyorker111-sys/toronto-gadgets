@@ -31,15 +31,29 @@ function showReviewOptIn(s: Survey) {
 }
 export default function Thanks() {
   const [number, setNumber] = useState("");
-  const [fr, setFr] = useState(false); // set by the French cart just before paying
+  const [lang, setLang] = useState(""); // "fr", "hans" or "hant": set by that cart just before paying
   useEffect(() => {
     clearCart();
-    try { if (sessionStorage.getItem("tg-lang") === "fr") { setFr(true); sessionStorage.removeItem("tg-lang"); } } catch {}
+    try { setLang(sessionStorage.getItem("tg-lang") || ""); sessionStorage.removeItem("tg-lang"); } catch {}
     // Square sends buyers back with ?orderId=…; ask the shop for the order number (this also emails the order to us).
     const id = new URLSearchParams(location.search).get("orderId");
     if (id) fetch(`/api/shop/order?orderId=${encodeURIComponent(id)}`, { cache: "no-store" }).then((r) => r.json()).then((d) => { if (d?.number) setNumber(d.number); if (d?.paid && d?.survey) showReviewOptIn(d.survey); }).catch(() => {});
   }, []);
-  if (fr) return (
+  if (lang === "hans" || lang === "hant") {
+    const t = (a: string, b: string) => (lang === "hant" ? b : a);
+    return (
+      <div className="shell cart-empty rise" lang={`zh-${lang === "hant" ? "Hant" : "Hans"}`}>
+        <span className="thanks-tick"><Icon name="check" size={34} /></span>
+        <h1>{t("感谢您的订单", "多謝您的訂單")}</h1>
+        {number && <p className="order-no">{t("您的订单号是", "您的訂單編號是")} <strong>#{number}</strong></p>}
+        <p>{t("Square 已把收据发到您的电邮。我们很快会用短信或 WhatsApp 跟您确认自取或送货。", "Square 已把收據發到您的電郵。我們很快會用短訊或 WhatsApp 跟您確認自取或送貨。")}</p>
+        <p>{t("有问题？请致电或用 WhatsApp 联系：", "有問題？請致電或用 WhatsApp 聯絡：")}<a href="tel:+14372376895">+1 (437) 237-6895</a></p>
+        <p className="spread"><strong>{t("把好意传下去", "把好意傳開去")}</strong>{t("我们用心对待每一台设备。试用之后，告诉大家您的体验：", "我們用心對待每一部機。試用之後，告訴大家您的體驗：")}<a href={REVIEW_URL} target="_blank" rel="noopener noreferrer">{t("在 Google 上评价我们", "在 Google 上評價我們")}</a></p>
+        <Link className="button" href={`/zh/${lang}/laptops`}>{t("返回笔记本电脑", "返回手提電腦")}</Link>
+      </div>
+    );
+  }
+  if (lang === "fr") return (
     <div className="shell cart-empty rise" lang="fr-CA">
       <span className="thanks-tick"><Icon name="check" size={34} /></span>
       <h1>Merci pour votre commande</h1>
