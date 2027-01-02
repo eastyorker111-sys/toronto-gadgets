@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { allGuides, extraBusiness, guideProducts } from "./all-guides";
+import GoogleFavourite from "../components/GoogleFavourite";
 import "../shop/shop.css";
 import "../magazine.css";
 import "./guides.css";
@@ -66,6 +67,8 @@ export default function GuidesHub() {
           );
         })}
       </section>
+
+      <GoogleFavourite />
 
       <section className="shell gd-more">
         <div className="kick"><span>For business buyers</span><Link href="/contact#business">Get a quote →</Link></div>

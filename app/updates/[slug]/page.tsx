@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { longDate, updates } from "../all";
+import GoogleFavourite from "../../components/GoogleFavourite";
 import "../../magazine.css";
 import "../../blog/guides.css";
 import "../updates.css";
@@ -59,6 +60,7 @@ export default async function UpdatePage({ params }: Props) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="up-pic" src={u.image} alt={u.alt} width={1080} height={1080} fetchPriority="high" />
       </article>
+      <GoogleFavourite />
       {more.length > 0 && (
         <section className="shell gd-more">
           <div className="kick"><span>More updates</span><Link href="/updates">All updates →</Link></div>

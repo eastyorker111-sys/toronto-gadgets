@@ -1,0 +1,6 @@
+.gfav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:36px 0 12px;padding:18px 22px;border:1px solid rgba(41,59,59,.35);border-radius:16px;color:#293b3b}
+.gfav p{flex:1 1 300px;margin:0;font-size:16px;line-height:1.5}
+.gfav a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 18px;border:1.5px solid #293b3b;border-radius:999px;color:#293b3b;font-size:15px;font-weight:600;line-height:1.25;text-decoration:none}
+.gfav a:hover{background:#293b3b;color:#fff}
+.gfav svg{flex:none}
+@media (max-width:600px){.gfav{padding:18px}.gfav a{width:100%;justify-content:center}}

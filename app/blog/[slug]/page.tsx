@@ -8,6 +8,7 @@ import { allGuides, extraBusiness, guideImage, guideProducts, videoAlt } from ".
 import { LANG_GUIDES, LANG_TOPICS, langOf, topicAlternates } from "../../data/language-guides";
 import ProductCard from "../../shop/ProductCard";
 import CompareTray from "../../compare/CompareTray";
+import GoogleFavourite from "../../components/GoogleFavourite";
 import "../../shop/shop.css";
 import "../../shop/tools.css";
 import "../../magazine.css";
@@ -138,6 +139,8 @@ export default async function GuidePage({ params }: Props) {
           {g.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
         </section>
       )}
+
+      <GoogleFavourite />
 
       <section className="shell gd-more">
         <div className="kick"><span>Keep reading</span><Link href="/blog">All guides →</Link></div>

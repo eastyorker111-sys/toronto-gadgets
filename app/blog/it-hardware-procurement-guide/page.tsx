@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import GoogleFavourite from "../../components/GoogleFavourite";
 
 export const metadata: Metadata = {
   title:
@@ -275,6 +276,7 @@ export default function ProcurementGuidePage() {
           </div>
         </div>
       </article>
+      <GoogleFavourite />
     </>
   );
 }

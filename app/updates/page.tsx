@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { longDate, updates } from "./all";
+import GoogleFavourite from "../components/GoogleFavourite";
 import "../magazine.css";
 import "../blog/guides.css";
 import "./updates.css";
@@ -44,6 +45,7 @@ export default function UpdatesPage() {
           </Link>
         ))}
       </section>
+      <GoogleFavourite />
     </div>
   );
 }
