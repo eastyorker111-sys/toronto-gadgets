@@ -31,6 +31,7 @@ export default function Footer() {
             <Link href="/used">Used laptops</Link>
             <Link href="/school-laptops">Laptops by school program</Link>
             <Link href="/request">Find it for me</Link>
+            <Link href="/student-funding">Student funding quotes</Link>
             <Link href="/cart">Cart</Link>
           </div>
           <div>

@@ -1,0 +1,16 @@
+.sf .gd-head{grid-template-columns:1fr}
+.sf-acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.sf-list{list-style:none;padding:0;margin:0}
+.sf-list li{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto;gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(41,59,59,.35)}
+.sf-im img{width:110px;height:90px;object-fit:contain;display:block}
+.sf-list h3{font-size:20px;line-height:1.25;margin:0 0 4px}
+.sf-list p{margin:0;font-size:16px;line-height:1.45}
+.sf-list .sf-price{font-weight:700;font-size:20px;text-align:right}
+.sf-price small{display:block;font-weight:400;font-size:14px}
+.sf-note{max-width:44em;margin:0 0 20px;font-size:17px;line-height:1.6}
+@media (max-width:760px){
+  .sf-list li{grid-template-columns:80px minmax(0,1fr);gap:10px 16px}
+  .sf-im img{width:80px;height:70px}
+  .sf-list .sf-price{grid-column:2;text-align:left}
+  .sf-list .tg-btn{grid-column:1/-1;justify-content:center}
+}
