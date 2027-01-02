@@ -1,5 +1,5 @@
 // Laptops with 32GB of memory or more, and the price of buying that memory new.
-// Used by /32gb-laptops and by the page title and heading of each such laptop. The Google feed title is separate.
+// Used by /32gb-laptops and by the page title and heading of each such laptop, and by the Google feed title.
 import { isLaptop, readSpecs } from "./specs.mjs";
 
 export const bigMemory = (item) => isLaptop(item) && (readSpecs(item).ram ?? 0) >= 32;

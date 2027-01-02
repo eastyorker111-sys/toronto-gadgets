@@ -95,7 +95,10 @@ export function pageTitle(item, items) {
 }
 
 export function productTitle(item) {
-  const specs = item.specs.filter((s) => !/^we confirm/i.test(s)).slice(0, 3).join(", ");
+  // 32GB or more goes right after the name, as on the page title, because that is what people search for.
+  const big = memoryWords(item);
+  const first = item.specs.filter((s) => !/^we confirm/i.test(s)).slice(0, 3);
+  const specs = [big, ...(big ? first.filter((s) => !/\d ?GB RAM\b/i.test(s)) : first)].filter(Boolean).join(", ");
   const cond = conditionWords(item.condition);
   return [nameWithKind(item) + (specs ? `, ${specs}` : ""), cond && cond !== "New" ? cond : ""].filter(Boolean).join(" – ").slice(0, 150);
 }
