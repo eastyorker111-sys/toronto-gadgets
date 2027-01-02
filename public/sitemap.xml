@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://torontogadgets.com/find</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-computer-programming</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-computer-programming-and-analysis</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-computer-systems-technician</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-web-development</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-it-project-management</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-predictive-analytics</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-wireless-network-infrastructure</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-business</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-business-administration-management</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-project-management</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-nursing-bscn</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-practical-nursing</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-early-childhood-education</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-social-service-worker</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-police-foundations</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-civil-engineering-technology</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-architecture-construction-engineering</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/conestoga-mechanical-engineering-design</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/uoft-daniels-architecture</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/uoft-scarborough</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/tmu-interior-design</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/tmu-online-learning</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/waterloo-engineering</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/waterloo-civil-engineering</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/waterloo-environmental-geological-engineering</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/waterloo-pharmacy</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/centennial-cybersecurity</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/centennial-networking-technician</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/centennial-office-administration-executive</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/george-brown-construction-civil</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/seneca-computer-programming</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/durham-college-computer-programming</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/durham-college-computer-systems-technology</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/durham-college-business-fundamentals</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/durham-college-project-management</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-engineering</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-computer-science</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-networking-it-security</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-commerce-technology-management</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-health-sciences</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/school-laptops/ontario-tech-social-science-humanities</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://torontogadgets.com/</loc><lastmod>2026-09-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://torontogadgets.com/servers</loc><lastmod>2026-09-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://torontogadgets.com/laptops</loc><lastmod>2026-09-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>

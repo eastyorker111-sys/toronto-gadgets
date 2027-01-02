@@ -38,6 +38,7 @@ export default function Finder() {
       <section className="find-panel">
         <h1>Find <em>your</em> laptop.</h1>
         <p className="lead">Three taps. We show what fits from what’s on our shelf today.</p>
+        <p className="find-school">Buying for college or university? <Link href="/school-laptops">Pick your program</Link> instead.</p>
         <div className="qs">
           {KEYS.map((k) => (
             <fieldset key={k}>

@@ -29,6 +29,7 @@ export default function Footer() {
             <Link href="/shop">Everything</Link>
             {DEPARTMENTS.map((d) => <Link key={d.key} href={`/shop?dept=${d.key}`}>{d.label}</Link>)}
             <Link href="/used">Used laptops</Link>
+            <Link href="/school-laptops">Laptops by school program</Link>
             <Link href="/request">Find it for me</Link>
             <Link href="/cart">Cart</Link>
           </div>
