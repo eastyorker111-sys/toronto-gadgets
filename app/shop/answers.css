@@ -1,0 +1,7 @@
+/* Questions and answers on computer pages (app/shop/LaptopAnswers.tsx). */
+.pdp-answers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:44px;margin-top:64px;border-top:1.5px solid var(--dark);padding-top:26px}
+.pdp-answers h2{font-size:clamp(32px,3.4vw,44px);line-height:1.05;margin:0 0 12px}
+.pdp-answers>div:first-child p{margin:0;color:var(--muted);max-width:24em}.pdp-answers>div:first-child a{text-decoration:underline}
+.pdp-answers .faq-section summary{min-height:44px;padding:16px 0;font-weight:600;font-size:16.5px}
+.pdp-answers .faq-section details p{font-size:15.5px;line-height:1.6;max-width:62ch;padding:0 32px 20px 0}
+@media(max-width:860px){.pdp-answers{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:44px}}

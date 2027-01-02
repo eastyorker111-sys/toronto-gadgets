@@ -51,7 +51,7 @@ function specTiles(p: ShopItem, ups: Upgrade[] = []): { label: string; value: st
     s.screen && { label: "Screen", value: `${s.screen}″`, note: s.touch ? "Touch screen" : s.screen <= 14.5 ? "Easy to carry" : "Room to work" },
   ].filter((t): t is { label: string; value: string; note: string } => !!t);
 }
-export default function ProductDetail({ initial }: { initial: ShopItem }) {
+export default function ProductDetail({ initial, children }: { initial: ShopItem; children?: React.ReactNode }) {
   const { items } = useLiveShop();
   const p = items.find((i) => i.id === initial.id) || initial;
   const [qty, setQty] = useState(1);
@@ -207,6 +207,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           </div>
         )}
       </section>
+      {children}
       <p className="reseller-note">Sold by Toronto Gadgets, an independent reseller. Not affiliated with or endorsed by {brand || "any brand"}.</p>
       {related.length > 0 && <><h2 className="related-title">You might also like</h2>
       <section className="tg-grid four">{related.map((x) => <ProductCard key={x.id} p={x} />)}</section></>}

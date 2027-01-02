@@ -3,6 +3,7 @@ import "../shop.css";
 import "../tools.css";
 import "../product.css";
 import ProductDetail from "../ProductDetail";
+import LaptopAnswers from "../LaptopAnswers";
 import { catLabel, grade, money, shopItems } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the build scripts
 import { productJsonLd, breadcrumbJsonLd, nameWithKind, pageTitle, usedPrefix } from "../../../shop/google.mjs";
@@ -40,7 +41,7 @@ export default async function Product({ params }: { params: Promise<{ slug: stri
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <ProductDetail initial={p} />
+      <ProductDetail initial={p}><LaptopAnswers item={p} /></ProductDetail>
     </>
   );
 }

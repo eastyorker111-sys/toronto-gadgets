@@ -1,0 +1,55 @@
+// Maker facts for computers that have no owner page in app/data/model-guides.ts (that file always wins).
+// Used only by shop/laptop-answers.mjs. Read on 2027-01-02 from the sheet named in `source`.
+// A fact the sheet doesn't give is left out, and then the question is simply not asked.
+const SLIM = "Lenovo's rectangular slim-tip charger.";
+const MS11 = "Microsoft lists it as able to run Windows 11.";
+const psref = (line, id) => `https://psrefstuff.lenovo.com/syspool/Sys/PDF/${line}/${id}/${id}_Spec.pdf`;
+
+export const LAPTOP_FACTS = [
+  { match: /ThinkPad T14 Gen 1\b/i, brand: "Lenovo", ramUpgradable: "yes", ramNote: "8 GB or 16 GB is soldered to the board, plus one DDR4 slot that takes up to 32 GB.",
+    ssd: "1 × M.2", ssdNote: "One drive, up to 2 TB.", charger: "USB-C, 45 or 65 W", chargerNote: "Lenovo shipped 45 W and 65 W USB-C chargers.",
+    battery: "50 Wh", weight: "From 1.49 kg", win11: "Yes, it can", win11Note: "Its 10th-gen Intel chip meets Windows 11's processor requirement.", source: psref("ThinkPad", "ThinkPad_T14_Gen_1_Intel") },
+  { match: /ThinkPad P53\b/i, brand: "Lenovo", ramUpgradable: "yes", ramNote: "Four DDR4 slots, up to 128 GB.",
+    charger: "Slim tip, 170 or 230 W", chargerNote: SLIM, battery: "90 Wh", weight: "From 2.5 kg", win11: "Yes, it can", win11Note: "Lenovo shipped it with Windows 10. Its 9th-gen Intel chip meets Windows 11's processor requirement.", source: psref("ThinkPad", "ThinkPad_P53") },
+  { match: /ThinkPad P73\b/i, brand: "Lenovo", ramUpgradable: "yes", ramNote: "Four DDR4 slots, up to 128 GB.",
+    ssd: "2 × M.2 2280", ssdNote: "Two M.2 slots, up to 2 TB each, plus room for a 2.5-inch drive.", charger: "Slim tip, 170 or 230 W", chargerNote: SLIM,
+    battery: "99 Wh", weight: "3.4 kg", win11: "Yes, it can", win11Note: "Lenovo shipped it with Windows 10. Its 9th-gen Intel chip meets Windows 11's processor requirement.", source: psref("ThinkPad", "ThinkPad_P73") },
+  { match: /ThinkPad P16 Gen 1\b/i, brand: "Lenovo", ramUpgradable: "yes", ramNote: "Four DDR5 slots, up to 128 GB.",
+    ssd: "2 × M.2 2280", ssdNote: "Two PCIe 4.0 slots.", charger: "Slim tip, 170 or 230 W", chargerNote: SLIM,
+    battery: "94 Wh", weight: "From 2.95 kg", win11: "Yes", win11Note: "Lenovo lists Windows 11 for this model.", source: psref("ThinkPad", "ThinkPad_P16_Gen_1") },
+  { match: /ThinkPad X13 2-in-1 Gen 5\b/i, brand: "Lenovo", ramUpgradable: "no", ramNote: "It's soldered to the board, so pick the size you need when you buy.",
+    ssd: "1 × M.2 2280", ssdNote: "One PCIe 4.0 slot.", charger: "USB-C, 45 or 65 W", chargerNote: "Lenovo lists 45 W and 65 W USB-C chargers.",
+    battery: "41 or 54.7 Wh", weight: "From 1.20 kg", win11: "Yes", win11Note: "Lenovo lists Windows 11 for this model.", source: psref("ThinkPad", "ThinkPad_X13_2_in_1_Gen_5") },
+  { match: /IdeaPad Gaming 3\b/i, chip: /10th gen|i[57]-10/i, brand: "Lenovo", ramUpgradable: "yes", ramNote: "Two DDR4 slots, nothing soldered.",
+    ssd: "1 × M.2", ssdNote: "One M.2 slot, plus room for a 2.5-inch drive.", charger: "Slim tip, 135 W", chargerNote: SLIM,
+    battery: "45 Wh", weight: "2.2 kg", win11: "Yes, it can", win11Note: "Lenovo shipped it with Windows 10. Its 10th-gen Intel chip meets Windows 11's processor requirement.",
+    ports: "Two USB-A, one USB-C (for data only), HDMI, an Ethernet jack for wired internet and a headphone jack.", source: psref("IdeaPad", "IdeaPad_Gaming_3_15IMH05") },
+  { match: /EliteBook 850 G6\b/i, brand: "HP", ramUpgradable: "yes", ramNote: "Two DDR4 slots you can get to, nothing soldered.",
+    ssd: "M.2", ssdNote: "HP sold it with drives up to 2 TB.", charger: "45 or 65 W", chargerNote: "HP lists 45 W and 65 W chargers, including USB-C ones.",
+    battery: "56 Wh", weight: "From 1.78 kg", win11: "Yes, it can", win11Note: "HP shipped it with Windows 10. Its 8th-gen Intel chip meets Windows 11's processor requirement.", source: "HP EliteBook 850 G6 QuickSpecs c06308184" },
+  { match: /EliteBook 850 G8\b/i, brand: "HP", ramUpgradable: "yes", ramNote: "Two DDR4 slots, up to 64 GB.",
+    ssd: "M.2", ssdNote: "HP sold it with drives up to 2 TB.", charger: "45 or 65 W", chargerNote: "HP lists 45 W and 65 W chargers, with a round plug or USB-C.",
+    battery: "56 Wh", weight: "From 1.69 kg", win11: "Yes, it can", win11Note: "HP shipped it with Windows 10. Its 11th-gen Intel chip meets Windows 11's processor requirement.", source: "https://www.rackfinity.com/content/EB850G8-QuickSpecs.pdf" },
+  { match: /ZBook Fury 15 G8\b/i, brand: "HP", ramUpgradable: "yes", ramNote: "Four DDR4 slots, up to 128 GB with a Core processor.",
+    charger: "120, 150 or 200 W", chargerNote: "It depends on the graphics card. Use the wattage that matches yours.",
+    battery: "94 Wh", weight: "From 2.35 kg", win11: "Yes", win11Note: "HP lists Windows 11 for this model.", source: "https://content.etilize.com/Manufacturer-Brochure/1071741359.pdf; slots: kingston.com model 103536" },
+  { match: /ZBook Power G9\b/i, brand: "HP", ramUpgradable: "yes", ramNote: "Two DDR5 slots, nothing soldered.",
+    charger: "120 or 150 W", chargerNote: "150 W with an NVIDIA card, 120 W without one.",
+    battery: "83 Wh", weight: "From 1.93 kg", win11: "Yes", win11Note: "HP lists Windows 11 for this model.", source: "https://content.etilize.com/Additional-pdf1/1073142723.pdf" },
+  { match: /ZBook Power G7\b/i, brand: "HP", ramUpgradable: "yes", ramNote: "Two DDR4 slots, up to 64 GB.",
+    ssd: "2 × M.2", ssdNote: "Up to two M.2 drives.", charger: "120 or 150 W", chargerNote: "150 W with an NVIDIA card, 120 W without one.",
+    battery: "83 Wh", weight: "From 1.9 kg", win11: "Yes, it can", win11Note: "HP shipped it with Windows 10. Its 10th-gen Intel chip meets Windows 11's processor requirement.", source: "HP ZBook Power G7 QuickSpecs DA-16680" },
+  { match: /Dell Pro 16 Plus\b/i, brand: "Dell", // memory left out: it is soldered on some versions and not on others
+    ssd: "1 × M.2 2230/2280", ssdNote: "One SSD slot.", charger: "USB-C, 60 to 100 W", chargerNote: "Dell lists 60 W, 65 W and 100 W USB-C chargers.",
+    battery: "45 or 55 Wh", weight: "From 1.84 kg", win11: "Yes", win11Note: "Dell lists Windows 11 for this model.", source: "Dell Pro 16 Plus PB16250 owner's manual" },
+  { match: /Surface Laptop 3\b/i, brand: "Microsoft", charger: "Surface Connect or USB-C", chargerNote: "It charges with the Surface charger or a USB-C charger.",
+    weight: "From 1.27 kg for the 13.5-inch size", win11: "Yes", win11Note: MS11, ports: "One USB-C, one USB-A, a headphone jack and the Surface Connect port.", source: "https://support.microsoft.com/surface/models/surface-laptop-3-specs-and-features" },
+  { match: /Surface Laptop 4\b/i, brand: "Microsoft", charger: "Surface Connect or USB-C", chargerNote: "It charges with the Surface charger or a USB-C charger.",
+    win11: "Yes", win11Note: MS11, ports: "One USB-C, one USB-A, a headphone jack and the Surface Connect port.", source: "https://support.microsoft.com/surface/models/surface-laptop-4-features" },
+  { match: /Surface Laptop 8\b/i, brand: "Microsoft", charger: "Surface Connect or USB-C", chargerNote: "It charges either way. For fast charging, use a charger of 60 W or more.",
+    ssd: "Removable SSD", ssdNote: "Microsoft lists a removable SSD (256 GB to 1 TB).", weight: "1.35 kg", win11: "Yes", win11Note: "Microsoft ships it with Windows 11 Pro.",
+    ports: "Two USB-C (Thunderbolt 4), one USB-A, a headphone jack and the Surface Connect port.", source: "https://www.microsoft.com/en-ca/surface/business/compare-devices (13.8-inch, 8th edition)" },
+  { match: /Surface Pro 6\b/i, brand: "Microsoft", charger: "Surface Connect", chargerNote: "It uses the Surface charger that snaps on the side. It has no USB-C port.",
+    weight: "From 770 g without the keyboard", win11: "Yes", win11Note: MS11, ports: "One full-size USB-A, a Mini DisplayPort for a monitor, a headphone jack, the Surface Connect port and a microSD card reader.", source: "https://support.microsoft.com/surface/models/surface-pro-6-specs-and-features" },
+  { match: /Surface Pro \(5th Gen\)/i, brand: "Microsoft", win11: "No", win11Note: "Microsoft doesn't list this model for Windows 11, so it stays on Windows 10.", source: "https://support.microsoft.com/surface/drivers-firmware/which-surface-devices-can-be-upgraded-to-windows-11" },
+];
