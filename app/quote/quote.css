@@ -74,7 +74,7 @@
 /* Phones: the quote sits under the list, so a bar keeps the total in reach until you get there. */
 .qt-mini{display:none}
 .qt-paper{scroll-margin-top:96px}
-@media (max-width:960px){.qt-mini{display:flex;justify-content:space-between;align-items:center;gap:12px;order:0;position:sticky;top:84px;z-index:5;grid-row:1;min-height:52px;padding:0 18px;border-radius:16px;background:var(--teal);color:var(--champ);font-size:15px;box-shadow:0 16px 24px -16px rgba(28,41,41,.7)}}
+@media (max-width:960px){.qt-mini{display:flex;justify-content:space-between;align-items:center;gap:12px;position:fixed;left:14px;right:84px;bottom:20px;z-index:20;min-height:52px;padding:6px 16px;border-radius:16px;background:var(--teal);color:var(--champ)!important;font-size:14px;line-height:1.25;box-shadow:0 16px 24px -12px rgba(28,41,41,.8)}}
 @media (max-width:960px){.qt-main{grid-template-columns:minmax(0,1fr)}.qt-paper{position:static;max-height:none}}
 @media (max-width:600px){
   .qt-list li{grid-template-columns:60px minmax(0,1fr) auto;gap:10px}
