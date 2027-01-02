@@ -13,6 +13,7 @@ import { DEPARTMENTS } from "../lib/shop";
 
 const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/shop", "Everything"], ["/used", "Used laptops"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
 const BUSINESS: [string, string][] = [
+  ["/quote", "Instant quote (PDF)"],
   ["/contact#business", "Get a business quote"],
   ["/contact?mode=custom#business", "Request your own item"],
   ["/services", "Sourcing services"],

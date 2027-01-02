@@ -9,6 +9,7 @@ import {sweepReviewAsks} from './reviews';
 import {handleWatch,sweepWatches} from './watch';
 import {handleRepairQuote} from './repair-quote';
 import {handleContact} from './contact';
+import {handleQuote} from './quote';
 import {handleWanted,sweepWanted} from './wanted';
 import {sweepFormLimits} from './form-guard';
 import {dailyFeed} from './daily';
@@ -33,6 +34,7 @@ export default {
       :pathname==='/api/watch'?await handleWatch(request,env)
       :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
       :pathname==='/api/request'?await handleWanted(request,env)
+      :pathname==='/api/quote'?await handleQuote(request,env)
       :pathname==='/api/contact'?await handleContact(request,env)
       :pathname.startsWith('/api/ref/')?await handleRefs(request,env)
       :pathname==='/api/partner'?await handlePartner(request,env)

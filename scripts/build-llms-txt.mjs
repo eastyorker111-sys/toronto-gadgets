@@ -55,6 +55,7 @@ const lines = [
   `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac, home and business desktop repairs, data recovery, RAM and SSD upgrades, quotes by picture, IT setup for businesses`,
   `- [Warranty](${SITE}/returns): 15-day warranty`,
   `- [Find it for me](${SITE}/request): tell us a device we don't have, and we email you when we find one`,
+  `- [Instant quote](${SITE}/quote): pick laptops from live stock and download a dated, numbered PDF quote with tax shown, for offices, non-profits, grant applications, schools and students`,
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",
