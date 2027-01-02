@@ -1,6 +1,7 @@
 // Turns shop products into OpenAI's product feed format, so ChatGPT can show them.
 // Spec: https://developers.openai.com/commerce/specs/file-upload/products (read 2027-01-02).
 import { SITE, brandOf, googleCondition, googleImages, productDescription, productTitle, productUrl } from "./google.mjs";
+import { codesOf, validGtin } from "./product-codes.mjs";
 
 const CATEGORY = {
   "Business laptops": "Electronics > Computers > Laptops",
@@ -25,12 +26,15 @@ export function leaveOut(item) {
  * (left out means "not stated", never "free"). accepts_returns is left out too: /returns covers defects only. */
 export function feedRow(item) {
   const [image, ...more] = googleImages(item);
+  const { mpn, gtin } = codesOf(item) || {};
   return {
     item_id: item.sku || item.id,
     title: productTitle(item),
     description: productDescription(item),
     url: productUrl(item),
     brand: brandOf(item.name),
+    ...(mpn ? { mpn } : {}),
+    ...(gtin ? { gtin: String(gtin) } : {}),
     seller_name: "Toronto Gadgets",
     seller_url: SITE,
     image_url: image,
@@ -65,6 +69,7 @@ export function feedErrors(rows) {
     if (!/\.(jpe?g|png)$/i.test(r.image_url || "")) bad("photo is not a JPEG or PNG");
     if (!["in_stock", "out_of_stock"].includes(r.availability)) bad("availability");
     if (!/^\d+\.\d{2} CAD$/.test(r.price) || parseFloat(r.price) <= 0) bad(`price ${r.price}`);
+    if (r.gtin !== undefined && !validGtin(r.gtin)) bad(`gtin ${r.gtin}`);
     if (!["new", "used"].includes(r.condition)) bad("condition");
   }
   return errors;

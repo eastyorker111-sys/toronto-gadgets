@@ -27,7 +27,7 @@ test("items without a brand, an exact model or a real photo stay out", () => {
 
 test("mistakes are caught", () => {
   const r = rows[0];
-  for (const broken of [{ price: "$5" }, { price: "0.00 CAD" }, { brand: "" }, { availability: "yes" }, { url: "/shop/x" }, { condition: "" }, { image_url: "https://a.ca/x.webp" }])
+  for (const broken of [{ price: "$5" }, { price: "0.00 CAD" }, { brand: "" }, { availability: "yes" }, { url: "/shop/x" }, { condition: "" }, { gtin: "012345678900" }, { image_url: "https://a.ca/x.webp" }])
     assert.ok(feedErrors([{ ...r, ...broken }]).length, JSON.stringify(broken));
   assert.ok(feedErrors([r, r]).length);
 });
