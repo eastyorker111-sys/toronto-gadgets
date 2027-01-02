@@ -3,3 +3,5 @@
 /g/:code /shop?ref=:code 302
 /g/:code/ /shop?ref=:code 302
 /review https://g.page/r/CXzuDPthlbd8EAI/review 302
+# Renamed product (Jan 2027): the box says Miccell VQ-SP28.
+/shop/moxell-vg-sp28-led-portable-speaker /shop/miccell-vq-sp28-led-portable-speaker 301

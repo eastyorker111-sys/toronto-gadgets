@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T20:24:55.385Z",
+ "updatedAt": "2027-01-02T04:27:46.584Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -1668,8 +1668,8 @@
   {
    "id": "U6Z2Y3FQDPYY4WHOMRNGDGN7",
    "variationId": "SVUBZUOXFFLINRC7CGE7G6BI",
-   "slug": "moxell-vg-sp28-led-portable-speaker",
-   "name": "Moxell VG-SP28 LED Portable Speaker",
+   "slug": "miccell-vq-sp28-led-portable-speaker",
+   "name": "Miccell VQ-SP28 LED Portable Speaker",
    "category": "Speakers",
    "price": 4999,
    "currency": "CAD",
@@ -1831,7 +1831,7 @@
    "float": null,
    "photoNote": "",
    "blurb": "",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-079"
   },
   {

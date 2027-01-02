@@ -17,6 +17,7 @@ export const PRODUCT_CODES = {
   "TG-058": { name: "Mixie X1000 Wireless Keyboard and Mouse Combo", mpn: "X1000" },
   "TG-061": { name: "Xtrike Me GM-319 RGB Gaming Mouse, White", mpn: "GM-319" }, // computerzone.pk, elryan.com
   "TG-069": { name: "T&G TG672 Bluetooth Speaker, Red", mpn: "TG672" },
+  "TG-072": { name: "Miccell VQ-SP28 LED Portable Speaker", mpn: "VQ-SP28" },
   // Same box as the maker's picture at bestbuy.ca 15757352.
   "TG-083": { name: "Insignia USB 3.0 to HDMI Adapter", mpn: "NS-PA3UHD-C" },
   // One exact model and colour, seen on the box in the shop photos.
