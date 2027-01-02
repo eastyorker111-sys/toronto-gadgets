@@ -6,7 +6,7 @@
 .upg label{position:relative;display:grid;gap:2px;border:1.5px solid var(--soft);border-radius:16px;padding:11px 16px;background:var(--cream);cursor:pointer;transition:border-color .2s}
 .upg label:hover{border-color:var(--dark)}
 .upg label.on{border:2px solid var(--dark);padding:10.5px 15.5px}
-.upg label:focus-within{outline:3px solid var(--ok);outline-offset:2px}
+.upg label:has(input:focus-visible){outline:3px solid var(--ok);outline-offset:2px}
 .upg input{position:absolute;opacity:0;width:1px;height:1px}
 .upg b{font-size:15px}.upg span{font-size:13.5px;color:var(--muted)}
 .upg-note{font-size:13.5px;color:var(--muted);margin:0}
