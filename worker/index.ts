@@ -1,6 +1,6 @@
 // Cloudflare Worker entry for torontogadgets.com.
 // Static pages and files are served straight from Workers static assets (free, unlimited);
-// only /api/* and /updates.xml (laptop of the day) run this code (see run_worker_first in wrangler.jsonc).
+// only /api/*, /mcp (our app in ChatGPT) and /updates.xml (laptop of the day) run this code (see run_worker_first in wrangler.jsonc).
 import {handleSuppliers} from './suppliers';
 import {handleShop,type ShopEnv} from './shop';
 import {sweepOrders} from './orders';
@@ -16,6 +16,7 @@ import {dailyFeed} from './daily';
 import {handleRefs} from './refs';
 import {handlePartner} from './partner';
 import {handleBuying} from './buying';
+import {handleMcp} from './mcp';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options':'nosniff',
@@ -29,8 +30,9 @@ export default {
     (globalThis as any).__TG_DB=env.DB;
     const {pathname}=new URL(request.url);
     if(pathname==='/updates.xml') return dailyFeed(await env.ASSETS.fetch(new Request(request.url,{method:request.method})),request.method);
-    if(!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-    const res=pathname==='/api/suppliers'?await handleSuppliers(request)
+    if(pathname!=='/mcp'&&!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    const res=pathname==='/mcp'?await handleMcp(request,env,ctx)
+      :pathname==='/api/suppliers'?await handleSuppliers(request)
       :pathname.startsWith('/api/shop/')?await handleShop(request,env,ctx)
       :pathname==='/api/watch'?await handleWatch(request,env)
       :pathname==='/api/repair-quote'?await handleRepairQuote(request,env)
