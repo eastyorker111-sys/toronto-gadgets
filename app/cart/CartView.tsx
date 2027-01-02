@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { clearUpgrades, removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { dropRef, getRef, type Ref } from "../lib/ref";
-import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
+import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey, type ShopItem } from "../lib/shop";
 import Icon from "../components/Icon";
 import FollowUs from "../components/FollowUs";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
@@ -20,6 +20,8 @@ import { discountCents, normCode, MIN_ORDER } from "../../shop/discount.mjs";
 import { pickUpgrades } from "../../shop/upgrades.mjs";
 import "../shop/upgrades.css";
 type Upgrade = { key: string; label: string; price: number };
+// @ts-ignore plain JS module shared with the Worker (the free gift it adds to the order)
+import { giftFor } from "../../shop/gift.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
@@ -37,6 +39,7 @@ export default function CartView() {
   const [code, setCode] = useState<Code | null>(null);
   const [codeMsg, setCodeMsg] = useState("");
   const [codeBusy, setCodeBusy] = useState(false);
+  const [giftGone, setGiftGone] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   const [ref, setRef] = useState<Ref | null>(null);
   useEffect(() => { setReady(true); setRef(getRef()); }, []);
@@ -49,6 +52,7 @@ export default function CartView() {
   const taxRate: { name: string; rate: number; label: string } = taxFor(method, cust.province);
   const tax: number = taxCents(sub + fee - off, taxRate.rate);
   const blocked = rows.some((r) => r.stock < r.quantity || r.ups.missing);
+  const gift: ShopItem | null = live && !giftGone ? giftFor(rows, items) : null;
   async function applyCode() {
     const c = normCode(codeText);
     if (!c) { setCodeMsg("Enter a code."); return; }
@@ -66,9 +70,10 @@ export default function CartView() {
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "" }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "", gift: !!gift }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
+      if (d.giftGone) setGiftGone(true);
       if (d.fields) setFieldErrors(d.fields);
       if (d.codeError) { setCode(null); setCodeOpen(true); setCodeMsg(d.error); }
       setError(r.status === 503 && !live ? "Online checkout is being switched on. Message us on WhatsApp or call +1 (437) 237-6895 to buy now." : d.error || "Checkout didn’t start. Please try again.");
@@ -123,6 +128,13 @@ export default function CartView() {
             <strong>{money(r.price * r.quantity)}</strong>
           </div>
         );})}
+        {gift && (
+          <div className="cart-line gift">
+            <span className={gift.float ? "th fl" : "th bl"}>{photo(gift).src.startsWith("/") ? <Image src={photo(gift).src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo(gift).src} alt="" />}</span>
+            <div><h2 className="nm">{gift.name}</h2><p>Our free gift with your laptop. We’ve added it for you.</p></div>
+            <strong><s>{money(gift.price)}</s> Free</strong>
+          </div>
+        )}
         <p className="continue"><Link href="/shop">← Continue shopping</Link></p>
         <h2 className="h3">How do you want it?</h2>
         <div role="radiogroup" aria-label="Pickup or delivery" className="ship">
@@ -167,6 +179,7 @@ export default function CartView() {
         <h2>Order summary</h2>
         <div className="row first"><span>Subtotal ({rows.reduce((n, r) => n + r.quantity, 0)} {rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
         <div className="row"><span>{method === "ship" ? `Canada Post, tracked (${cust.province}, ${zoneLabel})` : "Pickup in Toronto"}</span><span>{fee ? money(fee) : "Free"}</span></div>
+        {gift && <div className="row"><span>Free gift: {gift.name}</span><span>Free</span></div>}
         {code && (off ? (
           <div className="row code-on"><span>Code <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></span><span>−{money(off)}</span></div>
         ) : (

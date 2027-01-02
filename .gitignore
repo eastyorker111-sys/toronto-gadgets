@@ -11,6 +11,7 @@ out/
 .wrangler/
 public/shop-img/
 public/google-shopping-feed.xml
+public/google-promotions.xml
 public/llms.txt
 public/bing-shopping-feed.xml
 public/bing-img/

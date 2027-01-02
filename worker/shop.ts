@@ -12,6 +12,8 @@ import {taxFor} from '../shop/tax.mjs';
 import {normCode,discountCents,codeLabel,MIN_ORDER} from '../shop/discount.mjs';
 // @ts-ignore plain JS module shared with the product page and cart
 import {pickUpgrades,upgradeLineName} from '../shop/upgrades.mjs';
+// @ts-ignore plain JS module shared with the cart page
+import {giftFor,giftLine,GIFT_DISCOUNT} from '../shop/gift.mjs';
 import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
 import {activeRef} from './refs';
 
@@ -126,6 +128,10 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     shipLines.push({category:item.category,quantity:qty});
   }
   if(problems.length) return json({error:problems.join(' '),items},409);
+  // Free gift (shop/gift.mjs): worked out here from live stock, never taken from the browser's word.
+  const gift:Item|null=giftFor(lineItems.map(l=>({variationId:l.catalog_object_id,quantity:Number(l.quantity)})),items);
+  // The cart promised a gift that has just run out: say so before they pay, and let them decide.
+  if(body?.gift&&!gift) return json({error:'The free gift just ran out, so it’s off your order. Press checkout again if you’d still like to go ahead.',giftGone:true,items},409);
   // Discount code: checked again here so a code can't be made up, reused or used under the minimum.
   let code:Code|null=null;let off=0;
   if(normCode(body?.code)){
@@ -137,6 +143,8 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   }
   // Sent as the exact dollars the cart showed (worked out on the items only); Square spreads it over the order.
   const discounts=code?[{uid:'code',name:`Code ${code.code}`,metadata:{tg_discount_id:code.id},scope:'ORDER',type:'FIXED_AMOUNT',amount_money:{amount:off,currency:'CAD'}}]:[];
+  const allDiscounts:any[]=gift?[...discounts,GIFT_DISCOUNT]:discounts;
+  if(gift) lineItems.push(giftLine(gift));
   const f=FULFILMENT[method];
   const fee=method==='ship'?shippingFee(shipLines,cust.province):0;
   if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'}});
@@ -156,7 +164,7 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
     idempotency_key:crypto.randomUUID(),
-    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'tax',name:tax.name,percentage:String(tax.rate),scope:'ORDER'}],line_items:lineItems,...(discounts.length?{discounts}:{}),pricing_options:{auto_apply_taxes:false},...(extra?{metadata}:{})},
+    order:{location_id:SHOP_LOCATION_ID,taxes:[{uid:'tax',name:tax.name,percentage:String(tax.rate),scope:'ORDER'}],line_items:lineItems,...(allDiscounts.length?{discounts:allDiscounts}:{}),pricing_options:{auto_apply_taxes:false},...(extra?{metadata}:{})},
     checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
     ...(extra?{pre_populated_data:prefill}:{}),
     // The details also ride on the payment note, which Square shows on the payment in the dashboard.

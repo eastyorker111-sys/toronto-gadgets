@@ -410,3 +410,4 @@ body:has(.tg-sticky) .whatsapp-link,body:has(.tg-fbar) .whatsapp-link{transition
 .shop-all{margin:0 0 44px}.shop-all summary{cursor:pointer;font-weight:600;padding:12px 0;font-size:17px}
 .shop-all nav{columns:3;column-gap:28px;padding-top:8px}.shop-all a{display:block;break-inside:avoid;padding:7px 0;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){.shop-all nav{columns:2}}@media (max-width:560px){.shop-all nav{columns:1}}
+.tg-cartp .cart-line.gift s{color:var(--muted);font-weight:400;margin-right:6px}

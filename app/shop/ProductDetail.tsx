@@ -34,6 +34,8 @@ function guidesFor(p: ShopItem) {
 }
 // @ts-ignore plain JS module shared with the Worker
 import { CLASSES, TRANSIT, shipClass } from "../../shop/shipping.mjs";
+// @ts-ignore plain JS module shared with the Worker and the Google offer file
+import { GIFT, giftWith } from "../../shop/gift.mjs";
 const days = (zone: string) => (TRANSIT as Record<string, number[]>)[zone].join("–");
 const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad", "Battery health", "Ports and charging", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
 const PHONE_TESTS = ["Powers on and boots", "Screen and touch", "Charging port", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
@@ -52,7 +54,7 @@ function specTiles(p: ShopItem, ups: Upgrade[] = []): { label: string; value: st
   ].filter((t): t is { label: string; value: string; note: string } => !!t);
 }
 export default function ProductDetail({ initial, children }: { initial: ShopItem; children?: React.ReactNode }) {
-  const { items } = useLiveShop();
+  const { items, live } = useLiveShop();
   const p = items.find((i) => i.id === initial.id) || initial;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
@@ -60,6 +62,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
   const ups: { list: Upgrade[]; price: number } = pickUpgrades(p, wanted);
   const price = p.price + ups.price;
   useEffect(() => rememberSeen(initial.slug), [initial.slug]);
+  const gift = live ? giftWith(p, items) : null;
   const [shot, setShot] = useState(0);
   const gallery: string[] = galleryOf(p.sku);
   const img = shot > 0 && gallery[shot] ? { ...photo(p), src: gallery[shot], float: true } : photo(p);
@@ -135,6 +138,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
               </div>
               {computer && <CompareButton slug={p.slug} name={p.name} className="tg-btn ghost full" />}
               {added && <Link className="tg-btn ghost full" href="/cart">View cart &amp; check out →</Link>}
+              {gift && <p className="gift"><Icon name="bag" size={18} /><span><b>Free {GIFT.label} with this laptop.</b> It goes in your cart by itself. One per order, until {new Date(GIFT.ends).toLocaleDateString("en-CA", { month: "long", day: "numeric", timeZone: "America/Toronto" })} or while we have them.</span></p>}
               <p className="stk"><span className="tg-dot" />In stock in Toronto. Free pickup or tracked shipping. 15-day warranty.</p>
             </>
           ) : (

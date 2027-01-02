@@ -138,7 +138,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
     const payment=pid?(await sq(env,`/payments/${pid}`)).payment:null;
     const d=details(order,payment);
     const number=payment?.receipt_number||orderNumber(order);
-    const lines=(order.line_items||[]).map((l:any)=>({text:`${l.quantity} × ${l.name}${l.variation_name?` (${l.variation_name})`:''}`,price:money(l.total_money)}));
+    const lines=(order.line_items||[]).map((l:any)=>({text:`${l.quantity} × ${l.name}${l.variation_name?` (${l.variation_name})`:''}${l.note==='Free gift'?', FREE GIFT: pack it with the order':''}`,price:money(l.total_money)}));
     const when=new Date(payment?.created_at||order.created_at).toLocaleString('en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'});
     const total=money(order.total_money);
     const sentBy=await refLabel(env,order);
@@ -149,7 +149,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ...(needsAddress?[['Address',d.address||d.squareAddr||'Not given'] as [string,string]]:[]),
       ...(d.squareEmail&&d.squareEmail!==d.email?[['Email used at Square',d.squareEmail] as [string,string]]:[]),
       ...(needsAddress&&d.squareAddr&&d.address&&squash(d.squareAddr)!==squash(d.address)?[['Address changed at Square checkout to',d.squareAddr] as [string,string]]:[]),
-      ...(order.metadata?.tg_code?[['Discount code',`${order.metadata.tg_code}: ${money(order.total_discount_money)} off (now used up)`] as [string,string]]:[]),
+      ...(order.metadata?.tg_code?[['Discount code',`${order.metadata.tg_code}: ${money((order.discounts||[]).find((x:any)=>x.metadata?.tg_discount_id)?.applied_money||order.total_discount_money)} off (now used up)`] as [string,string]]:[]),
       ...(sentBy?[['Came through the link of',sentBy] as [string,string]]:[]),
       ['Total paid',`${total} (incl. ${taxText(order)})`],
     ];
