@@ -59,6 +59,12 @@ export default function Analytics() {
   }
   if (!ready) return null;
   if (!open) return null;
+  if (pathname.startsWith("/fr/") && !blocked && !storageError) return (
+    <section className="cookie-bar" aria-label="Choix des témoins">
+      <p>Accepter le comptage des visites<span className="long"> avec Google Analytics</span>?<span className="long"> Aucune publicité.</span> <a href="/privacy">Détails (en anglais)</a></p>
+      <div><button type="button" onClick={() => choose("rejected")}>Non merci</button><button type="button" onClick={() => choose("accepted")}>Accepter</button></div>
+    </section>
+  );
   return (
     <section className="cookie-bar" aria-label="Cookie choices">
       <p>

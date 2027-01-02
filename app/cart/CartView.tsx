@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { clearUpgrades, removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { dropRef, getRef, type Ref } from "../lib/ref";
-import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey, type ShopItem } from "../lib/shop";
+import { FULFILMENT, photo, shopItems, type FulfilmentKey, type ShopItem } from "../lib/shop";
+import { cartText, frUpgrade, type CartLang } from "./fr";
 import Icon from "../components/Icon";
 import FollowUs from "../components/FollowUs";
 // @ts-ignore plain JS module shared with the Worker, so the same rules run on both sides
@@ -25,14 +26,15 @@ import { giftFor } from "../../shop/gift.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
-export default function CartView() {
+export default function CartView({ lang }: { lang?: CartLang }) {
+  const { fr, t, err, money, name, badge, tax: taxName, shop, warranty } = cartText(lang);
   const lines = useCart();
   const { items, live } = useLiveShop();
-  const [method, setMethod] = useState<FulfilmentKey>("pickup");
+  const [method, setMethod] = useState<FulfilmentKey>(lang === "fr" ? "ship" : "pickup");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
-  const [cust, setCust] = useState<Customer>(EMPTY);
+  const [cust, setCust] = useState<Customer>(lang === "fr" ? { ...EMPTY, province: "QC" } : EMPTY);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [codeOpen, setCodeOpen] = useState(false);
   const [codeText, setCodeText] = useState("");
@@ -72,7 +74,7 @@ export default function CartView() {
     try {
       const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "", gift: !!gift }) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok && d.url) { location.href = d.url; return; }
+      if (r.ok && d.url) { try { if (fr) sessionStorage.setItem("tg-lang", "fr"); else sessionStorage.removeItem("tg-lang"); } catch {} location.href = d.url; return; }
       if (d.giftGone) setGiftGone(true);
       if (d.fields) setFieldErrors(d.fields);
       if (d.codeError) { setCode(null); setCodeOpen(true); setCodeMsg(d.error); }
@@ -82,27 +84,27 @@ export default function CartView() {
   }
   const field = (k: keyof Customer, label: string, auto: string, type = "text", wide = false) => (
     <div className={wide ? "f wide" : "f"}>
-      <label htmlFor={`c-${k}`}>{label}</label>
+      <label htmlFor={`c-${k}`}>{t(label)}</label>
       <input id={`c-${k}`} type={type} value={cust[k] as string} onChange={set(k)} autoComplete={auto} required aria-invalid={!!fieldErrors[k]} />
-      {fieldErrors[k] && <span className="ferr">{fieldErrors[k]}</span>}
+      {fieldErrors[k] && <span className="ferr">{err(fieldErrors[k])}</span>}
     </div>
   );
   if (!ready) return <div className="shell cart-empty" />;
   if (!rows.length) return (
-    <div className="shell cart-empty rise"><Icon name="bag" size={40} /><h1>Your cart is empty</h1><p>Browse tested laptops, workstations and tablets in stock in Toronto.</p><Link className="button" href="/shop">Shop our inventory →</Link></div>
+    <div className="shell cart-empty rise"><Icon name="bag" size={40} /><h1>{t("Your cart is empty")}</h1><p>{t("Browse tested laptops, workstations and tablets in stock in Toronto.")}</p><Link className="button" href={shop}>{t("Shop our inventory →")}</Link></div>
   );
   const steps = (
-    <ol className="tg-steps" aria-label="Checkout steps">
-      <li className="on"><i>1</i>Cart</li><li className="ln" aria-hidden="true" /><li className="on"><i>2</i>Your details</li><li className="ln" aria-hidden="true" /><li><i>3</i>Pay with Square</li>
+    <ol className="tg-steps" aria-label={t("Checkout steps")}>
+      <li className="on"><i>1</i>{t("Cart")}</li><li className="ln" aria-hidden="true" /><li className="on"><i>2</i>{t("Your details")}</li><li className="ln" aria-hidden="true" /><li><i>3</i>{t("Pay with Square")}</li>
     </ol>
   );
-  const payBtn = <button type="button" className="tg-btn paybtn" disabled={busy || blocked} onClick={checkout}>{busy ? "Opening secure checkout…" : "Checkout securely with Square →"}</button>;
+  const payBtn = <button type="button" className="tg-btn paybtn" disabled={busy || blocked} onClick={checkout}>{t(busy ? "Opening secure checkout…" : "Checkout securely with Square →")}</button>;
   return (
     <div className="shell tg-cartp">
       {steps}
       <div className="cg">
       <div>
-        <h1>Your cart</h1>
+        <h1>{t("Your cart")}</h1>
         {rows.map((r) => {
           const live = items.find((i) => i.variationId === r.variationId);
           const src = live ? photo(live).src : r.image;
@@ -111,19 +113,19 @@ export default function CartView() {
           <div className="cart-line" key={r.variationId}>
             <Link href={`/shop/${r.slug}`} className={fl ? "th fl" : "th bl"}>{src.startsWith("/") ? <Image src={src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={src} alt="" />}</Link>
             <div>
-              <h2 className="nm"><Link href={`/shop/${r.slug}`}>{r.name}</Link></h2>
-              <p>{conditionBadge(r.condition)}</p>
-              {r.ups.list.length > 0 && <p className="upg-line"><span>With {r.ups.list.map((u) => `${u.label} (+${money(u.price)})`).join(" and ")}</span><button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>Remove upgrade</button></p>}
-              {r.ups.missing && <p className="warn">The upgrade you picked isn’t offered any more. <button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>Continue without it</button></p>}
+              <h2 className="nm"><Link href={`/shop/${r.slug}`}>{name(r.name)}</Link></h2>
+              <p>{badge(r.condition)}</p>
+              {r.ups.list.length > 0 && <p className="upg-line"><span>{fr ? "Avec " : "With "}{r.ups.list.map((u) => `${fr ? frUpgrade(u.label) : u.label} (+${money(u.price)})`).join(fr ? " et " : " and ")}</span><button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>{t("Remove upgrade")}</button></p>}
+              {r.ups.missing && <p className="warn">{t("The upgrade you picked isn’t offered any more.")} <button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>{t("Continue without it")}</button></p>}
               <div className="cart-qty">
-                <div className="qty small" role="group" aria-label={`Quantity of ${r.name}`}>
-                  <button type="button" onClick={() => setQuantity(r.variationId, r.quantity - 1)} aria-label="One fewer"><Icon name="minus" size={14} /></button>
+                <div className="qty small" role="group" aria-label={fr ? `Quantité de ${name(r.name)}` : `Quantity of ${r.name}`}>
+                  <button type="button" onClick={() => setQuantity(r.variationId, r.quantity - 1)} aria-label={t("One fewer")}><Icon name="minus" size={14} /></button>
                   <output>{r.quantity}</output>
-                  <button type="button" onClick={() => setQuantity(r.variationId, Math.min(5, r.quantity + 1))} disabled={r.quantity >= Math.min(5, r.stock)} aria-label="One more"><Icon name="plus" size={14} /></button>
+                  <button type="button" onClick={() => setQuantity(r.variationId, Math.min(5, r.quantity + 1))} disabled={r.quantity >= Math.min(5, r.stock)} aria-label={t("One more")}><Icon name="plus" size={14} /></button>
                 </div>
-                <button type="button" className="linkish" onClick={() => removeLine(r.variationId)}><Icon name="trash" size={14} /> Remove</button>
+                <button type="button" className="linkish" onClick={() => removeLine(r.variationId)}><Icon name="trash" size={14} /> {t("Remove")}</button>
               </div>
-              {r.stock < r.quantity && <p className="warn">{r.stock ? `Only ${r.stock} left. Please lower the quantity.` : "This item just sold out. Please remove it."}</p>}
+              {r.stock < r.quantity && <p className="warn">{r.stock ? (fr ? `Il en reste ${r.stock}. Veuillez réduire la quantité.` : `Only ${r.stock} left. Please lower the quantity.`) : t("This item just sold out. Please remove it.")}</p>}
             </div>
             <strong>{money(r.price * r.quantity)}</strong>
           </div>
@@ -131,87 +133,87 @@ export default function CartView() {
         {gift && (
           <div className="cart-line gift">
             <span className={gift.float ? "th fl" : "th bl"}>{photo(gift).src.startsWith("/") ? <Image src={photo(gift).src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo(gift).src} alt="" />}</span>
-            <div><h2 className="nm">{gift.name}</h2><p>Our free gift with your laptop. We’ve added it for you.</p></div>
-            <strong><s>{money(gift.price)}</s> Free</strong>
+            <div><h2 className="nm">{name(gift.name)}</h2><p>{t("Our free gift with your laptop. We’ve added it for you.")}</p></div>
+            <strong><s>{money(gift.price)}</s> {t("Free")}</strong>
           </div>
         )}
-        <p className="continue"><Link href="/shop">← Continue shopping</Link></p>
-        <h2 className="h3">How do you want it?</h2>
-        <div role="radiogroup" aria-label="Pickup or delivery" className="ship">
+        <p className="continue"><Link href={shop}>{t("← Continue shopping")}</Link></p>
+        <h2 className="h3">{t("How do you want it?")}</h2>
+        <div role="radiogroup" aria-label={t("Pickup or delivery")} className="ship">
           {FULFILMENT.map((f) => (
             <label key={f.key} className={method === f.key ? "choice on" : "choice"}>
               <input type="radio" name="method" value={f.key} checked={method === f.key} onChange={() => setMethod(f.key)} />
               <Icon name={f.key === "pickup" ? "pin" : "truck"} size={24} />
-              <div><strong>{f.label}</strong><span>{f.note}</span></div>
-              <em>{f.key === "pickup" ? "Free" : method === "ship" ? money(fee) : "from $20"}</em>
+              <div><strong>{t(f.label)}</strong><span>{t(f.note)}</span></div>
+              <em>{f.key === "pickup" ? t("Free") : method === "ship" ? money(fee) : t("from $20")}</em>
             </label>
           ))}
         </div>
-        <h2 className="h3" id="details">Your details</h2>
-        <p className="paynote left">All fields are required. We email your receipt and order number, and use your phone to arrange {method === "pickup" ? "pickup" : "delivery"}.</p>
+        <h2 className="h3" id="details">{t("Your details")}</h2>
+        <p className="paynote left">{t(`All fields are required. We email your receipt and order number, and use your phone to arrange ${method === "pickup" ? "pickup" : "delivery"}.`)}</p>
         <div className="details">
           {field("firstName", "First name", "given-name")}
           {field("lastName", "Last name", "family-name")}
           {field("email", "Email", "email", "email", true)}
-          <div className="f wide"><FollowUs /></div>
+          {!fr && <div className="f wide"><FollowUs /></div>}
           {field("phone", "Phone", "tel", "tel", true)}
           {method !== "pickup" && (<>
             {field("address", "Street address", "address-line1", "text", true)}
             <div className="f wide">
-              <label htmlFor="c-unit">Apartment / suite / unit</label>
-              <input id="c-unit" value={cust.unit} onChange={set("unit")} autoComplete="address-line2" disabled={cust.noUnit} placeholder={cust.noUnit ? "No unit" : "e.g. 1204"} aria-invalid={!!fieldErrors.unit} />
-              <label className="nounit"><input type="checkbox" checked={cust.noUnit} onChange={set("noUnit")} /> No unit (house)</label>
-              {fieldErrors.unit && <span className="ferr">{fieldErrors.unit}</span>}
+              <label htmlFor="c-unit">{t("Apartment / suite / unit")}</label>
+              <input id="c-unit" value={cust.unit} onChange={set("unit")} autoComplete="address-line2" disabled={cust.noUnit} placeholder={t(cust.noUnit ? "No unit" : "e.g. 1204")} aria-invalid={!!fieldErrors.unit} />
+              <label className="nounit"><input type="checkbox" checked={cust.noUnit} onChange={set("noUnit")} /> {t("No unit (house)")}</label>
+              {fieldErrors.unit && <span className="ferr">{err(fieldErrors.unit)}</span>}
             </div>
             {field("city", "City", "address-level2")}
             <div className="f">
-              <label htmlFor="c-province">Province</label>
+              <label htmlFor="c-province">{t("Province")}</label>
               <select id="c-province" value={cust.province} onChange={set("province")} autoComplete="address-level1" aria-invalid={!!fieldErrors.province}>
                 {PROVINCES.map((p: string) => <option key={p} value={p}>{p}</option>)}
               </select>
-              {fieldErrors.province && <span className="ferr">{fieldErrors.province}</span>}
+              {fieldErrors.province && <span className="ferr">{err(fieldErrors.province)}</span>}
             </div>
             {field("postal", "Postal code", "postal-code")}
           </>)}
         </div>
       </div>
       <aside className="summary">
-        <h2>Order summary</h2>
-        <div className="row first"><span>Subtotal ({rows.reduce((n, r) => n + r.quantity, 0)} {rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
-        <div className="row"><span>{method === "ship" ? `Canada Post, tracked (${cust.province}, ${zoneLabel})` : "Pickup in Toronto"}</span><span>{fee ? money(fee) : "Free"}</span></div>
-        {gift && <div className="row"><span>Free gift: {gift.name}</span><span>Free</span></div>}
+        <h2>{t("Order summary")}</h2>
+        <div className="row first"><span>{fr ? "Sous-total" : "Subtotal"} ({rows.reduce((n, r) => n + r.quantity, 0)} {fr ? "art." : rows.reduce((n, r) => n + r.quantity, 0) === 1 ? "item" : "items"})</span><span>{money(sub)}</span></div>
+        <div className="row"><span>{method === "ship" ? `${t("Canada Post, tracked")} (${cust.province}, ${t(zoneLabel)})` : t("Pickup in Toronto")}</span><span>{fee ? money(fee) : t("Free")}</span></div>
+        {gift && <div className="row"><span>{t("Free gift:")} {name(gift.name)}</span><span>{t("Free")}</span></div>}
         {code && (off ? (
-          <div className="row code-on"><span>Code <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></span><span>−{money(off)}</span></div>
+          <div className="row code-on"><span>Code <b>{code.code}</b> ({code.label}) <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></span><span>−{money(off)}</span></div>
         ) : (
-          <p className="code-note">Code <b>{code.code}</b> works on orders of {money(MIN_ORDER)} or more. <button type="button" className="linkish" onClick={() => setCode(null)}>Remove</button></p>
+          <p className="code-note">Code <b>{code.code}</b> {fr ? `sert pour les commandes de ${money(MIN_ORDER)} ou plus.` : `works on orders of ${money(MIN_ORDER)} or more.`} <button type="button" className="linkish" onClick={() => setCode(null)}>{t("Remove")}</button></p>
         ))}
-        <div className="row"><span>{taxRate.label}</span><span>{money(tax)}</span></div>
-        <div className="row total"><span>Total</span><span>{money(sub + fee - off + tax)}</span></div>
+        <div className="row"><span>{taxName(taxRate.label)}</span><span>{money(tax)}</span></div>
+        <div className="row total"><span>{t("Total")}</span><span>{money(sub + fee - off + tax)}</span></div>
         {!code && (codeOpen ? (
           <div className="code-box">
-            <label htmlFor="c-code">Discount code</label>
-            <div><input id="c-code" value={codeText} onChange={(e) => { setCodeText(e.target.value); setCodeMsg(""); }} onKeyDown={(e) => { if (e.key === "Enter") applyCode(); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="e.g. SAM25" aria-invalid={!!codeMsg} /><button type="button" className="tg-btn ghost" onClick={applyCode} disabled={codeBusy}>{codeBusy ? "Checking…" : "Apply"}</button></div>
-            {codeMsg && <span className="ferr" role="alert">{codeMsg}</span>}
+            <label htmlFor="c-code">{t("Discount code")}</label>
+            <div><input id="c-code" value={codeText} onChange={(e) => { setCodeText(e.target.value); setCodeMsg(""); }} onKeyDown={(e) => { if (e.key === "Enter") applyCode(); }} autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder={t("e.g. SAM25")} aria-invalid={!!codeMsg} /><button type="button" className="tg-btn ghost" onClick={applyCode} disabled={codeBusy}>{t(codeBusy ? "Checking…" : "Apply")}</button></div>
+            {codeMsg && <span className="ferr" role="alert">{err(codeMsg)}</span>}
           </div>
         ) : (
-          <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>Have a discount code?</button>
+          <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>{t("Have a discount code?")}</button>
         ))}
-        {ref?.kind === "partner" && <p className="code-note">You came through a partner’s link. We note that on your order, and your price stays the same. <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>Leave it off</button></p>}
+        {ref?.kind === "partner" && <p className="code-note">{t("You came through a partner’s link. We note that on your order, and your price stays the same.")} <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>{t("Leave it off")}</button></p>}
         {payBtn}
-        {error && <p className="warn" role="alert">{error}</p>}
-        <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
-        <p className="cardhelp"><strong>Card not going through?</strong> <a href="tel:+14372376895">Call us</a> or <a href="https://wa.me/14372376895" target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>. You can pay by e-Transfer instead.</p>
+        {error && <p className="warn" role="alert">{err(error)}</p>}
+        <p className="paynote">{t("Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.")}</p>
+        <p className="cardhelp"><strong>{t("Card not going through?")}</strong> <a href="tel:+14372376895">{t("Call us")}</a> {t("or")} <a href="https://wa.me/14372376895" target="_blank" rel="noopener noreferrer">{t("message us on WhatsApp")}</a>. {t("You can pay by e-Transfer instead.")}</p>
         <ul className="mini">
-          <li><Icon name="shield" size={16} /><span>15-day Toronto Gadgets warranty (our own, not the manufacturer’s). <Link href="/returns#warranty">See what’s covered</Link></span></li>
-          <li><Icon name="bench" size={16} /><span>Every device tested by hand</span></li>
-          <li><Icon name="chat" size={16} /><span>Questions? WhatsApp or info@torontogadgets.com</span></li>
-          <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>
+          <li><Icon name="shield" size={16} /><span>{t("15-day Toronto Gadgets warranty (our own, not the manufacturer’s).")} <Link href={warranty}>{t("See what’s covered")}</Link></span></li>
+          <li><Icon name="bench" size={16} /><span>{t("Every device tested by hand")}</span></li>
+          <li><Icon name="chat" size={16} /><span>{t("Questions? WhatsApp or info@torontogadgets.com")}</span></li>
+          {!fr && <li><Icon name="briefcase" size={16} /><span>Buying for a business? <Link href="/contact#business">Get a quote instead</Link></span></li>}
         </ul>
       </aside>
       </div>
       <div className="tg-sticky cart-sticky">
-        <div><b>{money(sub + fee - off + tax)}</b><span>incl. {taxRate.name}</span></div>
-        <a className="tg-btn" href="#details">Checkout</a>
+        <div><b>{money(sub + fee - off + tax)}</b><span>incl. {taxName(taxRate.name)}</span></div>
+        <a className="tg-btn" href="#details">{t("Checkout")}</a>
       </div>
     </div>
   );

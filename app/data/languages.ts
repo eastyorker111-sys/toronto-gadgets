@@ -12,6 +12,8 @@ export type LangPage = {
   services: string[]; points: [string, string][];
   reply: string; ctaPhoto: string; ctaWhatsApp: string; ctaShop: string; independent: string;
   keywords: string;
+  /** Shop page in this language, when there is one. */
+  shop?: string;
   /** Google review ask: heading, line, button. Same for every buyer, no rating suggested. */
   review: [string, string, string];
 };
@@ -26,7 +28,7 @@ export const LANG_PAGES: LangPage[] = [
     services: ["Réparation de cellulaires (iPhone, Samsung, Google Pixel et autres)", "Réparation d’ordinateurs portables (ThinkPad, Dell, HP, Surface et autres)", "Réparation de MacBook, d’iMac et d’iPad", "Réparation d’ordinateurs de bureau", "Ajout de mémoire vive (RAM) et de disque SSD", "Récupération de données", "Installation d’ordinateurs et de réseaux pour les bureaux, les cliniques et les écoles"],
     points: [["Le prix d’abord, le travail ensuite", "Vous recevez un prix avant le début de toute réparation."], ["Une photo suffit pour avoir un prix", "Envoyez une photo du problème et de l’étiquette du modèle par WhatsApp ou par texto au (437) 237-6895."], ["Livraison partout au Canada", "Nous expédions nos produits au Québec et dans tout le Canada par Postes Canada, avec un numéro de suivi. Pour une réparation, vous pouvez déposer l’appareil à East York; nous servons Toronto et sa région."], ["Garantie de 15 jours", "Chaque appareil que nous vendons a une garantie de 15 jours."]],
     reply: "Vous pouvez nous écrire en français. Nous répondons en anglais, en ourdou, en arabe, en hindi ou en pendjabi.",
-    ctaPhoto: "Envoyer une photo pour un prix", ctaWhatsApp: "Écrivez-nous sur WhatsApp", ctaShop: "Voir les ordinateurs portables",
+    ctaPhoto: "Envoyer une photo pour un prix", ctaWhatsApp: "Écrivez-nous sur WhatsApp", ctaShop: "Voir les ordinateurs portables", shop: "/fr/ordinateurs",
     independent: "Toronto Gadgets est une boutique indépendante, non autorisée par Apple ni par d’autres marques.",
     review: ["Passez le mot", "Nous mettons de vrais efforts dans chaque appareil, et nous aimerions que ces efforts parlent d’eux-mêmes. Vous avez acheté chez nous ou fait réparer quelque chose? Racontez aux autres comment ça s’est passé.", "Laissez un avis sur Google"],
     keywords: "ordinateur portable usagé, ordinateur portable usagé Québec, portable usagé Toronto, réparation ordinateur Toronto, réparation cellulaire Toronto, récupération de données",

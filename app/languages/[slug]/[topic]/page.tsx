@@ -63,7 +63,7 @@ export default async function LanguageGuidePage({ params }: Props) {
           <p className="gd-dek">{c.intro}</p>
           <div className="acts">
             <a className="mbtn" href={WHATSAPP} target="_blank" rel="noopener noreferrer">{l.ctaWhatsApp}</a>
-            {repair ? <Link className="mbtn o" href="/repairs#quote">{l.ctaPhoto}</Link> : <Link className="mbtn o" href="/shop">{l.ctaShop}</Link>}
+            {repair ? <Link className="mbtn o" href="/repairs#quote">{l.ctaPhoto}</Link> : <Link className="mbtn o" href={l.shop ?? "/shop"}>{l.ctaShop}</Link>}
             <a className="mbtn o" href="tel:+14372376895" dir="ltr">(437) 237-6895</a>
           </div>
         </div>

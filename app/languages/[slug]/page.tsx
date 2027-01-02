@@ -62,7 +62,7 @@ export default async function LanguagePage({ params }: Props) {
         <ul>{l.services.map((s) => <li key={s}>{s}</li>)}</ul>
         <div className="lg-side">
           <p className="lg-reply">{l.reply}</p>
-          <Link className="mbtn c" href="/shop">{l.ctaShop} →</Link>
+          <Link className="mbtn c" href={l.shop ?? "/shop"}>{l.ctaShop} →</Link>
         </div>
       </section>
       <section className="shell us-more">
