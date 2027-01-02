@@ -1,0 +1,11 @@
+.uni-rules,.uni .gd-shop{padding-top:var(--sec)}
+.uni-rules>p{max-width:64ch}
+.uni dl{margin:18px 0 0}
+.uni dl>div{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:6px 28px;padding:16px 0;border-top:var(--line)}
+.uni dl>div:last-child{border-bottom:var(--line)}
+.uni dt{font-weight:700}
+.uni dd{margin:0;line-height:1.55}
+.uni dd a{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.uni-facts dl>div{grid-template-columns:minmax(0,150px) minmax(0,1fr);padding:12px 0}
+.uni-facts{padding-top:var(--sec)}
+@media (max-width:600px){.uni dl>div{grid-template-columns:1fr}}

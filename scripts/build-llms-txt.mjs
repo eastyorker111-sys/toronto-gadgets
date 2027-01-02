@@ -63,6 +63,7 @@ const lines = [
   `- [Windows 10 cost checker for offices](${SITE}/windows-10-cost): what Microsoft charges per PC for Windows 10 security updates to 2027 or 2028, next to the price of replacing them with Windows 11 laptops in stock`,
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
   `- [Store link for staff and members](${SITE}/groups): companies, associations and clubs can ask for their own free link to the shop`,
+  `- [Universities and colleges](${SITE}/universities): laptops for departments, labs and research groups, with a written quote and each school's purchase rules`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",
   "## Repairs and upgrades in Toronto and the GTA",
