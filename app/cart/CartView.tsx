@@ -177,7 +177,7 @@ export default function CartView() {
         ) : (
           <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>Have a discount code?</button>
         ))}
-        {ref?.kind === "partner" && <p className="paynote left">You came through a partner’s link. We note that on your order, and your price stays the same. <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>Leave it off</button></p>}
+        {ref?.kind === "partner" && <p className="code-note">You came through a partner’s link. We note that on your order, and your price stays the same. <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>Leave it off</button></p>}
         {payBtn}
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>
