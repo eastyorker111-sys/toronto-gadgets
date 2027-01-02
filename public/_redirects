@@ -1,2 +1,5 @@
 # Short link to print or say out loud: torontogadgets.com/review
+# Store links for groups (companies, associations): torontogadgets.com/g/<code>
+/g/:code /shop?ref=:code 302
+/g/:code/ /shop?ref=:code 302
 /review https://g.page/r/CXzuDPthlbd8EAI/review 302

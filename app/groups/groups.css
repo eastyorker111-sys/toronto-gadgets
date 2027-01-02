@@ -1,0 +1,15 @@
+/* /groups: store links for companies and groups. Shares the dark form panel with /contact. */
+.gs-main{padding-top:44px}
+.ct-form .gs-note{display:grid;margin-top:16px}
+.gs-art{position:relative;width:min(100%,460px);justify-self:center;background:var(--cream);border-radius:22px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(28,41,41,.6)}
+.gs-art .strip{display:block;background:var(--teal);color:var(--champ);font-weight:600;font-size:15px;padding:13px 20px}
+.gs-art .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px}
+.gs-art .in span{display:block;aspect-ratio:1.15;background:var(--champ2);border-radius:16px;padding:14px}
+.gs-art img{display:block;width:100%;height:100%;object-fit:contain}
+.gs-faq{padding-top:var(--sec)}
+.gs-faq dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.gs-faq div{border-top:var(--line);padding:18px 0 20px}
+.gs-faq dt{font-weight:700;font-size:17px;margin-bottom:6px}
+.gs-faq dd{margin:0;font-size:16px}
+.gs-faq a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.gs-faq dl{grid-template-columns:1fr}}

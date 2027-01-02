@@ -4,6 +4,7 @@ import Analytics from "./components/Analytics";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import RefCapture from "./components/RefCapture";
+import GroupBar from "./components/GroupBar";
 import { contactLinks } from "./data/contact";
 import { hasChannel } from "./components/WhatsAppFollow";
 import { REPAIRS } from "./data/repairs";
@@ -203,6 +204,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
+        <GroupBar />
         <Navigation />
         <main id="main-content" className="min-h-screen">
           {children}

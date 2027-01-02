@@ -16,6 +16,9 @@ import {pickUpgrades,upgradeLineName} from '../shop/upgrades.mjs';
 import {giftFor,giftLine,GIFT_DISCOUNT} from '../shop/gift.mjs';
 import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
 import {activeRef} from './refs';
+import {benefitOf} from './groups';
+// @ts-ignore plain JS module shared with the cart page
+import {groupFee} from '../shop/groups.mjs';
 
 export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&OrderEnv;
 type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
@@ -146,7 +149,12 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   const allDiscounts:any[]=gift?[...discounts,GIFT_DISCOUNT]:discounts;
   if(gift) lineItems.push(giftLine(gift));
   const f=FULFILMENT[method];
-  const fee=method==='ship'?shippingFee(shipLines,cust.province):0;
+  const ref=await activeRef(env,body?.ref); // who sent them (worker/refs.ts); unknown codes are ignored
+  // A group's benefit may have changed since the cart was opened. Never charge more than the cart showed.
+  const benefit=await benefitOf(env,ref);
+  const full=method==='ship'?shippingFee(shipLines,cust.province):0;
+  const fee=groupFee(benefit,full,cust.province);
+  if(fee>groupFee(body?.benefit,full,cust.province)) return json({error:'The delivery price changed. Please check your total and try again.',benefit},409);
   if(fee) lineItems.push({name:`${f.label} (${cust.province})`,quantity:'1',base_price_money:{amount:fee,currency:'CAD'}});
   // Tax follows the delivery province. ORDER scope taxes the items and the delivery charge together;
   // auto-apply stays off, or Square adds its own 13% Ontario tax to every order.
@@ -157,7 +165,6 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   const metadata:Record<string,string>={tg_method:f.label,tg_name:name,tg_email:cust.email,tg_phone:cust.phone};
   if(addr) metadata.tg_address=addr.slice(0,255);
   if(code) metadata.tg_code=code.code;
-  const ref=await activeRef(env,body?.ref); // who sent them (worker/refs.ts); unknown codes are ignored
   if(ref) metadata.tg_ref=ref.code;
   if(upgradeNames.length) metadata.tg_upgrades=upgradeNames.join('; ').slice(0,255);
   const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};

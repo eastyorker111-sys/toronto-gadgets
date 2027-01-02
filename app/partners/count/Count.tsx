@@ -5,12 +5,16 @@ import { useCallback, useEffect, useState } from "react";
 import { money } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the Worker
 import { counts, normRef, payCents } from "../../../shop/refs.mjs";
+// @ts-ignore plain JS module shared with the Worker
+import { BENEFITS, groupReport, readBenefit } from "../../../shop/groups.mjs";
 
 const KEY = "tg-partner-key";
 type Link = { code: string; kind: "partner" | "group"; name: string; active: number };
 type Sale = { order_id: string; code: string; number: string; items: number; total: number; refunded: number; paid_out: number; sold_at: string };
 type Pay = { kind: "fixed" | "percent"; value: number } | null;
-type Data = { links: Link[]; sales: Sale[]; pay: Pay };
+/** Groups get the short address that opens the shop (public/_redirects). */
+const link = (c: string, kind?: string) => (kind === "group" ? `https://torontogadgets.com/g/${c}` : `https://torontogadgets.com/?ref=${c}`);
+type Data = { links: Link[]; sales: Sale[]; pay: Pay; benefits?: Record<string, string> };
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", year: "numeric" });
 
 export default function Count() {
@@ -49,9 +53,14 @@ export default function Count() {
 
   if (!data) return <div className="shell pc"><h1>Partner sales</h1><p role="status">{msg}</p></div>;
   const act = (body: object) => call(key, body);
-  const href = (c: string) => `https://torontogadgets.com/?ref=${c}`;
-  const copy = (c: string) => navigator.clipboard.writeText(href(c)).then(() => setMsg(`Copied: ${href(c)}`), () => setMsg(href(c)));
   const kindOf = new Map(data.links.map((l) => [l.code, l]));
+  const href = (c: string) => link(c, kindOf.get(c)?.kind);
+  const report = async (l: Link) => {
+    const text: string = groupReport(l.name, data.sales.filter((s) => s.code === l.code));
+    const ok = await navigator.clipboard.writeText(text).then(() => true, () => false);
+    setMsg(ok ? `Report for ${l.name} copied. Totals only, no names.` : text);
+  };
+  const copy = (c: string) => navigator.clipboard.writeText(href(c)).then(() => setMsg(`Copied: ${href(c)}`), () => setMsg(href(c)));
   const owed = (s: Sale) => (kindOf.get(s.code)?.kind === "partner" ? payCents(data.pay, s) as number | null : null);
 
   const table = (k: "partner" | "group", empty: string) => {
@@ -64,11 +73,11 @@ export default function Count() {
           const mine = data.sales.filter((s) => s.code === l.code), good = mine.filter((s) => counts(s));
           return (
             <tr key={l.code} className={l.active ? "" : "off"}>
-              <td><b>{l.name}</b>{!l.active && " (off)"}<small>{href(l.code)}</small></td>
+              <td><b>{l.name}</b>{!l.active && " (off)"}<small>{href(l.code)}</small>{k === "group" && <label className="ben">Extra for members<select value={readBenefit(data.benefits?.[l.code])} onChange={(e) => act({ action: "benefit", code: l.code, benefit: e.target.value })}>{Object.entries(BENEFITS as Record<string, { label: string }>).map(([v, b]) => <option key={v} value={v}>{b.label}</option>)}</select></label>}</td>
               <td className="n" data-l="Sales">{good.length}</td>
               <td className="n" data-l="Sold, before tax">{money(good.reduce((t, s) => t + s.items, 0))}</td>
               {k === "partner" && data.pay && <td className="n" data-l="Still to pay">{money(mine.filter((s) => !s.paid_out).reduce((t, s) => t + (owed(s) || 0), 0))}</td>}
-              <td><button type="button" className="lk" onClick={() => copy(l.code)}>Copy link</button><button type="button" className="lk" onClick={() => act({ action: "active", code: l.code, on: !l.active })}>{l.active ? "Turn off" : "Turn on"}</button></td>
+              <td><button type="button" className="lk" onClick={() => copy(l.code)}>Copy link</button>{k === "group" && <button type="button" className="lk" onClick={() => report(l)}>Copy report</button>}<button type="button" className="lk" onClick={() => act({ action: "active", code: l.code, on: !l.active })}>{l.active ? "Turn off" : "Turn on"}</button></td>
             </tr>
           );
         })}</tbody>
@@ -82,14 +91,14 @@ export default function Count() {
       <p className="msg" role="status" aria-live="polite">{msg}</p>
       <h2>Partners</h2>
       {table("partner", "No partners yet. Add the first one below.")}
-      {data.links.some((l) => l.kind === "group") && <><h2>Companies and groups</h2>{table("group", "")}</>}
+      {data.links.some((l) => l.kind === "group") && <><h2>Companies and groups</h2><p>Each link opens the shop with the group’s name on it. An extra for members starts off. If you turn on free delivery, you pay the postage on their orders.</p>{table("group", "")}</>}
       <h2>Add someone</h2>
-      <form onSubmit={async (e) => { e.preventDefault(); const d = await act({ action: "add", name, kind }); if (d) { setName(""); copy(d.links[0].code); } }}>
+      <form onSubmit={async (e) => { e.preventDefault(); const d = await act({ action: "add", name, kind }); if (d) { setName(""); const to = link(normRef(name), kind); await navigator.clipboard.writeText(to).catch(() => {}); setMsg(`Link ready: ${to}`); } }}>
         <label>Name<input value={name} required minLength={2} maxLength={80} onChange={(e) => setName(e.target.value)} /></label>
         <label>Who are they?<select value={kind} onChange={(e) => setKind(e.target.value)}><option value="partner">Partner (IT, repairs, tutor)</option><option value="group">Company or group</option></select></label>
         <button className="mbtn" type="submit">Add</button>
       </form>
-      {normRef(name) && <p>Their link will be {href(normRef(name))}</p>}
+      {normRef(name) && <p>Their link will be {link(normRef(name), kind)}</p>}
       <h2>Orders</h2>
       {data.sales.length ? (
         <div className="scroll"><table className="tb">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clearUpgrades, removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
-import { dropRef, getRef, type Ref } from "../lib/ref";
+import { dropRef, freshRef, REF_EVENT, type Ref } from "../lib/ref";
 import { FULFILMENT, photo, shopItems, type FulfilmentKey, type ShopItem } from "../lib/shop";
 import { cartText, frUpgrade, type CartLang } from "./fr";
 import Icon from "../components/Icon";
@@ -23,6 +23,8 @@ import "../shop/upgrades.css";
 type Upgrade = { key: string; label: string; price: number };
 // @ts-ignore plain JS module shared with the Worker (the free gift it adds to the order)
 import { giftFor } from "../../shop/gift.mjs";
+// @ts-ignore plain JS module shared with the Worker (what a group's store link adds)
+import { groupFee } from "../../shop/groups.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
@@ -44,11 +46,18 @@ export default function CartView({ lang }: { lang?: CartLang }) {
   const [giftGone, setGiftGone] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
   const [ref, setRef] = useState<Ref | null>(null);
-  useEffect(() => { setReady(true); setRef(getRef()); }, []);
+  useEffect(() => {
+    setReady(true);
+    const load = () => { freshRef().then(setRef); };
+    load();
+    addEventListener(REF_EVENT, load);
+    return () => removeEventListener(REF_EVENT, load);
+  }, []);
   // Keep the cart in step with live Square prices and stock.
   const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); const known = it ?? shopItems.find((s) => s.variationId === l.variationId); const ups: { list: Upgrade[]; price: number; missing: boolean } = pickUpgrades(known, l.upgrades); return { ...l, ups, category: known?.category ?? "", price: (it?.price ?? l.price) + ups.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
-  const fee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
+  const fullFee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
+  const fee: number = groupFee(ref?.benefit, fullFee, cust.province);
   const zoneLabel: string = ZONES[zoneOf(cust.province) as keyof typeof ZONES].label;
   const off: number = discountCents(code, sub);
   const taxRate: { name: string; rate: number; label: string } = taxFor(method, cust.province);
@@ -72,11 +81,12 @@ export default function CartView({ lang }: { lang?: CartLang }) {
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "", gift: !!gift }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "", benefit: ref?.benefit || "", gift: !!gift }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { try { if (fr) sessionStorage.setItem("tg-lang", "fr"); else sessionStorage.removeItem("tg-lang"); } catch {} location.href = d.url; return; }
       if (d.giftGone) setGiftGone(true);
       if (d.fields) setFieldErrors(d.fields);
+      if (d.benefit) setRef((old) => old && { ...old, benefit: d.benefit });
       if (d.codeError) { setCode(null); setCodeOpen(true); setCodeMsg(d.error); }
       setError(r.status === 503 && !live ? "Online checkout is being switched on. Message us on WhatsApp or call +1 (437) 237-6895 to buy now." : d.error || "Checkout didn’t start. Please try again.");
     } catch { setError("Checkout didn’t start. Check your connection and try again."); }
@@ -198,6 +208,7 @@ export default function CartView({ lang }: { lang?: CartLang }) {
         ) : (
           <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>{t("Have a discount code?")}</button>
         ))}
+        {ref?.kind === "group" && <p className="code-note">{t("You’re shopping through this group’s link:")} <b>{ref.name}</b>. {fee < fullFee && <>{t("Delivery is free for you.")} </>}{t("We note the group on your order. If they ask, we tell them totals only, never who bought what.")} <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>{t("Leave it off")}</button></p>}
         {ref?.kind === "partner" && <p className="code-note">{t("You came through a partner’s link. We note that on your order, and your price stays the same.")} <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>{t("Leave it off")}</button></p>}
         {payBtn}
         {error && <p className="warn" role="alert">{err(error)}</p>}

@@ -110,3 +110,31 @@ test("asking for a link emails the shop", async () => {
   assert.equal(mail[0].replyTo.email, "ana@pc.ca");
   assert.match(mail[0].text, /count#add=Ana%20PC%20Help/);
 });
+
+// Group store links (worker/groups.ts) on the same pretend shop.
+const ship = (ref, benefit, province = "ON") => api("/api/shop/checkout", { method: "ship", customer: { firstName: "Jo", lastName: "Roy", email: "jo@shopper.ca", phone: "4165550123", address: "1 Main St", noUnit: true, city: "Toronto", province, postal: province === "ON" ? "M4C 1A1" : "V5K 0A1" }, lines: [{ variationId: "V1", quantity: 1 }], ref, benefit });
+const delivery = () => sent.order.line_items.find((l) => l.base_price_money)?.base_price_money.amount ?? 0;
+test("a group link shows its name, marks the order and starts with no benefit", async () => {
+  assert.equal((await admin({ action: "add", kind: "group", name: "Acme staff" })).links.find((l) => l.code === "acme-staff").kind, "group");
+  const c = await api("/api/ref/check?code=acme-staff");
+  assert.deepEqual([c.name, c.benefit], ["Acme staff", "none"]);
+  assert.ok((await ship("acme-staff", "none")).url);
+  assert.equal(sent.order.metadata.tg_ref, "acme-staff");
+  assert.ok(delivery() > 0);
+});
+test("the owner's benefit changes delivery, and a cart can't claim one by itself", async () => {
+  sent = null;
+  const cheat = await ship("acme-staff", "free-ship");
+  assert.deepEqual([cheat.status, cheat.benefit, sent], [409, "none", null]);
+  assert.equal((await ship("", "free-ship")).status, 409);
+  assert.equal((await admin({ action: "benefit", code: "acme-staff", benefit: "free-near" })).benefits["acme-staff"], "free-near");
+  assert.ok((await ship("acme-staff", "free-near")).url);
+  assert.equal(delivery(), 0);
+  assert.ok((await ship("acme-staff", "free-near", "BC")).url);
+  assert.ok(delivery() > 0);
+  assert.equal((await admin({ action: "benefit", code: "acme-staff", benefit: "none" })).benefits["acme-staff"], undefined);
+});
+test("a partner link can't be given a group benefit", async () => {
+  await admin({ action: "add", name: "Lee Repairs" });
+  assert.equal((await admin({ action: "benefit", code: "lee-repairs", benefit: "free-ship" })).benefits["lee-repairs"], undefined);
+});

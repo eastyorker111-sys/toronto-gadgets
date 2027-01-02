@@ -5,6 +5,7 @@
 import {isPaid,isWebsite,orderNumber,paymentId,sq,type OrderEnv} from './orders';
 // @ts-ignore plain JS module shared with the browser
 import {itemsCents,normRef,orderRef} from '../shop/refs.mjs';
+import {allBenefits,benefitOf,setBenefit} from './groups';
 
 type Stmt={bind:(...a:unknown[])=>Stmt;run:()=>Promise<any>;first:()=>Promise<any>;all:()=>Promise<{results:any[]}>};
 type D1={prepare:(q:string)=>Stmt};
@@ -62,7 +63,7 @@ async function overview(env:OrderEnv,db:D1){
   const links=(await db.prepare('SELECT code, kind, name, active, created_at FROM ref_links ORDER BY created_at DESC').all()).results;
   const sales=(await db.prepare('SELECT order_id, code, number, items, total, refunded, paid_out, sold_at FROM ref_sales ORDER BY sold_at DESC LIMIT 1000').all()).results;
   let pay=null;try{pay=JSON.parse(await setting(db,'pay')||'null');}catch{}
-  return {links,sales,pay};
+  return {links,sales,pay,benefits:await allBenefits(db)};
 }
 
 export async function handleRefs(request:Request,env:OrderEnv):Promise<Response>{
@@ -71,7 +72,8 @@ export async function handleRefs(request:Request,env:OrderEnv):Promise<Response>
   // A page opened with ?ref= asks whether the code is real before the browser keeps it.
   if(url.pathname==='/api/ref/check'&&request.method==='GET'){
     const link=await activeRef(env,url.searchParams.get('code'));
-    return json(link?{ok:true,code:link.code,kind:link.kind}:{ok:false});
+    // Only a group's name is public: its own people see it on the page. Partners stay unnamed.
+    return json(link?{ok:true,code:link.code,kind:link.kind,...(link.kind==='group'?{name:link.name,benefit:await benefitOf(env,link)}:{})}:{ok:false});
   }
   if(url.pathname!=='/api/ref/admin') return json({error:'Not found'},404);
   await refTables(db);
@@ -94,6 +96,8 @@ export async function handleRefs(request:Request,env:OrderEnv):Promise<Response>
     const value=Number(b.value)||0,kind=b.kind==='percent'?'percent':'fixed';
     if(value<0||value>(kind==='percent'?100:1000)) return json({error:'Please check the amount.'},400);
     await db.prepare('INSERT INTO ref_settings (name, value) VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET value = excluded.value').bind('pay',JSON.stringify(value?{kind,value}:null)).run();
+  }else if(b?.action==='benefit'){
+    await setBenefit(db,normRef(b.code),b.benefit);
   }else return json({error:'Bad request.'},400);
   return json(await overview(env,db));
 }
