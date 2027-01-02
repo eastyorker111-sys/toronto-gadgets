@@ -44,7 +44,7 @@ export default function Page() {
       <section className="shell us-more">
         <div className="kick"><span>Don&apos;t see your program?</span></div>
         <p>Tell us its name and what you do with it. We&apos;ll look up what it needs and tell you which laptop fits.</p>
-        <p className="us-help"><Link className="tg-btn" href="/contact">Ask us</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
+        <p className="us-help"><Link className="tg-btn" href="/contact">Ask us</Link><Link className="tg-btn ghost" href="/powerful-laptops">Powerful laptops by work</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
       </section>
     </div>
   );

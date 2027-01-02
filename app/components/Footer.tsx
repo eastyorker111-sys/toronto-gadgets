@@ -55,6 +55,7 @@ export default function Footer() {
             <h2>Help</h2>
             <Link href="/contact">Contact us</Link>
             <Link href="/models">Laptop specs</Link>
+            <Link href="/powerful-laptops">Powerful laptops by work</Link>
             <Link href="/software">Will it run my software?</Link>
             <Link href="/languages">Other languages</Link>
             <Link href="/first-laptop-canada">New to Canada?</Link>
@@ -75,6 +76,7 @@ export default function Footer() {
             <Link href="/contact#business">Get a quote</Link>
             <Link href="/windows-10-cost">Windows 10 cost checker</Link>
             <Link href="/contact?mode=custom#business">Request your own item</Link>
+            <Link href="/private-ai-laptops">Private AI laptops</Link>
             <Link href="/universities">Universities &amp; colleges</Link>
             <Link href="/groups">Store link for staff &amp; members</Link>
             <Link href="/services">Sourcing services</Link>

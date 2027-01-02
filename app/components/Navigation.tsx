@@ -11,7 +11,7 @@ import catalog from "../data/catalog.json";
 import { useCart } from "../lib/cart";
 import { DEPARTMENTS } from "../lib/shop";
 
-const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/software", "Will it run my software?"], ["/shop", "Everything"], ["/used", "Used laptops"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
+const SHOP_LINKS: [string, string][] = [["/find", "Find your laptop"], ["/powerful-laptops", "Powerful laptops by work"], ["/software", "Will it run my software?"], ["/shop", "Everything"], ["/used", "Used laptops"], ...DEPARTMENTS.map((d) => [`/shop?dept=${d.key}`, d.label] as [string, string]), ["/request", "Can’t find it? Ask us"]];
 const BUSINESS: [string, string][] = [
   ["/quote", "Instant quote (PDF)"],
   ["/contact#business", "Get a business quote"],

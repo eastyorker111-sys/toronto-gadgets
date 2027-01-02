@@ -10,7 +10,7 @@ import { sortStock } from "../../shop/requirements.mjs";
 import { programBySlug } from "../../shop/software.mjs";
 
 type Check = { key: string; state: "yes" | "no" | "near" | "ask"; text: string };
-type Fit = { item: ShopItem; level: string; checks: Check[]; next: Check[] };
+export type Fit = { item: ShopItem; level: string; checks: Check[]; next: Check[] };
 type Groups = Record<"recommended" | "minimum" | "near" | "ask", Fit[]>;
 const MARK = { yes: "✓", no: "✕", near: "!", ask: "?" } as const;
 const SAY = { yes: "Meets it", no: "Doesn't meet it", near: "Just short", ask: "Not in the listing" } as const;
@@ -22,10 +22,11 @@ function Pic({ item, size }: { item: ShopItem; size: number }) {
   return img.src.startsWith("/") ? <Image src={img.src} alt="" width={size} height={size} sizes={`${size}px`} /> : <img src={img.src} alt="" loading="lazy" />;
 }
 
-function Card({ fit }: { fit: Fit }) {
+export function Card({ fit, label }: { fit: Fit; label?: string }) {
   const { item, checks } = fit;
   return (
     <li className="sw-card">
+      {label && <p className="sw-tag">{label}</p>}
       <Link href={productHref(item)} className="sw-pic" tabIndex={-1} aria-hidden="true"><Pic item={item} size={320} /></Link>
       <h3><Link href={productHref(item)}>{item.name}</Link></h3>
       <p className="sw-sp">{item.specs.slice(0, 4).join(" · ")}</p>
@@ -37,7 +38,7 @@ function Card({ fit }: { fit: Fit }) {
   );
 }
 
-function Group({ title, note, list, closed }: { title: string; note?: string; list: Fit[]; closed?: boolean }) {
+export function Group({ title, note, list, closed }: { title: string; note?: string; list: Fit[]; closed?: boolean }) {
   if (!list.length) return null;
   const head = <><h2>{title}</h2>{note && <p className="sw-note">{note}</p>}</>;
   const cards = (l: Fit[]) => <ul className="sw-grid">{l.map((f) => <Card key={f.item.id} fit={f} />)}</ul>;
