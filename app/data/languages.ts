@@ -1,6 +1,7 @@
-// Pages in the languages most spoken at home in Toronto and the GTA (Statistics Canada, 2021 census,
-// City of Toronto backgrounder: Mandarin, Cantonese, Tagalog, Spanish, Tamil, Portuguese, Persian,
-// Korean, Urdu, Russian; plus Punjabi, Arabic and Hindi, large in Brampton, Mississauga and Scarborough).
+// French (official language, and buyers in Quebec) plus the languages most spoken at home in Toronto and the GTA:
+// all 15 in the City of Toronto backgrounder on the 2021 census (Mandarin, Cantonese, Tagalog, Spanish, Tamil,
+// Portuguese, Persian, Korean, Urdu, Russian, Italian, Bengali, Vietnamese, Arabic, Gujarati), and Punjabi and
+// Hindi, large in Brampton and Mississauga.
 // Each page says the same as the English site, nothing more: what we fix and sell, a price before any
 // work starts, the 15-day warranty on devices we sell, East York drop-off, GTA and Canada.
 // Keep "languages we answer in" honest: the team replies in English, Urdu, Arabic, Hindi and Punjabi.
@@ -16,6 +17,20 @@ export type LangPage = {
 };
 
 export const LANG_PAGES: LangPage[] = [
+  {
+    slug: "french", code: "fr-CA", name: "Français", english: "French", dir: "ltr",
+    title: "Ordinateurs portables usagés et réparation à Toronto | Toronto Gadgets",
+    description: "Ordinateurs portables usagés testés, garantie de 15 jours, livrés partout au Canada par Postes Canada. Réparation de cellulaires, portables, Mac et PC à Toronto.",
+    h1: "Ordinateurs portables testés, livrés partout au Canada, et réparation à Toronto",
+    intro: "Toronto Gadgets est à East York, à Toronto. Nous vendons des ordinateurs portables professionnels usagés, testés un par un et classés selon leur état, et nous les expédions au Québec et partout au Canada. Nous réparons aussi les cellulaires, les portables, les Mac et les ordinateurs de bureau.",
+    services: ["Réparation de cellulaires (iPhone, Samsung, Google Pixel et autres)", "Réparation d’ordinateurs portables (ThinkPad, Dell, HP, Surface et autres)", "Réparation de MacBook, d’iMac et d’iPad", "Réparation d’ordinateurs de bureau", "Ajout de mémoire vive (RAM) et de disque SSD", "Récupération de données", "Installation d’ordinateurs et de réseaux pour les bureaux, les cliniques et les écoles"],
+    points: [["Le prix d’abord, le travail ensuite", "Vous recevez un prix avant le début de toute réparation."], ["Une photo suffit pour avoir un prix", "Envoyez une photo du problème et de l’étiquette du modèle par WhatsApp ou par texto au (437) 237-6895."], ["Livraison partout au Canada", "Nous expédions nos produits au Québec et dans tout le Canada par Postes Canada, avec un numéro de suivi. Pour une réparation, vous pouvez déposer l’appareil à East York; nous servons Toronto et sa région."], ["Garantie de 15 jours", "Chaque appareil que nous vendons a une garantie de 15 jours."]],
+    reply: "Vous pouvez nous écrire en français. Nous répondons en anglais, en ourdou, en arabe, en hindi ou en pendjabi.",
+    ctaPhoto: "Envoyer une photo pour un prix", ctaWhatsApp: "Écrivez-nous sur WhatsApp", ctaShop: "Voir les ordinateurs portables",
+    independent: "Toronto Gadgets est une boutique indépendante, non autorisée par Apple ni par d’autres marques.",
+    review: ["Passez le mot", "Nous mettons de vrais efforts dans chaque appareil, et nous aimerions que ces efforts parlent d’eux-mêmes. Vous avez acheté chez nous ou fait réparer quelque chose? Racontez aux autres comment ça s’est passé.", "Laissez un avis sur Google"],
+    keywords: "ordinateur portable usagé, ordinateur portable usagé Québec, portable usagé Toronto, réparation ordinateur Toronto, réparation cellulaire Toronto, récupération de données",
+  },
   {
     slug: "chinese-simplified", code: "zh-Hans", name: "简体中文", english: "Chinese (Simplified)", dir: "ltr",
     title: "多伦多电脑、笔记本、手机维修与二手笔记本 | Toronto Gadgets",
@@ -183,6 +198,76 @@ export const LANG_PAGES: LangPage[] = [
     independent: "Toronto Gadgets независимый магазин, не авторизованный Apple или другими брендами.",
     review: ["Поделитесь добром", "Мы по-настоящему стараемся над каждым устройством и хотим, чтобы эта работа говорила сама за себя. Покупали у нас или ремонтировали технику? Расскажите другим, как всё прошло.", "Оставить отзыв в Google"],
     keywords: "ремонт ноутбуков Торонто, ремонт телефонов Торонто, ремонт компьютеров Вон, б/у ноутбук Торонто, восстановление данных",
+  },
+  {
+    slug: "italian", code: "it", name: "Italiano", english: "Italian", dir: "ltr",
+    title: "Riparazione computer, portatili e cellulari a Toronto | Toronto Gadgets",
+    description: "Toronto Gadgets a East York, Toronto: riparazione di cellulari, portatili, MacBook, iMac e computer fissi, più RAM e SSD, recupero dati e portatili usati controllati con 15 giorni di garanzia.",
+    h1: "Riparazione di cellulari, portatili e computer a Toronto, e portatili controllati",
+    intro: "Toronto Gadgets si trova a East York, Toronto. Ripariamo cellulari, portatili, Mac e computer fissi, e vendiamo portatili aziendali usati, controllati uno per uno e classificati in base alle condizioni.",
+    services: ["Riparazione cellulari (iPhone, Samsung, Google Pixel e altri)", "Riparazione portatili (ThinkPad, Dell, HP, Surface e altri)", "Riparazione MacBook, iMac e iPad", "Riparazione computer fissi e da ufficio", "Aumento della RAM e SSD", "Recupero dati", "Installazione di computer e reti per uffici, cliniche e scuole"],
+    points: [["Prima il prezzo, poi il lavoro", "Riceve il prezzo prima che inizi qualsiasi lavoro."], ["Mandi una foto e riceva un prezzo", "Mandi una foto del problema e dell’etichetta del modello su WhatsApp o per SMS al (437) 237-6895."], ["Tutta la GTA", "Può consegnare a East York; serviamo Toronto, Vaughan e tutta la GTA, e spediamo i prodotti in tutto il Canada con Canada Post."], ["Garanzia di 15 giorni", "Ogni dispositivo che vendiamo ha 15 giorni di garanzia."]],
+    reply: "Può scriverci in italiano. Rispondiamo in inglese, urdu, arabo, hindi o punjabi.",
+    ctaPhoto: "Mandi una foto per il prezzo", ctaWhatsApp: "Ci scriva su WhatsApp", ctaShop: "Vedi i portatili",
+    independent: "Toronto Gadgets è un negozio indipendente, non autorizzato da Apple né da altri marchi.",
+    review: ["Passi parola", "Mettiamo vero impegno in ogni dispositivo e vorremmo che questo impegno parlasse da sé. Ha comprato da noi o fatto riparare qualcosa? Racconti agli altri com’è andata.", "Scriva una recensione su Google"],
+    keywords: "riparazione computer Toronto, riparazione cellulari Toronto, riparazione portatili Vaughan, portatile usato Toronto, recupero dati Toronto",
+  },
+  {
+    slug: "korean", code: "ko", name: "한국어", english: "Korean", dir: "ltr",
+    title: "토론토 노트북, 휴대폰, 컴퓨터 수리와 중고 노트북 | Toronto Gadgets",
+    description: "토론토 이스트요크(East York)의 Toronto Gadgets: 휴대폰, 노트북, MacBook, iMac, 데스크톱 수리, RAM과 SSD 업그레이드, 데이터 복구, 15일 보증이 있는 점검된 중고 노트북.",
+    h1: "토론토 휴대폰, 노트북, 컴퓨터 수리와 점검된 중고 노트북",
+    intro: "Toronto Gadgets는 토론토 이스트요크(East York)에 있습니다. 휴대폰, 노트북, Mac, 데스크톱을 수리하고, 한 대씩 직접 점검해 등급을 매긴 중고 비즈니스 노트북을 판매합니다.",
+    services: ["휴대폰 수리 (iPhone, 삼성, Google Pixel 등)", "노트북 수리 (ThinkPad, Dell, HP, Surface 등)", "MacBook, iMac, iPad 수리", "데스크톱과 사무용 컴퓨터 수리", "RAM과 SSD 업그레이드", "데이터 복구", "사무실, 병원, 학교의 컴퓨터와 네트워크 설치"],
+    points: [["가격 먼저, 수리는 그다음", "수리를 시작하기 전에 먼저 가격을 알려 드립니다."], ["사진만 보내면 견적", "고장 난 부분과 모델 라벨 사진을 WhatsApp이나 문자로 (437) 237-6895로 보내 주세요."], ["광역 토론토(GTA) 전체", "이스트요크에 맡기실 수 있고, 노스욕을 비롯한 토론토와 GTA 전 지역을 도와드립니다. 제품은 Canada Post로 캐나다 전역에 보내 드립니다."], ["15일 보증", "저희가 판매하는 모든 기기에는 15일 보증이 있습니다."]],
+    reply: "한국어로 글을 보내셔도 됩니다. 답변은 영어, 우르두어, 아랍어, 힌디어 또는 펀자브어로 드립니다.",
+    ctaPhoto: "사진 보내고 견적 받기", ctaWhatsApp: "WhatsApp으로 문의하기", ctaShop: "노트북 보기",
+    independent: "Toronto Gadgets는 독립 매장이며, Apple이나 다른 브랜드의 공인 업체가 아닙니다.",
+    review: ["따뜻한 마음을 나눠 주세요", "저희는 기기 하나하나에 정성을 다하고, 그 정성이 스스로 말해 주기를 바랍니다. 저희에게서 구매하셨거나 수리를 맡기셨나요? 어떠셨는지 다른 분들께 들려주세요.", "Google에 리뷰 쓰기"],
+    keywords: "토론토 노트북 수리, 토론토 휴대폰 수리, 토론토 컴퓨터 수리, 노스욕 컴퓨터 수리, 토론토 중고 노트북, 데이터 복구",
+  },
+  {
+    slug: "bengali", code: "bn", name: "বাংলা", english: "Bengali", dir: "ltr",
+    title: "টরন্টোতে ল্যাপটপ, ফোন ও কম্পিউটার মেরামত | Toronto Gadgets",
+    description: "ইস্ট ইয়র্ক, টরন্টোতে Toronto Gadgets: ফোন, ল্যাপটপ, MacBook, iMac ও ডেস্কটপ মেরামত, RAM ও SSD আপগ্রেড, ডেটা রিকভারি, আর ১৫ দিনের ওয়ারেন্টিসহ পরীক্ষা করা ব্যবহৃত ল্যাপটপ।",
+    h1: "টরন্টোতে ফোন, ল্যাপটপ ও কম্পিউটার মেরামত, আর পরীক্ষা করা ল্যাপটপ",
+    intro: "Toronto Gadgets টরন্টোর ইস্ট ইয়র্কে। আমরা ফোন, ল্যাপটপ, Mac ও ডেস্কটপ ঠিক করি, আর হাতে পরীক্ষা করা, অবস্থা অনুযায়ী গ্রেড করা ব্যবহৃত বিজনেস ল্যাপটপ বিক্রি করি।",
+    services: ["ফোন মেরামত (iPhone, Samsung, Google Pixel ও অন্যান্য)", "ল্যাপটপ মেরামত (ThinkPad, Dell, HP, Surface ও অন্যান্য)", "MacBook, iMac ও iPad মেরামত", "ডেস্কটপ ও অফিসের কম্পিউটার মেরামত", "RAM ও SSD আপগ্রেড", "ডেটা রিকভারি", "অফিস, ক্লিনিক ও স্কুলের জন্য কম্পিউটার ও নেটওয়ার্ক সেটআপ"],
+    points: [["আগে দাম, তারপর কাজ", "কোনো কাজ শুরু হওয়ার আগেই আপনাকে দাম জানানো হয়।"], ["ছবি পাঠান, দাম জানুন", "সমস্যা আর মডেল লেবেলের ছবি WhatsApp বা টেক্সটে (437) 237-6895 নম্বরে পাঠান।"], ["পুরো GTA", "ইস্ট ইয়র্কে দিয়ে যেতে পারেন; আমরা টরন্টো, স্কারবরো আর পুরো GTA-তে সেবা দিই; জিনিসপত্র Canada Post দিয়ে পুরো কানাডায় পাঠাই।"], ["১৫ দিনের ওয়ারেন্টি", "আমরা যে ডিভাইসই বিক্রি করি, তাতে ১৫ দিনের ওয়ারেন্টি থাকে।"]],
+    reply: "আপনি আমাদের বাংলায় লিখতে পারেন। আমরা ইংরেজি, উর্দু, আরবি, হিন্দি বা পাঞ্জাবিতে উত্তর দিই।",
+    ctaPhoto: "ছবি পাঠিয়ে দাম জানুন", ctaWhatsApp: "WhatsApp-এ কথা বলুন", ctaShop: "ল্যাপটপ দেখুন",
+    independent: "Toronto Gadgets একটি স্বাধীন দোকান, Apple বা অন্য কোনো ব্র্যান্ডের অনুমোদিত নয়।",
+    review: ["ভালোবাসা ছড়িয়ে দিন", "প্রতিটি ডিভাইসে আমরা মন দিয়ে পরিশ্রম করি, আর চাই সেই পরিশ্রমই কথা বলুক। আমাদের কাছ থেকে কিছু কিনেছেন বা ঠিক করিয়েছেন? আপনার অভিজ্ঞতা কেমন ছিল, অন্যদের জানান।", "Google-এ রিভিউ লিখুন"],
+    keywords: "ল্যাপটপ মেরামত টরন্টো, মোবাইল মেরামত টরন্টো, কম্পিউটার মেরামত স্কারবরো, পুরনো ল্যাপটপ টরন্টো, laptop repair Danforth, used laptop Toronto",
+  },
+  {
+    slug: "vietnamese", code: "vi", name: "Tiếng Việt", english: "Vietnamese", dir: "ltr",
+    title: "Sửa laptop, điện thoại, máy tính ở Toronto | Toronto Gadgets",
+    description: "Toronto Gadgets ở East York, Toronto: sửa điện thoại, laptop, MacBook, iMac và máy tính bàn, nâng cấp RAM và SSD, cứu dữ liệu, bán laptop cũ đã kiểm tra, bảo hành 15 ngày.",
+    h1: "Sửa điện thoại, laptop, máy tính ở Toronto và laptop cũ đã kiểm tra",
+    intro: "Toronto Gadgets ở East York, Toronto. Chúng tôi sửa điện thoại, laptop, Mac và máy tính bàn, đồng thời bán laptop doanh nghiệp đã qua sử dụng, được kiểm tra từng máy và phân loại theo tình trạng.",
+    services: ["Sửa điện thoại (iPhone, Samsung, Google Pixel và các hãng khác)", "Sửa laptop (ThinkPad, Dell, HP, Surface và các hãng khác)", "Sửa MacBook, iMac và iPad", "Sửa máy tính bàn và máy tính văn phòng", "Nâng cấp RAM và SSD", "Cứu dữ liệu", "Lắp đặt máy tính và mạng cho văn phòng, phòng khám và trường học"],
+    points: [["Báo giá trước, sửa sau", "Quý khách biết giá trước khi chúng tôi bắt đầu sửa."], ["Gửi ảnh để nhận báo giá", "Gửi ảnh chỗ hư và nhãn model qua WhatsApp hoặc tin nhắn đến (437) 237-6895."], ["Toàn vùng GTA", "Quý khách có thể mang máy đến East York; chúng tôi phục vụ Toronto và toàn vùng GTA, và gửi hàng khắp Canada qua Canada Post."], ["Bảo hành 15 ngày", "Mọi thiết bị chúng tôi bán đều được bảo hành 15 ngày."]],
+    reply: "Quý khách có thể viết cho chúng tôi bằng tiếng Việt. Chúng tôi trả lời bằng tiếng Anh, Urdu, Ả Rập, Hindi hoặc Punjabi.",
+    ctaPhoto: "Gửi ảnh để nhận báo giá", ctaWhatsApp: "Nhắn tin qua WhatsApp", ctaShop: "Xem laptop",
+    independent: "Toronto Gadgets là cửa hàng độc lập, không phải đại lý ủy quyền của Apple hay các thương hiệu khác.",
+    review: ["Lan tỏa yêu thương", "Chúng tôi dồn tâm sức vào từng thiết bị và mong công sức ấy tự nói lên tất cả. Quý khách đã mua hàng hoặc sửa máy ở chỗ chúng tôi? Hãy kể cho mọi người nghe trải nghiệm của mình.", "Viết đánh giá trên Google"],
+    keywords: "sửa laptop Toronto, sửa điện thoại Toronto, sửa máy tính Toronto, laptop cũ Toronto, cứu dữ liệu Toronto",
+  },
+  {
+    slug: "gujarati", code: "gu", name: "ગુજરાતી", english: "Gujarati", dir: "ltr",
+    title: "ટોરોન્ટોમાં લેપટોપ, ફોન અને કમ્પ્યુટર રિપેર | Toronto Gadgets",
+    description: "ઈસ્ટ યોર્ક, ટોરોન્ટોમાં Toronto Gadgets: ફોન, લેપટોપ, MacBook, iMac અને ડેસ્કટોપ રિપેર, RAM અને SSD અપગ્રેડ, ડેટા રિકવરી, અને 15 દિવસની વોરંટી સાથે ચકાસેલા વપરાયેલા લેપટોપ.",
+    h1: "ટોરોન્ટોમાં ફોન, લેપટોપ અને કમ્પ્યુટર રિપેર, અને ચકાસેલા લેપટોપ",
+    intro: "Toronto Gadgets ટોરોન્ટોના ઈસ્ટ યોર્કમાં છે. અમે ફોન, લેપટોપ, Mac અને ડેસ્કટોપ રિપેર કરીએ છીએ, અને હાથે ચકાસેલા, હાલત પ્રમાણે ગ્રેડ કરેલા વપરાયેલા બિઝનેસ લેપટોપ વેચીએ છીએ.",
+    services: ["ફોન રિપેર (iPhone, Samsung, Google Pixel અને અન્ય)", "લેપટોપ રિપેર (ThinkPad, Dell, HP, Surface અને અન્ય)", "MacBook, iMac અને iPad રિપેર", "ડેસ્કટોપ અને ઓફિસ કમ્પ્યુટર રિપેર", "RAM અને SSD અપગ્રેડ", "ડેટા રિકવરી", "ઓફિસ, ક્લિનિક અને શાળાઓ માટે કમ્પ્યુટર અને નેટવર્ક સેટઅપ"],
+    points: [["પહેલાં ભાવ, પછી કામ", "કોઈ પણ કામ શરૂ થાય તે પહેલાં તમને ભાવ જણાવવામાં આવે છે."], ["ફોટો મોકલો, ભાવ મેળવો", "ખામી અને મોડેલ લેબલનો ફોટો WhatsApp અથવા ટેક્સ્ટથી (437) 237-6895 પર મોકલો."], ["આખું GTA", "તમે ઈસ્ટ યોર્કમાં આપી જઈ શકો છો; અમે ટોરોન્ટો, બ્રેમ્પટન, મિસિસાગા અને આખા GTAમાં સેવા આપીએ છીએ; સામાન Canada Postથી આખા કેનેડામાં મોકલીએ છીએ."], ["15 દિવસની વોરંટી", "અમે વેચીએ છીએ તે દરેક ડિવાઇસ પર 15 દિવસની વોરંટી છે."]],
+    reply: "તમે અમને ગુજરાતીમાં લખી શકો છો. અમે અંગ્રેજી, ઉર્દૂ, અરબી, હિન્દી અથવા પંજાબીમાં જવાબ આપીએ છીએ.",
+    ctaPhoto: "ફોટો મોકલો, ભાવ મેળવો", ctaWhatsApp: "WhatsApp પર વાત કરો", ctaShop: "લેપટોપ જુઓ",
+    independent: "Toronto Gadgets એક સ્વતંત્ર દુકાન છે, Apple કે અન્ય કોઈ બ્રાન્ડ દ્વારા અધિકૃત નથી.",
+    review: ["પ્રેમ વહેંચો", "અમે દરેક ડિવાઇસ પર દિલથી મહેનત કરીએ છીએ, અને ઇચ્છીએ છીએ કે એ મહેનત પોતે બોલે. અમારી પાસેથી કંઈ ખરીદ્યું કે રિપેર કરાવ્યું છે? તમારો અનુભવ કેવો રહ્યો તે બીજાને કહો.", "Google પર રિવ્યૂ લખો"],
+    keywords: "લેપટોપ રિપેર ટોરોન્ટો, ફોન રિપેર બ્રેમ્પટન, કમ્પ્યુટર રિપેર, જૂના લેપટોપ ટોરોન્ટો, laptop repair Brampton, used laptop Toronto",
   },
 ];
 

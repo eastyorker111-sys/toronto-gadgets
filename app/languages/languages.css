@@ -37,6 +37,10 @@
 .lg-guides a:hover{background:var(--teal);color:var(--champ)}
 .lg[lang="ur"]{line-height:2}.lg[lang="ur"] h1,.lg[lang="ur"] h2,.lg[lang="ur"] h3{line-height:1.8}
 @media (max-width:760px){.lg-worry.with-video,.lg-guides{grid-template-columns:minmax(0,1fr)}.lg-worry.with-video{gap:24px}.lg-worry figure{max-width:260px;margin:0 auto}}
+/* The site fonts have no Vietnamese accents: use one full font there, not a mix inside words. Korean breaks between words. */
+.lg[lang="vi"],.lg [lang="vi"]{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.lg[lang="vi"] :is(h1,h2,h3,strong){font-family:Georgia,"Noto Serif","Times New Roman",serif}
+.lg[lang="ko"]{word-break:keep-all}
 /* Google review row in the page's own language, in place of the English one in the footer */
 .lg-review{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-block:10px 44px;padding-top:26px}
 .lg-review p{flex:1 1 300px;max-width:62ch;margin:0;font-size:17px;line-height:1.65}

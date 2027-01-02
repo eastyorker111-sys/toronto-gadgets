@@ -72,7 +72,7 @@ const lines = [
   ...compares.map((c) => `- [${c.title}](${SITE}/models/compare/${c.slug}): ${c.quick}`),
   "",
   "## In other languages",
-  "Pages about the repairs and shop in the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu, Arabic, Hindi and Punjabi.",
+  "Pages about the repairs and shop in French and the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu, Arabic, Hindi and Punjabi.",
   ...langs.map((l) => `- [${l.english} (${l.name})](${SITE}/languages/${l.slug})`),
   ...langGuides.flatMap((l) => [`- [${l.repair.h1}](${SITE}/languages/${l.slug}/repair): ${l.repair.description}`, `- [${l.laptop.h1}](${SITE}/languages/${l.slug}/used-laptop): ${l.laptop.description}`]),
   "",

@@ -1,5 +1,115 @@
 [
  {
+  "slug": "french",
+  "date": "2027-01-02",
+  "know": "Nous comprenons vos inquiétudes",
+  "end": [
+   "Besoin d’aide?",
+   "Nous sommes là."
+  ],
+  "endline": "Le prix d’abord, la réparation ensuite.",
+  "place": "Toronto, Vaughan et Markham",
+  "repair": {
+   "title": "Réparation de cellulaires et d’ordinateurs à Toronto | Toronto Gadgets",
+   "description": "Écran brisé ou portable qui ne s’allume plus? Envoyez une photo et recevez un prix avant la réparation. Cellulaires, tablettes et portables, aussi à domicile.",
+   "h1": "Cellulaire ou portable brisé? Dites-nous ce qui se passe, on vous aide",
+   "intro": "Vos photos, votre travail et vos conversations en famille sont dedans. C’est normal de s’inquiéter. Dites-nous ce qui est arrivé et nous vous donnons un prix avant de commencer.",
+   "worries": [
+    [
+     "Est-ce que je vais perdre mes photos?",
+     "Bien souvent, elles sont encore là. Si l’appareil s’allume encore, faites d’abord une copie. Si le disque dur fait des clics, débranchez-le et n’insistez pas."
+    ],
+    [
+     "Est-ce que ça va coûter cher?",
+     "Vous connaissez le prix d’abord. Rien ne commence avant que vous disiez oui. Et si la réparation n’en vaut pas la peine, nous vous le disons."
+    ],
+    [
+     "Est-ce que je peux écrire en français?",
+     "Oui. Écrivez-nous en français et envoyez des photos. Nous vous répondons en anglais simple."
+    ],
+    [
+     "Je ne peux pas me déplacer, ou c’est pour mes parents",
+     "Nous allons chez vous, ou nous ramassons l’appareil et vous le rapportons, d’Etobicoke à Scarborough, et jusqu’à Vaughan et Markham. Vous pouvez demander pour vos parents ou vos grands-parents."
+    ],
+    [
+     "Je ne connais pas le modèle",
+     "Ce n’est pas grave. Prenez une photo de l’avant et une de l’arrière, et nous le trouvons."
+    ]
+   ],
+   "steps": [
+    "Prenez une photo du bris",
+    "Envoyez-la par WhatsApp ou par texto au (437) 237-6895",
+    "Dites-nous ce qui est arrivé et dans quel secteur vous êtes",
+    "Recevez le prix, puis décidez"
+   ],
+   "keywords": [
+    "réparation cellulaire Toronto",
+    "réparation ordinateur portable Toronto",
+    "réparation iPhone Toronto",
+    "écran brisé",
+    "récupération de photos",
+    "réparation d’ordinateur à domicile Toronto"
+   ],
+   "how": "Comment obtenir votre prix, en quatre étapes"
+  },
+  "laptop": {
+   "title": "Ordinateurs portables usagés livrés partout au Canada | Toronto Gadgets",
+   "description": "Portables usagés ThinkPad, Dell et HP testés, garantie de 15 jours. Livraison au Québec et partout au Canada par Postes Canada, avec suivi.",
+   "h1": "Un ordinateur portable usagé en toute confiance, livré partout au Canada",
+   "intro": "Peur qu’il brise vite, de payer trop cher ou de mal choisir? Nous comprenons. Dites-nous à quoi il va servir et nous vous aidons à choisir, sans pression. Nous expédions de Toronto au Québec et partout au Canada par Postes Canada.",
+   "worries": [
+    [
+     "J’habite au Québec ou ailleurs au Canada",
+     "Nous livrons partout au Canada par Postes Canada, toujours avec suivi. Vous recevez le numéro de suivi par courriel, et les frais de livraison s’affichent avant le paiement. À Toronto, vous pouvez aussi venir le chercher gratuitement à East York, sur rendez-vous."
+    ],
+    [
+     "Et s’il brise rapidement?",
+     "Nous testons chaque portable, nous décrivons son état honnêtement et il a une garantie de 15 jours."
+    ],
+    [
+     "Est-ce que je vais payer trop cher?",
+     "Dites-nous ce que vous en ferez et votre budget. Si le moins cher vous convient, c’est celui que nous vous conseillons."
+    ],
+    [
+     "Je ne comprends rien aux caractéristiques",
+     "Pour les études, le travail et les appels vidéo : 16 Go de mémoire, un disque SSD et Windows 11. Avec ça, vous êtes bien équipé."
+    ],
+    [
+     "Et la batterie, le clavier?",
+     "Demandez-nous l’état de la batterie et la disposition du clavier du portable qui vous plaît. Nous vous répondons avant l’achat."
+    ]
+   ],
+   "steps": [
+    "Dites-nous à quoi il va servir : études, travail ou maison",
+    "Donnez-nous votre budget",
+    "Nous vous proposons des choix et vous expliquons la différence",
+    "Décidez tranquillement; nous l’expédions chez vous"
+   ],
+   "keywords": [
+    "ordinateur portable usagé",
+    "ordinateur portable usagé Québec",
+    "ordinateur portable usagé Montréal",
+    "portable usagé Toronto",
+    "ThinkPad usagé",
+    "portable pas cher pour étudiant"
+   ],
+   "how": "Comment choisir, en quatre étapes"
+  },
+  "video": {
+   "title": "Cellulaire ou portable brisé à Toronto? Voici comment avoir un prix",
+   "topic": "Cellulaires et portables, Toronto",
+   "hook": "Cellulaire ou",
+   "hook2": "portable brisé?",
+   "steps": [
+    "Faites une copie s’il s’allume",
+    "Prenez une photo du bris",
+    "WhatsApp : (437) 237-6895",
+    "Dites-nous ce qui est arrivé",
+    "Le prix d’abord, vous décidez"
+   ]
+  }
+ },
+ {
   "slug": "chinese-simplified",
   "date": "2026-12-27",
   "know": "我们知道您在担心什么",
@@ -1085,6 +1195,765 @@
     "WhatsApp: (437) 237-6895",
     "Расскажите, что случилось",
     "Сначала цена, решать вам"
+   ]
+  }
+ },
+ {
+  "slug": "italian",
+  "date": "2027-01-02",
+  "know": "Sappiamo cosa La preoccupa",
+  "end": [
+   "Serve una mano?",
+   "Siamo qui."
+  ],
+  "endline": "Prima il prezzo, poi la riparazione.",
+  "place": "Toronto, Vaughan e Markham",
+  "repair": {
+   "title": "Riparazione cellulari e portatili a Toronto | Toronto Gadgets",
+   "description": "Schermo rotto o portatile che non si accende? Mandi una foto e riceva il prezzo prima della riparazione. Cellulari e portatili a Toronto, anche a domicilio.",
+   "h1": "Si è rotto il cellulare o il portatile? Ce lo racconti, La aiutiamo",
+   "intro": "Lì dentro ci sono le Sue foto, il lavoro e i messaggi della famiglia. È normale preoccuparsi. Ci dica cosa è successo e Le diamo un prezzo prima di cominciare.",
+   "worries": [
+    [
+     "Perderò le mie foto?",
+     "Molto spesso ci sono ancora. Se il dispositivo si accende, faccia prima una copia. Se il disco fisso fa dei clic, lo scolleghi e non insista."
+    ],
+    [
+     "Mi costerà molto?",
+     "Prima sa il prezzo. Non cominciamo finché non dice di sì. E se non vale la pena ripararlo, glielo diciamo."
+    ],
+    [
+     "Posso scrivere in italiano?",
+     "Sì. Ci scriva in italiano e mandi delle foto. Le rispondiamo in un inglese semplice."
+    ],
+    [
+     "Non posso uscire, o è per i miei genitori",
+     "Veniamo a casa Sua, oppure ritiriamo il dispositivo e glielo riportiamo, da Etobicoke a Scarborough e fino a Vaughan e Markham. Può chiedere anche per i genitori o i nonni."
+    ],
+    [
+     "Non so che modello è",
+     "Non importa. Faccia una foto davanti e una dietro, e lo troviamo noi."
+    ]
+   ],
+   "steps": [
+    "Faccia una foto del danno",
+    "La mandi su WhatsApp o per SMS al (437) 237-6895",
+    "Ci dica cosa è successo e in che zona si trova",
+    "Riceva il prezzo e poi decida"
+   ],
+   "keywords": [
+    "riparazione cellulari Toronto",
+    "riparazione portatili Toronto",
+    "riparazione computer Vaughan",
+    "schermo rotto",
+    "recupero foto",
+    "riparazione computer a domicilio Toronto"
+   ],
+   "how": "Come chiedere il prezzo, in quattro passi"
+  },
+  "laptop": {
+   "title": "Portatili usati a Toronto, controllati e con garanzia | Toronto Gadgets",
+   "description": "Vuole un portatile usato a Toronto ma non si fida? Li controlliamo uno per uno, diciamo le vere condizioni e diamo 15 giorni di garanzia.",
+   "h1": "Un portatile usato a Toronto, con tranquillità",
+   "intro": "Che si rompa subito, che costi troppo, che sia quello sbagliato: La capiamo. Ci dica a cosa Le serve e La aiutiamo a scegliere, senza fretta.",
+   "worries": [
+    [
+     "E se si rompe presto?",
+     "Controlliamo ogni portatile, diciamo con onestà in che condizioni è, e ha 15 giorni di garanzia."
+    ],
+    [
+     "Pagherò troppo?",
+     "Ci dica a cosa Le serve e quanto vuole spendere. Se basta quello più economico, Le consigliamo quello."
+    ],
+    [
+     "Non capisco le caratteristiche",
+     "Per studio, lavoro e videochiamate: 16 GB di memoria, disco SSD e Windows 11. Con questi va bene."
+    ],
+    [
+     "Com’è la batteria?",
+     "Ci chieda della batteria del portatile che Le piace."
+    ],
+    [
+     "Abito lontano",
+     "Può ritirarlo gratis a East York su appuntamento, oppure lo spediamo in tutto il Canada con Canada Post."
+    ]
+   ],
+   "steps": [
+    "Ci dica a cosa serve: studio, lavoro o casa",
+    "Ci dica quanto vuole spendere",
+    "Le proponiamo alcune scelte e spieghiamo la differenza",
+    "Decida con calma"
+   ],
+   "keywords": [
+    "portatili usati Toronto",
+    "computer usati Toronto",
+    "portatile economico Toronto",
+    "portatile per studenti",
+    "ThinkPad usato"
+   ],
+   "how": "Come scegliere, in quattro passi"
+  },
+  "video": {
+   "title": "Cellulare o portatile rotto a Toronto? Ecco come chiedere il prezzo",
+   "topic": "Riparazione cellulari e portatili a Toronto",
+   "hook": "Cellulare o",
+   "hook2": "portatile rotto?",
+   "steps": [
+    "Se si accende, faccia una copia",
+    "Faccia una foto del danno",
+    "WhatsApp: (437) 237-6895",
+    "Ci dica cosa è successo",
+    "Prima il prezzo, poi decide Lei"
+   ]
+  }
+ },
+ {
+  "slug": "korean",
+  "date": "2027-01-02",
+  "know": "걱정되시는 마음, 저희도 압니다",
+  "end": [
+   "도움이 필요하세요?",
+   "저희가 도와드릴게요."
+  ],
+  "endline": "가격 먼저, 수리는 그다음입니다.",
+  "place": "토론토, 본, 마컴",
+  "repair": {
+   "title": "토론토 휴대폰, 노트북 수리 | Toronto Gadgets",
+   "description": "화면이 깨졌거나 노트북이 켜지지 않나요? 사진을 보내시면 수리 전에 가격을 알려 드립니다. 토론토 휴대폰, 태블릿, 노트북 수리, 방문 수리도 가능합니다.",
+   "h1": "휴대폰이나 노트북이 고장 났나요? 말씀해 주시면 도와드릴게요",
+   "intro": "사진도, 일도, 가족과 나눈 대화도 그 안에 있으니 걱정되시는 게 당연합니다. 무슨 일이 있었는지 알려 주시면 시작하기 전에 가격을 말씀드리겠습니다.",
+   "worries": [
+    [
+     "사진이 다 없어질까요?",
+     "남아 있는 경우가 많습니다. 기기가 아직 켜진다면 먼저 백업해 주세요. 하드 드라이브에서 딸깍 소리가 나면 바로 분리하고 더 시도하지 마세요."
+    ],
+    [
+     "비용이 많이 들까요?",
+     "먼저 가격을 알려 드립니다. 동의하시기 전에는 시작하지 않습니다. 고칠 가치가 없으면 그것도 솔직하게 말씀드립니다."
+    ],
+    [
+     "한국어로 물어봐도 되나요?",
+     "네. 한국어로 쓰시고 사진을 보내 주세요. 답변은 쉬운 영어로 드립니다."
+    ],
+    [
+     "나가기 어렵거나, 부모님 기기예요",
+     "댁으로 찾아가거나, 기기를 받아 와서 고친 뒤 다시 가져다드립니다. 이토비코에서 스카버러까지, 본과 마컴까지 갑니다. 부모님이나 조부모님을 대신해 물어보셔도 됩니다."
+    ],
+    [
+     "모델명을 모르겠어요",
+     "괜찮습니다. 앞면과 뒷면 사진을 한 장씩 보내 주시면 저희가 찾아보겠습니다."
+    ]
+   ],
+   "steps": [
+    "고장 난 부분의 사진을 찍으세요",
+    "WhatsApp이나 문자로 (437) 237-6895로 보내세요",
+    "무슨 일이 있었는지, 어느 지역인지 알려 주세요",
+    "가격을 받아 보고 결정하세요"
+   ],
+   "keywords": [
+    "토론토 휴대폰 수리",
+    "토론토 노트북 수리",
+    "토론토 아이폰 수리",
+    "노스욕 컴퓨터 수리",
+    "액정 교체",
+    "사진 복구"
+   ],
+   "how": "견적 받는 방법, 네 단계"
+  },
+  "laptop": {
+   "title": "토론토 중고 노트북, 점검과 보증까지 | Toronto Gadgets",
+   "description": "토론토에서 중고 노트북을 사고 싶은데 불안하세요? 한 대씩 점검하고 실제 상태를 알려 드리며 15일 보증을 드립니다. 고르는 것도 도와드립니다.",
+   "h1": "토론토에서 중고 노트북, 안심하고 고르세요",
+   "intro": "금방 고장 나지 않을까, 비싸게 사는 건 아닐까, 잘못 고르지 않을까. 그 마음 압니다. 어디에 쓰실지 알려 주시면 천천히 고르실 수 있게 도와드립니다.",
+   "worries": [
+    [
+     "금방 고장 나면 어떡하죠?",
+     "모든 노트북을 점검하고 상태를 솔직하게 알려 드리며, 15일 보증이 있습니다."
+    ],
+    [
+     "비싸게 사는 건 아닐까요?",
+     "용도와 예산을 알려 주세요. 가장 저렴한 것으로 충분하면 그것을 권해 드립니다."
+    ],
+    [
+     "사양을 잘 모르겠어요",
+     "공부, 업무, 화상 통화에는 메모리 16 GB, SSD, Windows 11이면 충분합니다."
+    ],
+    [
+     "배터리 상태는 어떤가요?",
+     "마음에 드는 노트북의 배터리 상태를 저희에게 물어보세요."
+    ],
+    [
+     "멀리 살아요",
+     "예약하시면 이스트요크에서 무료로 찾아가실 수 있고, Canada Post로 캐나다 전역에 보내 드립니다."
+    ]
+   ],
+   "steps": [
+    "용도를 알려 주세요: 공부, 업무, 가정용",
+    "예산을 알려 주세요",
+    "맞는 제품을 추천하고 차이를 설명해 드립니다",
+    "천천히 결정하세요"
+   ],
+   "keywords": [
+    "토론토 중고 노트북",
+    "토론토 중고 컴퓨터",
+    "저렴한 노트북 토론토",
+    "유학생 노트북",
+    "중고 ThinkPad"
+   ],
+   "how": "고르는 방법, 네 단계"
+  },
+  "video": {
+   "title": "토론토에서 휴대폰이나 노트북이 고장 났나요? 견적 받는 방법",
+   "topic": "토론토 휴대폰, 노트북 수리",
+   "hook": "휴대폰, 노트북이",
+   "hook2": "고장 났나요?",
+   "steps": [
+    "켜진다면 먼저 백업하세요",
+    "고장 난 곳의 사진을 찍으세요",
+    "WhatsApp: (437) 237-6895",
+    "무슨 일이 있었는지 알려 주세요",
+    "가격 먼저, 결정은 고객님이"
+   ]
+  }
+ },
+ {
+  "slug": "bengali",
+  "date": "2027-01-02",
+  "know": "আপনার দুশ্চিন্তা আমরা বুঝি",
+  "end": [
+   "সাহায্য দরকার?",
+   "আমরা আছি।"
+  ],
+  "endline": "আগে দাম, তারপর কাজ।",
+  "place": "টরন্টো, ভন ও মার্কহাম",
+  "repair": {
+   "title": "টরন্টোতে ফোন ও ল্যাপটপ মেরামত | Toronto Gadgets",
+   "description": "ফোনের স্ক্রিন ভেঙেছে বা ল্যাপটপ চালু হচ্ছে না? ছবি পাঠান, কাজের আগেই দাম জানুন। টরন্টোতে ফোন, ট্যাবলেট ও কম্পিউটার মেরামত, বাসায় গিয়েও।",
+   "h1": "ফোন বা ল্যাপটপ নষ্ট হয়েছে? আমাদের বলুন, আমরা সাহায্য করব",
+   "intro": "আপনার ছবি, কাজ আর পরিবারের কথাবার্তা সব ওখানেই, চিন্তা হওয়াটাই স্বাভাবিক। কী হয়েছে বলুন, কাজ শুরুর আগেই আমরা দাম জানাব।",
+   "worries": [
+    [
+     "আমার ছবিগুলো কি হারিয়ে যাবে?",
+     "অনেক সময় ছবি থেকেই যায়। ফোন চালু হলে আগে ব্যাকআপ নিন। হার্ড ড্রাইভ থেকে টিকটিক শব্দ হলে খুলে রাখুন, আর চেষ্টা করবেন না।"
+    ],
+    [
+     "খরচ কি অনেক বেশি হবে?",
+     "আগে আপনি দাম জানবেন। আপনি হ্যাঁ না বলা পর্যন্ত কাজ শুরু হবে না। মেরামত করে লাভ না হলে সেটাও সোজাসুজি বলব।"
+    ],
+    [
+     "বাংলায় লেখা যাবে?",
+     "হ্যাঁ। বাংলায় লিখুন আর ছবি পাঠান। আমরা সহজ ইংরেজিতে উত্তর দেব।"
+    ],
+    [
+     "বাইরে যেতে পারি না, বা মা-বাবার জন্য জানতে চাই",
+     "আমরা আপনার বাসায় আসতে পারি, অথবা জিনিসটা নিয়ে গিয়ে ঠিক করে ফেরত দিতে পারি, ইটোবিকো থেকে স্কারবরো, আর ভন ও মার্কহাম পর্যন্ত। মা-বাবা বা দাদা-দাদি, নানা-নানির হয়ে আপনিও জিজ্ঞেস করতে পারেন।"
+    ],
+    [
+     "কোন মডেল জানি না",
+     "সমস্যা নেই। সামনে আর পেছনের একটা করে ছবি দিন, আমরা বের করে নেব।"
+    ]
+   ],
+   "steps": [
+    "ভাঙা বা নষ্ট জায়গার ছবি তুলুন",
+    "WhatsApp বা টেক্সটে (437) 237-6895 নম্বরে পাঠান",
+    "কী হয়েছে আর আপনি কোন এলাকায়, জানান",
+    "দাম জানুন, তারপর আপনিই ঠিক করুন"
+   ],
+   "keywords": [
+    "মোবাইল মেরামত টরন্টো",
+    "ল্যাপটপ মেরামত টরন্টো",
+    "কম্পিউটার মেরামত স্কারবরো",
+    "মোবাইল স্ক্রিন বদল",
+    "ডেটা রিকভারি টরন্টো"
+   ],
+   "how": "দাম জানার উপায়, চারটি সহজ ধাপ"
+  },
+  "laptop": {
+   "title": "টরন্টোতে ব্যবহৃত ল্যাপটপ, ওয়ারেন্টিসহ | Toronto Gadgets",
+   "description": "টরন্টোতে ব্যবহৃত ল্যাপটপ কিনতে ভয় লাগছে? আমরা প্রতিটি ল্যাপটপ পরীক্ষা করি, আসল অবস্থা জানাই আর ১৫ দিনের ওয়ারেন্টি দিই।",
+   "h1": "টরন্টোতে ব্যবহৃত ল্যাপটপ কিনুন নিশ্চিন্তে",
+   "intro": "তাড়াতাড়ি নষ্ট হবে না তো, দাম বেশি পড়বে না তো, ভুলটা বেছে নেব না তো, এই চিন্তা আমরা বুঝি। কী কাজে লাগবে বলুন, ধীরেসুস্থে বেছে নিতে সাহায্য করব।",
+   "worries": [
+    [
+     "তাড়াতাড়ি নষ্ট হয়ে গেলে?",
+     "আমরা প্রতিটি ল্যাপটপ পরীক্ষা করি, অবস্থা সত্যি করে বলি, আর ১৫ দিনের ওয়ারেন্টি দিই।"
+    ],
+    [
+     "দাম কি বেশি দিয়ে ফেলব?",
+     "কাজ আর বাজেট বলুন। কম দামেরটাতেই চললে আমরা সেটাই নিতে বলব।"
+    ],
+    [
+     "স্পেসিফিকেশন বুঝি না",
+     "পড়াশোনা, কাজ আর ভিডিও কলের জন্য: 16 GB মেমোরি, SSD আর Windows 11। এতেই চলবে।"
+    ],
+    [
+     "ব্যাটারি কেমন?",
+     "যে ল্যাপটপ পছন্দ হয়, তার ব্যাটারির অবস্থা আমাদের জিজ্ঞেস করুন।"
+    ],
+    [
+     "আমি দূরে থাকি",
+     "সময় ঠিক করে ইস্ট ইয়র্ক থেকে বিনা খরচে নিয়ে যান, অথবা আমরা Canada Post দিয়ে পুরো কানাডায় পাঠিয়ে দেব।"
+    ]
+   ],
+   "steps": [
+    "কী কাজে লাগবে বলুন: পড়াশোনা, কাজ না বাসা",
+    "আপনার বাজেট বলুন",
+    "আমরা মানানসই ল্যাপটপ দেখাব আর পার্থক্য বুঝিয়ে দেব",
+    "ধীরেসুস্থে ঠিক করুন"
+   ],
+   "keywords": [
+    "ব্যবহৃত ল্যাপটপ টরন্টো",
+    "পুরনো ল্যাপটপ টরন্টো",
+    "সস্তা ল্যাপটপ টরন্টো",
+    "ছাত্রদের ল্যাপটপ",
+    "used laptop Toronto Bangla"
+   ],
+   "how": "কীভাবে বাছবেন, চারটি সহজ ধাপ"
+  },
+  "video": {
+   "title": "টরন্টোতে ফোন বা ল্যাপটপ নষ্ট? দাম জানবেন যেভাবে",
+   "topic": "টরন্টোতে ফোন ও ল্যাপটপ মেরামত",
+   "hook": "ফোন বা ল্যাপটপ",
+   "hook2": "নষ্ট হয়েছে?",
+   "steps": [
+    "চালু হলে আগে ব্যাকআপ নিন",
+    "নষ্ট জায়গার ছবি তুলুন",
+    "WhatsApp: (437) 237-6895",
+    "কী হয়েছে বলুন",
+    "আগে দাম, তারপর সিদ্ধান্ত আপনার"
+   ]
+  }
+ },
+ {
+  "slug": "vietnamese",
+  "date": "2027-01-02",
+  "know": "Chúng tôi hiểu nỗi lo của quý khách",
+  "end": [
+   "Cần giúp đỡ?",
+   "Có chúng tôi đây."
+  ],
+  "endline": "Báo giá trước, sửa sau.",
+  "place": "Toronto, Vaughan và Markham",
+  "repair": {
+   "title": "Sửa điện thoại và laptop ở Toronto | Toronto Gadgets",
+   "description": "Màn hình bể hay laptop không lên nguồn? Gửi ảnh và biết giá trước khi sửa. Sửa điện thoại, máy tính bảng và laptop ở Toronto, có đến tận nhà.",
+   "h1": "Điện thoại hay laptop bị hư? Hãy cho chúng tôi biết, chúng tôi sẽ giúp",
+   "intro": "Hình ảnh, công việc và tin nhắn của gia đình đều ở trong đó, lo lắng là chuyện bình thường. Hãy kể chuyện gì đã xảy ra, chúng tôi sẽ báo giá trước khi bắt đầu.",
+   "worries": [
+    [
+     "Tôi có bị mất hình không?",
+     "Nhiều khi hình vẫn còn. Nếu máy còn lên, hãy sao lưu trước. Nếu ổ cứng kêu lách cách, hãy rút ra và đừng thử thêm."
+    ],
+    [
+     "Có tốn nhiều tiền không?",
+     "Quý khách biết giá trước. Chúng tôi chỉ bắt đầu khi quý khách đồng ý. Nếu không đáng sửa, chúng tôi cũng nói thật."
+    ],
+    [
+     "Tôi viết bằng tiếng Việt được không?",
+     "Được. Hãy viết bằng tiếng Việt và gửi ảnh. Chúng tôi trả lời bằng tiếng Anh đơn giản."
+    ],
+    [
+     "Tôi không ra ngoài được, hoặc hỏi giúp ba mẹ",
+     "Chúng tôi đến tận nhà, hoặc đến lấy máy rồi mang trả lại, từ Etobicoke đến Scarborough, và lên tới Vaughan và Markham. Quý khách có thể hỏi giúp ba mẹ hoặc ông bà."
+    ],
+    [
+     "Tôi không biết máy đời nào",
+     "Không sao. Chụp một tấm mặt trước và một tấm mặt sau, chúng tôi sẽ tìm ra."
+    ]
+   ],
+   "steps": [
+    "Chụp ảnh chỗ bị hư",
+    "Gửi qua WhatsApp hoặc tin nhắn đến (437) 237-6895",
+    "Cho biết chuyện gì đã xảy ra và quý khách ở khu nào",
+    "Nhận giá rồi quyết định"
+   ],
+   "keywords": [
+    "sửa điện thoại Toronto",
+    "sửa laptop Toronto",
+    "sửa iPhone Toronto",
+    "thay màn hình điện thoại",
+    "cứu hình ảnh",
+    "sửa máy tính tại nhà Toronto"
+   ],
+   "how": "Cách hỏi giá, bốn bước"
+  },
+  "laptop": {
+   "title": "Laptop cũ ở Toronto, đã kiểm tra, có bảo hành | Toronto Gadgets",
+   "description": "Muốn mua laptop cũ ở Toronto mà còn ngại? Chúng tôi kiểm tra từng máy, nói đúng tình trạng và bảo hành 15 ngày. Chúng tôi giúp quý khách chọn máy.",
+   "h1": "Mua laptop cũ ở Toronto một cách yên tâm",
+   "intro": "Sợ mau hư, sợ mua mắc, sợ chọn nhầm: chúng tôi hiểu. Hãy cho biết quý khách dùng máy để làm gì, chúng tôi sẽ giúp chọn, không cần vội.",
+   "worries": [
+    [
+     "Lỡ máy mau hư thì sao?",
+     "Chúng tôi kiểm tra từng chiếc laptop, nói thật về tình trạng máy, và bảo hành 15 ngày."
+    ],
+    [
+     "Tôi có mua mắc quá không?",
+     "Hãy cho biết nhu cầu và số tiền dự tính. Nếu máy rẻ nhất đã đủ dùng, chúng tôi sẽ khuyên mua máy đó."
+    ],
+    [
+     "Tôi không hiểu thông số",
+     "Để học, làm việc và gọi video: bộ nhớ 16 GB, ổ SSD và Windows 11. Như vậy là đủ dùng."
+    ],
+    [
+     "Pin còn tốt không?",
+     "Hãy hỏi chúng tôi về pin của chiếc laptop quý khách thích."
+    ],
+    [
+     "Tôi ở xa",
+     "Quý khách có thể hẹn đến lấy miễn phí ở East York, hoặc chúng tôi gửi khắp Canada qua Canada Post."
+    ]
+   ],
+   "steps": [
+    "Cho biết dùng để làm gì: học, làm việc hay ở nhà",
+    "Cho biết số tiền dự tính",
+    "Chúng tôi gợi ý vài máy và giải thích sự khác nhau",
+    "Quý khách thong thả quyết định"
+   ],
+   "keywords": [
+    "laptop cũ Toronto",
+    "máy tính cũ Toronto",
+    "laptop giá rẻ Toronto",
+    "laptop cho sinh viên",
+    "ThinkPad cũ"
+   ],
+   "how": "Cách chọn máy, bốn bước"
+  },
+  "video": {
+   "title": "Điện thoại hay laptop bị hư ở Toronto? Cách hỏi giá",
+   "topic": "Sửa điện thoại và laptop ở Toronto",
+   "hook": "Điện thoại hay",
+   "hook2": "laptop bị hư?",
+   "steps": [
+    "Máy còn lên thì sao lưu trước",
+    "Chụp ảnh chỗ bị hư",
+    "WhatsApp: (437) 237-6895",
+    "Kể chuyện gì đã xảy ra",
+    "Báo giá trước, quý khách quyết định"
+   ]
+  }
+ },
+ {
+  "slug": "gujarati",
+  "date": "2027-01-02",
+  "know": "અમે તમારી ચિંતા સમજીએ છીએ",
+  "end": [
+   "મદદ જોઈએ છે?",
+   "અમે અહીં છીએ."
+  ],
+  "endline": "પહેલાં ભાવ, પછી કામ.",
+  "place": "ટોરોન્ટો, વોન અને માર્ખમ",
+  "repair": {
+   "title": "ટોરોન્ટોમાં ફોન અને લેપટોપ રિપેર | Toronto Gadgets",
+   "description": "ફોનની સ્ક્રીન તૂટી ગઈ કે લેપટોપ ચાલુ નથી થતું? ફોટો મોકલો અને કામ પહેલાં ભાવ જાણો. ટોરોન્ટોમાં ફોન, ટેબ્લેટ અને કમ્પ્યુટર રિપેર, ઘરે આવીને પણ.",
+   "h1": "ફોન કે લેપટોપ બગડી ગયું? અમને કહો, અમે મદદ કરીશું",
+   "intro": "તમારા ફોટા, કામ અને પરિવારની વાતો બધું એમાં જ છે, ચિંતા થાય એ સ્વાભાવિક છે. શું થયું તે કહો, કામ શરૂ કરતાં પહેલાં અમે ભાવ જણાવીશું.",
+   "worries": [
+    [
+     "મારા ફોટા જતા રહેશે?",
+     "ઘણી વાર ફોટા સલામત હોય છે. ફોન ચાલુ થતો હોય તો પહેલાં બેકઅપ લો. હાર્ડ ડ્રાઇવમાંથી ટક ટક અવાજ આવે તો તેને કાઢી નાખો અને વધુ પ્રયત્ન ન કરો."
+    ],
+    [
+     "બહુ ખર્ચ થશે?",
+     "પહેલાં તમને ભાવ ખબર પડશે. તમે હા કહો ત્યાં સુધી કામ શરૂ નહીં થાય. રિપેર કરાવવું ફાયદાકારક ન હોય તો એ પણ સાચું કહીશું."
+    ],
+    [
+     "ગુજરાતીમાં લખી શકાય?",
+     "હા. ગુજરાતીમાં લખો અને ફોટા મોકલો. અમે સરળ અંગ્રેજીમાં અથવા હિન્દીમાં જવાબ આપીશું."
+    ],
+    [
+     "બહાર નીકળી શકાતું નથી, અથવા મમ્મી-પપ્પા માટે પૂછવું છે",
+     "અમે તમારા ઘરે આવી શકીએ, અથવા વસ્તુ લઈ જઈને રિપેર કરી પાછી આપી જઈએ, ઇટોબિકોથી સ્કારબરો સુધી, અને વોન તથા માર્ખમ સુધી. માતા-પિતા કે દાદા-દાદી વતી તમે પણ પૂછી શકો છો."
+    ],
+    [
+     "મને મોડેલ ખબર નથી",
+     "વાંધો નહીં. આગળનો અને પાછળનો એક એક ફોટો મોકલો, અમે શોધી લઈશું."
+    ]
+   ],
+   "steps": [
+    "ખામીનો ફોટો પાડો",
+    "WhatsApp અથવા ટેક્સ્ટથી (437) 237-6895 પર મોકલો",
+    "શું થયું અને તમે કયા વિસ્તારમાં છો તે કહો",
+    "ભાવ જાણો, પછી નિર્ણય તમારો"
+   ],
+   "keywords": [
+    "ફોન રિપેર ટોરોન્ટો",
+    "લેપટોપ રિપેર ટોરોન્ટો",
+    "કમ્પ્યુટર રિપેર બ્રેમ્પટન",
+    "મોબાઇલ સ્ક્રીન બદલવી",
+    "ડેટા રિકવરી ટોરોન્ટો"
+   ],
+   "how": "ભાવ કેવી રીતે પૂછવો, ચાર સરળ પગલાં"
+  },
+  "laptop": {
+   "title": "ટોરોન્ટોમાં વપરાયેલા લેપટોપ, વોરંટી સાથે | Toronto Gadgets",
+   "description": "ટોરોન્ટોમાં વપરાયેલું લેપટોપ લેવું છે પણ ડર લાગે છે? અમે દરેક લેપટોપ ચકાસીએ છીએ, સાચી હાલત કહીએ છીએ અને 15 દિવસની વોરંટી આપીએ છીએ.",
+   "h1": "ટોરોન્ટોમાં વપરાયેલું લેપટોપ, નિશ્ચિંત થઈને લો",
+   "intro": "જલદી બગડી તો નહીં જાય, મોંઘું તો નહીં પડે, ખોટું તો નહીં પસંદ થાય, આ ચિંતા અમે સમજીએ છીએ. શેના માટે જોઈએ છે તે કહો, અમે શાંતિથી પસંદ કરવામાં મદદ કરીશું.",
+   "worries": [
+    [
+     "જલદી બગડી જાય તો?",
+     "અમે દરેક લેપટોપ ચકાસીએ છીએ, હાલત સાચેસાચી કહીએ છીએ, અને 15 દિવસની વોરંટી આપીએ છીએ."
+    ],
+    [
+     "વધારે પૈસા તો નહીં આપી દઉં?",
+     "તમારું કામ અને બજેટ કહો. સસ્તું લેપટોપ પૂરતું હોય તો અમે એ જ લેવાનું કહીશું."
+    ],
+    [
+     "મને સ્પેસિફિકેશન સમજાતાં નથી",
+     "ભણવા, કામ અને વિડિયો કૉલ માટે: 16 GB મેમરી, SSD અને Windows 11. આટલું પૂરતું છે."
+    ],
+    [
+     "બેટરી કેવી છે?",
+     "જે લેપટોપ ગમે તેની બેટરી વિશે અમને પૂછી લો."
+    ],
+    [
+     "હું દૂર રહું છું",
+     "સમય નક્કી કરીને ઈસ્ટ યોર્કથી મફતમાં લઈ જાઓ, અથવા અમે Canada Postથી આખા કેનેડામાં મોકલી આપીશું."
+    ]
+   ],
+   "steps": [
+    "શેના માટે જોઈએ છે તે કહો: ભણવા, કામ કે ઘર માટે",
+    "તમારું બજેટ કહો",
+    "અમે યોગ્ય લેપટોપ બતાવીશું અને ફરક સમજાવીશું",
+    "શાંતિથી નિર્ણય લો"
+   ],
+   "keywords": [
+    "વપરાયેલા લેપટોપ ટોરોન્ટો",
+    "જૂના લેપટોપ ટોરોન્ટો",
+    "સસ્તા લેપટોપ",
+    "વિદ્યાર્થીઓ માટે લેપટોપ",
+    "used laptop Brampton"
+   ],
+   "how": "કેવી રીતે પસંદ કરવું, ચાર સરળ પગલાં"
+  },
+  "video": {
+   "title": "ટોરોન્ટોમાં ફોન કે લેપટોપ બગડ્યું? ભાવ આ રીતે પૂછો",
+   "topic": "ટોરોન્ટોમાં ફોન અને લેપટોપ રિપેર",
+   "hook": "ફોન કે લેપટોપ",
+   "hook2": "બગડી ગયું?",
+   "steps": [
+    "ચાલુ થાય તો પહેલાં બેકઅપ લો",
+    "ખામીનો ફોટો પાડો",
+    "WhatsApp: (437) 237-6895",
+    "શું થયું તે કહો",
+    "પહેલાં ભાવ, પછી નિર્ણય તમારો"
+   ]
+  }
+ },
+ {
+  "slug": "hindi",
+  "date": "2027-01-02",
+  "know": "हम आपकी चिंता समझते हैं",
+  "end": [
+   "मदद चाहिए?",
+   "हम यहाँ हैं।"
+  ],
+  "endline": "पहले क़ीमत, फिर काम।",
+  "place": "टोरंटो, वॉन और मार्खम",
+  "repair": {
+   "title": "टोरंटो में फ़ोन और लैपटॉप रिपेयर | Toronto Gadgets",
+   "description": "फ़ोन की स्क्रीन टूट गई या लैपटॉप चालू नहीं हो रहा? फ़ोटो भेजें और काम से पहले क़ीमत जानें। टोरंटो में फ़ोन, टैबलेट और कंप्यूटर रिपेयर, घर आकर भी।",
+   "h1": "फ़ोन या लैपटॉप ख़राब हो गया? हमें बताइए, हम मदद करेंगे",
+   "intro": "आपकी तस्वीरें, काम और घरवालों की बातें सब उसी में हैं, चिंता होना स्वाभाविक है। बताइए क्या हुआ, हम काम शुरू करने से पहले क़ीमत बताएँगे।",
+   "worries": [
+    [
+     "क्या मेरी तस्वीरें चली जाएँगी?",
+     "अक्सर तस्वीरें बची होती हैं। फ़ोन चालू होता है तो पहले बैकअप लें। हार्ड ड्राइव से टिक-टिक की आवाज़ आए तो उसे निकाल दें और दोबारा कोशिश न करें।"
+    ],
+    [
+     "क्या बहुत ख़र्चा होगा?",
+     "पहले आपको क़ीमत पता चलेगी। आपके हाँ कहने तक काम शुरू नहीं होगा। अगर रिपेयर का फ़ायदा न हो तो वह भी साफ़ बता देंगे।"
+    ],
+    [
+     "क्या हिन्दी में बात हो सकती है?",
+     "जी हाँ। हिन्दी में लिखिए, हम हिन्दी में ही जवाब देंगे।"
+    ],
+    [
+     "बाहर आना मुश्किल है, या माता-पिता के लिए पूछना है",
+     "हम आपके घर आ सकते हैं, या सामान ले जाकर ठीक करके वापस पहुँचा सकते हैं, इटोबिको से स्कारबोरो तक, और वॉन और मार्खम तक। माता-पिता या दादा-दादी की ओर से आप भी पूछ सकते हैं।"
+    ],
+    [
+     "मुझे मॉडल नहीं पता",
+     "कोई बात नहीं। आगे और पीछे की एक-एक फ़ोटो भेज दीजिए, हम पता कर लेंगे।"
+    ]
+   ],
+   "steps": [
+    "ख़राबी की फ़ोटो लें",
+    "WhatsApp या टेक्स्ट से (437) 237-6895 पर भेजें",
+    "बताएँ क्या हुआ और आप किस इलाक़े में हैं",
+    "क़ीमत जानें, फिर फ़ैसला आपका"
+   ],
+   "keywords": [
+    "मोबाइल रिपेयर टोरंटो",
+    "लैपटॉप रिपेयर टोरंटो",
+    "कंप्यूटर रिपेयर ब्रैम्पटन",
+    "मोबाइल स्क्रीन बदलना",
+    "डेटा रिकवरी टोरंटो"
+   ],
+   "how": "क़ीमत कैसे पूछें, चार आसान क़दम"
+  },
+  "laptop": {
+   "title": "टोरंटो में पुराने लैपटॉप, जाँचे हुए, वारंटी के साथ | Toronto Gadgets",
+   "description": "टोरंटो में पुराना लैपटॉप लेना है पर डर लगता है? हम हर लैपटॉप जाँचते हैं, असली हालत बताते हैं और 15 दिन की वारंटी देते हैं।",
+   "h1": "टोरंटो में पुराना लैपटॉप, बेफ़िक्र होकर लें",
+   "intro": "जल्दी ख़राब न हो जाए, महँगा न पड़ जाए, ग़लत न चुन लें, हम यह चिंता समझते हैं। बताइए किस काम के लिए चाहिए, हम आराम से चुनने में मदद करेंगे।",
+   "worries": [
+    [
+     "जल्दी ख़राब तो नहीं होगा?",
+     "हम हर लैपटॉप जाँचते हैं, हालत सच-सच बताते हैं, और 15 दिन की वारंटी देते हैं।"
+    ],
+    [
+     "कहीं महँगा तो नहीं पड़ेगा?",
+     "अपना काम और बजट बताइए। अगर सस्ता वाला काफ़ी है तो हम वही बताएँगे।"
+    ],
+    [
+     "मुझे स्पेसिफ़िकेशन समझ नहीं आते",
+     "पढ़ाई, काम और वीडियो कॉल के लिए: 16 GB मेमोरी, SSD और Windows 11। इतना काफ़ी है।"
+    ],
+    [
+     "बैटरी कैसी है?",
+     "जो लैपटॉप पसंद आए, उसकी बैटरी का हाल हमसे पूछ लीजिए।"
+    ],
+    [
+     "मैं दूर रहता या रहती हूँ",
+     "समय तय करके ईस्ट यॉर्क से मुफ़्त ले जाएँ, या हम Canada Post से पूरे कनाडा में भेज देंगे।"
+    ]
+   ],
+   "steps": [
+    "बताएँ किस लिए चाहिए: पढ़ाई, काम या घर",
+    "अपना बजट बताएँ",
+    "हम सही लैपटॉप बताएँगे और फ़र्क़ समझाएँगे",
+    "आराम से फ़ैसला करें"
+   ],
+   "keywords": [
+    "पुराना लैपटॉप टोरंटो",
+    "सेकंड हैंड लैपटॉप टोरंटो",
+    "सस्ता लैपटॉप",
+    "छात्रों के लिए लैपटॉप",
+    "used laptop Brampton"
+   ],
+   "how": "कैसे चुनें, चार आसान क़दम"
+  },
+  "video": {
+   "title": "टोरंटो में फ़ोन या लैपटॉप ख़राब? क़ीमत ऐसे पूछें",
+   "topic": "टोरंटो में फ़ोन और लैपटॉप रिपेयर",
+   "hook": "फ़ोन या लैपटॉप",
+   "hook2": "ख़राब हो गया?",
+   "steps": [
+    "चालू होता है तो पहले बैकअप लें",
+    "ख़राबी की फ़ोटो लें",
+    "WhatsApp: (437) 237-6895",
+    "बताएँ क्या हुआ",
+    "पहले क़ीमत, फिर फ़ैसला आपका"
+   ]
+  }
+ },
+ {
+  "slug": "punjabi",
+  "date": "2027-01-02",
+  "know": "ਅਸੀਂ ਤੁਹਾਡੀ ਚਿੰਤਾ ਸਮਝਦੇ ਹਾਂ",
+  "end": [
+   "ਮਦਦ ਚਾਹੀਦੀ ਹੈ?",
+   "ਅਸੀਂ ਇੱਥੇ ਹਾਂ।"
+  ],
+  "endline": "ਪਹਿਲਾਂ ਕੀਮਤ, ਫਿਰ ਕੰਮ।",
+  "place": "ਟੋਰਾਂਟੋ, ਵੌਨ ਅਤੇ ਮਾਰਖਮ",
+  "repair": {
+   "title": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਫ਼ੋਨ ਅਤੇ ਲੈਪਟਾਪ ਰਿਪੇਅਰ | Toronto Gadgets",
+   "description": "ਫ਼ੋਨ ਦੀ ਸਕਰੀਨ ਟੁੱਟ ਗਈ ਜਾਂ ਲੈਪਟਾਪ ਚਾਲੂ ਨਹੀਂ ਹੋ ਰਿਹਾ? ਫ਼ੋਟੋ ਭੇਜੋ ਅਤੇ ਕੰਮ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ ਜਾਣੋ। ਟੋਰਾਂਟੋ ਵਿੱਚ ਫ਼ੋਨ, ਟੈਬਲੇਟ ਅਤੇ ਕੰਪਿਊਟਰ ਰਿਪੇਅਰ, ਘਰ ਆ ਕੇ ਵੀ।",
+   "h1": "ਫ਼ੋਨ ਜਾਂ ਲੈਪਟਾਪ ਖ਼ਰਾਬ ਹੋ ਗਿਆ? ਸਾਨੂੰ ਦੱਸੋ, ਅਸੀਂ ਮਦਦ ਕਰਾਂਗੇ",
+   "intro": "ਤੁਹਾਡੀਆਂ ਤਸਵੀਰਾਂ, ਕੰਮ ਅਤੇ ਪਰਿਵਾਰ ਦੀਆਂ ਗੱਲਾਂ ਸਭ ਉਸੇ ਵਿੱਚ ਹਨ, ਚਿੰਤਾ ਹੋਣੀ ਕੁਦਰਤੀ ਹੈ। ਦੱਸੋ ਕੀ ਹੋਇਆ, ਅਸੀਂ ਕੰਮ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੀਮਤ ਦੱਸਾਂਗੇ।",
+   "worries": [
+    [
+     "ਕੀ ਮੇਰੀਆਂ ਤਸਵੀਰਾਂ ਚਲੀਆਂ ਜਾਣਗੀਆਂ?",
+     "ਅਕਸਰ ਤਸਵੀਰਾਂ ਬਚੀਆਂ ਹੁੰਦੀਆਂ ਹਨ। ਫ਼ੋਨ ਚਾਲੂ ਹੁੰਦਾ ਹੈ ਤਾਂ ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਲਓ। ਹਾਰਡ ਡਰਾਈਵ ਵਿੱਚੋਂ ਟਿਕ-ਟਿਕ ਦੀ ਆਵਾਜ਼ ਆਵੇ ਤਾਂ ਉਸ ਨੂੰ ਕੱਢ ਦਿਓ ਅਤੇ ਹੋਰ ਕੋਸ਼ਿਸ਼ ਨਾ ਕਰੋ।"
+    ],
+    [
+     "ਕੀ ਬਹੁਤ ਖ਼ਰਚਾ ਹੋਵੇਗਾ?",
+     "ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਕੀਮਤ ਪਤਾ ਲੱਗੇਗੀ। ਤੁਹਾਡੇ ਹਾਂ ਕਹਿਣ ਤੱਕ ਕੰਮ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਵੇਗਾ। ਜੇ ਰਿਪੇਅਰ ਦਾ ਫ਼ਾਇਦਾ ਨਾ ਹੋਵੇ ਤਾਂ ਉਹ ਵੀ ਸਾਫ਼ ਦੱਸ ਦੇਵਾਂਗੇ।"
+    ],
+    [
+     "ਕੀ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਹੋ ਸਕਦੀ ਹੈ?",
+     "ਹਾਂ ਜੀ। ਪੰਜਾਬੀ ਵਿੱਚ ਲਿਖੋ, ਅਸੀਂ ਪੰਜਾਬੀ ਵਿੱਚ ਹੀ ਜਵਾਬ ਦੇਵਾਂਗੇ।"
+    ],
+    [
+     "ਬਾਹਰ ਆਉਣਾ ਔਖਾ ਹੈ, ਜਾਂ ਮਾਪਿਆਂ ਲਈ ਪੁੱਛਣਾ ਹੈ",
+     "ਅਸੀਂ ਤੁਹਾਡੇ ਘਰ ਆ ਸਕਦੇ ਹਾਂ, ਜਾਂ ਚੀਜ਼ ਲਿਜਾ ਕੇ ਠੀਕ ਕਰਕੇ ਵਾਪਸ ਪਹੁੰਚਾ ਸਕਦੇ ਹਾਂ, ਇਟੋਬੀਕੋ ਤੋਂ ਸਕਾਰਬਰੋ ਤੱਕ, ਅਤੇ ਵੌਨ ਅਤੇ ਮਾਰਖਮ ਤੱਕ। ਮਾਪਿਆਂ ਜਾਂ ਦਾਦਾ-ਦਾਦੀ ਵੱਲੋਂ ਤੁਸੀਂ ਵੀ ਪੁੱਛ ਸਕਦੇ ਹੋ।"
+    ],
+    [
+     "ਮੈਨੂੰ ਮਾਡਲ ਨਹੀਂ ਪਤਾ",
+     "ਕੋਈ ਗੱਲ ਨਹੀਂ। ਅੱਗੇ ਅਤੇ ਪਿੱਛੇ ਦੀ ਇੱਕ-ਇੱਕ ਫ਼ੋਟੋ ਭੇਜ ਦਿਓ, ਅਸੀਂ ਲੱਭ ਲਵਾਂਗੇ।"
+    ]
+   ],
+   "steps": [
+    "ਖ਼ਰਾਬੀ ਦੀ ਫ਼ੋਟੋ ਲਓ",
+    "WhatsApp ਜਾਂ ਟੈਕਸਟ ਰਾਹੀਂ (437) 237-6895 ਤੇ ਭੇਜੋ",
+    "ਦੱਸੋ ਕੀ ਹੋਇਆ ਅਤੇ ਤੁਸੀਂ ਕਿਸ ਇਲਾਕੇ ਵਿੱਚ ਹੋ",
+    "ਕੀਮਤ ਜਾਣੋ, ਫਿਰ ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"
+   ],
+   "keywords": [
+    "ਮੋਬਾਈਲ ਰਿਪੇਅਰ ਟੋਰਾਂਟੋ",
+    "ਲੈਪਟਾਪ ਰਿਪੇਅਰ ਟੋਰਾਂਟੋ",
+    "ਕੰਪਿਊਟਰ ਰਿਪੇਅਰ ਬਰੈਂਪਟਨ",
+    "ਮੋਬਾਈਲ ਸਕਰੀਨ ਬਦਲਣੀ",
+    "ਡਾਟਾ ਰਿਕਵਰੀ ਟੋਰਾਂਟੋ"
+   ],
+   "how": "ਕੀਮਤ ਕਿਵੇਂ ਪੁੱਛੀਏ, ਚਾਰ ਸੌਖੇ ਕਦਮ"
+  },
+  "laptop": {
+   "title": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਵਰਤੇ ਹੋਏ ਲੈਪਟਾਪ, ਵਾਰੰਟੀ ਨਾਲ | Toronto Gadgets",
+   "description": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਵਰਤਿਆ ਹੋਇਆ ਲੈਪਟਾਪ ਲੈਣਾ ਹੈ ਪਰ ਡਰ ਲੱਗਦਾ ਹੈ? ਅਸੀਂ ਹਰ ਲੈਪਟਾਪ ਟੈਸਟ ਕਰਦੇ ਹਾਂ, ਅਸਲੀ ਹਾਲਤ ਦੱਸਦੇ ਹਾਂ ਅਤੇ 15 ਦਿਨਾਂ ਦੀ ਵਾਰੰਟੀ ਦਿੰਦੇ ਹਾਂ।",
+   "h1": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਵਰਤਿਆ ਹੋਇਆ ਲੈਪਟਾਪ, ਬੇਫ਼ਿਕਰ ਹੋ ਕੇ ਲਓ",
+   "intro": "ਛੇਤੀ ਖ਼ਰਾਬ ਨਾ ਹੋ ਜਾਵੇ, ਮਹਿੰਗਾ ਨਾ ਪੈ ਜਾਵੇ, ਗ਼ਲਤ ਨਾ ਚੁਣ ਲਈਏ, ਅਸੀਂ ਇਹ ਚਿੰਤਾ ਸਮਝਦੇ ਹਾਂ। ਦੱਸੋ ਕਿਸ ਕੰਮ ਲਈ ਚਾਹੀਦਾ ਹੈ, ਅਸੀਂ ਆਰਾਮ ਨਾਲ ਚੁਣਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।",
+   "worries": [
+    [
+     "ਛੇਤੀ ਖ਼ਰਾਬ ਤਾਂ ਨਹੀਂ ਹੋਵੇਗਾ?",
+     "ਅਸੀਂ ਹਰ ਲੈਪਟਾਪ ਟੈਸਟ ਕਰਦੇ ਹਾਂ, ਹਾਲਤ ਸੱਚੋ-ਸੱਚ ਦੱਸਦੇ ਹਾਂ, ਅਤੇ 15 ਦਿਨਾਂ ਦੀ ਵਾਰੰਟੀ ਦਿੰਦੇ ਹਾਂ।"
+    ],
+    [
+     "ਕਿਤੇ ਮਹਿੰਗਾ ਤਾਂ ਨਹੀਂ ਪਵੇਗਾ?",
+     "ਆਪਣਾ ਕੰਮ ਅਤੇ ਬਜਟ ਦੱਸੋ। ਜੇ ਸਸਤਾ ਵਾਲਾ ਕਾਫ਼ੀ ਹੈ ਤਾਂ ਅਸੀਂ ਉਹੀ ਦੱਸਾਂਗੇ।"
+    ],
+    [
+     "ਮੈਨੂੰ ਸਪੈਸੀਫਿਕੇਸ਼ਨ ਸਮਝ ਨਹੀਂ ਆਉਂਦੇ",
+     "ਪੜ੍ਹਾਈ, ਕੰਮ ਅਤੇ ਵੀਡੀਓ ਕਾਲ ਲਈ: 16 GB ਮੈਮੋਰੀ, SSD ਅਤੇ Windows 11। ਇੰਨਾ ਕਾਫ਼ੀ ਹੈ।"
+    ],
+    [
+     "ਬੈਟਰੀ ਕਿਹੋ ਜਿਹੀ ਹੈ?",
+     "ਜਿਹੜਾ ਲੈਪਟਾਪ ਪਸੰਦ ਆਵੇ, ਉਸ ਦੀ ਬੈਟਰੀ ਬਾਰੇ ਸਾਨੂੰ ਪੁੱਛ ਲਓ।"
+    ],
+    [
+     "ਮੇਰਾ ਘਰ ਦੂਰ ਹੈ",
+     "ਸਮਾਂ ਤੈਅ ਕਰਕੇ ਈਸਟ ਯੌਰਕ ਤੋਂ ਮੁਫ਼ਤ ਲੈ ਜਾਓ, ਜਾਂ ਅਸੀਂ Canada Post ਨਾਲ ਪੂਰੇ ਕੈਨੇਡਾ ਵਿੱਚ ਭੇਜ ਦੇਵਾਂਗੇ।"
+    ]
+   ],
+   "steps": [
+    "ਦੱਸੋ ਕਿਸ ਲਈ ਚਾਹੀਦਾ ਹੈ: ਪੜ੍ਹਾਈ, ਕੰਮ ਜਾਂ ਘਰ",
+    "ਆਪਣਾ ਬਜਟ ਦੱਸੋ",
+    "ਅਸੀਂ ਸਹੀ ਲੈਪਟਾਪ ਦੱਸਾਂਗੇ ਅਤੇ ਫ਼ਰਕ ਸਮਝਾਵਾਂਗੇ",
+    "ਆਰਾਮ ਨਾਲ ਫ਼ੈਸਲਾ ਕਰੋ"
+   ],
+   "keywords": [
+    "ਵਰਤੇ ਹੋਏ ਲੈਪਟਾਪ ਟੋਰਾਂਟੋ",
+    "ਸਸਤਾ ਲੈਪਟਾਪ ਟੋਰਾਂਟੋ",
+    "ਸੈਕਿੰਡ ਹੈਂਡ ਲੈਪਟਾਪ",
+    "ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਲੈਪਟਾਪ",
+    "used laptop Brampton"
+   ],
+   "how": "ਕਿਵੇਂ ਚੁਣੀਏ, ਚਾਰ ਸੌਖੇ ਕਦਮ"
+  },
+  "video": {
+   "title": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਫ਼ੋਨ ਜਾਂ ਲੈਪਟਾਪ ਖ਼ਰਾਬ? ਕੀਮਤ ਇੰਝ ਪੁੱਛੋ",
+   "topic": "ਟੋਰਾਂਟੋ ਵਿੱਚ ਫ਼ੋਨ ਅਤੇ ਲੈਪਟਾਪ ਰਿਪੇਅਰ",
+   "hook": "ਫ਼ੋਨ ਜਾਂ ਲੈਪਟਾਪ",
+   "hook2": "ਖ਼ਰਾਬ ਹੋ ਗਿਆ?",
+   "steps": [
+    "ਚਾਲੂ ਹੁੰਦਾ ਹੈ ਤਾਂ ਪਹਿਲਾਂ ਬੈਕਅੱਪ ਲਓ",
+    "ਖ਼ਰਾਬੀ ਦੀ ਫ਼ੋਟੋ ਲਓ",
+    "WhatsApp: (437) 237-6895",
+    "ਦੱਸੋ ਕੀ ਹੋਇਆ",
+    "ਪਹਿਲਾਂ ਕੀਮਤ, ਫਿਰ ਫ਼ੈਸਲਾ ਤੁਹਾਡਾ"
    ]
   }
  }

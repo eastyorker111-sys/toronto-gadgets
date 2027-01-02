@@ -49,7 +49,7 @@ export const QUOTE_FAQ: [string, string] = ["How do I get a repair quote?", "Pic
 
 /** Tells search engines how to ask for a repair quote. */
 export const quoteChannels = (url: string) => [
-  { "@type": "ServiceChannel", name: "Repair quote by phone or text", servicePhone: { "@type": "ContactPoint", telephone: REPAIR_PHONE, contactType: "repair quotes", availableLanguage: ["en", "ur", "ar"] } },
+  { "@type": "ServiceChannel", name: "Repair quote by phone or text", servicePhone: { "@type": "ContactPoint", telephone: REPAIR_PHONE, contactType: "repair quotes", availableLanguage: ["en", "ur", "ar", "hi", "pa"] } },
   { "@type": "ServiceChannel", name: "Repair quote on WhatsApp", serviceUrl: "https://wa.me/14372376895" },
   { "@type": "ServiceChannel", name: "Ask for a call back or send a picture", serviceUrl: `${url}#ask` },
 ];

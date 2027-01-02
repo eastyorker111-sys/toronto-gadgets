@@ -29,12 +29,14 @@ const css = `
 .on{background:#293b3b;color:#f3e6c4}.on b{background:#ecd8a8;color:#293b3b}
 .foot{position:absolute;left:0;right:0;bottom:0;background:#1c2929;color:#ecd8a8;display:flex;justify-content:space-between;align-items:center;padding:0 60px}`;
 // Other scripts: headings in a Noto serif, no fake italics, more room between lines, right-to-left where needed.
-const NOTO = { "zh-Hans": ["Noto Serif CJK SC", "Noto Sans CJK SC"], "zh-Hant": ["Noto Serif CJK TC", "Noto Sans CJK TC"], ta: ["Noto Serif Tamil", "Noto Sans Tamil"], fa: ["Noto Naskh Arabic", "Noto Naskh Arabic"], ar: ["Noto Naskh Arabic", "Noto Naskh Arabic"], ur: ["Noto Nastaliq Urdu", "Noto Nastaliq Urdu"], ru: ["Noto Serif", "Noto Sans"] };
+const NOTO = { "zh-Hans": ["Noto Serif CJK SC", "Noto Sans CJK SC"], "zh-Hant": ["Noto Serif CJK TC", "Noto Sans CJK TC"], ta: ["Noto Serif Tamil", "Noto Sans Tamil"], fa: ["Noto Naskh Arabic", "Noto Naskh Arabic"], ar: ["Noto Naskh Arabic", "Noto Naskh Arabic"], ur: ["Noto Nastaliq Urdu", "Noto Nastaliq Urdu"], ru: ["Noto Serif", "Noto Sans"], ko: ["Noto Serif CJK KR", "Noto Sans CJK KR"], bn: ["Noto Serif Bengali", "Noto Sans Bengali"], gu: ["Noto Serif Gujarati", "Noto Sans Gujarati"], hi: ["Noto Serif Devanagari", "Noto Sans Devanagari"], pa: ["Noto Serif Gurmukhi", "Noto Sans Gurmukhi"], vi: ["Noto Serif", "Noto Sans"] };
 let lang = null; // { code, dir } while a language video is being made
 const langCss = () => {
   if (!lang || !NOTO[lang.code]) return "";
   const [serif, sans] = NOTO[lang.code];
-  return `body{font-family:P,"${sans}"}h1{font-family:F,"${serif}";line-height:${lang.code === "ur" ? 1.75 : 1.25};letter-spacing:0}h1 i{font-style:normal}.step b{font-family:P;line-height:1}.foot span{line-height:${lang.code === "ur" ? 1.8 : 1.45}!important}.step{line-height:${lang.code === "ur" ? 1.9 : 1.35}!important}`;
+  // The site fonts have no Vietnamese accents, so whole words use Noto there instead of a mix.
+  const own = (f) => (lang.code === "vi" ? "" : `${f},`);
+  return `body{font-family:${own("P")}"${sans}";word-break:keep-all}h1{font-family:${own("F")}"${serif}";line-height:${lang.code === "ur" ? 1.75 : 1.25};letter-spacing:0}h1 i{font-style:normal}.step b{font-family:P;line-height:1}.foot span{line-height:${lang.code === "ur" ? 1.8 : 1.45}!important}.step{line-height:${lang.code === "ur" ? 1.9 : 1.35}!important}`;
 };
 const page = (h, body) => `<!doctype html><html lang="${lang?.code ?? "en"}" dir="${lang?.dir ?? "ltr"}"><meta charset="utf-8"><style>${css}body{height:${h}px}${langCss()}</style>${body}`;
 function shot(name, h, body) {
