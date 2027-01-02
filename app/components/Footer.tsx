@@ -53,6 +53,7 @@ export default function Footer() {
             <h2>Help</h2>
             <Link href="/contact">Contact us</Link>
             <Link href="/models">Laptop specs</Link>
+            <Link href="/software">Will it run my software?</Link>
             <Link href="/languages">Other languages</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <Link href="/terms#shipping">Shipping</Link>

@@ -114,6 +114,19 @@
   <url><loc>https://torontogadgets.com/laptop-of-the-day</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://torontogadgets.com/linux-laptops</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://torontogadgets.com/32gb-laptops</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/autocad</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/revit</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/solidworks</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/fusion</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/sketchup</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/arcgis-pro</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/premiere-pro</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/after-effects</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/photoshop</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/blender</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/matlab</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://torontogadgets.com/software/power-bi</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://torontogadgets.com/shop</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://torontogadgets.com/shop/lenovo-thinkpad-p73</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://torontogadgets.com/shop/dell-precision-5820-tower</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>
@@ -259,7 +272,8 @@
   <url><loc>https://torontogadgets.com/used/used-thinkpad-toronto</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://torontogadgets.com/used/used-dell-laptops-toronto</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://torontogadgets.com/used/used-hp-laptops-toronto</loc><lastmod>2027-01-02</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://torontogadgets.com/updates</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/updates</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://torontogadgets.com/updates/used-laptop-price-report-january-2027</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://torontogadgets.com/updates/send-a-picture-get-a-repair-price</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://torontogadgets.com/updates/senior-house-calls-computer-phone-tablet-repair</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://torontogadgets.com/blog/how-to-get-a-repair-quote-toronto</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

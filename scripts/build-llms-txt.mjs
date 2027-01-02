@@ -4,6 +4,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { SITE, productUrl, conditionWords, nameWithKind } from "../shop/google.mjs";
 import { newestFirst } from "../app/updates/updates.mjs";
+import { PROGRAMS } from "../shop/software.mjs";
 import { FAMILIES, familyHeading, familyItems } from "../shop/families.mjs";
 
 const LABELS = { "Business laptops": "Laptops", Workstations: "Mobile workstations", Audio: "Headphones & earbuds" };
@@ -74,6 +75,10 @@ const lines = [
   "## Model guides (max RAM, SSD slots, charger, battery; checked against the makers' spec sheets)",
   ...models.map((m) => `- [${m.name}](${SITE}/models/${m.slug}): RAM ${m.ram}, SSD ${m.ssd}`),
   ...compares.map((c) => `- [${c.title}](${SITE}/models/compare/${c.slug}): ${c.quick}`),
+  "",
+  "## Laptops for your software (checked against each software maker's published requirements)",
+  `- [Will it run my software?](${SITE}/software): pick a program, see the laptops in stock that fit`,
+  ...PROGRAMS.map((p) => `- [Laptops for ${p.name}](${SITE}/software/${p.slug}): ${p.quick}`),
   "",
   "## In other languages",
   "Pages about the repairs and shop in French and the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu, Arabic, Hindi and Punjabi.",

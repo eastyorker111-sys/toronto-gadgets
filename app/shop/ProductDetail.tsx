@@ -160,7 +160,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
       )}
       {computer && (
         <section className="pdp-fit">
-          <div><h2>What it’s <em>good for.</em></h2><p>Our guide, from its processor, memory, graphics and size. Ask us if you use special software.</p></div>
+          <div><h2>What it’s <em>good for.</em></h2><p>Our guide, from its processor, memory, graphics and size. <Link href="/software">Will it run my software?</Link></p></div>
           <ul>{fitRows(p).map((r: { key: string; label: string; score: number; word: string }) => (
             <li key={r.key}><b>{r.label}</b><span className="bar" aria-hidden="true"><i style={{ width: `${r.score}%` }} /></span><span>{r.word}</span></li>
           ))}</ul>
