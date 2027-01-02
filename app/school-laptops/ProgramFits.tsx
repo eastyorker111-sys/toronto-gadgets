@@ -71,7 +71,7 @@ export default function ProgramFits({ need, level = 2 }: { need: { storage?: num
       </>)}
       {drive.length > 0 && (<>
         <H className="sl-h">Only the drive is too small</H>
-        <p className="sl-sub">Everything else fits, and these models can take a bigger drive. <Link href="/contact">Ask us</Link> what it would cost to put one in.</p>
+        <p className="sl-sub">Everything else fits, and these models can take a bigger drive. Pick it on the laptop’s page and we’ll fit it before it goes out. If you don’t see the size there, <Link href="/contact">ask us</Link>.</p>
         <div className="sl-grid">{drive.map((x) => <Card key={x.item.id} {...x} drive={need.storage} />)}</div>
       </>)}
     </>

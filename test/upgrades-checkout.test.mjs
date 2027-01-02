@@ -35,7 +35,7 @@ test('pickup: the upgrade is its own line at the listed price, and is on the ord
   const { status, sent } = await checkout([yoga]);
   assert.equal(status, 200);
   const name = 'Upgrade: 1 TB SSD instead of 512 GB, fitted in Lenovo ThinkPad X1 Yoga Gen 6 (TG-028)';
-  assert.deepEqual(sent.order.line_items, [{ catalog_object_id: 'YOGA', quantity: '1' }, { name, quantity: '1', base_price_money: { amount: 15000, currency: 'CAD' } }]);
+  assert.deepEqual(sent.order.line_items, [{ catalog_object_id: 'YOGA', quantity: '1' }, { name, quantity: '1', base_price_money: { amount: 25000, currency: 'CAD' } }]);
   assert.equal(sent.order.metadata.tg_upgrades, name);
   assert.ok(sent.payment_note.endsWith(name));
   assert.equal(sent.order.location_id, LOC);
@@ -44,24 +44,24 @@ test('shipped: one laptop still pays one delivery, and tax is the province’s',
   for (const [province, rate] of [['ON', '13'], ['BC', '5'], ['NS', '14']]) {
     const { sent } = await checkout([yoga, { variationId: 'T14', quantity: 1 }], { method: 'ship', province });
     const two = shippingFee([{ category: 'Business laptops', quantity: 2 }], province);
-    assert.deepEqual(fixed(sent.order).map((l) => l[1]), [15000, two]);
+    assert.deepEqual(fixed(sent.order).map((l) => l[1]), [25000, two]);
     assert.equal(sent.order.taxes[0].percentage, rate);
   }
 });
 test('a percent code counts the upgrade too, the same as the cart', async () => {
   const { sent } = await checkout([yoga], { code: 'sam10' });
-  assert.equal(sent.order.discounts[0].amount_money.amount, 8990);
-  assert.equal(taxCents(89900 - 8990, taxFor('pickup').rate), 10518);
+  assert.equal(sent.order.discounts[0].amount_money.amount, 9990);
+  assert.equal(taxCents(99900 - 9990, taxFor('pickup').rate), 11688);
 });
 test('an upgrade with no price, or one that is made up, stops checkout', async () => {
-  for (const l of [{ variationId: 'T14', quantity: 1, upgrades: ['ssd-1024'] }, { ...yoga, upgrades: ['ram-64'] }, { ...yoga, upgrades: ['ssd-1024', 'free'] }]) {
+  for (const l of [{ variationId: 'T14', quantity: 1, upgrades: ['ram-32'] }, { ...yoga, upgrades: ['ram-64'] }, { ...yoga, upgrades: ['ssd-1024', 'free'] }]) {
     const { status, body, sent } = await checkout([l]);
     assert.equal(status, 409); assert.equal(sent, null); assert.match(body.error, /isn’t offered any more/);
   }
 });
 test('a price sent by the browser is ignored; no upgrade means no extra line', async () => {
   const { sent } = await checkout([{ ...yoga, price: 1, upgradePrice: 1 }]);
-  assert.equal(fixed(sent.order)[0][1], 15000);
+  assert.equal(fixed(sent.order)[0][1], 25000);
   const plain = await checkout([{ variationId: 'YOGA', quantity: 1 }]);
   assert.equal(plain.sent.order.line_items.length, 1);
   assert.equal(plain.sent.order.metadata.tg_upgrades, undefined);

@@ -1,18 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FITS, PRICES, GENERAL, possible, pickUpgrades, upgradesFor, upgradeLineName } from '../shop/upgrades.mjs';
+import { FITS, PRICES, possible, pickUpgrades, upgradesFor, upgradeLineName } from '../shop/upgrades.mjs';
 import { readSpecs } from '../shop/specs.mjs';
 
 const items = JSON.parse(fs.readFileSync(new URL('../app/data/shop.json', import.meta.url))).items;
 const fake = (name, specs, o = {}) => ({ name, specs, sku: 'T-1', category: 'Business laptops', condition: 'Tested & used (Good)', price: 50000, ...o });
 
 test('only upgrades with a price from Nabil are on sale', () => {
-  const allowed = new Set(['ssd-1024:15000', 'ram-32:15000', 'ram-32:25000']);
+  const allowed = new Set(['ssd-512:12500', 'ssd-1024:25000', 'ram-32:15000', 'ram-32:25000']);
   for (const i of items) {
     const u = upgradesFor(i);
     for (const x of [...u.ram, ...u.ssd]) assert.ok(allowed.has(`${x.key}:${x.price}`), `${i.sku} ${x.key} ${x.price}`);
-    if (u.ssd.length) assert.ok(PRICES[i.sku], i.sku);
     if (u.ram.length) assert.equal(u.ram[0].from, 16);
   }
 });
@@ -39,14 +38,18 @@ test('memory on sticks goes up to the maker’s limit; part-soldered 16 GB waits
   assert.deepEqual(possible(fake('Lenovo ThinkPad T14 Gen 2', ['16 GB RAM', '256 GB SSD'])).ram, []);
   assert.deepEqual(possible(fake('Lenovo ThinkPad T14 Gen 2', ['32 GB RAM', '256 GB SSD'])).ram, [48]);
 });
-test('memory and storage prices add up, and a general price works once given', () => {
-  GENERAL.ssd['256>1024'] = 100; // test-only numbers
-  try {
-    const p = fake('Dell Latitude 5420', ['16 GB RAM', '256 GB SSD']);
-    assert.deepEqual([pickUpgrades(p, ['ram-32', 'ssd-1024']).price, pickUpgrades(p, ['ram-32']).price, pickUpgrades(p, []).price], [15100, 15000, 0]);
-    GENERAL.ssd['256>512'] = 50;
-    assert.equal(pickUpgrades(p, ['ssd-512', 'ssd-1024']).missing, true);
-  } finally { GENERAL.ssd = {}; }
+test('512 GB is $125, 1 TB is $250 from either size, and nothing else is offered', () => {
+  const ssd = (now) => upgradesFor(fake('Dell Latitude 5420', ['16 GB RAM', now])).ssd.map((u) => [u.size, u.price]);
+  assert.deepEqual(ssd('256 GB SSD'), [[512, 12500], [1024, 25000]]);
+  assert.deepEqual(ssd('512 GB SSD'), [[1024, 25000]]);
+  assert.deepEqual(ssd('1 TB SSD'), []);
+});
+test('memory and storage prices add up; two drives cannot be picked; one computer can have its own price', () => {
+  const p = fake('Dell Latitude 5420', ['16 GB RAM', '256 GB SSD']);
+  assert.deepEqual([pickUpgrades(p, ['ram-32', 'ssd-1024']).price, pickUpgrades(p, ['ram-32']).price, pickUpgrades(p, []).price], [40000, 15000, 0]);
+  assert.equal(pickUpgrades(p, ['ssd-512', 'ssd-1024']).missing, true);
+  PRICES['T-1'] = { ssd: { 1024: 100 } }; // test-only number
+  try { assert.equal(pickUpgrades(p, ['ssd-1024']).price, 100); } finally { delete PRICES['T-1']; }
 });
 test('made-up, unpriced or stale choices are refused, never given free', () => {
   const p = fake('Lenovo ThinkPad X1 Yoga Gen 6', ['32 GB RAM', '512 GB SSD'], { sku: 'TG-028' });
@@ -58,6 +61,6 @@ test('made-up, unpriced or stale choices are refused, never given free', () => {
 test('the order line says what to fit and where', () => {
   const p = fake('Lenovo ThinkPad X1 Yoga Gen 6', ['32 GB RAM', '512 GB SSD'], { sku: 'TG-028' });
   const u = pickUpgrades(p, ['ssd-1024']);
-  assert.equal(u.price, 15000);
+  assert.equal(u.price, 25000);
   assert.equal(upgradeLineName(p, u.list[0]), 'Upgrade: 1 TB SSD instead of 512 GB, fitted in Lenovo ThinkPad X1 Yoga Gen 6 (TG-028)');
 });

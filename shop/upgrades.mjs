@@ -6,17 +6,15 @@
 //   2. Nabil has given its price (PRICES / GENERAL below). No price here = the choice stays off.
 import { readSpecs, isComputer, sizeLabel } from './specs.mjs';
 
-/** Prices by SKU, in cents: { 'TG-028': { ssd: { 1024: 15000 }, ram: { 64: ... } } }. Sizes are in GB.
- * Nabil 2026-12-28, for these four: "add 150 for 1 tb which doesn't have". */
-export const PRICES = {
-  'TG-028': { ssd: { 1024: 15000 } }, // ThinkPad X1 Yoga Gen 6
-  'TG-038': { ssd: { 1024: 15000 } }, // ThinkPad T14 Gen 2 touch
-  'TG-103': { ssd: { 1024: 15000 } }, // ThinkPad X13 Gen 5, Ultra 7
-  'TG-115': { ssd: { 1024: 15000 } }, // Latitude 5420
+/** A price for one computer only, by SKU, in cents; it wins over GENERAL: { 'TG-028': { ssd: { 1024: 25000 } } }. Sizes are in GB. */
+export const PRICES = {};
+/** Prices for every model that fits, in cents, by size change. Memory also by type, DDR4 or DDR5.
+ * Nabil 2027-01-02: "150 for 16gb ddr4 and 250 for 16gb ddr5" (adding 16 GB to make 32), then
+ * "512 ssd upgrade 125, 1 terabyte ssd 250 dollars" (replaces the $150 for 1 TB from December). */
+export const GENERAL = {
+  ssd: { '256>512': 12500, '256>1024': 25000, '512>1024': 25000 },
+  ram: { 'ddr4:16>32': 15000, 'ddr5:16>32': 25000 },
 };
-/** Prices for every model that fits, when Nabil gives one: { ssd: { '256>1024': cents }, ram: { 'ddr4:16>32': cents } }.
- * Nabil 2027-01-02: "150 for 16gb ddr4 and 250 for 16gb ddr5", for adding 16 GB to make 32. */
-export const GENERAL = { ssd: {}, ram: { 'ddr4:16>32': 15000, 'ddr5:16>32': 25000 } };
 
 // What each model can take. Sources: Lenovo PSREF, Dell manuals, HP QuickSpecs, Microsoft and Apple
 // support pages (see app/data/model-guides.ts) and Kingston's list for the older HPs.
