@@ -1,7 +1,7 @@
 "use client";
 // Cart kept in the browser (localStorage). Checkout re-checks every price and stock level with Square.
 import { useSyncExternalStore } from "react";
-export type CartLine = { variationId: string; id: string; slug: string; name: string; price: number; condition: string; image: string; quantity: number };
+export type CartLine = { variationId: string; id: string; slug: string; name: string; price: number; condition: string; image: string; quantity: number; upgrades?: string[] };
 const KEY = "tg-cart-v1";
 const listeners = new Set<() => void>();
 let cache: CartLine[] | null = null;
@@ -32,3 +32,5 @@ export function setQuantity(variationId: string, quantity: number) {
 }
 export const removeLine = (variationId: string) => setQuantity(variationId, 0);
 export const clearCart = () => write([]);
+/** Puts a computer in the cart back to the memory and storage it comes with. */
+export const clearUpgrades = (variationId: string) => write(read().map((l) => (l.variationId === variationId ? { ...l, upgrades: [] } : l)));

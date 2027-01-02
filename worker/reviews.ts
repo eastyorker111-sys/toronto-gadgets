@@ -49,7 +49,7 @@ async function remind(env:OrderEnv,order:any){
 
 /** Subject, text and HTML of the reminder. */
 export function reviewEmail(order:any,d:{name:string;phone:string;email:string},number:string){
-  const items=(order.line_items||[]).map((l:any)=>String(l.name||'')).filter(Boolean);
+  const items=(order.line_items||[]).map((l:any)=>String(l.name||'')).filter((n:string)=>n&&!n.startsWith('Upgrade: '));
   const message=reviewMessage({name:d.name,item:items.length===1?items[0]:''});
   const wa=phoneDigits(d.phone)?whatsAppLink(d.phone,message):'';
   const mail=d.email?mailLink(d.email,message):'';

@@ -10,6 +10,8 @@ import {shippingFee} from '../shop/shipping.mjs';
 import {taxFor} from '../shop/tax.mjs';
 // @ts-ignore plain JS module shared with the cart page
 import {normCode,discountCents,codeLabel,MIN_ORDER} from '../shop/discount.mjs';
+// @ts-ignore plain JS module shared with the product page and cart
+import {pickUpgrades,upgradeLineName} from '../shop/upgrades.mjs';
 import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
 import {activeRef} from './refs';
 
@@ -108,13 +110,20 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   if(!lines.length) return json({error:'Your cart is empty.'},400);
   let items:Item[];try{items=await liveCatalog(env);}catch{return json({error:'Checkout is temporarily unavailable. Please try again or contact us.'},503);}
   const byVariation=new Map(items.map(i=>[i.variationId,i]));
-  const lineItems:any[]=[];const problems:string[]=[];const shipLines:{category:string;quantity:number}[]=[];
+  const lineItems:any[]=[];const upgradeNames:string[]=[];let sub=0;const problems:string[]=[];const shipLines:{category:string;quantity:number}[]=[];
   for(const l of lines){
     const item=byVariation.get(String(l?.variationId||''));const qty=Math.floor(Number(l?.quantity));
     if(!item){problems.push('An item in your cart is no longer available.');continue;}
     if(!(qty>=1&&qty<=MAX_QTY)){problems.push(`Please check the quantity for ${item.name}.`);continue;}
     if(item.stock<qty){problems.push(item.stock?`Only ${item.stock} ${item.name} left.`:`${item.name} just sold out.`);continue;}
-    lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});shipLines.push({category:item.category,quantity:qty});
+    // Memory and storage upgrades: the browser only names them; what can be fitted and its price come from shop/upgrades.mjs.
+    const ups=pickUpgrades(item,l?.upgrades);
+    if(ups.missing){problems.push(`The upgrade you picked for ${item.name} isn’t offered any more. Please remove it and try again.`);continue;}
+    sub+=(item.price+ups.price)*qty;
+    lineItems.push({catalog_object_id:item.variationId,quantity:String(qty)});
+    // Its own line, right under the computer, so it shows on the receipt, the order email and the Orders tab.
+    for(const u of ups.list){const name=upgradeLineName(item,u);upgradeNames.push(name);lineItems.push({name,quantity:String(qty),base_price_money:{amount:u.price,currency:'CAD'}});}
+    shipLines.push({category:item.category,quantity:qty});
   }
   if(problems.length) return json({error:problems.join(' '),items},409);
   // Discount code: checked again here so a code can't be made up, reused or used under the minimum.
@@ -123,7 +132,6 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     const r=await lookUpCode(env,body.code);
     if('error' in r) return json({error:r.error,codeError:true},r.status===503?503:400);
     code=r;
-    const sub=lineItems.reduce((s,l)=>s+(byVariation.get(l.catalog_object_id)?.price||0)*Number(l.quantity),0);
     off=discountCents(code,sub);
     if(!off) return json({error:`Discount codes work on orders of $${MIN_ORDER/100} or more (before shipping and tax).`,codeError:true},400);
   }
@@ -143,6 +151,7 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   if(code) metadata.tg_code=code.code;
   const ref=await activeRef(env,body?.ref); // who sent them (worker/refs.ts); unknown codes are ignored
   if(ref) metadata.tg_ref=ref.code;
+  if(upgradeNames.length) metadata.tg_upgrades=upgradeNames.join('; ').slice(0,255);
   const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
@@ -151,7 +160,7 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
     ...(extra?{pre_populated_data:prefill}:{}),
     // The details also ride on the payment note, which Square shows on the payment in the dashboard.
-    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}${code?` | Code ${code.code}`:''}`.slice(0,460)+(ref?` | Ref ${ref.code}`:''),
+    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}${code?` | Code ${code.code}`:''}${upgradeNames.length?` | ${upgradeNames.join('; ')}`:''}`.slice(0,460)+(ref?` | Ref ${ref.code}`:''),
   });
   try{
     let data:any;

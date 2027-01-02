@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { removeLine, setQuantity, useCart } from "../lib/cart";
+import { clearUpgrades, removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
 import { dropRef, getRef, type Ref } from "../lib/ref";
 import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
@@ -16,6 +16,10 @@ import { shippingFee, ZONES, zoneOf } from "../../shop/shipping.mjs";
 import { taxFor, taxCents } from "../../shop/tax.mjs";
 // @ts-ignore plain JS module shared with the Worker (what Square takes off)
 import { discountCents, normCode, MIN_ORDER } from "../../shop/discount.mjs";
+// @ts-ignore plain JS module shared with the Worker (what Square charges)
+import { pickUpgrades } from "../../shop/upgrades.mjs";
+import "../shop/upgrades.css";
+type Upgrade = { key: string; label: string; price: number };
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
 type Customer = { firstName: string; lastName: string; email: string; phone: string; address: string; unit: string; noUnit: boolean; city: string; province: string; postal: string };
 const EMPTY: Customer = { firstName: "", lastName: "", email: "", phone: "", address: "", unit: "", noUnit: false, city: "", province: "ON", postal: "" };
@@ -37,14 +41,14 @@ export default function CartView() {
   const [ref, setRef] = useState<Ref | null>(null);
   useEffect(() => { setReady(true); setRef(getRef()); }, []);
   // Keep the cart in step with live Square prices and stock.
-  const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, category: it?.category ?? shopItems.find((s) => s.variationId === l.variationId)?.category ?? "", price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
+  const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); const known = it ?? shopItems.find((s) => s.variationId === l.variationId); const ups: { list: Upgrade[]; price: number; missing: boolean } = pickUpgrades(known, l.upgrades); return { ...l, ups, category: known?.category ?? "", price: (it?.price ?? l.price) + ups.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
   const fee: number = method === "ship" ? shippingFee(rows, cust.province) : 0;
   const zoneLabel: string = ZONES[zoneOf(cust.province) as keyof typeof ZONES].label;
   const off: number = discountCents(code, sub);
   const taxRate: { name: string; rate: number; label: string } = taxFor(method, cust.province);
   const tax: number = taxCents(sub + fee - off, taxRate.rate);
-  const blocked = rows.some((r) => r.stock < r.quantity);
+  const blocked = rows.some((r) => r.stock < r.quantity || r.ups.missing);
   async function applyCode() {
     const c = normCode(codeText);
     if (!c) { setCodeMsg("Enter a code."); return; }
@@ -62,7 +66,7 @@ export default function CartView() {
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "", ref: ref?.code || "" }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity, upgrades: r.ups.list.map((u) => u.key) })), code: code?.code || "", ref: ref?.code || "" }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       if (d.fields) setFieldErrors(d.fields);
@@ -104,6 +108,8 @@ export default function CartView() {
             <div>
               <h2 className="nm"><Link href={`/shop/${r.slug}`}>{r.name}</Link></h2>
               <p>{conditionBadge(r.condition)}</p>
+              {r.ups.list.length > 0 && <p className="upg-line"><span>With {r.ups.list.map((u) => `${u.label} (+${money(u.price)})`).join(" and ")}</span><button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>Remove upgrade</button></p>}
+              {r.ups.missing && <p className="warn">The upgrade you picked isn’t offered any more. <button type="button" className="linkish" onClick={() => clearUpgrades(r.variationId)}>Continue without it</button></p>}
               <div className="cart-qty">
                 <div className="qty small" role="group" aria-label={`Quantity of ${r.name}`}>
                   <button type="button" onClick={() => setQuantity(r.variationId, r.quantity - 1)} aria-label="One fewer"><Icon name="minus" size={14} /></button>

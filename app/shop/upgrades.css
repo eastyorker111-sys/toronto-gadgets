@@ -1,0 +1,14 @@
+/* memory and storage choices on a product page, and the upgrade line in the cart */
+.upgs{margin:0 0 16px}
+.upg{border:0;padding:0;margin:0 0 12px;min-width:0}
+.upg legend{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin:0 0 8px;padding:0}
+.upg>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.upg label{position:relative;display:grid;gap:2px;border:1.5px solid var(--soft);border-radius:16px;padding:11px 16px;background:var(--cream);cursor:pointer;transition:border-color .2s}
+.upg label:hover{border-color:var(--dark)}
+.upg label.on{border:2px solid var(--dark);padding:10.5px 15.5px}
+.upg label:focus-within{outline:3px solid var(--ok);outline-offset:2px}
+.upg input{position:absolute;opacity:0;width:1px;height:1px}
+.upg b{font-size:15px}.upg span{font-size:13.5px;color:var(--muted)}
+.upg-note{font-size:13.5px;color:var(--muted);margin:0}
+.upg-note:empty{display:none}
+.cart-line .upg-line{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;color:var(--dark)}

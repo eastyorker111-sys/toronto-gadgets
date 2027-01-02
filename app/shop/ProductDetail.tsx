@@ -18,6 +18,9 @@ import { familyHeading, familyOf } from "../../shop/families.mjs";
 import { galleryOf } from "../../shop/sku-gallery.mjs";
 // @ts-ignore plain JS module shared with the build scripts
 import { brandOf, nameWithKind, usedPrefix } from "../../shop/google.mjs";
+import UpgradePicker, { type Upgrade } from "./UpgradePicker";
+// @ts-ignore plain JS module shared with the Worker (what Square charges)
+import { pickUpgrades } from "../../shop/upgrades.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
 // @ts-ignore plain JS module shared with the tests
@@ -36,8 +39,9 @@ const TESTS = ["Powers on and boots", "Screen and touch", "Keyboard and trackpad
 const PHONE_TESTS = ["Powers on and boots", "Screen and touch", "Charging port", "Wi-Fi and Bluetooth", "Speakers and mic", "Cleaned and reset"];
 const DESKTOP_TESTS = ["Powers on and boots", "Display output", "Ports and connections", "Wi-Fi and Bluetooth", "Sound", "Cleaned and reset"];
 /** The big spec tiles. A fact the listing doesn't give is left out, never guessed. */
-function specTiles(p: ShopItem): { label: string; value: string; note: string }[] {
-  const s = readSpecs(p);
+function specTiles(p: ShopItem, ups: Upgrade[] = []): { label: string; value: string; note: string }[] {
+  const s = { ...readSpecs(p) };
+  for (const u of ups) s[u.kind === "ram" ? "ram" : "storage"] = u.size;
   const chip = s.cpuLabel.match(/^(.*?) \((.*)\)$/);
   return [
     s.cpu && { label: "Processor", value: chip ? chip[1] : s.cpu, note: chip ? chip[2] : "" },
@@ -52,6 +56,9 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const p = items.find((i) => i.id === initial.id) || initial;
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [wanted, setWanted] = useState<string[]>([]);
+  const ups: { list: Upgrade[]; price: number } = pickUpgrades(p, wanted);
+  const price = p.price + ups.price;
   useEffect(() => rememberSeen(initial.slug), [initial.slug]);
   const [shot, setShot] = useState(0);
   const gallery: string[] = galleryOf(p.sku);
@@ -64,13 +71,13 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
   const g = grade(p.condition);
   const rates = CLASSES[shipClass(p.category) as keyof typeof CLASSES].rates;
   const guides = guidesFor(p);
-  const add = () => { addToCart(cartLineFor(p), qty, p.stock); setAdded(true); };
+  const add = () => { addToCart({ ...cartLineFor(p), upgrades: ups.list.map((u) => u.key) }, qty, p.stock); setAdded(true); };
   const computer = isComputer(p);
   const family = familyOf(p);
   const amd = /\bAMD\b|Ryzen/i.test([p.name, ...p.specs].join(" "));
   const model = MODEL_GUIDES.find((m) => m.match.test(p.name) && !(amd && m.name.includes("Intel")));
   const alt = [`${usedPrefix(p)}${nameWithKind(p)}`, ...p.specs.slice(0, 2)].join(", ");
-  const tiles = computer ? specTiles(p) : [];
+  const tiles = computer ? specTiles(p, ups.list) : [];
   const imgClass = img.float ? "fl" : img.placeholder ? "ph" : img.cover ? "cv" : "bl";
   return (
     <div className="shell tg-pdp-wrap">
@@ -102,7 +109,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
           <h1>{usedPrefix(p)}{p.name}</h1>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
           {computer ? <p className="sp">{p.specs.join(" · ")}</p> : p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
-          <div className="price"><b>{money(p.price)}</b><span>plus tax</span></div>
+          <div className="price"><b aria-live="polite">{money(price)}</b><span>{ups.price ? `plus tax, with ${ups.list.map((u) => u.label).join(" and ")}` : "plus tax"}</span></div>
           {options.length > 1 && (
             <div className="cfg" role="group" aria-label="Choose a configuration">
               <p className="lbl">{options.length} configurations</p>
@@ -113,6 +120,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
               ))}
             </div>
           )}
+          {p.stock > 0 && <UpgradePicker p={p} chosen={wanted} onChange={(k) => { setWanted(k); setAdded(false); }} />}
           {p.stock ? (
             <>
               <div className="buy">
@@ -122,7 +130,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
                   <button type="button" onClick={() => setQty(Math.min(max, qty + 1))} disabled={qty >= max} aria-label="One more"><Icon name="plus" size={16} /></button>
                 </div>
                 <button type="button" className={added ? "tg-btn added" : "tg-btn"} onClick={add}>
-                  {added ? <><Icon name="check" size={18} /> Added to cart</> : <>Add to cart · {money(p.price * qty)}</>}
+                  {added ? <><Icon name="check" size={18} /> Added to cart</> : <>Add to cart · {money(price * qty)}</>}
                 </button>
               </div>
               {computer && <CompareButton slug={p.slug} name={p.name} className="tg-btn ghost full" />}
@@ -204,7 +212,7 @@ export default function ProductDetail({ initial }: { initial: ShopItem }) {
       <section className="tg-grid four">{related.map((x) => <ProductCard key={x.id} p={x} />)}</section></>}
       {p.stock > 0 && (
         <div className="tg-sticky">
-          <div><b>{money(p.price)}</b><span><span className="tg-dot" />In stock</span></div>
+          <div><b>{money(price)}</b><span><span className="tg-dot" />In stock</span></div>
           {added ? <Link className="tg-btn" href="/cart">View cart →</Link> : <button type="button" className="tg-btn" onClick={add}>Add to cart</button>}
         </div>
       )}

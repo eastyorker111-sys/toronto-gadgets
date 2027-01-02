@@ -9,6 +9,8 @@ import {prettyPhone} from '../shop/customer.mjs';
 // @ts-ignore plain JS module
 import {TRANSIT,zoneOf} from '../shop/shipping.mjs';
 import {recordRefSale,refLabel} from './refs';
+// @ts-ignore plain JS module
+import {UPGRADE_PREFIX} from '../shop/upgrades.mjs';
 
 type SendEmail={send:(m:any)=>Promise<unknown>};
 type D1={prepare:(q:string)=>{bind:(...a:unknown[])=>{run:()=>Promise<any>;first:()=>Promise<any>};run:()=>Promise<any>}};
@@ -152,7 +154,8 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ['Total paid',`${total} (incl. ${taxText(order)})`],
     ];
     const dash=`https://app.squareup.com/dashboard/sales/transactions/${pid}`;
-    const next=needsAddress?'Next: ship with Canada Post (tracked; signature for laptops, tablets, phones and desktops), then reply to this email with the tracking number.':'Next: text or WhatsApp the customer to set a pickup time.';
+    const fit=(order.line_items||[]).map((l:any)=>String(l.name||'')).filter((n:string)=>n.startsWith(UPGRADE_PREFIX)).map((n:string)=>n.slice(UPGRADE_PREFIX.length));
+    const next=(fit.length?`First: fit the upgrade (${fit.join('; ')}) and test it. `:'')+(needsAddress?'Next: ship with Canada Post (tracked; signature for laptops, tablets, phones and desktops), then reply to this email with the tracking number.':'Next: text or WhatsApp the customer to set a pickup time.');
     const text=[`New website order #${number}`,'',...rows.map(([k,v])=>`${k}: ${v}`),'','Items:',...lines.map((l:any)=>`- ${l.text}: ${l.price}`),'',next,`Square: ${dash}`,'Reply to this email to write to the customer.'].join('\n');
     const html=`<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d2b26;max-width:560px">
 <h2 style="margin:0 0 4px">New website order #${esc(number)}</h2><p style="margin:0 0 16px;color:#5b6b64">${esc(total)} paid · ${esc(d.method)}</p>
