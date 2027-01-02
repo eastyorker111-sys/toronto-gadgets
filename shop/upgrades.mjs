@@ -14,40 +14,43 @@ export const PRICES = {
   'TG-103': { ssd: { 1024: 15000 } }, // ThinkPad X13 Gen 5, Ultra 7
   'TG-115': { ssd: { 1024: 15000 } }, // Latitude 5420
 };
-/** Prices for every model that fits, when Nabil gives one: { ssd: { '256>1024': cents }, ram: { '16>32': cents } }. */
-export const GENERAL = { ssd: {}, ram: {} };
+/** Prices for every model that fits, when Nabil gives one: { ssd: { '256>1024': cents }, ram: { 'ddr4:16>32': cents } }.
+ * Nabil 2027-01-02: "150 for 16gb ddr4 and 250 for 16gb ddr5", for adding 16 GB to make 32. */
+export const GENERAL = { ssd: {}, ram: { 'ddr4:16>32': 15000, 'ddr5:16>32': 25000 } };
 
 // What each model can take. Sources: Lenovo PSREF, Dell manuals, HP QuickSpecs, Microsoft and Apple
 // support pages (see app/data/model-guides.ts) and Kingston's list for the older HPs.
 // ram: 'soldered' = can't change. slots = all memory is on sticks. fixedPlusOne = part soldered plus one slot.
 // 'unsure' = Lenovo sold versions that differ, so open the unit first; nothing is offered until then.
 const soldered = { kind: 'soldered' };
-const slots = (n, max) => ({ kind: 'slots', n, max });
+const slots = (n, max, type) => ({ kind: 'slots', n, max, type }); // type: 'ddr4' or 'ddr5', which sets the price
 const fixedPlusOne = { kind: 'fixedPlusOne' };
 const unsure = { kind: 'unsure' };
 export const FITS = [
   { match: /ThinkPad T14 Gen [23]\b/i, ram: fixedPlusOne, ssd: 2048 },
   { match: /ThinkPad T14 Gen 4\b/i, ram: unsure, ssd: 2048 },
-  { match: /ThinkPad T14 Gen 5\b/i, ram: slots(2, 64), ssd: 2048 },
+  { match: /ThinkPad T14 Gen 5\b/i, ram: slots(2, 64, 'ddr5'), ssd: 2048 },
   { match: /ThinkPad T14s Gen 3\b/i, ram: soldered, ssd: 2048 },
   { match: /ThinkPad X13 Gen 5\b/i, ram: soldered, ssd: 2048 },
   { match: /ThinkPad X1 Yoga Gen 6\b/i, ram: soldered, ssd: 2048 },
-  { match: /ThinkPad P1 Gen [2345]\b/i, ram: slots(2, 64), ssd: 2048 },
-  { match: /ThinkPad P15 Gen 1\b/i, ram: slots(4, 128), ssd: 2048 },
-  { match: /Latitude 5420\b/i, ram: slots(2, 64), ssd: 2048 },
+  { match: /ThinkPad P1 Gen [234]\b/i, ram: slots(2, 64, 'ddr4'), ssd: 2048 },
+  { match: /ThinkPad P1 Gen 5\b/i, ram: slots(2, 64, 'ddr5'), ssd: 2048 },
+  { match: /ThinkPad P15 Gen 1\b/i, ram: slots(4, 128, 'ddr4'), ssd: 2048 },
+  { match: /Latitude 5420\b/i, ram: slots(2, 64, 'ddr4'), ssd: 2048 },
   { match: /Latitude 7430\b/i, ram: soldered, ssd: 2048 },
-  { match: /Precision (3580|5570)\b/i, ram: slots(2, 64), ssd: 2048 },
+  { match: /Precision (3580|5570)\b/i, ram: slots(2, 64, 'ddr5'), ssd: 2048 },
   { match: /EliteBook 830 G11\b/i, ram: soldered, ssd: 2048 },
   { match: /x360 830 G10\b/i, ram: soldered, ssd: 2048 },
-  { match: /EliteBook 860 G9\b/i, ram: slots(2, 64), ssd: 2048 },
-  { match: /EliteBook 850 G8\b/i, ram: slots(2, 64), ssd: 2048 },
-  { match: /EliteBook 850 G6\b/i, ram: slots(2, 32), ssd: 2048 },
-  { match: /ZBook Power G[79]\b/i, ram: slots(2, 64), ssd: 2048 },
-  { match: /ZBook Fury 15 G8\b/i, ram: slots(4, 128), ssd: 2048 },
+  { match: /EliteBook 860 G9\b/i, ram: slots(2, 64, 'ddr5'), ssd: 2048 },
+  { match: /EliteBook 850 G8\b/i, ram: slots(2, 64, 'ddr4'), ssd: 2048 },
+  { match: /EliteBook 850 G6\b/i, ram: slots(2, 32, 'ddr4'), ssd: 2048 },
+  { match: /ZBook Power G7\b/i, ram: slots(2, 64, 'ddr4'), ssd: 2048 },
+  { match: /ZBook Power G9\b/i, ram: slots(2, 64, 'ddr5'), ssd: 2048 },
+  { match: /ZBook Fury 15 G8\b/i, ram: slots(4, 128, 'ddr4'), ssd: 2048 },
   { match: /IdeaPad Gaming 3\b/i, ram: unsure, ssd: 1024 }, // Lenovo lists 16 GB max, so leave its memory alone
   { match: /Surface Laptop [34]\b/i, ram: soldered, ssd: 1024 },
   { match: /Surface Pro [89]\b/i, ram: soldered, ssd: 1024 },
-  { match: /iMac 27-inch 5K \(2019\)/i, ram: slots(4, 64), ssd: null }, // memory door at the back; drive is behind the screen
+  { match: /iMac 27-inch 5K \(2019\)/i, ram: slots(4, 64, 'ddr4'), ssd: null }, // memory door at the back; drive is behind the screen
 ];
 export const fitOf = (item) => FITS.find((f) => f.match.test(item.name)) || null;
 
@@ -69,7 +72,7 @@ export function possible(item) {
 }
 
 const priceOf = (item, kind, from, to) => {
-  const cents = PRICES[item.sku]?.[kind]?.[to] ?? GENERAL[kind][`${from}>${to}`];
+  const cents = PRICES[item.sku]?.[kind]?.[to] ?? GENERAL[kind][`${kind === 'ram' ? `${fitOf(item)?.ram.type}:` : ''}${from}>${to}`];
   return Number.isInteger(cents) && cents > 0 ? cents : null;
 };
 const label = (kind, size) => (kind === 'ram' ? `${size} GB memory` : `${sizeLabel(size)} SSD`);

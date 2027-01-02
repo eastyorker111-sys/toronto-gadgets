@@ -40,7 +40,7 @@ export default function UpgradePicker({ p, chosen, onChange, lang }: { p: ShopIt
       {group("ssd", word("Choose your storage", "Choisissez le stockage", "选择存储容量", "選擇儲存容量"), say(`${sizeLabel(s.storage)} SSD`))}
       <p className="upg-note" aria-live="polite">
         {picked.length > 0
-          ? word("We fit it and test it before your laptop goes out, so allow a little extra time. Our 15-day warranty covers it too.", "Nous l’installons et le testons avant l’expédition, alors prévoyez un peu plus de temps. Notre garantie de 15 jours le couvre aussi.", "我们会在寄出前装好并测试，请多预留一点时间。升级部分同样有 15 天保修。", "我們會在寄出前裝好並測試，請多預留一點時間。升級部分同樣有 15 天保養。")
+          ? word("We fit it and test it before it goes out, so allow a little extra time. Our 15-day warranty covers it too.", "Nous l’installons et le testons avant l’expédition, alors prévoyez un peu plus de temps. Notre garantie de 15 jours le couvre aussi.", "我们会在寄出前装好并测试，请多预留一点时间。升级部分同样有 15 天保修。", "我們會在寄出前裝好並測試，請多預留一點時間。升級部分同樣有 15 天保養。")
           : fitOf(p)?.ram.kind === "soldered" ? word(`The ${s.ram} GB of memory is built in and can’t be changed.`, `Les ${s.ram} Go de mémoire sont intégrés et ne peuvent pas être changés.`, `${s.ram} GB 内存焊在主板上，无法更换。`, `${s.ram} GB 記憶體焊在主機板上，無法更換。`) : ""}
       </p>
     </div>

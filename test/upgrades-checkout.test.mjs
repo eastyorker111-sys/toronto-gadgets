@@ -18,7 +18,7 @@ async function checkout(lines, { method = 'pickup', province = 'ON', code = '' }
   globalThis.fetch = async (url, init) => {
     const body = JSON.parse(init.body); let reply;
     if (url.endsWith('/catalog/search')) reply = body.object_types[0] === 'DISCOUNT' ? { objects: [discount] } : catalog;
-    else if (url.endsWith('/inventory/counts/batch-retrieve')) reply = { counts: ['YOGA', 'T14'].map((id) => ({ catalog_object_id: id, quantity: '1' })) };
+    else if (url.endsWith('/inventory/counts/batch-retrieve')) reply = { counts: ['YOGA', 'T14', 'G5', 'G6'].map((id) => ({ catalog_object_id: id, quantity: '1' })) };
     else if (url.endsWith('/payment-links')) { sent = body; reply = { payment_link: { url: 'https://square.example/pay' } }; }
     return new Response(JSON.stringify(reply));
   };
@@ -65,4 +65,11 @@ test('a price sent by the browser is ignored; no upgrade means no extra line', a
   const plain = await checkout([{ variationId: 'YOGA', quantity: 1 }]);
   assert.equal(plain.sent.order.line_items.length, 1);
   assert.equal(plain.sent.order.metadata.tg_upgrades, undefined);
+});
+test('16 to 32 GB memory: $250 on a DDR5 laptop, $150 on a DDR4 one', async () => {
+  catalog.objects.push(item('G5', 'TG-025', 'Lenovo ThinkPad T14 Gen 5', 'Ultra 5 135U, 16 GB RAM, 256 GB SSD', 126900), item('G6', 'TG-108', 'HP EliteBook 850 G6', 'i5-8365U, 16 GB RAM, 256 GB SSD', 64900));
+  for (const [id, cents] of [['G5', 25000], ['G6', 15000]]) {
+    const { status, sent } = await checkout([{ variationId: id, quantity: 1, upgrades: ['ram-32'] }]);
+    assert.equal(status, 200); assert.equal(fixed(sent.order)[0][1], cents); assert.match(fixed(sent.order)[0][0], /^Upgrade: 32 GB memory instead of 16 GB/);
+  }
 });
