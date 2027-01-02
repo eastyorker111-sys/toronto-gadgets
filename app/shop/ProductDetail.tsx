@@ -21,6 +21,8 @@ import { brandOf, nameWithKind, usedPrefix } from "../../shop/google.mjs";
 import UpgradePicker, { type Upgrade } from "./UpgradePicker";
 // @ts-ignore plain JS module shared with the Worker (what Square charges)
 import { pickUpgrades } from "../../shop/upgrades.mjs";
+// @ts-ignore plain JS module shared with the tests
+import { memoryWords } from "../../shop/memory.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
 import LinuxNote from "../linux-laptops/LinuxNote";
@@ -110,7 +112,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
         </div>
         <div className="info rise">
           <p className="eb">{[brand, catLabel(p.category), p.sku].filter(Boolean).join(" · ")}</p>
-          <h1>{usedPrefix(p)}{p.name}</h1>
+          <h1>{usedPrefix(p)}{p.name}{memoryWords(p) && `, ${memoryWords(p)}`}</h1>
           {p.blurb && <p className="blurb">{p.blurb}</p>}
           {computer ? <p className="sp">{p.specs.join(" · ")}</p> : p.specs.length > 0 && <ul className="pills">{p.specs.map((s) => <li key={s}>{s}</li>)}</ul>}
           <div className="price"><b aria-live="polite">{money(price)}</b><span>{ups.price ? `plus tax, with ${ups.list.map((u) => u.label).join(" and ")}` : "plus tax"}</span></div>

@@ -1,0 +1,12 @@
+/* Laptops with 32GB: the two prices side by side. */
+.bm-prices{padding-top:28px}
+.bm-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bm-two>div{border:var(--line);border-radius:20px;padding:22px 26px;background:var(--champ2);color:var(--teal)}
+.bm-two .ours{background:var(--teal);color:var(--champ)}
+.bm-two small{display:block;font-size:14px;font-weight:600}
+.bm-two b{display:block;font-family:var(--font-display),Georgia,serif;font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.15;margin:8px 0}
+.bm-two p{margin:0;font-size:14px}
+.bm-say{margin:18px 0 0;font-size:17px;line-height:1.55;max-width:46em}
+@media (max-width:700px){.bm-two{grid-template-columns:1fr}}
+/* Phones hide the spec line on cards; here the memory is the point, so keep it. */
+.bm .tg-card .sp{display:block}

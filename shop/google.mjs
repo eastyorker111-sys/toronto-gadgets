@@ -4,6 +4,7 @@
 import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
 import { conditionBadge } from "./normalize.mjs";
 import { isComputer, readSpecs } from "./specs.mjs";
+import { memoryWords } from "./memory.mjs";
 import { googleGalleryOf } from "./sku-gallery.mjs";
 import { codesOf } from "./product-codes.mjs";
 
@@ -87,7 +88,10 @@ export function pageTitle(item, items) {
   const base = (i) => `${nameWithKind(i)}|${titleSpecs(i).join(", ")}|${i.price}`;
   const twins = items.filter((i) => i.id !== item.id && base(i) === base(item));
   const own = twins.length ? item.specs.find((s) => !titleSpecs(item).includes(s) && !twins.some((t) => t.specs.includes(s))) || conditionWords(item.condition) : "";
-  return [nameWithKind(item), ...titleSpecs(item), own].filter(Boolean).join(", ");
+  // 32GB or more is what people search for, so it goes right after the name, before Google cuts the title.
+  const big = memoryWords(item);
+  const specs = big ? titleSpecs(item).filter((s) => !/\bGB RAM\b/i.test(s)) : titleSpecs(item);
+  return [nameWithKind(item), big, ...specs, own].filter(Boolean).join(", ");
 }
 
 export function productTitle(item) {

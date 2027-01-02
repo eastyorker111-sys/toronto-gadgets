@@ -1,0 +1,14 @@
+{
+  "checked": "2027-01-01",
+  "source": "bestbuy.ca",
+  "listings": [
+    {"type": "DDR4", "name": "Lexar 2 x 16GB DDR4-3200", "price": 32999, "sku": "19694702", "url": "https://www.bestbuy.ca/en-ca/product/lexar-32gb-2x16gb-ddr4-laptop-memory-sodimm-ram-3200mt-s-cl22-260-pin-new-in-bulk-pack/19694702"},
+    {"type": "DDR4", "name": "Crucial 2 x 16GB DDR4-3200", "price": 39999, "sku": "16246022", "url": "https://www.bestbuy.ca/en-ca/product/crucial-32gb-kit-16gbx2-ddr4-3200-sodimm/16246022"},
+    {"type": "DDR4", "name": "Kingston ValueRAM 32GB DDR4-3200", "price": 47300, "sku": "15557696", "url": "https://www.bestbuy.ca/en-ca/product/kingston-ram-kingston-valueram-32gb-260-pin-ddr4-so-dimm-ddr4-3200-pc4-25600-laptop-memory-model-kvr32s22d8-32/15557696"},
+    {"type": "DDR5", "name": "HP 32GB DDR5-5600", "price": 67500, "sku": "17729966", "url": "https://www.bestbuy.ca/en-ca/product/hp-32gb-ddr5-5600mhz-sodimm-memory-83p92aa/17729966"},
+    {"type": "DDR5", "name": "Crucial 32GB DDR5-5600", "price": 75299, "sku": "17235249", "url": "https://www.bestbuy.ca/en-ca/product/crucial-32gb-ddr5-5600-sodimm/17235249"},
+    {"type": "DDR5", "name": "Crucial 2 x 16GB DDR5-5600", "price": 89799, "sku": "17194499", "url": "https://www.bestbuy.ca/en-ca/product/crucial-32gb-2-x-16gb-ddr5-sdram-memory-kit-ct2k16g56c46s5/17194499"},
+    {"type": "DDR5", "name": "Kingston ValueRAM 32GB DDR5-5600", "price": 97368, "sku": "17118678", "url": "https://www.bestbuy.ca/en-ca/product/kingston-valueram-32gb-ddr5-sdram-memory-module-kvr56s46bd8-32/17118678"},
+    {"type": "DDR5", "name": "OWC 32GB DDR5-5600", "price": 107299, "sku": "20249760", "url": "https://www.bestbuy.ca/en-ca/product/owc-32gb-ddr5-5600mhz-2rx8-cl46-non-ecc-262-pin-sodimm-memory-ram-for-laptops-all-in-one-systems-and-nas-systems/20249760"}
+  ]
+}

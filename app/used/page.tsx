@@ -70,7 +70,7 @@ export default function UsedIndex() {
         <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link></nav>
         <h1>Used laptops for sale in Toronto</h1>
         <p className="gd-dek">Dell, HP, Lenovo ThinkPad and Microsoft Surface. Tell us what you need it for and we&apos;ll help you pick. We test every laptop by hand, tell you its real condition, and stand behind it for 15 days.</p>
-        <p className="us-help"><Link className="tg-btn" href="/find">Help me choose</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
+        <p className="us-help"><Link className="tg-btn" href="/find">Help me choose</Link><Link className="tg-btn ghost" href="/32gb-laptops">Laptops with 32GB RAM</Link><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
       </header>
       <section className="shell gd-shop" id="shop">
         <div className="kick"><span>Here today, lowest price first</span><Link href="/shop?dept=computers">See all computers →</Link></div>
