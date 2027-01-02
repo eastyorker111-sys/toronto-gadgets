@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/sync-square.mjs && node scripts/google-images.mjs && node scripts/build-merchant-feed.mjs && node scripts/build-bing-feed.mjs && node scripts/build-updates.mjs && node scripts/build-llms-txt.mjs && node scripts/optimize-images.mjs",
+    "prebuild": "node scripts/sync-square.mjs && node scripts/google-images.mjs && node scripts/build-merchant-feed.mjs && node scripts/build-bing-feed.mjs && node scripts/build-chatgpt-feed.mjs && node scripts/build-updates.mjs && node scripts/build-llms-txt.mjs && node scripts/optimize-images.mjs",
     "deploy": "npm run build && wrangler deploy",
     "preview": "npm run build && wrangler dev"
   },

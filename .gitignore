@@ -15,3 +15,5 @@ public/llms.txt
 public/bing-shopping-feed.xml
 public/bing-img/
 public/google-img/
+public/chatgpt-feed.jsonl
+public/chatgpt-feed.csv

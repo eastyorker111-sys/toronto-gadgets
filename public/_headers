@@ -33,3 +33,10 @@
 /llms.txt
   Content-Type: text/plain; charset=utf-8
 
+/chatgpt-feed.jsonl
+  Content-Type: application/x-ndjson; charset=utf-8
+  X-Robots-Tag: noindex
+
+/chatgpt-feed.csv
+  Content-Type: text/csv; charset=utf-8
+  X-Robots-Tag: noindex
