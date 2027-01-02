@@ -47,7 +47,7 @@ export default function PartnersPage() {
         </div>
         <div className="ct-art" aria-hidden="true">
           <span className="o lap"><Image src="/repairs/laptop.webp" width={720} height={466} alt="" priority sizes="(max-width:600px) 240px, 340px" /></span>
-          <span className="o hd"><Image src="/tg-cut/tablet.webp" width={300} height={400} alt="" sizes="160px" /></span>
+          <span className="o hd"><Image src="/tg-cut/head2.webp" width={400} height={460} alt="" sizes="160px" /></span>
           <span className="say q">Which laptop should I get?</span>
           <span className="say a">Try this one. Here’s my link.</span>
         </div>

@@ -1,5 +1,5 @@
 /* Partner links: /partners (public) and /partners/count (the owner's private count). */
-.pt .ct-art .hd{width:26%}
+.pt .ct-art .hd{width:30%}
 #ask{padding-top:var(--sec);scroll-margin-top:16px}
 .pc{padding-top:44px;padding-bottom:80px;max-width:1040px}
 .mag .pc h1{font-size:clamp(34px,4.4vw,56px)}
