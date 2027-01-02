@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T04:27:46.584Z",
+ "updatedAt": "2027-01-02T17:59:47.583Z",
  "items": [
   {
    "id": "BAHS7V5JWZ3K6WZYBKYFSQHX",
@@ -470,7 +470,7 @@
    "category": "Workstations",
    "price": 119900,
    "currency": "CAD",
-   "condition": "New",
+   "condition": "Open box",
    "specs": [
     "i7-12800H",
     "16 GB RAM",
@@ -519,7 +519,7 @@
    "category": "Workstations",
    "price": 119900,
    "currency": "CAD",
-   "condition": "New",
+   "condition": "Open box",
    "specs": [
     "i7-12800H",
     "16 GB RAM",
@@ -543,7 +543,7 @@
    "category": "Workstations",
    "price": 139900,
    "currency": "CAD",
-   "condition": "New",
+   "condition": "Open box",
    "specs": [
     "i7-12800H",
     "32 GB RAM",
@@ -1359,7 +1359,7 @@
    "float": "/tg-float/TG-057.webp",
    "photoNote": "",
    "blurb": "A simple flip phone with big buttons, made for easy calling.",
-   "stock": 1,
+   "stock": 0,
    "sku": "TG-057"
   },
   {
@@ -1768,7 +1768,7 @@
    "float": "/tg-float/TG-076.webp",
    "photoNote": "",
    "blurb": "",
-   "stock": 2,
+   "stock": 0,
    "sku": "TG-076"
   },
   {
