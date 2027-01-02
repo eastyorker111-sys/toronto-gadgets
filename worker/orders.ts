@@ -8,6 +8,7 @@ import {SHOP_LOCATION_ID} from '../shop/normalize.mjs';
 import {prettyPhone} from '../shop/customer.mjs';
 // @ts-ignore plain JS module
 import {TRANSIT,zoneOf} from '../shop/shipping.mjs';
+import {recordRefSale,refLabel} from './refs';
 
 type SendEmail={send:(m:any)=>Promise<unknown>};
 type D1={prepare:(q:string)=>{bind:(...a:unknown[])=>{run:()=>Promise<any>;first:()=>Promise<any>};run:()=>Promise<any>}};
@@ -127,6 +128,7 @@ export async function codeUsedBy(env:OrderEnv,discountId:string):Promise<string>
 
 export async function notifyOrder(env:OrderEnv,order:any){
   await markCodeUsed(env,order).catch(e=>console.error('mark code used failed',order.id,String(e)));
+  await recordRefSale(env,order).catch(e=>console.error('link sale not counted',order.id,String(e)));
   if(!env.ORDER_EMAIL||!env.ORDER_NOTIFY_TO) return;
   if(!(await claim(env,order.id))) return;
   try{
@@ -137,6 +139,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
     const lines=(order.line_items||[]).map((l:any)=>({text:`${l.quantity} × ${l.name}${l.variation_name?` (${l.variation_name})`:''}`,price:money(l.total_money)}));
     const when=new Date(payment?.created_at||order.created_at).toLocaleString('en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'});
     const total=money(order.total_money);
+    const sentBy=await refLabel(env,order);
     const needsAddress=!/pickup/i.test(d.method);
     const rows:[string,string][]=[
       ['Order number',`#${number}`],['Placed',when],['How',d.method||'Not given'],
@@ -145,6 +148,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
       ...(d.squareEmail&&d.squareEmail!==d.email?[['Email used at Square',d.squareEmail] as [string,string]]:[]),
       ...(needsAddress&&d.squareAddr&&d.address&&squash(d.squareAddr)!==squash(d.address)?[['Address changed at Square checkout to',d.squareAddr] as [string,string]]:[]),
       ...(order.metadata?.tg_code?[['Discount code',`${order.metadata.tg_code}: ${money(order.total_discount_money)} off (now used up)`] as [string,string]]:[]),
+      ...(sentBy?[['Came through the link of',sentBy] as [string,string]]:[]),
       ['Total paid',`${total} (incl. ${taxText(order)})`],
     ];
     const dash=`https://app.squareup.com/dashboard/sales/transactions/${pid}`;

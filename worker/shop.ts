@@ -11,6 +11,7 @@ import {taxFor} from '../shop/tax.mjs';
 // @ts-ignore plain JS module shared with the cart page
 import {normCode,discountCents,codeLabel,MIN_ORDER} from '../shop/discount.mjs';
 import {orderStatus,codeUsedBy,type OrderEnv} from './orders';
+import {activeRef} from './refs';
 
 export type ShopEnv={SQUARE_ACCESS_TOKEN?:string;SHOP_SITE_ORIGIN?:string}&OrderEnv;
 type Item={id:string;variationId:string;slug:string;name:string;category:string;price:number;currency:string;condition:string;specs:string[];image:string|null;imageId:string|null;stock:number;sku:string};
@@ -140,6 +141,8 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
   const metadata:Record<string,string>={tg_method:f.label,tg_name:name,tg_email:cust.email,tg_phone:cust.phone};
   if(addr) metadata.tg_address=addr.slice(0,255);
   if(code) metadata.tg_code=code.code;
+  const ref=await activeRef(env,body?.ref); // who sent them (worker/refs.ts); unknown codes are ignored
+  if(ref) metadata.tg_ref=ref.code;
   const prefill:any={buyer_email:cust.email,buyer_phone_number:cust.phone};
   if(method!=='pickup') prefill.buyer_address={first_name:cust.firstName,last_name:cust.lastName,address_line_1:cust.address,...(cust.unit?{address_line_2:`Unit ${cust.unit}`}:{}),locality:cust.city,administrative_district_level_1:cust.province,postal_code:cust.postal,country:'CA'};
   const link=(extra:boolean)=>square(env,'/online-checkout/payment-links',{
@@ -148,7 +151,7 @@ async function checkout(request:Request,env:ShopEnv,url:URL){
     checkout_options:{redirect_url:`${site}/cart/thanks/`,ask_for_shipping_address:method!=='pickup',allow_tipping:false,accepted_payment_methods:{apple_pay:true,google_pay:true}},
     ...(extra?{pre_populated_data:prefill}:{}),
     // The details also ride on the payment note, which Square shows on the payment in the dashboard.
-    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}${code?` | Code ${code.code}`:''}`.slice(0,500),
+    payment_note:`Website order: ${f.label} | ${name} | ${cust.phone} | ${cust.email}${addr?` | ${addr}`:''}${code?` | Code ${code.code}`:''}`.slice(0,460)+(ref?` | Ref ${ref.code}`:''),
   });
   try{
     let data:any;

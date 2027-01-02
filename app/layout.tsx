@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Analytics from "./components/Analytics";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import RefCapture from "./components/RefCapture";
 import { contactLinks } from "./data/contact";
 import { REPAIRS } from "./data/repairs";
 import { HOME_SERVICES, SERVICE_AREAS } from "./data/service-areas";
@@ -196,6 +197,7 @@ export default function RootLayout({
       </head>
       <body className={`${plex.className} ${fraunces.variable}`}>
         <Analytics />
+        <RefCapture />
 
         <a className="skip-link" href="#main-content">
           Skip to content

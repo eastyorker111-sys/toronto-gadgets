@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { removeLine, setQuantity, useCart } from "../lib/cart";
 import { useLiveShop } from "../lib/useLiveShop";
+import { dropRef, getRef, type Ref } from "../lib/ref";
 import { FULFILMENT, conditionBadge, money, photo, shopItems, type FulfilmentKey } from "../lib/shop";
 import Icon from "../components/Icon";
 import FollowUs from "../components/FollowUs";
@@ -33,7 +34,8 @@ export default function CartView() {
   const [codeMsg, setCodeMsg] = useState("");
   const [codeBusy, setCodeBusy] = useState(false);
   const set = (k: keyof Customer) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => { const v = e.target.type === "checkbox" ? (e.target as HTMLInputElement).checked : e.target.value; setCust((c) => ({ ...c, [k]: v })); setFieldErrors((f) => { const n = { ...f }; delete n[k]; if (k === "noUnit") delete n.unit; return n; }); };
-  useEffect(() => setReady(true), []);
+  const [ref, setRef] = useState<Ref | null>(null);
+  useEffect(() => { setReady(true); setRef(getRef()); }, []);
   // Keep the cart in step with live Square prices and stock.
   const rows = lines.map((l) => { const it = items.find((i) => i.variationId === l.variationId); return { ...l, category: it?.category ?? shopItems.find((s) => s.variationId === l.variationId)?.category ?? "", price: it?.price ?? l.price, stock: it ? it.stock : live ? 0 : l.quantity }; });
   const sub = rows.reduce((s, r) => s + r.price * r.quantity, 0);
@@ -60,7 +62,7 @@ export default function CartView() {
     if (Object.keys(errors).length) { setError("Please fill in the highlighted details."); document.getElementById(`c-${Object.keys(errors)[0]}`)?.focus(); return; }
     setBusy(true); setError("");
     try {
-      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "" }) });
+      const r = await fetch("/api/shop/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method, customer: cust, lines: rows.map((r) => ({ variationId: r.variationId, quantity: r.quantity })), code: code?.code || "", ref: ref?.code || "" }) });
       const d = await r.json().catch(() => ({}));
       if (r.ok && d.url) { location.href = d.url; return; }
       if (d.fields) setFieldErrors(d.fields);
@@ -175,6 +177,7 @@ export default function CartView() {
         ) : (
           <button type="button" className="linkish code-open" onClick={() => setCodeOpen(true)}>Have a discount code?</button>
         ))}
+        {ref?.kind === "partner" && <p className="paynote left">You came through a partner’s link. We note that on your order, and your price stays the same. <button type="button" className="linkish" onClick={() => { dropRef(); setRef(null); }}>Leave it off</button></p>}
         {payBtn}
         {error && <p className="warn" role="alert">{error}</p>}
         <p className="paynote">Card, Apple Pay or Google Pay on Square’s secure page. We never see your card details.</p>

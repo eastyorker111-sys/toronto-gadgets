@@ -72,6 +72,7 @@ export default function Footer() {
             <Link href="/repairs#business">IT setup &amp; storage</Link>
             <Link href="/laptops">Business catalogue</Link>
             <Link href="/tg-networking">TG Networking</Link>
+            <Link href="/partners">Partner links</Link>
             <Link href="/about">About us</Link>
           </div>
         </div>
