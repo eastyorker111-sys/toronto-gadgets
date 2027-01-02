@@ -1,0 +1,14 @@
+/* First laptop in Canada (/first-laptop-canada) */
+.fl-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.fl-qa h2{font-size:22px;line-height:1.4;margin:0 0 6px}
+.fl-words{padding-top:36px}
+.fl-words h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(26px,3vw,38px);line-height:1.3;margin:0 0 14px;color:var(--teal)}
+.fl-words dl{margin:0}
+.fl-words dl div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 24px;border-top:var(--line);padding:14px 0;font-size:17px;line-height:1.65}
+.fl-words dt{font-weight:700;color:var(--teal)}.fl-words dd{margin:0}
+.fl-us{padding-top:30px;font-size:18px;line-height:1.7}.fl-us p{max-width:66ch;margin:0 0 10px}
+.fl-src a{text-decoration:underline;text-underline-offset:3px}
+.fl .lg-others a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){.fl-qa,.fl-words dl div{grid-template-columns:minmax(0,1fr)}}
+.fl .fl-qa>div{padding:18px 0}
+.fl[lang="ur"] :is(p,li,dd){line-height:2.15}

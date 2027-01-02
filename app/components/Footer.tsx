@@ -57,6 +57,7 @@ export default function Footer() {
             <Link href="/models">Laptop specs</Link>
             <Link href="/software">Will it run my software?</Link>
             <Link href="/languages">Other languages</Link>
+            <Link href="/first-laptop-canada">New to Canada?</Link>
             <Link href="/returns">Warranty &amp; returns</Link>
             <Link href="/terms#shipping">Shipping</Link>
             <Link href="/blog/tested-and-used-grades-explained">Grades explained</Link>

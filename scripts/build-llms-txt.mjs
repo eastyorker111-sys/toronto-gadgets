@@ -32,6 +32,8 @@ const langs = [...langSrc.matchAll(/slug: "([^"]+)", code: "[^"]+", name: "([^"]
 
 const langGuides = JSON.parse(await readFile("app/data/language-guides.json", "utf8"));
 
+const firstLaptop = JSON.parse(await readFile("app/data/first-laptop.json", "utf8"));
+
 const money = (cents) => `$${(cents / 100).toLocaleString("en-CA", { maximumFractionDigits: 0 })} CAD`;
 const inStock = items.filter((i) => i.stock !== 0);
 const byCat = new Map();
@@ -89,6 +91,10 @@ const lines = [
   "Pages about the repairs and shop in French and the languages most spoken in Toronto and the GTA. Repair and used laptop pages start from the worries people have. The team replies in English, Urdu, Arabic, Hindi and Punjabi.",
   ...langs.map((l) => `- [${l.english} (${l.name})](${SITE}/languages/${l.slug})`),
   ...langGuides.flatMap((l) => [`- [${l.repair.h1}](${SITE}/languages/${l.slug}/repair): ${l.repair.description}`, `- [${l.laptop.h1}](${SITE}/languages/${l.slug}/used-laptop): ${l.laptop.description}`]),
+  "",
+  "## New to Canada: buying a first laptop",
+  "General help for newcomers: chargers and plugs, sales tax, returns, what to check before paying, and the English words on store signs.",
+  ...firstLaptop.map((l) => `- [${l.h1}](${SITE}/first-laptop-canada${l.slug === "english" ? "" : `/${l.slug}`}): ${l.description}`),
   "",
   "## IT for businesses",
   "Setup of laptops, desktops, networks and storage for offices, clinics, hospitals and schools, and IT solutions and storage for small and large businesses. We proudly serve Toronto and all of Canada.",
