@@ -57,6 +57,7 @@ const lines = [
   `- [Find it for me](${SITE}/request): tell us a device we don't have, and we email you when we find one`,
   `- [Instant quote](${SITE}/quote): pick laptops from live stock and download a dated, numbered PDF quote with tax shown, for offices, non-profits, grant applications, schools and students`,
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
+  `- [Laptop rental](${SITE}/rentals): laptops for events, training, exams and film shoots in Toronto, by quote`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",
   "## Repairs and upgrades in Toronto and the GTA",

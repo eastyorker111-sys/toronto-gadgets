@@ -1,0 +1,14 @@
+/* Laptop rentals: the request form shares the dark panel of /request (request.css). */
+.rn .ch,.rn>.f{margin-bottom:22px}
+.rn>.f{align-items:start}
+.rn .f>label{flex-basis:210px}
+.rn textarea{display:block;font:inherit;font-weight:400;font-size:16px;width:100%;margin-top:6px;padding:14px 16px;border-radius:14px;border:0;background:var(--cream);color:var(--ink);resize:vertical}
+.rn .err{margin:0 0 16px}
+.rn .alt{margin-top:14px}
+.rn-row{position:relative;width:min(100%,460px);aspect-ratio:1.25;justify-self:center}
+.rn-row span{position:absolute;display:block;filter:drop-shadow(0 22px 18px rgba(41,59,59,.3))}
+.rn-row img{display:block;width:100%;height:auto}
+.rn-row .a{left:0;top:0;width:58%}
+.rn-row .b{right:0;top:20%;width:54%}
+.rn-row .c{left:6%;bottom:0;width:66%}
+@media (max-width:600px){.rn-row{width:min(100%,300px)}.rn button{width:100%}}
