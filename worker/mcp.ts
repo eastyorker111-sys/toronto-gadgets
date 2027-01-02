@@ -53,7 +53,7 @@ const TOOLS=[
       delivery:{anyOf:[object({province:{type:'string'},price:{type:'number'},business_days:{type:'string'},carrier:{type:'string'}}),{type:'null'}]},warranty:{type:'string'},tax_note:{type:'string'}})}),
     'Getting the details…','Here are the details'),
   tool('find_computers_for_software','Will it run my software?',
-    'Use this when someone needs a computer that runs one of the listed programs, such as AutoCAD, Revit, SolidWorks or Premiere Pro. It compares computers in stock with the software maker’s own published requirements.',
+    'Use this when someone needs a computer that runs one of the listed programs, such as AutoCAD, Revit, SolidWorks or Premiere Pro. It compares computers in stock with the software maker’s own published requirements. Send max_price only if the person gave a budget for this computer.',
     object({program:str('The program',{enum:PROGRAM_SLUGS}),max_price:n('Highest price in Canadian dollars'),laptops_only:{type:'boolean',description:'false to include desktops. Default true.'},limit},['program']),
     object({...LIST,program:{type:'string'},advice:{type:'string'},requirements:{type:'array',items:{type:'string'}},source:{type:'string'},source_checked:{type:'string'}}),
     'Checking the requirements…','Here is what runs it'),
@@ -86,7 +86,7 @@ async function callTool(params:any,request:Request,env:ShopEnv,ctx?:{waitUntil:(
   if(params.name==='find_computers_for_software'){
     const r=computersForSoftware(items,args);
     if(!r) return failed(`Pick one of these programs: ${PROGRAM_SLUGS.join(', ')}.`);
-    return done(r,r.exact?`${r.total} in stock ${r.total===1?'meets':'meet'} the maker’s list for ${r.program}.`:r.products.length?`Nothing in stock is confirmed for ${r.program}. These come close.`:`Nothing in stock is confirmed for ${r.program} with those limits.`);
+    return done(r,r.exact?`${r.total} in stock ${r.total===1?'meets':'meet'} the maker’s list for ${r.program}.`:r.products.length?`Nothing in stock inside those limits is confirmed for ${r.program}. These are the closest; each one says why.`:`Nothing in stock is confirmed for ${r.program} with those limits.`);
   }
   const r=searchProducts(items,args);
   return done(r,r.exact?`Showing ${r.products.length} of ${r.total} in stock.`:r.products.length?'Nothing in stock matches everything asked for. These are the closest.':'Nothing in stock matches.');

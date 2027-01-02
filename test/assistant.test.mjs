@@ -39,6 +39,9 @@ test("software: only computers that are not below the maker's list", () => {
   const r = computersForSoftware(ITEMS, { program: "solidworks" });
   assert.equal(r.products[0].name, "Lenovo ThinkPad P16 Gen 2"); assert.equal(r.exact, true);
   for (const program of PROGRAM_SLUGS) assert.ok(!computersForSoftware(ITEMS, { program, laptops_only: false }).products.some((p) => /iMac/.test(p.name)));
+  const dear = computersForSoftware(ITEMS, { program: "solidworks", max_price: 700 });
+  assert.deepEqual([dear.exact, dear.total, dear.products[0].price], [false, 0, 2899], "over budget is shown and said");
+  assert.match(dear.products[0].why, /over your budget/);
   assert.equal(computersForSoftware(ITEMS, { program: "x" }), null);
 });
 test("cards link to our own page with the app's tag", () => assert.equal(card(ITEMS[0]).url, "https://torontogadgets.com/shop/lenovo-thinkpad-t14-gen-2?ref=chatgpt"));

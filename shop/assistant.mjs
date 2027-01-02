@@ -144,13 +144,17 @@ export function computersForSoftware(items, a = {}) {
   const p = programBySlug(a.program);
   if (!p) return null;
   const max = num(a.max_price), rank = Object.keys(LEVELS);
-  const rows = items
+  const all = items
     // The makers' lists we keep are the Windows ones.
-    .filter((i) => i.stock > 0 && (a.laptops_only === false ? isComputer(i) : isLaptop(i)) && !/^apple/i.test(i.name) && (max === null || dollars(i.price) <= max))
+    .filter((i) => i.stock > 0 && (a.laptops_only === false ? isComputer(i) : isLaptop(i)) && !/^apple/i.test(i.name))
     .map((item) => ({ item, ...level(item, p) }))
     .filter((r) => LEVELS[r.level])
     .sort((x, y) => rank.indexOf(x.level) - rank.indexOf(y.level) || x.item.price - y.item.price);
-  const sure = rows.filter((r) => r.level !== "near").length;
+  const inBudget = all.filter((r) => max === null || dollars(r.item.price) <= max);
+  // Nothing in the budget runs it: show the cheapest ones that do, and say they cost more.
+  const over = !inBudget.length && all.length > 0;
+  const rows = over ? all.filter((r) => r.level !== "near").sort((x, y) => x.item.price - y.item.price) : inBudget;
+  const sure = over ? 0 : rows.filter((r) => r.level !== "near").length;
   return {
     exact: sure > 0,
     total: sure,
@@ -159,6 +163,6 @@ export function computersForSoftware(items, a = {}) {
     requirements: p.table.map(([what, low, high]) => ({ what, [p.tiers[0]]: low, [p.tiers[1]]: high })).map((r) => Object.entries(r).map(([k, v]) => (k === "what" ? v : `${k}: ${v}`)).join(" | ")),
     source: p.source.url,
     source_checked: p.checked,
-    products: rows.slice(0, within(num(a.limit) ?? 6, 1, MAX_CARDS)).map((r) => card(r.item, LEVELS[r.level])),
+    products: rows.slice(0, within(num(a.limit) ?? 6, 1, MAX_CARDS)).map((r) => card(r.item, over ? `${LEVELS[r.level]}, but over your budget` : LEVELS[r.level])),
   };
 }
