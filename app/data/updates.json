@@ -1,5 +1,24 @@
 [
   {
+    "slug": "used-laptop-price-report-january-2027",
+    "date": "2027-01-01",
+    "title": "What used laptops and memory cost in Canada: January 2027",
+    "seoTitle": "Used Laptop Price Report, Canada, January 2027",
+    "description": "We put the published numbers on computer and memory prices in one place, next to what used laptops cost in our own shop on January 1, 2027.",
+    "image": "/updates/used-laptop-price-report-january-2027.png",
+    "alt": "Toronto Gadgets price report, January 1, 2027: a new 32 GB DDR5 desktop memory kit, middle price $858.99 on Newegg Canada. A whole used laptop with 32 GB in our shop, middle price $999.",
+    "text": [
+      "If computer prices surprised you this year, it isn't just you. Statistics Canada found computer equipment, software and supplies cost 3.9% more in May 2026 than a year earlier, the first yearly rise since 2020.",
+      "So we put the published numbers in one place, each with its source and date, next to the prices of the 43 used and open box laptops we had in stock on January 1.",
+      "One that stood out: the middle price of a new 32 GB DDR5 desktop memory kit on Newegg Canada was $858.99 on December 26. Seven of our 20 used laptops with 32 GB cost less than that, for the whole laptop.",
+      "Not sure how much memory you need? Tell us what you do on your computer and we'll help you work it out."
+    ],
+    "link": {
+      "label": "Read the price report",
+      "href": "/price-report"
+    }
+  },
+  {
     "slug": "send-a-picture-get-a-repair-price",
     "date": "2026-12-27",
     "title": "Broken phone, tablet or laptop? Send a picture, get a price",
