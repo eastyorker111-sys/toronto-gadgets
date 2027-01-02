@@ -1,0 +1,24 @@
+/* /buying: the owner's private "what to pay" page. Shares the look of /partners/count (.pc). */
+.pc.by textarea{font:inherit;font-weight:400;font-size:16px;line-height:1.5;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--teal);background:var(--cream);color:var(--ink);resize:vertical}
+.pc.by .wide{flex:1 1 100%}
+.pc.by input[type=file]{padding:11px 14px;font-size:15px}
+.pc.by h2:focus{outline:0}
+.pc.by td small{margin-top:3px}
+.pc.by .nt{font-weight:600}
+.pc.by .most{font-size:20px;font-weight:700}
+.by .tag{display:inline-block;padding:3px 11px;border-radius:999px;border:1.5px solid var(--teal);font-size:14.5px;font-weight:600;white-space:nowrap}
+.by .tag.yes{background:var(--teal);color:var(--champ)}
+.by .tag.no{border-color:#8a2b1c;color:#8a2b1c}
+.by summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.by td details p{font-size:14.5px;margin:4px 0 8px}
+.by td a{text-decoration:underline;color:inherit}
+.by td details ul{list-style:none;margin:0 0 10px;padding:0;max-width:380px;font-size:14.5px}
+.by td details li{display:flex;justify-content:space-between;gap:16px;padding:3px 0;font-variant-numeric:tabular-nums}
+.by td details li:last-child{border-top:1px solid currentColor}
+.by .un{padding-left:20px;font-size:15px;overflow-wrap:anywhere}
+.by .cost{margin-top:40px;border-top:var(--line)}
+.by .cost>summary{font-size:18px;min-height:56px}
+.by fieldset{flex:1 1 100%;border:0;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.by legend{font-weight:600;padding:0 0 6px}
+.pc.by fieldset label{flex:1 1 130px}
+@media (max-width:600px){.pc.by fieldset label{flex:1 1 40%}.pc.by .tb td:last-child{display:flex;justify-content:space-between;align-items:center;padding-top:6px}.pc.by .tb td:last-child:empty{display:none}.pc.by .tb td:last-child::before{content:attr(data-l);font-weight:600}}

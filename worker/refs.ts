@@ -8,7 +8,7 @@ import {itemsCents,normRef,orderRef} from '../shop/refs.mjs';
 import {allBenefits,benefitOf,setBenefit} from './groups';
 
 type Stmt={bind:(...a:unknown[])=>Stmt;run:()=>Promise<any>;first:()=>Promise<any>;all:()=>Promise<{results:any[]}>};
-type D1={prepare:(q:string)=>Stmt};
+export type D1={prepare:(q:string)=>Stmt};
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
 
 export async function refTables(db:D1){
@@ -56,7 +56,9 @@ async function refreshRefunds(env:OrderEnv,db:D1){
 }
 
 const sha=async(v:string)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const setting=async(db:D1,name:string)=>String((await db.prepare('SELECT value FROM ref_settings WHERE name = ?').bind(name).first())?.value||'');
+export const setting=async(db:D1,name:string)=>String((await db.prepare('SELECT value FROM ref_settings WHERE name = ?').bind(name).first())?.value||'');
+/** True when `key` is the private key whose hash is stored under `name`. */
+export const keyIs=async(db:D1,name:string,key:string)=>{const want=await setting(db,name);return !!want&&key.length>=32&&await sha(key)===want;};
 
 async function overview(env:OrderEnv,db:D1){
   await refreshRefunds(env,db).catch(e=>console.error('refund check failed',String(e)));
@@ -77,8 +79,7 @@ export async function handleRefs(request:Request,env:OrderEnv):Promise<Response>
   }
   if(url.pathname!=='/api/ref/admin') return json({error:'Not found'},404);
   await refTables(db);
-  const key=request.headers.get('x-tg-key')||'',want=await setting(db,'admin_key');
-  if(!want||key.length<32||await sha(key)!==want) return json({error:'This link isn’t right. Open the private link we sent you.'},401);
+  if(!await keyIs(db,'admin_key',request.headers.get('x-tg-key')||'')) return json({error:'This link isn’t right. Open the private link we sent you.'},401);
   if(request.method==='GET') return json(await overview(env,db));
   if(request.method!=='POST') return json({error:'Not found'},404);
   let b:any;try{b=await request.json();}catch{return json({error:'Bad request.'},400);}

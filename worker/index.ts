@@ -15,6 +15,7 @@ import {sweepFormLimits} from './form-guard';
 import {dailyFeed} from './daily';
 import {handleRefs} from './refs';
 import {handlePartner} from './partner';
+import {handleBuying} from './buying';
 const API_HEADERS:Record<string,string>={
   'Strict-Transport-Security':'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options':'nosniff',
@@ -38,6 +39,7 @@ export default {
       :pathname==='/api/contact'?await handleContact(request,env)
       :pathname.startsWith('/api/ref/')?await handleRefs(request,env)
       :pathname==='/api/partner'?await handlePartner(request,env)
+      :pathname==='/api/buying'?await handleBuying(request,env,ctx)
       :new Response('Not found',{status:404});
     // API responses skip the static _headers file, so add the same security headers here.
     const out=new Response(res.body,res);

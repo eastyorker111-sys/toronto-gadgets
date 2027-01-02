@@ -13,6 +13,10 @@
 /review-helper
   X-Robots-Tag: noindex, nofollow, noarchive
 
+/buying
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
+
 /media/tg-networking-welcome.mp4
   X-Robots-Tag: noindex, nofollow, noarchive
 
