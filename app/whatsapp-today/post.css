@@ -12,6 +12,6 @@
 .wt-wait{margin:0;padding:22px;border-radius:20px;background:var(--cream)}
 .wt-wait button{font:inherit;font-weight:600;text-decoration:underline;background:none;border:0;padding:8px;cursor:pointer;color:inherit}
 .wt-setup{margin-top:44px;padding-top:28px;border-top:1.5px solid var(--dark)}
-.wt-setup ol{margin:20px 0 0;padding-left:24px;display:grid;gap:16px;max-width:62ch}
+.wt-setup ol{margin:20px 0 0;list-style:decimal;padding-left:24px;display:grid;gap:16px;max-width:62ch}
 .wt-setup .wt-msg{margin:10px 0}
 @media(max-width:760px){.wt-grid{grid-template-columns:minmax(0,1fr)}.wt-acts .mbtn{width:100%;justify-content:center}}
