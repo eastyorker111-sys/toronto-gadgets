@@ -54,6 +54,8 @@ export default function QuoteBuilder() {
   const [state, setState] = useState<"idle" | "sending">("idle");
   const [error, setError] = useState<{ text: string; field?: string }>({ text: "" });
   const [done, setDone] = useState<Done | null>(null);
+  const [atPaper, setAtPaper] = useState(false);
+  const paper = useRef<HTMLFormElement>(null);
   const hp = useRef<HTMLInputElement>(null);
   const doneBox = useRef<HTMLDivElement>(null);
   const t = TYPES[type];
@@ -70,6 +72,12 @@ export default function QuoteBuilder() {
       const built = new Map(shopItems.map((i) => [i.sku, i]));
       setStock(d.items.map((i: ShopItem) => ({ ...built.get(i.sku), ...i, localImage: built.get(i.sku)?.localImage ?? i.localImage })));
     }).catch(() => {});
+  }, []);
+  // The phone bar steps aside once the quote itself is on screen.
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => setAtPaper(e.isIntersecting || e.boundingClientRect.top < 0));
+    if (paper.current) o.observe(paper.current);
+    return () => o.disconnect();
   }, []);
   // A change after downloading means the PDF no longer matches what is on screen.
   useEffect(() => { setDone(null); }, [lines, province, type]);
@@ -177,7 +185,7 @@ export default function QuoteBuilder() {
         </section>
       </div>
 
-      <form id="your-quote" className="qt-paper" onSubmit={send} aria-labelledby="qt-paper-h">
+      <form ref={paper} id="your-quote" className="qt-paper" onSubmit={send} aria-labelledby="qt-paper-h">
         <div className="top"><h2 id="qt-paper-h">{quote.firm ? "Your quote" : "Your estimate"}</h2><span>Toronto Gadgets</span></div>
         {!quote.lines.length ? <p className="empty">Add a laptop and the numbers show up here.</p> : (
           <ul className="lines">
@@ -230,7 +238,7 @@ export default function QuoteBuilder() {
           </div>
         )}
       </form>
-      {quote.units > 0 && !done && <a className="qt-mini" href="#your-quote"><span>{quote.units} {quote.units === 1 ? "item" : "items"}, {dollars(quote.total)} with tax</span><b>See my quote ↓</b></a>}
+      {quote.units > 0 && !atPaper && <a className="qt-mini" href="#your-quote"><span>{quote.units} {quote.units === 1 ? "item" : "items"}, {dollars(quote.total)} with tax</span><b>See my quote ↓</b></a>}
     </div>
   );
 }
