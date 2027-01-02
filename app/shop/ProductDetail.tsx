@@ -141,7 +141,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
               </div>
               {computer && <CompareButton slug={p.slug} name={p.name} className="tg-btn ghost full" />}
               {added && <Link className="tg-btn ghost full" href="/cart">View cart &amp; check out →</Link>}
-              {gift && <p className="gift"><Icon name="bag" size={18} /><span><b>Free {GIFT.label} with this laptop.</b> It goes in your cart by itself. One per order, until {new Date(GIFT.ends).toLocaleDateString("en-CA", { month: "long", day: "numeric", timeZone: "America/Toronto" })} or while we have them.</span></p>}
+              {gift && <p className="gift"><Icon name="bag" size={18} /><span><b>Free {GIFT.label} with this laptop.</b> It goes in your cart by itself.{GIFT.ask && ` ${GIFT.ask}`} One per order, until {new Date(Date.parse(GIFT.ends) - 1).toLocaleDateString("en-CA", { month: "long", day: "numeric", timeZone: "America/Toronto" })} or while we have them.</span></p>}
               <p className="stk"><span className="tg-dot" />In stock in Toronto. Free pickup or tracked shipping. 15-day warranty.</p>
             </>
           ) : (

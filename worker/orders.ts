@@ -138,7 +138,7 @@ export async function notifyOrder(env:OrderEnv,order:any){
     const payment=pid?(await sq(env,`/payments/${pid}`)).payment:null;
     const d=details(order,payment);
     const number=payment?.receipt_number||orderNumber(order);
-    const lines=(order.line_items||[]).map((l:any)=>({text:`${l.quantity} × ${l.name}${l.variation_name?` (${l.variation_name})`:''}${l.note==='Free gift'?', FREE GIFT: pack it with the order':''}`,price:money(l.total_money)}));
+    const lines=(order.line_items||[]).map((l:any)=>({text:`${l.quantity} × ${l.name}${l.variation_name?` (${l.variation_name})`:''}${l.note==='Free gift'?', FREE GIFT: pack it with the order'+(/ or /.test(l.name)?', and email them to ask which one they need':''):''}`,price:money(l.total_money)}));
     const when=new Date(payment?.created_at||order.created_at).toLocaleString('en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'});
     const total=money(order.total_money);
     const sentBy=await refLabel(env,order);

@@ -1,15 +1,16 @@
 // Free gift with a laptop: one setting drives the product page line, the cart, what Square is
 // charged, and the offer tag file for Google (scripts/build-promotions.mjs).
-// SWITCHED OFF until Nabil picks the gift. How to switch on and stop: docs/offer-tags.md.
+// Nabil picked the charging cable on 2027-01-01 (Toronto). How to change or stop it: docs/offer-tags.md.
 
 export const GIFT = {
-  on: false,
-  id: "", // Google's id for this offer, e.g. "GIFT_CABLE_2027_01". A new offer needs a new id.
-  sku: "", // the gift, a product in Square, e.g. "TG-095"
-  title: "", // the offer on Google, 60 characters or less. Must name the gift: "Free phone charging cable with this laptop"
-  label: "", // the gift's short name on our own pages: "phone charging cable"
-  starts: "", // with the Toronto time zone: "2027-01-10T00:00:00-05:00"
-  ends: "", // at most 183 days later (Google's limit). To stop early, set it to now.
+  on: true,
+  id: "GIFT_CABLE_2027_01", // Google's id for this offer. A new offer needs a new id.
+  sku: "TG-095", // the gift, a product in Square
+  title: "Free phone charging cable with this laptop", // the offer on Google, 60 characters or less. Must name the gift
+  label: "phone charging cable", // the gift's short name on our own pages
+  ask: "USB-C or Lightning: we’ll email you to ask which one you need.", // a choice the buyer has, or ""
+  starts: "2027-01-04T00:00:00-05:00", // with the Toronto time zone
+  ends: "2027-04-04T00:00:00-04:00", // at most 183 days later (Google's limit). To stop early, set it to now.
   categories: ["Business laptops", "Workstations", "2-in-1 & tablets"], // Square categories that get the gift
   minPrice: 0, // in cents: only items at this price or more
   keep: 2, // Google stops showing the tag when this few gifts are left; the cart still gives them

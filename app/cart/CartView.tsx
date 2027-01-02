@@ -22,7 +22,7 @@ import { pickUpgrades } from "../../shop/upgrades.mjs";
 import "../shop/upgrades.css";
 type Upgrade = { key: string; label: string; price: number };
 // @ts-ignore plain JS module shared with the Worker (the free gift it adds to the order)
-import { giftFor } from "../../shop/gift.mjs";
+import { GIFT, giftFor } from "../../shop/gift.mjs";
 // @ts-ignore plain JS module shared with the Worker (what a group's store link adds)
 import { groupFee } from "../../shop/groups.mjs";
 type Code = { code: string; kind: "amount" | "percent"; value: number; label: string };
@@ -143,7 +143,7 @@ export default function CartView({ lang }: { lang?: CartLang }) {
         {gift && (
           <div className="cart-line gift">
             <span className={gift.float ? "th fl" : "th bl"}>{photo(gift).src.startsWith("/") ? <Image src={photo(gift).src} width={240} height={200} alt="" sizes="130px" /> : /* eslint-disable-next-line @next/next/no-img-element */ <img src={photo(gift).src} alt="" />}</span>
-            <div><h2 className="nm">{name(gift.name)}</h2><p>{t("Our free gift with your laptop. We’ve added it for you.")}</p></div>
+            <div><h2 className="nm">{name(gift.name)}</h2><p>{t("Our free gift with your laptop. We’ve added it for you.")}{GIFT.ask && <> {t(GIFT.ask)}</>}</p></div>
             <strong><s>{money(gift.price)}</s> {t("Free")}</strong>
           </div>
         )}

@@ -2,7 +2,7 @@
 
 One setting, `GIFT` in `shop/gift.mjs`, drives the line on laptop pages, the gift in the cart, the
 Square order (the gift is a real line at 100% off, so its stock goes down) and Google's file
-`/google-promotions.xml`. It is off until Nabil picks the gift.
+`/google-promotions.xml`. Nabil picked the phone charging cable (TG-095) on January 1, 2027. It runs January 4 to April 3, 2027.
 
 Switch on:
 1. Check the gift's real stock in Square. Fill in `GIFT` (id, sku, title, label, starts, ends) and set `on: true`.

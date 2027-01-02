@@ -8,6 +8,7 @@ import { frCondition, frName } from "../../shop/french.mjs";
 export const frUpgrade = (label: string) => label.replace(/^(.+) SSD$/, "SSD de $1").replace(/ memory$/, " de mémoire").replace(/\bGB\b/g, "Go").replace(/\bTB\b/g, "To");
 const FR: Record<string, string> = {
   "Our free gift with your laptop. We’ve added it for you.": "Notre cadeau avec votre ordinateur portable. Nous l’avons ajouté pour vous.", "Free gift:": "Cadeau :",
+  "USB-C or Lightning: we’ll email you to ask which one you need.": "USB-C ou Lightning : nous vous écrirons pour savoir lequel il vous faut.",
   "Remove upgrade": "Retirer l’ajout", "The upgrade you picked isn’t offered any more.": "L’ajout choisi n’est plus offert.", "Continue without it": "Continuer sans",
   "You came through a partner’s link. We note that on your order, and your price stays the same.": "Vous êtes arrivé par le lien d’un partenaire. Nous le notons sur votre commande, et votre prix reste le même.",
   "Leave it off": "Ne pas le noter",
