@@ -1,6 +1,7 @@
 // Store links for groups (a company's staff, an association's members). A group is a tagged link of kind "group"
 // (see shop/refs.mjs). This file holds only what a group can add on top: the member benefit.
-// Every group starts on "none". Nabil picks the benefit; nothing on the site promises one until then.
+// Every group starts with free delivery in Ontario and Quebec (owner, January 1, 2027). The owner can change it per
+// group on /partners/count. /groups promises the starting extra, so change the words there if this changes.
 import { zoneOf } from './shipping.mjs';
 import { counts } from './refs.mjs';
 
@@ -9,6 +10,7 @@ export const BENEFITS = {
   'free-near': { label: 'Free delivery in Ontario and Quebec', line: 'Free Canada Post delivery in Ontario and Quebec.', fr: 'Livraison gratuite par Postes Canada en Ontario et au Québec.' },
   'free-ship': { label: 'Free delivery across Canada', line: 'Free Canada Post delivery across Canada.', fr: 'Livraison gratuite par Postes Canada partout au Canada.' },
 };
+export const GROUP_START = 'free-near';
 export const readBenefit = (v) => (typeof v === 'string' && Object.hasOwn(BENEFITS, v) ? v : 'none');
 
 /** The delivery charge after the group's benefit. Used by the cart (shown) and the Worker (charged). */

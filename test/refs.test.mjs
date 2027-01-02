@@ -114,15 +114,16 @@ test("asking for a link emails the shop", async () => {
 // Group store links (worker/groups.ts) on the same pretend shop.
 const ship = (ref, benefit, province = "ON") => api("/api/shop/checkout", { method: "ship", customer: { firstName: "Jo", lastName: "Roy", email: "jo@shopper.ca", phone: "4165550123", address: "1 Main St", noUnit: true, city: "Toronto", province, postal: province === "ON" ? "M4C 1A1" : "V5K 0A1" }, lines: [{ variationId: "V1", quantity: 1 }], ref, benefit });
 const delivery = () => sent.order.line_items.find((l) => l.base_price_money)?.base_price_money.amount ?? 0;
-test("a group link shows its name, marks the order and starts with no benefit", async () => {
+test("a group link shows its name, marks the order and starts with free delivery in Ontario and Quebec", async () => {
   assert.equal((await admin({ action: "add", kind: "group", name: "Acme staff" })).links.find((l) => l.code === "acme-staff").kind, "group");
   const c = await api("/api/ref/check?code=acme-staff");
-  assert.deepEqual([c.name, c.benefit], ["Acme staff", "none"]);
-  assert.ok((await ship("acme-staff", "none")).url);
+  assert.deepEqual([c.name, c.benefit], ["Acme staff", "free-near"]);
+  assert.ok((await ship("acme-staff", "free-near")).url);
   assert.equal(sent.order.metadata.tg_ref, "acme-staff");
-  assert.ok(delivery() > 0);
+  assert.equal(delivery(), 0);
 });
 test("the owner's benefit changes delivery, and a cart can't claim one by itself", async () => {
+  assert.equal((await admin({ action: "benefit", code: "acme-staff", benefit: "none" })).benefits["acme-staff"], "none");
   sent = null;
   const cheat = await ship("acme-staff", "free-ship");
   assert.deepEqual([cheat.status, cheat.benefit, sent], [409, "none", null]);
@@ -132,7 +133,9 @@ test("the owner's benefit changes delivery, and a cart can't claim one by itself
   assert.equal(delivery(), 0);
   assert.ok((await ship("acme-staff", "free-near", "BC")).url);
   assert.ok(delivery() > 0);
-  assert.equal((await admin({ action: "benefit", code: "acme-staff", benefit: "none" })).benefits["acme-staff"], undefined);
+  assert.equal((await admin({ action: "benefit", code: "acme-staff", benefit: "none" })).benefits["acme-staff"], "none");
+  assert.ok((await ship("acme-staff", "none")).url);
+  assert.ok(delivery() > 0);
 });
 test("a partner link can't be given a group benefit", async () => {
   await admin({ action: "add", name: "Lee Repairs" });

@@ -6,7 +6,7 @@ import { money } from "../../lib/shop";
 // @ts-ignore plain JS module shared with the Worker
 import { counts, normRef, payCents } from "../../../shop/refs.mjs";
 // @ts-ignore plain JS module shared with the Worker
-import { BENEFITS, groupReport, readBenefit } from "../../../shop/groups.mjs";
+import { BENEFITS, GROUP_START, groupReport, readBenefit } from "../../../shop/groups.mjs";
 
 const KEY = "tg-partner-key";
 type Link = { code: string; kind: "partner" | "group"; name: string; active: number };
@@ -73,7 +73,7 @@ export default function Count() {
           const mine = data.sales.filter((s) => s.code === l.code), good = mine.filter((s) => counts(s));
           return (
             <tr key={l.code} className={l.active ? "" : "off"}>
-              <td><b>{l.name}</b>{!l.active && " (off)"}<small>{href(l.code)}</small>{k === "group" && <label className="ben">Extra for members<select value={readBenefit(data.benefits?.[l.code])} onChange={(e) => act({ action: "benefit", code: l.code, benefit: e.target.value })}>{Object.entries(BENEFITS as Record<string, { label: string }>).map(([v, b]) => <option key={v} value={v}>{b.label}</option>)}</select></label>}</td>
+              <td><b>{l.name}</b>{!l.active && " (off)"}<small>{href(l.code)}</small>{k === "group" && <label className="ben">Extra for members<select value={readBenefit(data.benefits?.[l.code] ?? GROUP_START)} onChange={(e) => act({ action: "benefit", code: l.code, benefit: e.target.value })}>{Object.entries(BENEFITS as Record<string, { label: string }>).map(([v, b]) => <option key={v} value={v}>{b.label}</option>)}</select></label>}</td>
               <td className="n" data-l="Sales">{good.length}</td>
               <td className="n" data-l="Sold, before tax">{money(good.reduce((t, s) => t + s.items, 0))}</td>
               {k === "partner" && data.pay && <td className="n" data-l="Still to pay">{money(mine.filter((s) => !s.paid_out).reduce((t, s) => t + (owed(s) || 0), 0))}</td>}
@@ -91,7 +91,7 @@ export default function Count() {
       <p className="msg" role="status" aria-live="polite">{msg}</p>
       <h2>Partners</h2>
       {table("partner", "No partners yet. Add the first one below.")}
-      {data.links.some((l) => l.kind === "group") && <><h2>Companies and groups</h2><p>Each link opens the shop with the group’s name on it. An extra for members starts off. If you turn on free delivery, you pay the postage on their orders.</p>{table("group", "")}</>}
+      {data.links.some((l) => l.kind === "group") && <><h2>Companies and groups</h2><p>Each link opens the shop with the group’s name on it. Members get free delivery in Ontario and Quebec unless you change it here. You pay the postage on those orders.</p>{table("group", "")}</>}
       <h2>Add someone</h2>
       <form onSubmit={async (e) => { e.preventDefault(); const d = await act({ action: "add", name, kind }); if (d) { setName(""); const to = link(normRef(name), kind); await navigator.clipboard.writeText(to).catch(() => {}); setMsg(`Link ready: ${to}`); } }}>
         <label>Name<input value={name} required minLength={2} maxLength={80} onChange={(e) => setName(e.target.value)} /></label>

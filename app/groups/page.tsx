@@ -12,13 +12,13 @@ const SITE = "https://torontogadgets.com";
 const url = `${SITE}/groups`;
 export const metadata: Metadata = {
   title: { absolute: "Laptop store link for staff and members | Toronto Gadgets" },
-  description: "Give your staff or members their own link to our shop: tested laptops, 15-day warranty, free pickup in Toronto and tracked shipping across Canada. Free to set up.",
+  description: "Give your staff or members their own link to our shop: tested laptops, a 15-day warranty and free tracked delivery in Ontario and Quebec. Free to set up.",
   alternates: { canonical: url },
 };
-// What the shop does today, in words. No member benefit is promised here (see shop/groups.mjs).
+// What the shop does today, in words. The free delivery is the starting extra in shop/groups.mjs (GROUP_START).
 const FAQ: [string, string, React.ReactNode?][] = [
   ["What does it cost our group?", "Nothing. Setting up the link is free, and there is no contract and no minimum."],
-  ["Are the prices different?", "No. Your people see the same prices as everyone on our website. If you are hoping for something extra for your group, tell us in the form and we’ll talk."],
+  ["Are the prices different?", "The prices are the same as on our website. What your people get on top is free tracked Canada Post delivery in Ontario and Quebec. Elsewhere in Canada they pay our normal delivery price."],
   ["Do you tell us who bought what?", "No. If you want a report, we send totals only: how many orders came through your link and how much they added up to. Names and orders stay between us and the buyer."],
   ["Can people outside the group use the link?", "Anyone who has the link can open it, so share it where your people look: a staff page, a newsletter or a group chat."],
   ["We want to buy for the whole office.", "Then a quote suits you better. Tell us how many you need.", <> <Link key="q" href="/quote">Get a written quote now</Link></>],
@@ -40,7 +40,7 @@ export default function GroupsPage() {
         <div className="gd-head-copy">
           <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><span aria-current="page">For staff and members</span></nav>
           <h1>Your group’s own link <em className="it">to our shop.</em></h1>
-          <p className="gd-dek">For companies, associations, alumni groups, unions and clubs. Your people open it, see your group’s name, and pick a laptop we tested by hand.</p>
+          <p className="gd-dek">For companies, associations, alumni groups, unions and clubs. Your people open it, see your group’s name, and get free delivery in Ontario and Quebec on laptops we tested by hand.</p>
           <div className="acts"><a className="mbtn" href="#ask">Ask for your link</a></div>
         </div>
         <div className="gs-art" aria-hidden="true">
@@ -58,7 +58,7 @@ export default function GroupsPage() {
         <ol style={{ gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))" }}>
           <li><h3>You ask</h3><p>Tell us the name of your group and who to write to.</p></li>
           <li><h3>We make the link</h3><p>You share it on your staff page, in a newsletter or in a chat.</p></li>
-          <li><h3>Your people shop</h3><p>They pay us directly and pick up free in Toronto, or we ship across Canada, tracked.</p></li>
+          <li><h3>Your people shop</h3><p>They pay us directly. Pickup in Toronto is free, and so is tracked delivery in Ontario and Quebec. We ship to the rest of Canada too.</p></li>
         </ol>
       </section>
       <section className="shell gs-main" id="ask" aria-label="Ask for your link"><GroupForm /></section>
