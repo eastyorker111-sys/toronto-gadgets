@@ -23,6 +23,7 @@ import UpgradePicker, { type Upgrade } from "./UpgradePicker";
 import { pickUpgrades } from "../../shop/upgrades.mjs";
 import CompareButton from "../compare/CompareButton";
 import CompareTray from "../compare/CompareTray";
+import LinuxNote from "../linux-laptops/LinuxNote";
 // @ts-ignore plain JS module shared with the tests
 import { fitRows, isComputer, readSpecs, sizeLabel } from "../../shop/specs.mjs";
 // Most specific guide first; the grades guide is added for any tested item.
@@ -212,6 +213,7 @@ export default function ProductDetail({ initial, children }: { initial: ShopItem
         )}
       </section>
       {children}
+      <LinuxNote p={p} />
       <p className="reseller-note">Sold by Toronto Gadgets, an independent reseller. Not affiliated with or endorsed by {brand || "any brand"}.</p>
       {related.length > 0 && <><h2 className="related-title">You might also like</h2>
       <section className="tg-grid four">{related.map((x) => <ProductCard key={x.id} p={x} />)}</section></>}

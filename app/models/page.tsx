@@ -95,6 +95,7 @@ export default function ModelsIndex() {
           <Link href="/repairs/ssd-ram-upgrade-toronto">SSD and RAM upgrades</Link>
           <Link href="/repair-or-replace">Repair it or replace it?</Link>
           <Link href="/used">Used laptops in Toronto</Link>
+          <Link href="/linux-laptops">Linux-ready laptops</Link>
           <Link href="/used/used-thinkpad-toronto">Used ThinkPads</Link>
           <Link href="/used/used-dell-laptops-toronto">Used Dell laptops</Link>
           <Link href="/used/surface-pro-toronto">Used Surface Pro</Link>

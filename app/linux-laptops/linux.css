@@ -1,0 +1,9 @@
+/* /linux-laptops and the Linux note on product pages. */
+.lx-note{margin-top:40px;padding:22px 26px;border:1px solid var(--line);border-radius:18px}
+.lx-note h2{font-size:24px;line-height:1.2;margin:0 0 8px}
+.lx-note p{margin:0;max-width:62em;line-height:1.6}
+.lx-note a,.lx-proof a{text-decoration:underline;text-underline-offset:3px}
+.lx-proof small{display:block;font-size:14px;font-weight:400;line-height:1.45;margin-top:4px}
+@media (min-width:701px){.mg-specs.lx-proof tbody th{width:27%}}
+.lx-proof .mg-src{margin-top:14px}
+@media (max-width:700px){.lx-proof td>span{min-width:0}}

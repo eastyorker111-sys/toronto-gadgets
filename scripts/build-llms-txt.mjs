@@ -51,6 +51,7 @@ const lines = [
   `- [Shop all products](${SITE}/shop): live stock with prices, grades and photos`,
   `- [Find your laptop](${SITE}/find): three questions, then the laptops in stock that fit`,
   `- [Price report, January 2027](${SITE}/price-report): what used laptops and computer memory cost in Canada, with sources, dates and a CSV of our own prices`,
+  `- [Linux-ready laptops](${SITE}/linux-laptops): laptops in stock whose model is on Ubuntu's official certified list, with the source for each; sold with Windows, Linux not installed or supported`,
   `- [Grades explained](${SITE}/blog/tested-and-used-grades-explained): what Grade A, B and C mean`,
   `- [Repairs and upgrades](${SITE}/repairs): phone, laptop, Mac, home and business desktop repairs, data recovery, RAM and SSD upgrades, quotes by picture, IT setup for businesses`,
   `- [Warranty](${SITE}/returns): 15-day warranty`,
