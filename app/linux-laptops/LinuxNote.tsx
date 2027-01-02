@@ -13,7 +13,7 @@ export default function LinuxNote({ p }: { p: ShopItem }) {
   return (
     <section className="lx-note" aria-label="Linux">
       <h2>Thinking of Linux?</h2>
-      <p>This model is on <a href={m.ubuntu} rel="noopener" target="_blank">Ubuntu&apos;s certified list</a> for Ubuntu {m.release}{m.redhat && <> and in <a href={m.redhat} rel="noopener" target="_blank">Red Hat&apos;s hardware catalogue</a></>}. Ubuntu tested one with {m.tested}, so parts in this one can differ. {m.note} We sell it with Windows and don&apos;t install or support Linux. <Link href="/linux-laptops">See all our Linux-ready laptops →</Link></p>
+      <p>This model is on <a href={m.ubuntu} rel="noopener" target="_blank">Ubuntu&apos;s certified list</a> for Ubuntu {m.release}{m.redhat && <> and in <a href={m.redhat} rel="noopener" target="_blank">Red Hat&apos;s hardware catalogue</a></>}. Ubuntu tested one with {m.tested}, so parts in this one can differ. {m.note} It comes with Windows. Ask us before you order and we&apos;ll install Linux Mint instead. We don&apos;t give Linux support after that. <Link href="/linux-laptops">See all our Linux-ready laptops →</Link></p>
     </section>
   );
 }

@@ -22,8 +22,11 @@ export const metadata: Metadata = {
 };
 
 const FAQ: [string, string][] = [
-  ["Do these laptops come with Linux?", "No. We sell them with Windows, and we don't install or support Linux. The list tells you which models Ubuntu itself has tested, so you can pick a good one and set it up your way."],
-  ["What does Ubuntu certified mean?", "Canonical, the company behind Ubuntu, tested that laptop model with the Ubuntu release we show. The certificate is for the model and that release. It isn't a check of the exact laptop you buy from us, and it isn't our own certificate."],
+  ["Do these laptops come with Linux?", "They come with Windows, but ask us before you order and we'll install Linux Mint in its place, so it's ready when you open it. You pick your own name and password the first time you turn it on."],
+  ["Why Linux Mint and not Ubuntu?", "Linux Mint is free, easy if you're used to Windows, and its makers are happy for shops to sell computers with it installed. Ubuntu's owner has stricter rules for shops that use its name. If you'd rather have Ubuntu, Fedora or another Linux, you can download it for free and install it yourself."],
+  ["Can I go back to Windows later?", "A Windows licence that came with a laptop from its maker stays with that laptop. Keep any Windows sticker on it. Installing Mint clears the drive, so you would need to install Windows again."],
+  ["Do you help with Linux after I buy?", "We set it up, but we don't give Linux support after that. Linux Mint has a free forum and guides."],
+  ["What does Ubuntu certified mean?", "Canonical, the company behind Ubuntu, tested that laptop model with the Ubuntu release we show. The certificate is for the model and that release. It isn't a check of the exact laptop you buy from us, and it isn't our own certificate. Linux Mint is built on Ubuntu, but the certificate doesn't cover Mint."],
   ["Will the normal Ubuntu download work?", "Often, but it isn't promised. Ubuntu says some of these models were sold with a custom Ubuntu version, and that the standard one may not work well, or at all. Open the Ubuntu page for the model and read its notes before you wipe anything."],
   ["Can I use a newer Ubuntu, or Fedora, Debian or Mint?", "Many people do, but the certificate only covers the release we show. Several of these are for older releases, so check that your version supports the processor, Wi-Fi and graphics."],
   ["How can I try it first?", "You can start Ubuntu from a USB stick and look around before you install it. Check Wi-Fi, sound, sleep and the camera. Back up your files before you install."],
@@ -46,10 +49,10 @@ export default function LinuxLaptops() {
       <header className="shell us-index-head">
         <nav className="gd-crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/shop">Shop</Link></nav>
         <h1>{TITLE}</h1>
-        <p className="gd-dek">Want to run Ubuntu, Fedora or another Linux? Start with a model Ubuntu has already tested. Every laptop here is on its official certified list, and we link the page so you can check it yourself.</p>
+        <p className="gd-dek">Want to run Ubuntu, Fedora or another Linux? Start with a model Ubuntu has already tested. Every laptop here is on its official certified list, and we link the page so you can check it yourself. Want it ready to go? We can install Linux Mint for you.</p>
         <p className="us-help"><a className="tg-btn" href="#stock">See what&apos;s here</a><a className="tg-btn ghost" href="tel:+14372376895">Call or text (437) 237-6895</a></p>
       </header>
-      <section className="shell"><div className="gd-quick"><h2>Good to know first</h2><p>We sell these with Windows. You install Linux yourself, and we don&apos;t support it. The certificate belongs to Ubuntu, and covers the model and the release shown, so the parts in ours can differ from the one it tested.</p></div></section>
+      <section className="shell"><div className="gd-quick"><h2>Good to know first</h2><p>These come with Windows. Want Linux instead? Ask us before you order and we&apos;ll install Linux Mint for you. We don&apos;t give Linux support after that. The certificate belongs to Ubuntu, and covers the model and the release shown, so the parts in ours can differ from the one it tested.</p></div></section>
       <LinuxStock />
       <section className="shell gd-faq" id="faq">
         <div className="kick"><span>Questions people ask us</span></div>
@@ -64,7 +67,7 @@ export default function LinuxLaptops() {
           <Link href="/repairs/ssd-ram-upgrade-toronto">SSD and RAM upgrades</Link>
           <Link href="/find">Help me choose</Link>
         </div>
-        <p className="mag-note">Toronto Gadgets is an independent reseller, not affiliated with Canonical, Ubuntu, Red Hat, Lenovo, Dell or HP.</p>
+        <p className="mag-note">Toronto Gadgets is an independent reseller, not affiliated with Linux Mint, Canonical, Ubuntu, Red Hat, Lenovo, Dell or HP.</p>
       </section>
       <CompareTray />
     </div>

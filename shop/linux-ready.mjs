@@ -3,6 +3,9 @@
 // catalogue. Don't add a model or a release without opening its page there: a near match (another
 // generation, an AMD version) is a different certificate. `name` must equal the shop item's name.
 // `tested` is the closest setup Ubuntu tested, which can differ from the parts in the unit we sell.
+// Nabil agreed on 2027-01-02 to sell with Linux installed. We install Linux Mint, whose makers allow it
+// (linuxmint.com/faq.php). Don't advertise "Ubuntu installed": Canonical wants written permission for
+// shops that use its name (canonical.com/legal/intellectual-property-policy).
 // Not listed by Ubuntu on that day: HP ZBook Power G7 and G9, EliteBook 850 G6, any Surface.
 const RH = "https://catalog.redhat.com/en/hardware/system/detail/";
 const U = "https://ubuntu.com/certified/";
