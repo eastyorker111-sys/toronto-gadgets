@@ -60,6 +60,7 @@ const lines = [
   `- [Warranty](${SITE}/returns): 15-day warranty`,
   `- [Find it for me](${SITE}/request): tell us a device we don't have, and we email you when we find one`,
   `- [Instant quote](${SITE}/quote): pick laptops from live stock and download a dated, numbered PDF quote with tax shown, for offices, non-profits, grant applications, schools and students`,
+  `- [Windows 10 cost checker for offices](${SITE}/windows-10-cost): what Microsoft charges per PC for Windows 10 security updates to 2027 or 2028, next to the price of replacing them with Windows 11 laptops in stock`,
   `- [Business quotes](${SITE}/contact#business): bulk laptops, workstations and servers for companies`,
   `- [Contact](${SITE}/contact): questions about products, orders, warranty and repairs; phone and text (437) 237-6895, info@torontogadgets.com`,
   "",

@@ -71,6 +71,7 @@ export default function Footer() {
           <div>
             <h2>Business</h2>
             <Link href="/contact#business">Get a quote</Link>
+            <Link href="/windows-10-cost">Windows 10 cost checker</Link>
             <Link href="/contact?mode=custom#business">Request your own item</Link>
             <Link href="/services">Sourcing services</Link>
             <Link href="/sell-laptops-toronto">Sell us your old laptops</Link>

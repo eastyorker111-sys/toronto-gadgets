@@ -1,0 +1,31 @@
+/* Windows 10 cost checker for offices */
+.w10-page .gd-head{grid-template-columns:1fr}
+.w10{padding:34px 0 10px}
+.w10-ask{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:26px}
+.w10-q{border:0;margin:0;padding:0;min-width:0}
+.w10-q>label,.w10-q legend{display:block;font-weight:600;font-size:16px;padding:0;margin-bottom:10px}
+.w10-step{display:flex;gap:8px}
+.w10-step button{width:50px;height:50px;border-radius:50%;border:var(--line);background:transparent;color:var(--teal);font-size:24px;line-height:1;cursor:pointer}
+.w10-step button:disabled{opacity:.35;cursor:default}
+.w10-step input{width:104px;height:50px;border:var(--line);border-radius:14px;background:var(--cream);color:var(--teal);text-align:center;font-weight:700;font-size:22px;appearance:textfield;-moz-appearance:textfield}
+.w10-step input::-webkit-inner-spin-button,.w10-step input::-webkit-outer-spin-button{appearance:none;margin:0}
+.w10-q>.w10-pill{position:relative;display:inline-block;margin:0 8px 0 0}
+.w10-pill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.w10-pill span{display:flex;align-items:center;min-height:50px;padding:0 20px;border:var(--line);border-radius:999px;font-weight:600}
+.w10-pill input:checked+span{background:var(--teal);color:var(--champ)}
+.w10-pill input:focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
+.w10-two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.w10-card{border:var(--line);border-radius:24px;padding:28px 30px}
+.w10-card.new{background:var(--teal);color:var(--champ2)}
+.w10-card h2{font-size:22px;letter-spacing:-.01em;margin:0}
+.w10-card.new h2,.w10-card.new .w10-sum{color:var(--champ)}
+.w10-card p{margin:0 0 12px;line-height:1.55}
+.w10-card .w10-sum{font-family:var(--font-display),Georgia,serif;font-weight:600;font-size:clamp(36px,4.4vw,58px);letter-spacing:-.02em;line-height:1.1;margin:8px 0 14px}
+.w10-card .mbtn{margin-top:8px}
+.w10-say{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:44em;margin:26px 0 0}
+.w10-fine{font-size:14px;margin:14px 0 0;opacity:.85}
+.w10-prices{padding-top:50px}
+.w10-prices .gd-table{max-width:720px}.w10-prices .gd-table table{min-width:0}
+.w10-prices p{max-width:44em}.w10-prices .w10-src{font-size:15px}
+.w10-page .mag-note a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.w10-ask{grid-template-columns:1fr;gap:20px}.w10-two{grid-template-columns:1fr}.w10-card{padding:24px 22px}}
