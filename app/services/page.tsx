@@ -158,6 +158,18 @@ export default function ServicesPage() {
       </section>
       <section className="custom-request">
         <div>
+          <h2>No IT person in the office?</h2>
+          <p>
+            Tell us about your computers and we’ll write you a monthly care plan:
+            hardware checks, repairs, upgrades and setup.
+          </p>
+        </div>
+        <Link href="/office-computer-care" className="button">
+          Monthly office care →
+        </Link>
+      </section>
+      <section className="custom-request">
+        <div>
           <h2>Replacing your office computers?</h2>
           <p>
             We buy them, pick them up in Toronto and the GTA, wipe every drive and

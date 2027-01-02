@@ -1,0 +1,15 @@
+/* Shared by the business pages that use AskForm.tsx: office care, IT companies, schools and clinics. */
+.ct-form .ask-label{flex-basis:100%;font-size:14px;font-weight:600}
+.ct-form .ask-label small{font-weight:400;font-size:14px;margin-left:6px}
+.bp-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:var(--sec)}
+.bp-split>div{border-radius:26px;padding:clamp(24px,3vw,38px);background:var(--champ2)}
+.bp-split>div+div{background:transparent;border:1.5px solid rgba(41,59,59,.35)}
+.mag .bp-split h2{font-size:var(--fs-h3);line-height:1.15;margin:0 0 12px;color:var(--teal)}
+.bp-split ul{list-style:none;padding:0;margin:0;font-size:16.5px;line-height:1.5}
+.bp-split li{border-top:1px solid rgba(41,59,59,.2);padding:11px 0}
+.bp-split li b{display:block}
+.bp-split a{text-decoration:underline;text-underline-offset:3px}
+.bp .gd-shop{padding-top:var(--sec)}
+.bp-note{margin:22px 0 0;font-size:16px;line-height:1.55;max-width:64ch}
+.bp-note a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:800px){.bp-split{grid-template-columns:minmax(0,1fr)}}

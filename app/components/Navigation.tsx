@@ -17,6 +17,8 @@ const BUSINESS: [string, string][] = [
   ["/contact#business", "Get a business quote"],
   ["/contact?mode=custom#business", "Request your own item"],
   ["/services", "Sourcing services"],
+  ["/office-computer-care", "Monthly office care"],
+  ["/laptops-for-it-companies", "For IT companies"],
   ["/sell-laptops-toronto", "Sell us your old computers"],
   ["/repairs#business", "Repairs & IT setup"],
   ...catalog.map((c) => [`/${c.slug}`, c.title] as [string, string]),

@@ -49,6 +49,7 @@ export default function Footer() {
             <Link href="/repairs/data-recovery-toronto">Data recovery</Link>
             <Link href="/repairs/house-call-repair-toronto">House calls &amp; pick-up</Link>
             <Link href="/repairs/house-calls-for-seniors-toronto">House calls for seniors</Link>
+            <Link href="/repairs/schools-and-clinics-toronto">Schools &amp; clinics</Link>
             <Link href="/repair-or-replace">Repair or replace?</Link>
           </div>
           <div>
@@ -77,6 +78,8 @@ export default function Footer() {
             <Link href="/windows-10-cost">Windows 10 cost checker</Link>
             <Link href="/contact?mode=custom#business">Request your own item</Link>
             <Link href="/private-ai-laptops">Private AI laptops</Link>
+            <Link href="/office-computer-care">Monthly office care</Link>
+            <Link href="/laptops-for-it-companies">Laptops for IT companies</Link>
             <Link href="/universities">Universities &amp; colleges</Link>
             <Link href="/groups">Store link for staff &amp; members</Link>
             <Link href="/services">Sourcing services</Link>

@@ -102,7 +102,7 @@ export default function RepairsPage() {
 
       <section className="shell us-more">
         <div className="kick"><span>Find your device</span></div>
-        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link><Link href={EAST_YORK}>Repairs in East York</Link>{[...REPAIR_PAGES, ...REPAIR_JOBS].map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
+        <div className="us-links"><Link href={HOUSE_CALLS}>House calls &amp; pick-up</Link><Link href={SENIORS}>House calls for seniors</Link><Link href={EAST_YORK}>Repairs in East York</Link><Link href="/repairs/schools-and-clinics-toronto">Schools &amp; clinics</Link><Link href="/office-computer-care">Monthly office care</Link>{[...REPAIR_PAGES, ...REPAIR_JOBS].map((p) => <Link key={p.slug} href={`/repairs/${p.slug}`}>{p.short}</Link>)}</div>
       </section>
 
       <section className="shell rp-steps">
