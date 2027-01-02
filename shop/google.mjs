@@ -5,6 +5,7 @@ import { ZONES, TRANSIT, unitRate } from "./shipping.mjs";
 import { conditionBadge } from "./normalize.mjs";
 import { isComputer, readSpecs } from "./specs.mjs";
 import { googleGalleryOf } from "./sku-gallery.mjs";
+import { codesOf } from "./product-codes.mjs";
 
 export const SITE = "https://torontogadgets.com";
 
@@ -152,6 +153,7 @@ export function breadcrumbJsonLd(item, family) {
 export function productJsonLd(item, category) {
   const images = googleImages(item);
   const brand = brandOf(item.name);
+  const codes = codesOf(item);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -161,6 +163,8 @@ export function productJsonLd(item, category) {
     url: productUrl(item),
     description: productDescription(item),
     ...(brand ? { brand: { "@type": "Brand", name: brand } } : {}),
+    ...(codes?.mpn ? { mpn: codes.mpn } : {}),
+    ...(codes?.gtin ? { gtin: codes.gtin } : {}),
     ...(images.length ? { image: images } : {}),
     offers: {
       "@type": "Offer",
@@ -195,10 +199,12 @@ export function productJsonLd(item, category) {
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Google Merchant Center RSS 2.0 feed. Products without a photo are left out (Google requires one).
- * `image` picks another photo per product and `noCode` says which ones truly have no barcode number. */
+ * `image` picks another photo per product and `noCode` says which ones to mark as having no product code.
+ * Products with a confirmed maker code (shop/product-codes.mjs) send that code instead. */
 export function merchantFeed(items, catLabel = (c) => c, { image = (i) => googleImages(i)[0] || "", noCode = () => true, details = true } = {}) {
   const rows = items.filter((i) => image(i) && i.price > 0).map((i) => {
     const brand = brandOf(i.name);
+    const codes = codesOf(i);
     return `  <item>
     <g:id>${esc(i.sku || i.id)}</g:id>
     <title>${esc(productTitle(i))}</title>
@@ -208,7 +214,7 @@ export function merchantFeed(items, catLabel = (c) => c, { image = (i) => google
 ${details ? googleImages(i).slice(1, 11).map((u) => `    <g:additional_image_link>${esc(u)}</g:additional_image_link>\n`).join("") : ""}    <g:condition>${googleCondition(i.condition)}</g:condition>
     <g:availability>${i.stock ? "in_stock" : "out_of_stock"}</g:availability>
     <g:price>${(i.price / 100).toFixed(2)} ${i.currency || "CAD"}</g:price>
-${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
+${brand ? `    <g:brand>${esc(brand)}</g:brand>\n` : ""}${codes?.gtin ? `    <g:gtin>${codes.gtin}</g:gtin>\n` : ""}${codes?.mpn ? `    <g:mpn>${esc(codes.mpn)}</g:mpn>\n` : ""}${!codes && noCode(i) ? "    <g:identifier_exists>no</g:identifier_exists>\n" : ""}    <g:product_type>${esc(catLabel(i.category))}</g:product_type>
 ${details ? computerFacts(i).map(([k, v]) => `    <g:product_detail><g:section_name>Specs</g:section_name><g:attribute_name>${k}</g:attribute_name><g:attribute_value>${esc(v)}</g:attribute_value></g:product_detail>\n`).join("") : ""}${details ? highlights(i).map((h) => `    <g:product_highlight>${esc(h)}</g:product_highlight>\n`).join("") : ""}${Object.entries(ZONES).flatMap(([zone, z]) => z.provinces.flatMap((pr) => POSTAL_PREFIX[pr].map((pc) => `    <g:shipping><g:country>CA</g:country><g:postal_code>${pc.length === 3 ? pc : `${pc}*`}</g:postal_code><g:service>Canada Post tracked</g:service><g:price>${unitRate(i.category, zone)} CAD</g:price>${details ? `<g:min_handling_time>${HANDLING_DAYS[0]}</g:min_handling_time><g:max_handling_time>${HANDLING_DAYS[1]}</g:max_handling_time><g:min_transit_time>${TRANSIT[zone][0]}</g:min_transit_time><g:max_transit_time>${TRANSIT[zone][1]}</g:max_transit_time>` : ""}</g:shipping>`))).join("\n")}
   </item>`;
   });
