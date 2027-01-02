@@ -13,6 +13,12 @@ export const PRODUCT_CODES = {
   "TG-012": { name: "Lenovo ThinkPad T14 Gen 7", specs: ["Core Ultra 5 325", "32 GB RAM", "512 GB SSD", "model 21WN00BWUS"], mpn: "21WN00BWUS" },
   // Model shown on the phone's own "About phone" screen.
   "TG-122": { name: "Motorola Moto G Play (2023)", specs: ["32 GB storage"], mpn: "XT2271DL" },
+  // Model printed on the box, read in the shop photos.
+  "TG-058": { name: "Mixie X1000 Wireless Keyboard and Mouse Combo", mpn: "X1000" },
+  "TG-061": { name: "Xtrike Me GM-319 RGB Gaming Mouse, White", mpn: "GM-319" }, // computerzone.pk, elryan.com
+  "TG-069": { name: "T&G TG672 Bluetooth Speaker, Red", mpn: "TG672" },
+  // Same box as the maker's picture at bestbuy.ca 15757352.
+  "TG-083": { name: "Insignia USB 3.0 to HDMI Adapter", mpn: "NS-PA3UHD-C" },
   // One exact model and colour, seen on the box in the shop photos.
   "TG-062": { name: "Belkin SoundForm Surround Over-Ear Headphones, White", mpn: "AUD009fqSA" }, // the light one of three colours (belkin.com)
   "TG-064": { name: "Sudio K2 Over-Ear Headphones, White", mpn: "K2WHT", gtin: "7350071384114" }, // proshop.dk, multitronic.fi, miatlantic.com
