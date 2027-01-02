@@ -44,3 +44,6 @@
 /chatgpt-feed.csv
   Content-Type: text/csv; charset=utf-8
   X-Robots-Tag: noindex
+
+/media/chatgpt-app-demo.mp4
+  X-Robots-Tag: noindex, nofollow, noarchive

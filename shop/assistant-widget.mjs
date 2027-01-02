@@ -1,15 +1,17 @@
 // The product cards ChatGPT shows from our app. One self-contained page, drawn in a locked frame.
 // It gets its data from ChatGPT (MCP Apps bridge, with window.openai as the older way) and can only open our own site.
 // Change the address below whenever the page changes: ChatGPT keeps the old copy for an address it has seen.
-export const WIDGET_URI = "ui://toronto-gadgets/products-v1.html";
+// redirectUrl is off because ChatGPT would otherwise put the address of the person's chat in our link.
+export const WIDGET_URI = "ui://toronto-gadgets/products-v2.html";
 export const WIDGET_HTML = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toronto Gadgets</title>
 <style>
 :root{color-scheme:light dark;--ink:#1c2929;--soft:#4f605c;--line:#e3ddcd;--card:#fff;--pic:#f6f1e4;--btn:#293b3b;--btn-ink:#fff;--a:#2f6b48}
 :root[data-theme=dark]{--ink:#f3f1ea;--soft:#b9c2bd;--line:#3d4645;--card:#232a2a;--pic:#f1ead8;--btn:#f3e6c4;--btn-ink:#1c2929;--a:#8fd0aa}
 *{box-sizing:border-box;margin:0}
+html{overflow:hidden}
 body{font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:transparent;padding:4px}
-.row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .card{flex:0 0 216px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;scroll-snap-align:start}
 .pic{height:132px;background:var(--pic);display:flex;align-items:center;justify-content:center;padding:10px;color:#4f605c;font-size:12px;text-align:center}
 .pic img{max-width:100%;max-height:100%;object-fit:contain}
@@ -38,7 +40,7 @@ p.note{padding:4px 4px 10px;color:var(--soft)}
   function size(){send({method:"ui/notifications/size-changed",params:{height:Math.ceil(document.documentElement.getBoundingClientRect().height)}})}
   function theme(t){if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}
   function open(url){
-    if(window.openai&&window.openai.openExternal)window.openai.openExternal({href:url});
+    if(window.openai&&window.openai.openExternal)window.openai.openExternal({href:url,redirectUrl:false});
     else ask("ui/open-link",{url:url});
   }
   function show(p,one){
@@ -92,6 +94,6 @@ p.note{padding:4px 4px 10px;color:var(--soft)}
     if(r&&r.hostContext)theme(r.hostContext.theme);
     send({method:"ui/notifications/initialized",params:{}});size();
   });
-  window.addEventListener("resize",size);
+  window.addEventListener("resize",size);if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);
 })();
 </script></body></html>`;
