@@ -5,6 +5,7 @@ import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import RefCapture from "./components/RefCapture";
 import { contactLinks } from "./data/contact";
+import { hasChannel } from "./components/WhatsAppFollow";
 import { REPAIRS } from "./data/repairs";
 import { HOME_SERVICES, SERVICE_AREAS } from "./data/service-areas";
 import "./globals.css";
@@ -123,7 +124,7 @@ const localBusinessJsonLd = {
   "@type": ["ComputerStore", "ElectronicsStore"],
   "@id": "https://torontogadgets.com/#localbusiness",
   parentOrganization: { "@id": "https://torontogadgets.com/#organization" },
-  sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.youtube, contactLinks.linkedIn],
+  sameAs: [contactLinks.googleMaps, contactLinks.yelp, contactLinks.facebook, contactLinks.instagram, contactLinks.pinterest, contactLinks.youtube, contactLinks.linkedIn, ...(hasChannel ? [contactLinks.whatsAppChannel] : [])],
   knowsAbout: ["Used business laptops", "Laptop repair", "Phone repair", "MacBook repair", "iMac repair", "Data recovery", "SSD and RAM upgrades", "House call computer repair", "Computer, phone and tablet repair and setup for seniors at home", "IT setup for offices, clinics, hospitals and schools", "Business IT storage"],
   hasMap: contactLinks.googleMaps,
   name: "Toronto Gadgets",

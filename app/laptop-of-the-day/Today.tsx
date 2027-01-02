@@ -7,6 +7,7 @@ import { earlier, laptopMedia, pick, useToday } from "../lib/daily";
 import { grade, money, photo, productHref } from "../lib/shop";
 import { useLiveShop } from "../lib/useLiveShop";
 import { cartLineFor } from "../shop/ProductCard";
+import WhatsAppFollow from "../components/WhatsAppFollow";
 import Tile from "../home/Tile";
 // @ts-ignore plain JS module shared with the scripts
 import { story } from "../../shop/daily.mjs";
@@ -45,6 +46,7 @@ export default function Today({ builtOn }: { builtOn: string }) {
           <h2>We do <em>the hard part.</em></h2>
           <p>Every day we pick one laptop from our shelf that is worth a closer look. We went looking for it, checked it ourselves, and we tell you its real condition. You just open it and go.</p>
           <p>Not the one for you? <Link href="/find">Answer three quick questions</Link> and we&apos;ll show you what fits, or call us at <a href="tel:+14372376895">(437) 237-6895</a>.</p>
+          <WhatsAppFollow />
         </div>
         {m?.video && <video key={m.video} controls playsInline muted preload="none" poster={m.thumb} width={1080} height={1920} aria-label={`${p.name}, a short video`}><source src={m.video} type="video/mp4" /></video>}
       </section>

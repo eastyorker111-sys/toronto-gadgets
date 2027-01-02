@@ -3,6 +3,7 @@ import CookieLink from "./CookieLink";
 import Image from "next/image";
 import Icon from "./Icon";
 import { contactLinks } from "../data/contact";
+import { hasChannel } from "./WhatsAppFollow";
 // @ts-ignore plain JS module
 import { REVIEW_URL } from "../../shop/review.mjs";
 import { DEPARTMENTS } from "../lib/shop";
@@ -20,6 +21,7 @@ export default function Footer() {
               <a href="tel:+14372376895">+1 (437) 237-6895</a>
               <a href="mailto:info@torontogadgets.com">info@torontogadgets.com</a>
               <a href={contactLinks.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              {hasChannel && <a href={contactLinks.whatsAppChannel} target="_blank" rel="noopener noreferrer">WhatsApp channel ↗</a>}
             </p>
           </div>
           <div>
